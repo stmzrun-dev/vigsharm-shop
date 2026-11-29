@@ -715,6 +715,27 @@ a.pickup-studio{
   display:none!important;
 }
 @media (min-width:1021px){
+  /* Date and time lists grow the form instead of covering the phone field. */
+  .product-page .order-date-row,
+  .product-page .order-date-field,
+  .product-page .order-time-field,
+  .product-page .order-date-picker{
+    overflow:visible;
+  }
+  .product-page .order-date-picker.is-open .order-cal,
+  .product-page .order-time-picker.is-open .order-cal{
+    position:relative;
+    top:auto;
+    left:auto;
+    right:auto;
+    width:calc(200% + 10px);
+    max-width:none;
+    margin-top:8px;
+    z-index:6;
+  }
+  .product-page .order-time-picker.is-open .order-cal{
+    margin-left:calc(-100% - 10px);
+  }
   .product-page .product-flower-qty .config-title{
     display:flex!important;
     align-items:center!important;

@@ -1109,10 +1109,14 @@ Object.assign(app, {
       const sy = Math.max(0, Math.round(wy / dh * ih));
       const sw = Math.max(1, Math.min(iw - sx, Math.round(winW / dw * iw)));
       const sh = Math.max(1, Math.min(ih - sy, Math.round(winH / dh * ih)));
+      // Пиксели модели сохраняем: файл 1080 здесь съел бы запас для крупных кропов.
       const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1920;
-      canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, 1080, 1920);
+      canvas.width = sw;
+      canvas.height = sh;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
       return await this.ensureHttpsPhotoUrl(canvas.toDataURL('image/jpeg', 0.92), 'studio-story.webp');
     } finally {
       if (blobSrc.startsWith('blob:')) URL.revokeObjectURL(blobSrc);
@@ -1382,7 +1386,7 @@ Object.assign(app, {
               surprise_pose: scene === 'surprise' ? (this.getSurprisePose?.() || 'stand') : '',
               bauble_pose: scene === 'bauble' ? (this.getBaublePose?.() || 'tree') : '',
               photozone_type: scene === 'photozone' ? (this.getPhotozoneType?.() || 'frame') : undefined,
-              resolution: '2K',
+              resolution: format?.frame === 'story' ? '4K' : '2K',
               prefer,
               ...(format?.aspect_ratio ? { aspect_ratio: format.aspect_ratio, frame: format.frame } : {})
             })

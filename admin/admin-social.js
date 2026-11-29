@@ -335,15 +335,22 @@
         const sy = Math.max(0, Math.min(ih - 1, Math.round(rect.sy)));
         const sw = Math.max(1, Math.min(iw - sx, Math.round(rect.sw)));
         const sh = Math.max(1, Math.min(ih - sy, Math.round(rect.sh)));
+        const fit = Math.min(spec.outW / sw, spec.outH / sh);
+        const native = fit >= 1;
+        const outW = native ? sw : Math.max(1, Math.round(sw * fit));
+        const outH = native ? sh : Math.max(1, Math.round(sh * fit));
         const canvas = document.createElement('canvas');
-        canvas.width = spec.outW;
-        canvas.height = spec.outH;
-        canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, spec.outW, spec.outH);
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
         const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
         this.ensureSocialFrames()[spec.id].dataUrl = dataUrl;
         this.saveSocialFile(dataUrl, spec.file);
         this.renderSocialTools();
-        this.toast('Кадр скачан', 'success');
+        this.toast(native ? 'Кадр скачан в размере исходника' : 'Кадр скачан', 'success');
       } catch (err) {
         console.error('[social crop]', err);
         this.toast('Этот кадр не читается для кропа', 'error');

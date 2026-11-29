@@ -1,4 +1,4 @@
-// Квадратный мастер → два сторис 9:16 в край, без новой съёмки.
+// Сторис 9:16 снимается в 4K. Крупные кадры режутся из него и не растягиваются.
 (function () {
   const app = window.app;
   if (!app || app._storyCropBound) return;
@@ -10,25 +10,32 @@
     return ratio > 0.92 && ratio < 1.08;
   }
 
-  function storyCloseup(img, heightFrac) {
+  function storyCloseup(img, heightFrac, cy) {
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
-    const side = Math.min(iw, ih);
-    let ch = Math.round(side * heightFrac);
-    let cw = Math.round(ch * 9 / 16);
-    if (cw > iw) {
-      cw = iw;
-      ch = Math.round(cw * 16 / 9);
+    let sh = Math.round(ih * heightFrac);
+    let sw = Math.round(sh * 9 / 16);
+    if (sw > iw) {
+      sw = iw;
+      sh = Math.round(sw * 16 / 9);
     }
-    if (ch > ih) {
-      ch = ih;
-      cw = Math.round(ch * 9 / 16);
+    if (sh > ih) {
+      sh = ih;
+      sw = Math.round(sh * 9 / 16);
     }
-    const sx = Math.max(0, Math.round((iw - cw) / 2));
+    const sx = Math.max(0, Math.round((iw - sw) / 2));
+    let sy = Math.round((Number(cy) || 0) * ih - sh / 2);
+    sy = Math.max(0, Math.min(sy, Math.max(0, ih - sh)));
+    const fit = Math.min(1080 / sw, 1920 / sh);
+    const outW = fit >= 1 ? sw : Math.max(1, Math.round(sw * fit));
+    const outH = fit >= 1 ? sh : Math.max(1, Math.round(sh * fit));
     const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1920;
-    canvas.getContext('2d').drawImage(img, sx, 0, cw, ch, 0, 0, 1080, 1920);
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
     return canvas.toDataURL('image/jpeg', 0.92);
   }
 
@@ -37,9 +44,12 @@
     app.refreshPublishShots = async function () {
       await refresh();
       if (!this.publishStoryCrops?.length || !this.publishPack) return;
+      const have = new Set((this.publishPack.stories || []).map((item) => item.file));
+      const extra = this.publishStoryCrops.filter((item) => item?.file && !have.has(item.file));
+      if (!extra.length) return;
       this.publishPack = {
         posts: this.publishPack.posts || [],
-        stories: this.publishStoryCrops,
+        stories: (this.publishPack.stories || []).concat(extra),
         captions: this.publishPack.captions || this.buildPublishCaptions()
       };
       this.renderPublishThumbs(this.publishPack);
@@ -52,7 +62,7 @@
       await shoot(frame);
       if (frame === 'story' || !this.publishStoryCrops?.length || !this.publishPostUrl) return;
       const status = document.getElementById('publish-status');
-      if (status) status.textContent = 'Пост готов. Сторис — два крупных кадра из квадрата.';
+      if (status) status.textContent = 'Пост готов. Сторис снимается отдельно, в 4K.';
     };
   }
 
@@ -82,59 +92,40 @@
       return;
     }
     const status = document.getElementById('publish-status');
-    let img;
+    const previous = this.publishStoryUrl;
+    this.publishStoryCrops = null;
+    await shootStory();
+    if (!this.publishStoryUrl || this.publishStoryUrl === previous) return;
+    let storyImg;
     try {
-      img = await this.loadPublishImage(this.publishMasterUrl);
+      storyImg = await this.loadPublishImage(this.publishStoryUrl);
     } catch (e) {
-      this.toast?.(e.message || 'Квадрат не открылся', 'error');
-      if (status) status.textContent = e.message || 'Квадрат не открылся';
+      this.toast?.(e.message || 'Сторис не открылась для кропа', 'error');
       return;
     }
-    const iw = img.naturalWidth || img.width;
-    const ih = img.naturalHeight || img.height;
-    if (!isSquare(iw, ih)) {
-      this.publishStoryCrops = null;
-      return shootStory();
+    const sw = storyImg.naturalWidth || storyImg.width;
+    const sh = storyImg.naturalHeight || storyImg.height;
+    if (isSquare(sw, sh)) {
+      if (status) status.textContent = 'Модель вернула квадрат — крупные кадры не режу.';
+      return;
     }
-    if (this.publishStoryUrl) {
-      try {
-        const storyImg = await this.loadPublishImage(this.publishStoryUrl);
-        const sw = storyImg.naturalWidth || storyImg.width;
-        const sh = storyImg.naturalHeight || storyImg.height;
-        if (!isSquare(sw, sh)) {
-          if (status) status.textContent = 'Сторис уже не квадрат — кропы не добавляю.';
-          this.toast?.('Сторис уже в размере кадра', 'info');
-          return;
-        }
-      } catch (e) {
-        /* кадр модели не открылся — режем квадрат */
-      }
-    }
-    this.setPublishBusy(true);
-    if (status) status.textContent = 'Режем два крупных кадра из квадрата…';
-    try {
-      const stories = [
-        { file: 'story-01-top.jpg', label: 'Сторис · верх крупно', height: 0.7 },
-        { file: 'story-02-closer.jpg', label: 'Сторис · ещё крупнее', height: 0.5 }
-      ].map((spec) => ({
-        file: spec.file,
-        label: spec.label,
-        dataUrl: storyCloseup(img, spec.height)
-      }));
-      this.publishStoryCrops = stories;
-      this.publishStoryUrl = null;
-      const posts = this.publishPack?.posts || [];
-      const captions = this.publishPack?.captions || this.buildPublishCaptions();
-      this.publishPack = { posts, stories, captions };
-      this.renderPublishThumbs(this.publishPack);
-      if (status) status.textContent = 'Сторис готовы: два крупных кадра из квадрата.';
-      this.toast?.('Сторис собраны', 'success');
-    } catch (e) {
-      console.error(e);
-      this.toast?.(e.message || 'Не удалось собрать сторис', 'error');
-      if (status) status.textContent = e.message || 'Ошибка';
-    } finally {
-      this.setPublishBusy(false);
-    }
+    const crops = [
+      { file: 'story-02-top.jpg', label: 'Сторис · верх крупно', height: 0.7, cy: 0.42 },
+      { file: 'story-03-closer.jpg', label: 'Сторис · ещё крупнее', height: 0.5, cy: 0.38 }
+    ].map((spec) => ({
+      file: spec.file,
+      label: spec.label,
+      dataUrl: storyCloseup(storyImg, spec.height, spec.cy)
+    }));
+    this.publishStoryCrops = crops;
+    const stories = this.publishPack?.stories || [];
+    const have = new Set(stories.map((item) => item.file));
+    this.publishPack = {
+      posts: this.publishPack?.posts || [],
+      stories: stories.concat(crops.filter((item) => !have.has(item.file))),
+      captions: this.publishPack?.captions || this.buildPublishCaptions()
+    };
+    this.renderPublishThumbs(this.publishPack);
+    if (status) status.textContent = 'Сторис 4K готова. Крупные кадры вырезаны из неё, без растягивания.';
   };
 })();

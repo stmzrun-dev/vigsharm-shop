@@ -86,11 +86,14 @@ a.season-banner b{
 }
 html[data-season="halloween"] .season-strip{background:#fff1e8;}
 html[data-season="newyear"] .season-strip,
-html[data-season="newyear"] a.season-banner{
+html[data-season="newyear"] a.season-banner,
+html[data-season="newyear"] .season-garland{
   background:#fff6ee;
+  animation:season-warm 1.7s ease-in-out infinite;
+}
+html[data-season="newyear"] a.season-banner{
   position:relative;
   z-index:4;
-  padding-bottom:14px;
 }
 html[data-season="newyear"] .season-mark{
   flex-basis:40px;
@@ -100,24 +103,79 @@ html[data-season="newyear"] .season-mark{
 html[data-season="newyear"] .season-mark svg{
   width:40px;
   height:48px;
-  transform-origin:50% 10%;
-  animation:season-bell 1.15s ease-in-out 1;
+  transform-origin:50% 8%;
+  animation:season-sway 2.4s ease-in-out 1;
 }
-html[data-season="newyear"] a.season-banner::after{
+.season-garland{
+  position:relative;
+  height:36px;
+  z-index:4;
+  overflow:hidden;
+  pointer-events:none;
+}
+.season-wire{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  width:100%;
+  height:22px;
+  display:block;
+}
+.season-bulbs{
+  position:absolute;
+  left:8px;
+  right:8px;
+  top:7px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+.season-bulb{
+  width:11px;
+  height:15px;
+  position:relative;
+  flex:0 0 11px;
+}
+.season-bulb:before{
   content:"";
   position:absolute;
-  left:10px;
-  right:10px;
-  bottom:5px;
-  height:8px;
-  pointer-events:none;
-  background-image:
-    radial-gradient(circle, #FF6B5A 2.2px, transparent 2.6px),
-    radial-gradient(circle, #e2b340 2.2px, transparent 2.6px),
-    radial-gradient(circle, #3d7a45 2.2px, transparent 2.6px);
-  background-size:30px 8px, 30px 8px, 30px 8px;
-  background-position:0 0, 10px 0, 20px 0;
-  background-repeat:repeat-x;
+  left:3px;
+  top:-4px;
+  width:5px;
+  height:5px;
+  border-radius:2px 2px 1px 1px;
+  background:#3a3a32;
+}
+.season-bulb i{
+  display:block;
+  width:11px;
+  height:14px;
+  border-radius:50% 50% 48% 48%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(255,255,255,.15) 28%, transparent 42%),
+    radial-gradient(circle at 50% 60%, var(--c), #4a3018 140%);
+  box-shadow:0 0 10px 3px var(--glow), 0 6px 8px rgba(0,0,0,.08);
+  animation:season-twinkle 1.7s ease-in-out infinite;
+  animation-delay:var(--d);
+}
+.season-garland-menu{
+  display:none;
+  height:28px;
+}
+.season-garland-menu .season-wire{height:16px;}
+.season-garland-menu .season-bulbs{top:4px;}
+.season-garland-menu .season-bulb,
+.season-garland-menu .season-bulb i{
+  width:9px;
+  height:12px;
+}
+.season-garland-menu .season-bulb{flex-basis:9px;}
+.season-garland-menu .season-bulb:before{
+  left:2px;
+  top:-3px;
+  width:4px;
+  height:4px;
 }
 
 .season-motion{
@@ -222,32 +280,47 @@ html[data-season="teacher"] .season-mark svg{
 
 html[data-season="newyear"] .season-motion{
   position:absolute;
-  height:168px;
+  height:110px;
   z-index:2;
 }
-@media (min-width:1021px){
-  html[data-season="newyear"] a.season-banner::after{
-    animation:season-twinkle 1.8s ease-in-out infinite;
-  }
+.season-flake-soft{
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 35%, #fff, #e7eef6 58%, #c5d4e4 100%);
+  box-shadow:0 1px 2px rgba(90,120,150,.28);
+  animation-name:season-snow-home;
 }
 @keyframes season-twinkle{
-  0%,100%{opacity:1;}
-  50%{opacity:.4;}
+  0%,100%{opacity:1;filter:brightness(1.25);}
+  46%{opacity:.28;filter:brightness(.55);}
+  72%{opacity:1;filter:brightness(1.35);}
 }
-@keyframes season-snow-short{
+@keyframes season-warm{
+  0%,100%{background-color:#fff6ee;}
+  46%{background-color:#ffe8d4;}
+  72%{background-color:#fff8f3;}
+}
+@keyframes season-sway{
+  0%{transform:rotate(0);}
+  20%{transform:rotate(10deg);}
+  42%{transform:rotate(-8deg);}
+  64%{transform:rotate(5deg);}
+  100%{transform:rotate(0);}
+}
+@keyframes season-snow-home{
   0%{transform:translate3d(0,-12px,0);opacity:0;}
-  18%{opacity:.75;}
-  100%{transform:translate3d(10px,108px,0);opacity:0;}
+  12%{opacity:.85;}
+  100%{transform:translate3d(14px,96px,0);opacity:0;}
 }
 
 @media (max-width:1020px){
   .season-motion{display:none!important;}
   html[data-season="newyear"] .season-motion{
     display:block!important;
-    height:112px;
+    height:100px;
   }
-  html[data-season="newyear"] .season-flake{
-    animation-name:season-snow-short;
+  html[data-season="newyear"] .header .nav > .season-garland-menu{
+    display:block;
+    margin:0 0 8px;
   }
 }
 @media (prefers-reduced-motion:reduce){
@@ -255,7 +328,9 @@ html[data-season="newyear"] .season-motion{
   html[data-season="school"] .season-mark svg,
   html[data-season="teacher"] .season-mark svg,
   html[data-season="newyear"] .season-mark svg,
-  html[data-season="newyear"] a.season-banner::after{animation:none!important;}
+  html[data-season="newyear"] .season-bulb i,
+  html[data-season="newyear"] .season-garland,
+  html[data-season="newyear"] a.season-banner{animation:none!important;}
 }
 
 /* Главная: три ёлочных шара, только пока включён Новый год */

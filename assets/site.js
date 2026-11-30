@@ -730,13 +730,61 @@
     halloween:
       '<svg viewBox="0 0 36 40" aria-hidden="true"><rect x="16" y="7" width="4" height="6" rx="1.2" fill="#3d7a45"/><path d="M18 6c3-4 7-4 8-1" fill="none" stroke="#3d7a45" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="18" cy="24" rx="9" ry="11" fill="#f08a3c"/><ellipse cx="12.5" cy="24" rx="5.5" ry="10" fill="#e07a2c"/><ellipse cx="23.5" cy="24" rx="5.5" ry="10" fill="#e07a2c"/></svg>',
     newyear:
-      '<svg viewBox="0 0 36 40" aria-hidden="true"><rect x="12" y="3" width="12" height="3" rx="1" fill="#4A4A52"/><rect x="14.5" y="6" width="7" height="6" fill="#4A4A52"/><circle cx="18" cy="17.5" r="6" fill="#fff" stroke="#d5dde6"/><circle cx="18" cy="30" r="8" fill="#fff" stroke="#d5dde6"/><path d="M12 22h12l1.5 2.4H11z" fill="#FF6B5A"/><path d="M22 23.5l3.2 7" stroke="#FF6B5A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="17" r=".8" fill="#1e293b"/><circle cx="20.2" cy="17" r=".8" fill="#1e293b"/></svg>'
+      '<svg viewBox="0 0 72 92" aria-hidden="true"><defs><radialGradient id="nySnow" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="55%" stop-color="#f4f7fb"/><stop offset="100%" stop-color="#d5deea"/></radialGradient></defs><ellipse cx="36" cy="78" rx="18" ry="6" fill="#000" opacity=".06"/><circle cx="36" cy="64" r="18" fill="url(#nySnow)"/><circle cx="36" cy="40" r="13" fill="url(#nySnow)"/><rect x="28" y="14" width="16" height="8" rx="2" fill="#3a3a42"/><rect x="24" y="20" width="24" height="6" rx="2" fill="#4a4a52"/><path d="M22 46c8 3 20 3 28 0" fill="none" stroke="#FF6B5A" stroke-width="4" stroke-linecap="round"/><path d="M18 48c10 6 26 6 36 0" fill="none" stroke="#e2554a" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="38" r="1.5" fill="#1e293b"/><circle cx="41" cy="38" r="1.5" fill="#1e293b"/><path d="M33 43c2 2 5 2 7 0" fill="none" stroke="#e07a6a" stroke-width="1.4" stroke-linecap="round"/><circle cx="36" cy="58" r="1.3" fill="#7f9cb8"/><circle cx="36" cy="66" r="1.3" fill="#7f9cb8"/><path d="M16 58c-6 2-8 8-6 10" fill="none" stroke="#c4a574" stroke-width="2.2" stroke-linecap="round"/><path d="M56 58c6 2 8 8 6 10" fill="none" stroke="#c4a574" stroke-width="2.2" stroke-linecap="round"/></svg>'
   };
+  var GARLAND_COLORS = [
+    ['#FF6B5A', 'rgba(255,107,90,.75)'],
+    ['#e2b340', 'rgba(226,179,64,.7)'],
+    ['#3d9a4a', 'rgba(61,154,74,.65)'],
+    ['#ffd978', 'rgba(255,217,120,.75)'],
+    ['#e2554a', 'rgba(226,85,74,.7)']
+  ];
 
   function clearSeason() {
     document.documentElement.removeAttribute('data-season');
-    var nodes = document.querySelectorAll('.season-mark, .season-strip, .season-banner, .season-motion');
+    var nodes = document.querySelectorAll('.season-mark, .season-strip, .season-banner, .season-motion, .season-garland');
     for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+  }
+
+  function buildGarland(kind) {
+    var garland = document.createElement('div');
+    garland.className = 'season-garland' + (kind === 'menu' ? ' season-garland-menu' : '');
+    garland.setAttribute('aria-hidden', 'true');
+    garland.innerHTML = '<svg class="season-wire" viewBox="0 0 360 22" preserveAspectRatio="none"><path d="M8 4 Q28 18 48 6 T88 6 T128 6 T168 6 T208 6 T248 6 T288 6 T328 6 T352 4" fill="none" stroke="#2f4a32" stroke-width="1.6" stroke-linecap="round"/></svg><div class="season-bulbs"></div>';
+    var wide = window.matchMedia && window.matchMedia('(min-width:1021px)').matches;
+    var count = kind === 'menu' ? 8 : (wide ? 28 : 16);
+    var bulbs = garland.querySelector('.season-bulbs');
+    for (var i = 0; i < count; i++) {
+      var pair = GARLAND_COLORS[i % GARLAND_COLORS.length];
+      var el = document.createElement('span');
+      el.className = 'season-bulb';
+      el.innerHTML = '<i></i>';
+      el.style.setProperty('--c', pair[0]);
+      el.style.setProperty('--glow', pair[1]);
+      el.style.setProperty('--d', ((i % 8) * 0.16) + 's');
+      bulbs.appendChild(el);
+    }
+    return garland;
+  }
+
+  function buildHomeSnow() {
+    if (!document.querySelector('main .hero')) return null;
+    var box = document.createElement('div');
+    box.className = 'season-motion season-motion-newyear';
+    box.setAttribute('aria-hidden', 'true');
+    var spots = ['8%', '22%', '37%', '54%', '69%', '84%'];
+    for (var n = 0; n < spots.length; n++) {
+      var flake = document.createElement('span');
+      flake.className = 'season-flake season-flake-soft';
+      var size = (n % 3 === 0) ? 12 : 7;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.left = spots[n];
+      flake.style.animationDuration = (7 + n * 1.3) + 's';
+      flake.style.animationDelay = (-n * 1.1) + 's';
+      box.appendChild(flake);
+    }
+    return box;
   }
 
   function seasonPiece(className, left, delay, duration, extra) {
@@ -751,18 +799,7 @@
     box.className = 'season-motion';
     box.setAttribute('aria-hidden', 'true');
     if (season === 'newyear') {
-      var narrow = window.matchMedia && window.matchMedia('(max-width:1020px)').matches;
-      var flake = '<svg viewBox="0 0 24 24"><path d="M12 2v20M5 6.5l14 11M5 17.5l14-11" fill="none" stroke="#7f9cb8" stroke-width="1.7" stroke-linecap="round"/></svg>';
-      var goldFlake = '<svg viewBox="0 0 24 24"><path d="M12 2v20M5 6.5l14 11M5 17.5l14-11" fill="none" stroke="#e2b340" stroke-width="1.7" stroke-linecap="round"/></svg>';
-      var spots = narrow
-        ? ['14%', '36%', '58%', '82%']
-        : ['4%', '14%', '24%', '34%', '44%', '54%', '64%', '74%', '84%', '94%'];
-      box.classList.add('season-motion-newyear');
-      for (var i = 0; i < spots.length; i++) {
-        var bit = seasonPiece('season-flake', spots[i], (-i * 2.4) + 's', (16 + (i % 4) * 2) + 's', '');
-        bit.innerHTML = (i % 4 === 0) ? goldFlake : flake;
-        box.appendChild(bit);
-      }
+      return null;
     } else if (season === 'halloween') {
       var colors = ['#f08a3c', '#2a2a32', '#e07a6a'];
       var lefts = ['6%', '28%', '52%'];
@@ -844,14 +881,21 @@
       strip.textContent = SEASON_COPY[season];
     }
     header.insertAdjacentElement('afterend', strip);
-    var motion = buildMotion(season);
-    if (motion && season === 'newyear') {
-      strip.insertAdjacentElement('afterend', motion);
-      var snowTop = strip.getBoundingClientRect().bottom - document.body.getBoundingClientRect().top;
-      motion.style.top = Math.round(snowTop) + 'px';
-    } else if (motion) {
-      document.body.appendChild(motion);
+    if (season === 'newyear') {
+      var garland = buildGarland('page');
+      strip.insertAdjacentElement('afterend', garland);
+      var nav = header.querySelector('nav.nav');
+      if (nav) nav.insertBefore(buildGarland('menu'), nav.firstChild);
+      var snow = buildHomeSnow();
+      if (snow) {
+        garland.insertAdjacentElement('afterend', snow);
+        var snowTop = garland.getBoundingClientRect().bottom - document.body.getBoundingClientRect().top;
+        snow.style.top = Math.round(snowTop) + 'px';
+      }
+      return;
     }
+    var motion = buildMotion(season);
+    if (motion) document.body.appendChild(motion);
   }
 
   function readSeason(url, signal) {

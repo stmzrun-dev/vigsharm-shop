@@ -5383,7 +5383,12 @@ async function readHoliday(env) {
 
 async function handleGetSeason(env) {
   const season = await readHoliday(env);
-  return json({ ok: true, season });
+  return new Response(JSON.stringify({ ok: true, season }), {
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store'
+    }
+  });
 }
 
 async function handlePutSeason(request, env) {

@@ -751,11 +751,16 @@
     box.className = 'season-motion';
     box.setAttribute('aria-hidden', 'true');
     if (season === 'newyear') {
+      var narrow = window.matchMedia && window.matchMedia('(max-width:1020px)').matches;
       var flake = '<svg viewBox="0 0 24 24"><path d="M12 2v20M5 6.5l14 11M5 17.5l14-11" fill="none" stroke="#7f9cb8" stroke-width="1.7" stroke-linecap="round"/></svg>';
-      var spots = ['8%', '22%', '38%', '54%', '70%', '86%'];
+      var goldFlake = '<svg viewBox="0 0 24 24"><path d="M12 2v20M5 6.5l14 11M5 17.5l14-11" fill="none" stroke="#e2b340" stroke-width="1.7" stroke-linecap="round"/></svg>';
+      var spots = narrow
+        ? ['14%', '36%', '58%', '82%']
+        : ['4%', '14%', '24%', '34%', '44%', '54%', '64%', '74%', '84%', '94%'];
+      box.classList.add('season-motion-newyear');
       for (var i = 0; i < spots.length; i++) {
-        var bit = seasonPiece('season-flake', spots[i], (-i * 3.2) + 's', (18 + (i % 3) * 2) + 's', '');
-        bit.innerHTML = flake;
+        var bit = seasonPiece('season-flake', spots[i], (-i * 2.4) + 's', (16 + (i % 4) * 2) + 's', '');
+        bit.innerHTML = (i % 4 === 0) ? goldFlake : flake;
         box.appendChild(bit);
       }
     } else if (season === 'halloween') {
@@ -821,12 +826,18 @@
       logo.appendChild(mark);
     }
     var strip;
-    if (season === 'teacher') {
+    if (season === 'teacher' || season === 'newyear') {
       strip = document.createElement('a');
       strip.className = 'season-banner';
-      strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
-      strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20260926" alt="" width="36" height="36"/>' +
-        '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
+      if (season === 'newyear') {
+        strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('Новый год');
+        strip.innerHTML = '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="36" height="36"/>' +
+          '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
+      } else {
+        strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
+        strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20260926" alt="" width="36" height="36"/>' +
+          '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
+      }
     } else {
       strip = document.createElement('p');
       strip.className = 'season-strip';
@@ -834,7 +845,13 @@
     }
     header.insertAdjacentElement('afterend', strip);
     var motion = buildMotion(season);
-    if (motion) document.body.appendChild(motion);
+    if (motion && season === 'newyear') {
+      strip.insertAdjacentElement('afterend', motion);
+      var snowTop = strip.getBoundingClientRect().bottom - document.body.getBoundingClientRect().top;
+      motion.style.top = Math.round(snowTop) + 'px';
+    } else if (motion) {
+      document.body.appendChild(motion);
+    }
   }
 
   function readSeason(url, signal) {
@@ -849,7 +866,7 @@
   var seasonFileUrl = window.vigSameOrigin ? window.vigSameOrigin('data/season.json') : 'data/season.json';
   var seasonApiUrl = (window.VIG_API || 'https://api.vigsharm.ru') + '/api/season';
   function readSeasonApi() {
-    var ms = 1200;
+    var ms = 4000;
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = null;
     if (ctrl) {
@@ -861,35 +878,41 @@
       if (timer) clearTimeout(timer);
     });
   }
-  // Телефон часто открывает уже нарисованную вкладку. Полоска праздника
-  // остаётся с прошлого раза, пока страницу не спросят заново.
+  // «Обычный вид» в админке должен снимать полоску и с уже открытой вкладки.
+  // Старый файл data/season.json праздник заново не включает.
   var seasonTicket = 0;
   var seasonStartedAt = 0;
-  function loadSeason(dropStale) {
+  function loadSeason() {
     seasonStartedAt = Date.now();
     var ticket = ++seasonTicket;
-    if (dropStale) clearSeason();
-    readSeasonApi().catch(function () { return readSeason(seasonFileUrl); }).then(function (season) {
+    clearSeason();
+    readSeasonApi().then(function (season) {
       if (ticket !== seasonTicket) return;
       applySeason(season);
     }).catch(function () {
       if (ticket !== seasonTicket) return;
-      if (dropStale) clearSeason();
+      var freshFile = seasonFileUrl + (seasonFileUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+      return readSeason(freshFile).then(function (season) {
+        if (ticket !== seasonTicket) return;
+        if (!season || season === 'none') {
+          clearSeason();
+          return;
+        }
+        applySeason(season);
+      });
+    }).catch(function () {
+      if (ticket !== seasonTicket) return;
+      clearSeason();
     });
   }
   function recheckSeason() {
     if (Date.now() - seasonStartedAt < 1500) return;
-    loadSeason(true);
+    loadSeason();
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { loadSeason(false); });
-  } else {
-    loadSeason(false);
-  }
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) loadSeason(true);
-  });
+  window.addEventListener('pageshow', function () { loadSeason(); });
+  if (document.readyState === 'complete') loadSeason();
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') recheckSeason();
   });
+  window.addEventListener('focus', recheckSeason);
 })();

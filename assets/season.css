@@ -85,7 +85,40 @@ a.season-banner b{
   color:#e2554a;
 }
 html[data-season="halloween"] .season-strip{background:#fff1e8;}
-html[data-season="newyear"] .season-strip{background:#f3f7fb;}
+html[data-season="newyear"] .season-strip,
+html[data-season="newyear"] a.season-banner{
+  background:#fff6ee;
+  position:relative;
+  z-index:4;
+  padding-bottom:14px;
+}
+html[data-season="newyear"] .season-mark{
+  flex-basis:40px;
+  width:40px;
+  height:48px;
+}
+html[data-season="newyear"] .season-mark svg{
+  width:40px;
+  height:48px;
+  transform-origin:50% 10%;
+  animation:season-bell 1.15s ease-in-out 1;
+}
+html[data-season="newyear"] a.season-banner::after{
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:5px;
+  height:8px;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle, #FF6B5A 2.2px, transparent 2.6px),
+    radial-gradient(circle, #e2b340 2.2px, transparent 2.6px),
+    radial-gradient(circle, #3d7a45 2.2px, transparent 2.6px);
+  background-size:30px 8px, 30px 8px, 30px 8px;
+  background-position:0 0, 10px 0, 20px 0;
+  background-repeat:repeat-x;
+}
 
 .season-motion{
   position:fixed;
@@ -187,13 +220,118 @@ html[data-season="teacher"] .season-mark svg{
   100%{transform:rotate(0);}
 }
 
+html[data-season="newyear"] .season-motion{
+  position:absolute;
+  height:168px;
+  z-index:2;
+}
+@media (min-width:1021px){
+  html[data-season="newyear"] a.season-banner::after{
+    animation:season-twinkle 1.8s ease-in-out infinite;
+  }
+}
+@keyframes season-twinkle{
+  0%,100%{opacity:1;}
+  50%{opacity:.4;}
+}
+@keyframes season-snow-short{
+  0%{transform:translate3d(0,-12px,0);opacity:0;}
+  18%{opacity:.75;}
+  100%{transform:translate3d(10px,108px,0);opacity:0;}
+}
+
 @media (max-width:1020px){
   .season-motion{display:none!important;}
+  html[data-season="newyear"] .season-motion{
+    display:block!important;
+    height:112px;
+  }
+  html[data-season="newyear"] .season-flake{
+    animation-name:season-snow-short;
+  }
 }
 @media (prefers-reduced-motion:reduce){
   .season-motion{display:none!important;}
   html[data-season="school"] .season-mark svg,
-  html[data-season="teacher"] .season-mark svg{animation:none!important;}
+  html[data-season="teacher"] .season-mark svg,
+  html[data-season="newyear"] .season-mark svg,
+  html[data-season="newyear"] a.season-banner::after{animation:none!important;}
+}
+
+/* Главная: три ёлочных шара, только пока включён Новый год */
+.ny-baubles{display:none;}
+html[data-season="newyear"] .ny-baubles{
+  display:block;
+  width:min(1280px,100% - 64px);
+  margin:8px auto 4px;
+  padding:8px 0 12px;
+  box-sizing:border-box;
+}
+.ny-baubles-head{margin:0 0 12px;}
+.ny-baubles-head h2{
+  margin:0;
+  font-size:clamp(26px,3vw,34px);
+  letter-spacing:-0.03em;
+  line-height:1.1;
+  color:#1e293b;
+}
+.ny-baubles-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+html body main#main-content a.ny-bauble{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  background:#fff;
+  border-radius:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.02);
+  text-decoration:none;
+  color:#1e293b;
+  overflow:hidden;
+}
+html body main#main-content a.ny-bauble img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  display:block;
+}
+html body main#main-content a.ny-bauble > span{
+  display:grid;
+  gap:2px;
+  padding:10px 12px 14px;
+}
+html body main#main-content a.ny-bauble strong{
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  line-height:1.2;
+}
+html body main#main-content a.ny-bauble small{
+  color:#475569;
+  font-size:14px;
+  font-weight:650;
+}
+@media (hover:hover) and (pointer:fine){
+  html body main#main-content a.ny-bauble:hover{
+    box-shadow:0 16px 40px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.03);
+    transform:translateY(-2px);
+  }
+}
+@media (max-width:1020px){
+  html[data-season="newyear"] .ny-baubles{
+    width:100%;
+    margin:0;
+    padding:16px 16px 8px;
+  }
+  .ny-baubles-head{margin-bottom:10px;}
+  .ny-baubles-head h2{font-size:22px;}
+  .ny-baubles-list{gap:8px;}
+  html body main#main-content a.ny-bauble{border-radius:16px;}
+  html body main#main-content a.ny-bauble > span{padding:8px 8px 10px;}
+  html body main#main-content a.ny-bauble strong{font-size:13px;}
+  html body main#main-content a.ny-bauble small{font-size:12px;}
 }
 
 /* Телефон: карточка не должна уезжать из-под пальца, иначе первое касание не открывает страницу. */
@@ -220,6 +358,8 @@ html body button{
   html body main#main-content .service-info .price-card:hover,
   html body main#main-content .hero .hero-actions .button-primary:hover,
   html body main#main-content .hero .hero-actions a.button-primary:hover,
+  html body main#main-content a.ny-bauble:hover,
+  html body main#main-content a.ny-bauble:active,
   html body .header-phone:hover{
     transform:none!important;
   }

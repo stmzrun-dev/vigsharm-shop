@@ -17,6 +17,8 @@
         /* Popular = compositions, not unit balloons from the price list */
         products = products.filter(function (p) {
           if (!p) return false;
+          /* На главной не закрепляем. На полке «Новый год» карточка остаётся первой. */
+          if (p.slug === 'elochnyj-shar-s-peryami') return false;
           if (p.scene === 'unit_balloon') return false;
           var cat = String(p.category || '').toLowerCase();
           if (cat.indexOf('поштучно') !== -1) return false;

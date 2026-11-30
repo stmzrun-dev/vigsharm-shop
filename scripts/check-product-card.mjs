@@ -104,6 +104,7 @@ function makeEl(tag) {
       return Object.prototype.hasOwnProperty.call(this.attrs, key) ? this.attrs[key] : null;
     },
     hasAttribute: function (key) { return Object.prototype.hasOwnProperty.call(this.attrs, key); },
+    removeAttribute: function (key) { delete this.attrs[key]; },
     addEventListener: function () {},
     removeEventListener: function () {},
     appendChild: function (child) {

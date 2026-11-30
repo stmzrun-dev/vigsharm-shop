@@ -922,32 +922,31 @@
       if (timer) clearTimeout(timer);
     });
   }
-  // «Обычный вид» в админке должен снимать полоску и с уже открытой вкладки.
-  // Старый файл data/season.json праздник заново не включает.
+  // «Обычный вид» снимает полоску только когда сервер прямо так ответил.
+  // Обрыв запроса и старый data/season.json с «none» праздник не гасят.
+  // Файл с «none» праздник заново и не включает.
   var seasonTicket = 0;
+  var seasonRequest = 0;
   var seasonStartedAt = 0;
   function loadSeason() {
     seasonStartedAt = Date.now();
-    var ticket = ++seasonTicket;
-    clearSeason();
+    var ticket = ++seasonRequest;
     readSeasonApi().then(function (season) {
-      if (ticket !== seasonTicket) return;
+      if (ticket < seasonTicket) return;
+      seasonTicket = ticket;
       applySeason(season);
     }).catch(function () {
-      if (ticket !== seasonTicket) return;
+      if (ticket < seasonTicket || ticket !== seasonRequest) return;
+      if (document.documentElement.getAttribute('data-season')) return;
       var freshFile = seasonFileUrl + (seasonFileUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
       return readSeason(freshFile).then(function (season) {
-        if (ticket !== seasonTicket) return;
-        if (!season || season === 'none') {
-          clearSeason();
-          return;
-        }
+        if (ticket < seasonTicket || ticket !== seasonRequest) return;
+        if (!season || season === 'none') return;
+        if (document.documentElement.getAttribute('data-season')) return;
+        seasonTicket = ticket;
         applySeason(season);
       });
-    }).catch(function () {
-      if (ticket !== seasonTicket) return;
-      clearSeason();
-    });
+    }).catch(function () {});
   }
   function recheckSeason() {
     if (Date.now() - seasonStartedAt < 1500) return;

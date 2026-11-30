@@ -60,6 +60,51 @@
       "thumb_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1"
     },
     {
+      "id": "04a6fb58-20ec-41d9-82e1-0d7411fc94cb",
+      "title": "Черновик",
+      "article": null,
+      "price": 3700,
+      "short_description": "",
+      "full_description": "",
+      "composition": [
+        "10 шаров хром, фигура, цифра"
+      ],
+      "category": "",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "tsvetochnyy-privet-napol-mama-2",
+      "scene": "wall_only",
+      "tags": [],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/0e3da9be-d867-4c9f-a6c5-971d0d4134ab.jpg",
+        "photo_dhash": "46c89c98f8ca4b4f",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/0e3da9be-d867-4c9f-a6c5-971d0d4134ab.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0e3da9be-d867-4c9f-a6c5-971d0d4134ab.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-11-29T20:59:33.603Z",
+      "updated_at": "2026-11-29T20:59:33.603Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/13aec2a1-13fe-4d13-aae0-8e8f63742da2.webp"
+    },
+    {
       "id": "27cd0a73-4391-49a5-a305-a751abaa5a57",
       "title": "Крылья и копыта",
       "article": "GRL-208",

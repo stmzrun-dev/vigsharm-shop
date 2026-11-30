@@ -91,6 +91,20 @@ Object.assign(app, {
     ];
   },
 
+  stripLegacyBaublePhotos(product, urls) {
+    const slug = String(product?.slug || document.getElementById('product-slug')?.value || '');
+    const page = String(product?.client_options?.order_page || '');
+    const feather = page === 'bauble-feather-lite.html' || slug === 'elochnyj-shar-s-peryami';
+    const namedOrPhoto = page === 'bauble-named-lite.html'
+      || page === 'bauble-photo-lite.html'
+      || slug === 'imennoj-elochnyj-shar'
+      || slug === 'elochnyj-shar-s-foto';
+    if (feather || !namedOrPhoto) return urls;
+    const seeds = new Set(this.cardGallerySeed(product).map((url) => String(url).split('?')[0].split('/').pop()));
+    const next = (urls || []).filter((url) => !seeds.has(String(url).split('?')[0].split('/').pop()));
+    return next.length ? next : urls;
+  },
+
   adminPhotoSrc(url) {
     const s = String(url || '');
     if (s.startsWith('preview/')) return '../' + s;
@@ -113,7 +127,13 @@ Object.assign(app, {
     if (small) small.textContent = `JPG, PNG, WebP · до 10 МБ · до ${n} шт.`;
     const form = document.getElementById('product-form');
     const gallery = !!this.isCardGalleryProduct?.();
-    const multi = gallery || !!this.isTeddyBouquet?.();
+    const scene = this.currentProduct?.scene || document.getElementById('scene-select')?.value || '';
+    const cat = document.getElementById('product-category')?.value
+      || document.getElementById('ai-review-category')?.value
+      || this.currentProduct?.category
+      || '';
+    const bauble = scene === 'bauble' || cat === 'Новый год' || gallery;
+    const multi = bauble || !!this.isTeddyBouquet?.();
     if (form) {
       form.classList.toggle('is-card-gallery', gallery);
       form.classList.toggle('is-multi-photo', multi);
@@ -839,6 +859,7 @@ Object.assign(app, {
     this.syncAdvanceOrderFromScene?.();
     this.scheduleSaveActiveStudioDraft?.();
     this.syncStep1WizardUi?.();
+    this.syncPhotoLimitUi?.();
   },
 
   syncSceneRailUi(sceneValue) {
@@ -3168,6 +3189,8 @@ app.loadProductToForm = function(product) {
   const uploaded = photoUrls.some((url) => /storage\.yandexcloud\.net|cloudinary\.com|imgbb\.com/i.test(String(url)));
   if (galleryCard && !product.client_options?.card_gallery && !uploaded) {
     photoUrls = this.cardGallerySeed(product);
+  } else if (galleryCard && uploaded) {
+    photoUrls = this.stripLegacyBaublePhotos(product, photoUrls);
   }
   this.currentProduct.photos = photoUrls.map((url, i) => ({
     id: Date.now() + Math.random(),

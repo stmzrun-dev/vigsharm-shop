@@ -14,6 +14,12 @@
     )
       .then(function (raw) {
         var products = (window.vigStorefrontProducts || window.vigNormalizeProducts)(raw || []);
+        ['imennoj-elochnyj-shar', 'elochnyj-shar-s-foto', 'elochnyj-shar-s-peryami'].forEach(function (slug) {
+          var img = document.querySelector('a.ny-bauble[data-slug="' + slug + '"] img');
+          var item = products.filter(function (p) { return p && p.slug === slug; })[0];
+          var photo = item && (window.vigGridPhoto ? window.vigGridPhoto(item) : (item.main_photo || ''));
+          if (img && photo) img.src = window.vigImage ? window.vigImage(photo, 640) : photo;
+        });
         /* Popular = compositions, not unit balloons from the price list */
         products = products.filter(function (p) {
           if (!p) return false;

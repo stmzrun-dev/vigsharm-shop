@@ -88,10 +88,30 @@
 
   /** Галерея именного, фото и перьевого шара: все кадры из карточки, не запасные примеры. */
   window.vigLoadCardPhotos = function (slug, apply) {
+    var LEGACY_PREVIEW = {
+      'imennoj-elochnyj-shar': [
+        'bauble-ex-gift.webp', 'bauble-mode-name.webp', 'bauble-ex-mama.webp',
+        'bauble-ex-family3.webp', 'bauble-mode-class.webp', 'bauble-mode-class-2.webp',
+        'bauble-ex-class.webp', 'bauble-mode-logo-cup.webp', 'bauble-mode-logo-row.webp',
+        'bauble-mode-logo-thanks.webp'
+      ],
+      'elochnyj-shar-s-foto': [
+        'bauble-photo-in-hand.webp', 'bauble-photo-side.webp',
+        'bauble-photo-gift-box.webp', 'bauble-photo-set.webp'
+      ]
+    };
     function photosOf(p) {
       if (!p) return [];
       var list = Array.isArray(p.photos) ? p.photos.filter(Boolean) : [];
       if (p.main_photo && list.indexOf(p.main_photo) < 0) list.unshift(p.main_photo);
+      var legacy = LEGACY_PREVIEW[String(p.slug || slug || '')];
+      if (legacy) {
+        var fresh = list.filter(function (url) {
+          var file = String(url).split('?')[0];
+          return !legacy.some(function (name) { return file.indexOf(name) >= 0; });
+        });
+        if (fresh.length) list = fresh;
+      }
       return list.slice(0, 10);
     }
     function take(p) {

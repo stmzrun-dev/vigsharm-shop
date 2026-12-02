@@ -280,14 +280,27 @@ html[data-season="teacher"] .season-mark svg{
 
 html[data-season="newyear"] .season-motion{
   position:absolute;
-  height:110px;
+  left:0;
+  right:0;
+  height:280px;
   z-index:2;
+  overflow:hidden;
 }
 .season-flake-soft{
   border-radius:50%;
-  background:radial-gradient(circle at 38% 35%, #fff, #e7eef6 58%, #c5d4e4 100%);
-  box-shadow:0 1px 2px rgba(90,120,150,.28);
+  background:radial-gradient(circle at 32% 28%, #fff 0%, #fff 22%, #e7eef5 50%, #8ea3b6 100%);
+  box-shadow:0 2px 4px rgba(50,70,90,.32);
   animation-name:season-snow-home;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+.season-flake-far{
+  background:radial-gradient(circle at 35% 32%, #fff 0%, #c5d3e0 78%);
+  box-shadow:0 1px 2px rgba(50,70,90,.28);
+}
+.season-flake-near{
+  background:radial-gradient(circle at 30% 26%, #fff 0%, #fff 16%, #dfe7ef 46%, #7f97ad 100%);
+  box-shadow:0 3px 6px rgba(50,70,90,.34);
 }
 @keyframes season-twinkle{
   0%,100%{opacity:1;filter:brightness(1.25);}
@@ -307,16 +320,18 @@ html[data-season="newyear"] .season-motion{
   100%{transform:rotate(0);}
 }
 @keyframes season-snow-home{
-  0%{transform:translate3d(0,-12px,0);opacity:0;}
-  12%{opacity:.85;}
-  100%{transform:translate3d(14px,96px,0);opacity:0;}
+  0%{transform:translate3d(0,-18px,0);opacity:0;}
+  8%{opacity:var(--flake-o,.8);}
+  25%{transform:translate3d(var(--sway,12px),calc(var(--fall,420px)*.25),0);}
+  50%{transform:translate3d(calc(var(--sway,12px)*-.65),calc(var(--fall,420px)*.5),0);opacity:var(--flake-o,.8);}
+  75%{transform:translate3d(calc(var(--sway,12px)*.8),calc(var(--fall,420px)*.75),0);}
+  100%{transform:translate3d(calc(var(--sway,12px)*-.35),var(--fall,420px),0);opacity:0;}
 }
 
 @media (max-width:1020px){
   .season-motion{display:none!important;}
   html[data-season="newyear"] .season-motion{
     display:block!important;
-    height:100px;
   }
   html[data-season="newyear"] .header .nav > .season-garland-menu{
     display:block;

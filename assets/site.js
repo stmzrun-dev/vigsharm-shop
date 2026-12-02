@@ -762,6 +762,7 @@
 
   function clearSeason() {
     document.documentElement.removeAttribute('data-season');
+    stopHomeSnowWatch();
     var nodes = document.querySelectorAll('.season-mark, .season-strip, .season-banner, .season-motion, .season-garland');
     for (var i = 0; i < nodes.length; i++) nodes[i].remove();
   }
@@ -787,22 +788,91 @@
     return garland;
   }
 
+  var homeSnowFrame = 0;
+  var homeSnowObserver = null;
+
+  function stopHomeSnowWatch() {
+    window.removeEventListener('resize', scheduleHomeSnow);
+    if (homeSnowObserver) {
+      homeSnowObserver.disconnect();
+      homeSnowObserver = null;
+    }
+    if (homeSnowFrame) {
+      cancelAnimationFrame(homeSnowFrame);
+      homeSnowFrame = 0;
+    }
+  }
+
+  function scheduleHomeSnow() {
+    if (homeSnowFrame) return;
+    homeSnowFrame = requestAnimationFrame(function () {
+      homeSnowFrame = 0;
+      placeHomeSnow();
+    });
+  }
+
+  function placeHomeSnow() {
+    var snow = document.querySelector('.season-motion-newyear');
+    var hero = document.querySelector('main > section.hero');
+    if (!snow || !hero) return;
+    var garland = document.querySelector('a.season-banner + .season-garland');
+    var baubles = document.querySelector('main .ny-baubles');
+    var end = (baubles && baubles.getBoundingClientRect().height > 8) ? baubles : hero;
+    var bodyTop = document.body.getBoundingClientRect().top;
+    var top = (garland ? garland.getBoundingClientRect().bottom : hero.getBoundingClientRect().top) - bodyTop;
+    var height = Math.max(180, Math.round(end.getBoundingClientRect().bottom - bodyTop - top));
+    snow.style.top = Math.round(top) + 'px';
+    snow.style.height = height + 'px';
+    snow.style.setProperty('--fall', (height + 28) + 'px');
+  }
+
+  function watchHomeSnow() {
+    stopHomeSnowWatch();
+    placeHomeSnow();
+    window.addEventListener('resize', scheduleHomeSnow);
+    if (window.ResizeObserver) {
+      homeSnowObserver = new ResizeObserver(scheduleHomeSnow);
+      var hero = document.querySelector('main > section.hero');
+      var baubles = document.querySelector('main .ny-baubles');
+      if (hero) homeSnowObserver.observe(hero);
+      if (baubles) homeSnowObserver.observe(baubles);
+    }
+  }
+
   function buildHomeSnow() {
-    if (!document.querySelector('main .hero')) return null;
+    if (!document.querySelector('main > section.hero')) return null;
     var box = document.createElement('div');
     box.className = 'season-motion season-motion-newyear';
     box.setAttribute('aria-hidden', 'true');
-    var spots = ['8%', '22%', '37%', '54%', '69%', '84%'];
-    for (var n = 0; n < spots.length; n++) {
-      var flake = document.createElement('span');
-      flake.className = 'season-flake season-flake-soft';
-      var size = (n % 3 === 0) ? 12 : 7;
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
-      flake.style.left = spots[n];
-      flake.style.animationDuration = (7 + n * 1.3) + 's';
-      flake.style.animationDelay = (-n * 1.1) + 's';
-      box.appendChild(flake);
+    var plan = [
+      { cls: 'season-flake-far', n: 11, size: [3, 5], dur: [8, 11], sway: [8, 14], op: [0.55, 0.75] },
+      { cls: 'season-flake-mid', n: 8, size: [7, 10], dur: [12, 16], sway: [14, 22], op: [0.78, 0.92] },
+      { cls: 'season-flake-near', n: 5, size: [13, 18], dur: [17, 23], sway: [18, 30], op: [0.9, 1] }
+    ];
+    var i = 0;
+    for (var p = 0; p < plan.length; p++) {
+      var layer = plan[p];
+      var sizeSpan = layer.size[1] - layer.size[0] + 1;
+      var swaySpan = layer.sway[1] - layer.sway[0] + 1;
+      for (var k = 0; k < layer.n; k++) {
+        var flake = document.createElement('span');
+        flake.className = 'season-flake season-flake-soft ' + layer.cls;
+        var size = layer.size[0] + ((k * 2) % sizeSpan);
+        var left = (i * 41 + (k % 3) * 7) % 94 + 2;
+        var dur = layer.dur[0] + ((k * 1.37) % (layer.dur[1] - layer.dur[0]));
+        var sway = layer.sway[0] + ((k * 5) % swaySpan);
+        if (i % 2) sway = -sway;
+        var op = layer.op[0] + ((k % 4) * (layer.op[1] - layer.op[0]) / 3);
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = left + '%';
+        flake.style.animationDuration = dur.toFixed(2) + 's';
+        flake.style.animationDelay = (-(i * 0.73 % dur)).toFixed(2) + 's';
+        flake.style.setProperty('--sway', sway + 'px');
+        flake.style.setProperty('--flake-o', op.toFixed(2));
+        box.appendChild(flake);
+        i++;
+      }
     }
     return box;
   }
@@ -909,8 +979,7 @@
       var snow = buildHomeSnow();
       if (snow) {
         garland.insertAdjacentElement('afterend', snow);
-        var snowTop = garland.getBoundingClientRect().bottom - document.body.getBoundingClientRect().top;
-        snow.style.top = Math.round(snowTop) + 'px';
+        watchHomeSnow();
       }
       return;
     }

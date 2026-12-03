@@ -60,6 +60,238 @@
       "thumb_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1"
     },
     {
+      "id": "8b3333c6-3b3e-43a7-9234-1624f9bb78a6",
+      "title": "Кот-джентльмен",
+      "article": "HER-064",
+      "price": 2500,
+      "short_description": "Фольгированный кот в розовом пиджаке с букетом роз и пять красных сердец.",
+      "full_description": "Фольгированный кот в розовом пиджаке держит букет красных роз. Рядом связка из пяти красных сердец.",
+      "composition": [
+        "5 сердец",
+        "фигура"
+      ],
+      "category": "Для неё",
+      "character": "Кот с розами",
+      "age_group": "Для взрослых",
+      "budget": "2 000–3 500 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары с котом и красными сердцами в Армавире",
+      "seo_description": "Фольгированный кот в розовом пиджаке с букетом роз и 5 красных сердец. Яркий подарок для неё. Доставка по Армавиру.",
+      "slug": "kot-dzhentlmen-s-serdtsami",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/7ac1f123-e4d2-4879-af4b-5767d8c29a62.webp",
+        "photo_dhash": "f9ecfc6d6a694804"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/2c01f518-060d-4584-ab30-b08e4c94aff9.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2c01f518-060d-4584-ab30-b08e4c94aff9.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-03T08:57:23.068Z",
+      "updated_at": "2026-12-03T08:57:23.068Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a9d8c672-0909-403b-8f3b-a56ad23b8d9e.webp"
+    },
+    {
+      "id": "e69667b6-9c01-4cc6-944c-0f9e6a49e068",
+      "title": "Тюльпановое утро",
+      "article": "FLW-006",
+      "price": 1550,
+      "short_description": "Букет из шаров-тюльпанов в пастельных тонах с розовым сердцем и белым бантом.",
+      "full_description": "Букет тюльпанов из шаров в сиреневых, жёлтых и молочных оттенках на зелёных стеблях, перевязанный белым бантом. Сверху розовое сердце с надписью.",
+      "composition": [
+        "Букет из тюльпанов",
+        "Сердце с надписью"
+      ],
+      "category": "Цветы из шаров",
+      "character": null,
+      "age_group": "Для взрослых",
+      "budget": "1 000–2 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Букет тюльпанов из шаров с сердцем — Армавир",
+      "seo_description": "Букет из шаров-тюльпанов в пастельных тонах с розовым сердцем и надписью. Яркий подарок на праздник, заказ в Армавире.",
+      "slug": "buket-tyulpanov-iz-sharov-s-serdtsem",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Цветы из шаров"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/26568436-fcdb-4746-8074-2db2c710c175.jpg",
+        "photo_dhash": "44aebd36262d4794",
+        "bouquet_type": "flowers"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/26568436-fcdb-4746-8074-2db2c710c175.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/26568436-fcdb-4746-8074-2db2c710c175.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-03T08:52:50.894Z",
+      "updated_at": "2026-12-03T08:52:50.894Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/45ac34f8-1252-4611-a807-cc3d842012d8.webp"
+    },
+    {
+      "id": "415d98ab-2cb8-472f-a9d8-deae1db97c20",
+      "title": "Небесный патруль",
+      "article": "GRL-209",
+      "price": 4230,
+      "short_description": "Композиция с фигурой Скай из «Щенячьего патруля», розовой цифрой с бантиками и шарами в розово-зелёной гамме.",
+      "full_description": "Розовая цифра с бантиками, фольгированная фигура Скай и сердце с надписью. Рядом связка розовых и оливково-зелёных шаров.",
+      "composition": [
+        "фигура",
+        "цифра",
+        "сердце с надписью",
+        "12 шаров"
+      ],
+      "category": "Для девочки",
+      "character": "Скай",
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": "Щенячий патруль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары со Скай из Щенячьего патруля для девочки, Армавир",
+      "seo_description": "Композиция из шаров со Скай, розовой цифрой и сердцем с надписью. Яркий подарок девочке на день рождения. Армавир.",
+      "slug": "nebesnyj-patrul-skai-shary-dlya-devochki",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/05bf4a0d-b7e4-4c8c-ae8a-488b36744f60.webp",
+        "photo_dhash": "3aa132168cdd0c28",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9b752469-d259-4ba4-bf64-694960d6c88d.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9b752469-d259-4ba4-bf64-694960d6c88d.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-03T08:43:17.451Z",
+      "updated_at": "2026-12-03T08:43:17.451Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/bfcdf91d-fa7f-4a65-9e34-ed5a4119c652.webp"
+    },
+    {
+      "id": "a90b9b92-40f1-4c44-b14a-156e72b2161a",
+      "title": "Крылья для мамы",
+      "article": "HER-061",
+      "price": 4380,
+      "short_description": "Фольгированная бабочка, большое сердце с надписью и связка шаров в розово-золотой палитре.",
+      "full_description": "Большое розовое сердце с надписью «Мама» и крупная бабочка. Рядом связка из латексных шаров и двух золотых сердец.",
+      "composition": [
+        "фигура",
+        "большое сердце с надписью",
+        "3 сердца",
+        "7 шаров"
+      ],
+      "category": "Для неё",
+      "character": "Бабочка",
+      "age_group": "Для взрослых",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары для мамы с бабочкой и сердцем в Армавире",
+      "seo_description": "Композиция для мамы: фольгированная бабочка, большое сердце с надписью и связка шаров. Розово-золотая гамма, заказ в Армавире.",
+      "slug": "krylya-dlya-mamy",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё",
+        "Для мамы"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/f0803dde-fab5-46bd-b42c-41e4774dd77c.webp",
+        "photo_dhash": "dec4e5c9d5da9a51"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/30b9716d-07fd-4d31-805a-7f2f8fe73a06.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/30b9716d-07fd-4d31-805a-7f2f8fe73a06.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-12-03T08:40:45.693Z",
+      "updated_at": "2026-12-03T08:40:45.693Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/367dec44-e3a1-4377-b395-38b1146d49c8.webp"
+    },
+    {
+      "id": "52828dff-b341-4172-b074-a07027620517",
+      "title": "Аист принёс счастье",
+      "article": "BAB-065",
+      "price": 3620,
+      "short_description": "Аист с малышкой, пупс с бутылочкой, звезда с надписью и шары в розовой гамме.",
+      "full_description": "Композиция из шаров на стену в розовой гамме: фольгированный аист с младенцем в пелёнке, пупс с бутылочкой, белое сердце и звезда с поздравлением.",
+      "composition": [
+        "2 фигуры",
+        "сердце",
+        "большая звезда с надписью",
+        "8 шаров"
+      ],
+      "category": "На выписку",
+      "character": "Аист",
+      "age_group": "Для малышей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары на рождение дочки с аистом — Армавир",
+      "seo_description": "Композиция из шаров с аистом, пупсом, сердцем и звездой с надписью на рождение дочки. Розовая гамма. Заказ в Армавире.",
+      "slug": "aist-prines-schastye",
+      "scene": "wall_only",
+      "tags": [
+        "На выписку"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/8048f2d8-5894-4d9d-9e83-372248ee0028.webp",
+        "photo_dhash": "3f8f931b65534703"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/e94b6821-d3a5-4681-a8d7-e26cadd89c2b.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e94b6821-d3a5-4681-a8d7-e26cadd89c2b.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-03T08:34:28.669Z",
+      "updated_at": "2026-12-03T08:34:28.669Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/98192220-6b6a-480a-b8dd-663a029415be.webp"
+    },
+    {
       "id": "04a6fb58-20ec-41d9-82e1-0d7411fc94cb",
       "title": "Черновик",
       "article": null,

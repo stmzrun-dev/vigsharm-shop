@@ -60,6 +60,51 @@
       "thumb_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1"
     },
     {
+      "id": "309af1c1-0a2e-496e-9b61-4011ecad76d0",
+      "title": "Золотой трофей",
+      "article": "BOY-132",
+      "price": 4600,
+      "short_description": "Фигура кубка, звезда с надписью и круги с футбольным рисунком.",
+      "full_description": "Композиция из золотого кубка, серебристой звезды с поздравительной надписью и футбольных шаров с чёрно-белым рисунком.",
+      "composition": [
+        "Большая звезда с надписью",
+        "Фигура",
+        "10 кругов с рисунком"
+      ],
+      "category": "Для мальчика",
+      "character": null,
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары «Золотой трофей» — футбольная композиция в Армавире",
+      "seo_description": "Композиция из шаров с кубком, звездой-поздравлением и футбольными мячами. Доставка по Армавиру.",
+      "slug": "zolotoy-trofey",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/342f1af1-7734-400d-b735-a7e11adfa6ae.jpg",
+        "photo_dhash": "4499ddc6c8d78780"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/307e1251-0ae1-4214-ac32-e3a3765d963d.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/307e1251-0ae1-4214-ac32-e3a3765d963d.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-04T07:39:23.720Z",
+      "updated_at": "2026-12-04T07:39:23.720Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/541994a8-4704-4c3a-8136-213426b09a45.webp"
+    },
+    {
       "id": "8b3333c6-3b3e-43a7-9234-1624f9bb78a6",
       "title": "Кот-джентльмен",
       "article": "HER-064",
@@ -16524,20 +16569,21 @@
         "personal_inscription": false,
         "photozone_rental": false,
         "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/6c07f954-2225-4f8c-868e-851aa38c87b2.jpg",
-        "photo_dhash": "ccaae2c0e0e0f070",
+        "photo_dhash": "ccd89ed4f0f07070",
         "unit_type": "named",
         "balloon_size": "77 см",
         "letter_ink": "light"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/7fd4ab9a-e909-4bc6-9a4d-a746e4ad3c7b.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a6c610d1-e3ec-4360-bac5-62247387ed39.jpg",
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3bea46c7-d8db-4887-b6cc-10b255651cd9.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7fd4ab9a-e909-4bc6-9a4d-a746e4ad3c7b.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a6c610d1-e3ec-4360-bac5-62247387ed39.jpg",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-12T06:51:24.150Z",
-      "updated_at": "2026-10-12T06:51:24.150Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e831969e-d546-4336-9026-782b241c6202.webp"
+      "updated_at": "2026-12-04T08:39:46.724Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/42ad05c0-9a0d-425d-9133-67a20247950b.webp"
     },
     {
       "id": "aa2a24da-23e0-4292-aa89-10fd5f789a05",

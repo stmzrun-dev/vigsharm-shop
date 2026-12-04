@@ -2,10 +2,10 @@
   "ok": true,
   "products": [
     {
-      "id": "9f985c56-58d2-46ff-b504-768a038af89f",
+      "id": "c5c51272-2991-439b-b2c8-691b90e7f471",
       "title": "Ёлочный шар с перьями",
       "article": "NY-007",
-      "price": 550,
+      "price": 500,
       "short_description": "Прозрачный шар 8 см с цветными перьями внутри, именем или своим рисунком, в коробочке с бантом.",
       "full_description": "Цветные перья внутри прозрачного шара диаметром 8 см. Снаружи имя, пожелание или свой рисунок. Каждый шар в коробочке с окошком и бантом. Цвет перьев выбирается при заказе.",
       "composition": [
@@ -35,10 +35,12 @@
         "personal_inscription": true,
         "photozone_rental": false,
         "catalog_pin": true,
-        "balloon_size": "8 см",
-        "price_caption": "Цена за шар",
         "order_page": "bauble-feather-lite.html",
-        "card_gallery": true
+        "price_caption": "Цена за шар",
+        "balloon_size": "8 см",
+        "card_gallery": true,
+        "studio_original_url": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1",
+        "photo_dhash": "c26e771555515b4f"
       },
       "photos": [
         "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1",
@@ -55,8 +57,8 @@
       "main_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1",
       "status": "published",
       "show_on_site": true,
-      "created_at": "2026-11-09T09:30:00.000Z",
-      "updated_at": "2026-11-09T09:30:00.000Z",
+      "created_at": "2026-12-04T18:43:32.468Z",
+      "updated_at": "2026-12-04T18:43:40.185Z",
       "thumb_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1"
     },
     {
@@ -5540,7 +5542,7 @@
       "id": "c2f4a7d9-5b1e-4e86-9a3c-7d0e6b1f8a42",
       "title": "Ёлочный фотошар",
       "article": "NY-008",
-      "price": 600,
+      "price": 500,
       "short_description": "Прозрачный шар 8 см со снежком и вашим фото, атласный бант на выбор, в коробочке с окошком.",
       "full_description": "Ваше фото внутри прозрачного ёлочного шара 8 см со снежком. На обороте второе фото или надпись. Бант любого цвета. Каждый шар в коробочке с окошком.",
       "composition": [
@@ -5574,24 +5576,24 @@
         "price_caption": "Цена за шар",
         "balloon_size": "8 см",
         "card_gallery": true,
-        "studio_original_url": "https://vigsharm.ru/preview/bauble-photo-in-hand.webp?v=1",
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/9b30a067-050e-4154-b265-ea21ca8ea9a3.jpg",
         "photo_dhash": "ffb3f3e8e0e08c80"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/4046253b-fe61-4683-ac46-d42e7ae00e51.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/9b30a067-050e-4154-b265-ea21ca8ea9a3.jpg",
+        "https://storage.yandexcloud.net/vigsharm-photos/products/4046253b-fe61-4683-ac46-d42e7ae00e51.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/a00e3777-7c0c-492d-822f-7757cb0ffd4b.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/544a341c-b975-4eda-993a-53645523f66c.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/cbaa27c4-5432-436a-a753-f8eba76b4372.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/d2a30ddc-f12f-4bbd-80ec-d6f8f8fa5d37.jpg",
         "https://storage.yandexcloud.net/vigsharm-photos/products/0dbad018-450d-49d8-8f7f-497ac565f310.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/4046253b-fe61-4683-ac46-d42e7ae00e51.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9b30a067-050e-4154-b265-ea21ca8ea9a3.jpg",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-26T08:00:00.000Z",
-      "updated_at": "2026-11-09T11:23:59.289Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6ec93cd9-b6b1-4d29-a89e-28a85b1c54d6.webp"
+      "updated_at": "2026-12-04T18:44:31.335Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a26726fc-7d97-4244-b014-bf9c2e2e3fd7.webp"
     },
     {
       "id": "8e91ee9a-53f9-46f6-94f2-7b65141d451d",
@@ -5694,7 +5696,7 @@
       "id": "136e5181-f581-41c7-9c7a-c5df00d4968b",
       "title": "Именной ёлочный шар",
       "article": "NY-005",
-      "price": 550,
+      "price": 450,
       "short_description": "Пластиковый шар 8 см с именем, классом или логотипом, в коробочке с бантом.",
       "full_description": "Имя, класс или свой рисунок на пластиковом шаре диаметром 8 см. Каждый шар в коробочке с окошком и бантом. Цвет шара выбирается при заказе.",
       "composition": [
@@ -5746,7 +5748,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-24T18:22:00.000Z",
-      "updated_at": "2026-11-09T11:04:08.175Z",
+      "updated_at": "2026-12-04T18:43:59.853Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/69318b95-8c88-4760-82a4-9b1850a74f48.webp"
     },
     {

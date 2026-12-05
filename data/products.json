@@ -5029,51 +5029,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/265f4e8e-f564-47c0-9fde-897dbc0be67a.webp"
     },
     {
-      "id": "77bd8b24-accc-4779-8d0f-99f96cfdbfe5",
-      "title": "Нежный мотылёк",
-      "article": null,
-      "price": 3400,
-      "short_description": "Стеклянный баблс с тёплыми словами и фигура бабочки в пастельно-розовых тонах.",
-      "full_description": "Композиция из стеклянного баблса с надписью и розовой фигуры бабочки. Нежные оттенки и золотые акценты создают воздушное настроение.",
-      "composition": [
-        "стеклянный баблс с конфетти и надписью",
-        "фигура"
-      ],
-      "category": "Букет с бабочками",
-      "character": "Бабочка",
-      "age_group": "Для взрослых",
-      "budget": "2 000–3 500 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Нежный мотылёк — воздушные шары для мамы в Армавире",
-      "seo_description": "Стеклянный баблс с тёплыми словами и розовая фигура бабочки. Нежная композиция для мамы в пастельных тонах с золотыми акцентами от VigSharm.",
-      "slug": "nezhnyy-motylek",
-      "scene": "wall_only",
-      "tags": [
-        "Букет с бабочками"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e1e3dd19-c91f-42ff-abb9-2b91962c433f.jpg",
-        "photo_dhash": "068e8e8c9c7a3e7e",
-        "bouquet_type": "butterfly"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/e3a33c5b-4a27-4fda-841e-f46acd6c3901.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e3a33c5b-4a27-4fda-841e-f46acd6c3901.jpg",
-      "status": "draft",
-      "show_on_site": false,
-      "created_at": "2026-10-31T07:33:00.577Z",
-      "updated_at": "2026-10-31T07:33:00.577Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/77ae1776-aeed-4cf0-b4b6-ff59dca5126d.webp"
-    },
-    {
       "id": "00eece58-0b63-4102-a810-c9678b36feb3",
       "title": "Острая компания",
       "article": "HIM-047",
@@ -5592,7 +5547,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-26T08:00:00.000Z",
-      "updated_at": "2026-12-04T18:44:31.335Z",
+      "updated_at": "2026-12-05T08:10:05.084Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a26726fc-7d97-4244-b014-bf9c2e2e3fd7.webp"
     },
     {

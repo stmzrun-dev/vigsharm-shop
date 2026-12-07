@@ -2,6 +2,197 @@
   "ok": true,
   "products": [
     {
+      "id": "80046893-c7af-4a0a-8c51-670ea755c4df",
+      "title": "Карета до дворца",
+      "article": "GRL-211",
+      "price": 4300,
+      "short_description": "Розово-золотая композиция с каретой принцессы и замком.",
+      "full_description": "Напольная композиция в принцессном стиле с фольгированной каретой и замком. Розово-золотая палитра с шарами хром и конфетти.",
+      "composition": [
+        "2 шара с конфетти",
+        "4 шара хром",
+        "3 шара",
+        "фигура",
+        "2 напольные композиции"
+      ],
+      "category": "Для девочки",
+      "character": null,
+      "age_group": "Для малышей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Оформление шарами на день рождения девочки Армавир",
+      "seo_description": "Напольная композиция с каретой и замком для девочки. Розово-золотая палитра. Доставка в Армавире.",
+      "slug": "kareta-do-dvorca",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e88206fe-98cd-4805-bbcc-55645830555c.jpg",
+        "photo_dhash": "2f2b262f55b52933",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T09:25:34.486Z",
+      "updated_at": "2026-12-07T09:41:30.911Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7f776c70-415b-4f34-bb15-1d448086d939.webp"
+    },
+    {
+      "id": "f1e83df9-fa5e-4e82-9c77-2c2f61a989c0",
+      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура,",
+      "article": null,
+      "price": 4300,
+      "short_description": "",
+      "full_description": "",
+      "composition": [
+        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
+      ],
+      "category": "",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "kareta-mechty-3",
+      "scene": "floor",
+      "tags": [],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e88206fe-98cd-4805-bbcc-55645830555c.jpg",
+        "photo_dhash": "2f2b262f55b52933",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-12-07T09:25:31.532Z",
+      "updated_at": "2026-12-07T09:25:31.532Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/25e23932-6bc3-4842-afbb-94c3237599d8.webp"
+    },
+    {
+      "id": "64b505f8-f460-4cf7-8cc2-8e4470f61cb8",
+      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура, ",
+      "article": null,
+      "price": 4300,
+      "short_description": "",
+      "full_description": "",
+      "composition": [
+        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
+      ],
+      "category": "",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "kareta-mechty-2",
+      "scene": "floor",
+      "tags": [],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e88206fe-98cd-4805-bbcc-55645830555c.jpg",
+        "photo_dhash": "2f2b262f55b52933",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-12-07T09:25:28.613Z",
+      "updated_at": "2026-12-07T09:25:28.613Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/abc817a5-1270-4131-880b-d83a8a6a5d17.webp"
+    },
+    {
+      "id": "68527381-ba4b-4d1d-9326-a35a899d0339",
+      "title": "До полуночи",
+      "article": "GRL-210",
+      "price": 6000,
+      "short_description": "Розовая композиция с Золушкой, каретой и цифрой для маленькой принцессы.",
+      "full_description": "Сказочная напольная композиция с фигурой Золушки, золотой каретой из шаров и розовой цифрой. Дополнена сердцем с именем и короной.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Золушка",
+      "age_group": "Для детей",
+      "budget": "5 000–8 000 ₽",
+      "series_name": "Принцессы Disney",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Композиция с Золушкой на 5 лет в Армавире",
+      "seo_description": "Напольная композиция с принцессой, каретой и розовой цифрой. Доставка воздушных шаров по Армавиру.",
+      "slug": "kareta-mechty",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "photo_dhash": "c7c6b4fa3ab2b2b2",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/0b8c67e4-a4d5-45ad-9b4c-6b6af2e00ff6.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b8c67e4-a4d5-45ad-9b4c-6b6af2e00ff6.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T08:29:07.040Z",
+      "updated_at": "2026-12-07T08:29:07.040Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/212e9f81-3132-4d45-87be-fe1c993e3bfc.webp"
+    },
+    {
       "id": "c5c51272-2991-439b-b2c8-691b90e7f471",
       "title": "Ёлочный шар с перьями",
       "article": "NY-007",

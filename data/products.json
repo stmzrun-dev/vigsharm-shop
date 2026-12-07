@@ -2,6 +2,285 @@
   "ok": true,
   "products": [
     {
+      "id": "8dd9e45b-c368-48de-8ca1-892716bbcc29",
+      "title": "Розовый рассвет",
+      "article": "BAB-066",
+      "price": 6580,
+      "short_description": "Набор на выписку девочки: большой баблс с метриками, сердце и звезда с надписями, букеты из хром и пастельных шаров.",
+      "full_description": "Три напольные композиции в розово-серебряной гамме: стеклянный баблс с конфетти и метриками новорождённой, фольгированное сердце и звезда с индивидуальными надписями, букеты из хром и пастельных латексных шаров.",
+      "composition": [
+        "Стеклянный баблс с конфетти и надписью",
+        "Звезда с надписью",
+        "Сердце с надписью",
+        "4 шара хром",
+        "14 шаров"
+      ],
+      "category": "На выписку",
+      "character": null,
+      "age_group": "Для малышей",
+      "budget": "5 000–8 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары на выписку девочки Армавир — набор с баблсом и надписями",
+      "seo_description": "Набор шаров на выписку девочки: стеклянный баблс с конфетти и метриками, сердце и звезда с надписями, хром и пастель. Оформление в Армавире.",
+      "slug": "pervyy-vdokh-vypiska-devochka",
+      "scene": "floor",
+      "tags": [
+        "На выписку"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "photo_dhash": "9ecec5c6c8ccecd4"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c2665f71-d22b-4e9c-85cd-8f2f8168ea1f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c2665f71-d22b-4e9c-85cd-8f2f8168ea1f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T15:34:10.154Z",
+      "updated_at": "2026-12-07T15:34:10.154Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c985a840-a2cb-480b-9695-d3bdddc15743.webp"
+    },
+    {
+      "id": "122c21c4-9afe-4c71-9f2e-aa33169db33f",
+      "title": "Там, где тепло",
+      "article": "HER-066",
+      "price": 4480,
+      "short_description": "Розовая композиция с сердцем, золотыми акцентами и фигурой бабочки.",
+      "full_description": "Нежная композиция в розово-золотой гамме с большим сердцем с надписью, фольгированной бабочкой и латексными шарами.",
+      "composition": [
+        "большое сердце с надписью",
+        "фигура",
+        "3 сердца",
+        "7 шаров"
+      ],
+      "category": "Для неё",
+      "character": "Бабочка",
+      "age_group": "Для взрослых",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Композиция с бабочкой и сердцем для мамы — Армавир",
+      "seo_description": "Розово-золотая композиция с большим сердцем, надписью и фигурой бабочки. Нежный подарок маме в Армавире.",
+      "slug": "tam-gde-teplo",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё",
+        "Для мамы"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "photo_dhash": "e8e4e6cafce8e8e8"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5f33d461-0455-4192-b28a-fe4e36b6d4d9.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5f33d461-0455-4192-b28a-fe4e36b6d4d9.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T15:19:50.225Z",
+      "updated_at": "2026-12-07T15:19:50.225Z",
+      "thumb_photo": null
+    },
+    {
+      "id": "b2e0e5b9-63ef-48e2-8945-3185708a2570",
+      "title": "Дочкин день",
+      "article": "GRL-212",
+      "price": 3940,
+      "short_description": "Стеклянный баблс с надписью о дочке, красное сердце и шары с принтом сердечек в бело-красной палитре.",
+      "full_description": "Крупный стеклянный баблс с каллиграфической надписью «Счастье иметь такую дочку» дополнен фольгированным сердцем и латексными шарами с мелкими сердечками в красно-белой гамме.",
+      "composition": [
+        "стеклянный баблс с надписью",
+        "6 шаров",
+        "сердце"
+      ],
+      "category": "Для девочки",
+      "character": null,
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары для девочки с надписью и сердцем — Армавир",
+      "seo_description": "Стеклянный баблс с индивидуальной надписью, фольгированное сердце и латексные шары с принтом сердечек. Бело-красная палитра. Заказ в Армавире.",
+      "slug": "schaste-imet-tebya",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/4248ee5d-7eb4-4f90-9448-19274c8fa4b1.jpg",
+        "photo_dhash": "440f0e1c69653194"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/2adbeaf0-a4d0-497c-a91c-9804abd927bf.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2adbeaf0-a4d0-497c-a91c-9804abd927bf.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T15:14:01.322Z",
+      "updated_at": "2026-12-07T15:14:01.322Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c19ee9ad-6ec7-4b36-926e-4ebd4b549709.webp"
+    },
+    {
+      "id": "8a49100c-3533-41a2-b130-808f263720e6",
+      "title": "Денежный медведь",
+      "article": "BOY-133",
+      "price": 3890,
+      "short_description": "Композиция с качком-медведем, мешком денег и звёздами для мужского праздника.",
+      "full_description": "Настенная композиция в сине-золотой гамме с фигурой медведя-качка со штангой и золотым мешком денег. Дополнена баблсом с надписью, звёздами и хромированными шарами.",
+      "composition": [
+        "баблс с шариками и надписью",
+        "2 фигуры",
+        "звезда",
+        "звезда с надписью",
+        "8 шаров хром"
+      ],
+      "category": "Для мальчика",
+      "character": "Медведь",
+      "age_group": "Для подростков",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Композиция с медведем-качком и мешком денег — Армавир",
+      "seo_description": "Настенная композиция в сине-золотых тонах с фигурой медведя-качка, мешком денег и баблсом с надписью для мужского праздника в Армавире.",
+      "slug": "meshok-bogatstva",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "photo_dhash": "c0868c8c389c8484"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/0b3fd327-d586-4784-bfa1-06fbb4585382.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b3fd327-d586-4784-bfa1-06fbb4585382.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T15:07:53.958Z",
+      "updated_at": "2026-12-07T15:07:53.958Z",
+      "thumb_photo": null
+    },
+    {
+      "id": "f14a6116-ecde-4a24-a601-919c1888c36d",
+      "title": "Роза в патине",
+      "article": "HER-065",
+      "price": 4260,
+      "short_description": "Фисташковые цифры 80, фольгированная роза и шары хром для юбилея",
+      "full_description": "Композиция на стену: две крупные фольгированные цифры 80 в фисташковом цвете, фигура розы и шары хром, пастель и фисташка.",
+      "composition": [
+        "4 хромированных шара",
+        "6 латексных шаров",
+        "2 цифры",
+        "фигура"
+      ],
+      "category": "Для неё",
+      "character": null,
+      "age_group": "Для взрослых",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары на юбилей 80 лет с розой, Армавир",
+      "seo_description": "Композиция из шаров с фигурой розы и цифрами 80 на юбилей. Доставка по Армавиру.",
+      "slug": "yubiley-80-rose-balloons",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё",
+        "Юбилей"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/8c21213d-12a7-4aca-a83c-87072ac4d733.jpg",
+        "photo_dhash": "4403398d89897f90",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/370e1195-2f6c-4d86-8f7b-77994f63eb1c.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/370e1195-2f6c-4d86-8f7b-77994f63eb1c.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-07T11:55:41.644Z",
+      "updated_at": "2026-12-07T11:55:41.644Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5d132c23-bcf0-487e-8ed6-021217b741e1.webp"
+    },
+    {
+      "id": "76d10afe-809a-431f-bfae-6644813c1d62",
+      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура, ",
+      "article": null,
+      "price": 4300,
+      "short_description": "",
+      "full_description": "",
+      "composition": [
+        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
+      ],
+      "category": "",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "2-shara-s-konfetti-4-shara-hrom-3-shara-figura",
+      "scene": "floor",
+      "tags": [],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "photo_dhash": "a5e9a4e6f296fae8",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/be5c1fb4-862d-4b11-a1c4-cd6155ead50f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/be5c1fb4-862d-4b11-a1c4-cd6155ead50f.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-12-07T11:37:43.076Z",
+      "updated_at": "2026-12-07T11:37:43.076Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a161e0fe-f88c-4d00-a34c-875bada157d7.webp"
+    },
+    {
       "id": "80046893-c7af-4a0a-8c51-670ea755c4df",
       "title": "Карета до дворца",
       "article": "GRL-211",

@@ -2,6 +2,237 @@
   "ok": true,
   "products": [
     {
+      "id": "ea79a3e7-643d-4a8b-b036-23a9be57290f",
+      "title": "Румяные щёчки",
+      "article": "GRL-215",
+      "price": 3960,
+      "short_description": "Связка красных и золотых шаров с матрёшкой, петушком и связкой баранок в русском стиле.",
+      "full_description": "Красные и золотые хромированные шары с фольгированными матрёшкой и петушком. Рядом гирлянда-связка баранок.",
+      "composition": [
+        "4 шара хром",
+        "6 шаров",
+        "3 фигуры"
+      ],
+      "category": "Для девочки",
+      "character": "Матрёшка",
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": "Русский стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары с матрёшкой и петушком в русском стиле — Армавир",
+      "seo_description": "Связка красных и золотых шаров с фольгированными матрёшкой, петушком и баранками. Яркий подарок в русском стиле с доставкой по Армавиру.",
+      "slug": "yarmarochnyj-zador",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/4b0512a4-2724-42ec-938f-2a54aca405d6.jpg",
+        "photo_dhash": "33ea5394d4d08e2b"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c8aeae20-3e7d-437e-9879-5452d3209338.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c8aeae20-3e7d-437e-9879-5452d3209338.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-09T09:30:37.989Z",
+      "updated_at": "2026-12-09T09:30:37.989Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8401338d-3a47-4770-ae8b-c4787d01f7c8.webp"
+    },
+    {
+      "id": "1b5c4438-6f52-4e11-a6a1-5a40e2129beb",
+      "title": "Красна девица",
+      "article": "GRL-214",
+      "price": 3220,
+      "short_description": "Красно-золотая связка шаров с фигурами матрёшки и коня в народном стиле.",
+      "full_description": "Красные и золотые хромированные шары собраны в связку с фигурами матрёшки в платке в горошек и красного расписного коня.",
+      "composition": [
+        "3 шара хром",
+        "7 шаров",
+        "2 фигуры"
+      ],
+      "category": "Для девочки",
+      "character": "Матрёшка",
+      "age_group": "Для детей",
+      "budget": "2 000–3 500 ₽",
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары с матрёшкой и конём в народном стиле, Армавир",
+      "seo_description": "Красно-золотая связка воздушных шаров с фигурами матрёшки и расписного коня. Яркий подарок в русском народном стиле в Армавире.",
+      "slug": "yarmarochnyy-zador-matreshka-kon",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/74f841a8-e2a0-4c1c-8d2e-a8d39f859dc0.jpg",
+        "photo_dhash": "5bc898e682808e2b"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5e857417-71cf-4ad9-958f-b930b01857a0.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5e857417-71cf-4ad9-958f-b930b01857a0.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-09T09:28:15.017Z",
+      "updated_at": "2026-12-09T09:28:15.017Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/543fd129-780a-486d-9cad-d39780b27d30.webp"
+    },
+    {
+      "id": "c9a5c458-8715-4fc6-b9d5-bd1f55193e07",
+      "title": "Душа нараспашку",
+      "article": "GRL-213",
+      "price": 4000,
+      "short_description": "Красные и золотые шары с матрёшкой, конфетой и связкой баранок.",
+      "full_description": "Связка красных латексных и золотых хромированных шаров с фольгированными фигурами: матрёшкой, конфетой и гирляндой баранок.",
+      "composition": [
+        "5 шаров хром",
+        "5 шаров",
+        "3 фигуры"
+      ],
+      "category": "Для девочки",
+      "character": "Матрёшка",
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": "Русский стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары с матрёшкой и баранками в русском стиле — Армавир",
+      "seo_description": "Связка красных и золотых шаров с фольгированной матрёшкой, конфетой и баранками. Воздушные шары в русском стиле с доставкой по Армавиру.",
+      "slug": "dusha-naraspashku-matreshka",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/bb147a5a-f82e-4a7a-a66b-c59c922e936b.jpg",
+        "photo_dhash": "ccc8ace088888e2b"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a13ebf54-d46c-45d7-879b-763f4cd2558f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a13ebf54-d46c-45d7-879b-763f4cd2558f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-09T09:26:07.333Z",
+      "updated_at": "2026-12-09T09:26:07.333Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/ddaf57d9-3a77-4e27-99e5-6fe4d7f8a2ea.webp"
+    },
+    {
+      "id": "822d2be9-9dc8-42a7-a53a-68fe25d6a340",
+      "title": "Русский стандарт",
+      "article": "HIM-051",
+      "price": 3500,
+      "short_description": "Фольгированная бутылка водки и огурец на фоне хромовых шаров.",
+      "full_description": "Композиция из фольгированной бутылки водки и огурца в окружении серебристо-зелёных шаров хром. Юморной мужской акцент без лишних слов.",
+      "composition": [
+        "2 фигуры",
+        "10 шаров хром"
+      ],
+      "category": "Для него",
+      "character": null,
+      "age_group": "Для взрослых",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары с бутылкой водки и огурцом — Армавир",
+      "seo_description": "Мужская композиция из шаров хром с фольгированной бутылкой водки и огурцом. Оригинальное оформление на день рождения в Армавире.",
+      "slug": "klassika-s-zakuskoy",
+      "scene": "wall_only",
+      "tags": [
+        "Для него"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/fdaa2cb6-7c15-427d-b299-92329787913e.jpg",
+        "photo_dhash": "99d8d664e6b490d0"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/4cd732f6-38cb-4b27-b0a7-f7d6e0e164f2.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/4cd732f6-38cb-4b27-b0a7-f7d6e0e164f2.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-09T06:14:20.242Z",
+      "updated_at": "2026-12-09T09:15:07.256Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/32c5787f-df8d-43ff-81e7-3dda4cda4134.webp"
+    },
+    {
+      "id": "c118dfa8-18d3-459e-9c4d-5ca902e59444",
+      "title": "Паутина и звёзды",
+      "article": "BOY-134",
+      "price": 3920,
+      "short_description": "Ходячая фигура Человека-паука с красной цифрой и букетом из красных и синих шаров.",
+      "full_description": "Ходячая фигура Человека-паука, красная фольгированная цифра, две звезды, шары с конфетти и хромированные шары в красно-синей гамме.",
+      "composition": [
+        "ходячая фигура",
+        "цифра",
+        "2 звезды",
+        "2 шара с конфетти",
+        "3 шара хром",
+        "3 шара"
+      ],
+      "category": "Для мальчика",
+      "character": "Человек-паук",
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": "Человек-паук",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары Человек-паук с ходячей фигурой и цифрой — Армавир",
+      "seo_description": "Композиция с ходячей фигурой Человека-паука, фольгированной цифрой и букетом из красных и синих шаров. Доставка по Армавиру.",
+      "slug": "geroy-gotema",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/27b83778-1166-4d44-83d6-02fc07c948c8.webp",
+        "photo_dhash": "e8cccccc7179e8cc",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/382d91d5-31c6-4d8d-afcc-eea9e7c26704.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/382d91d5-31c6-4d8d-afcc-eea9e7c26704.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-09T06:11:47.963Z",
+      "updated_at": "2026-12-09T06:11:47.963Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7b1171e5-3171-4087-ab1f-8c59460ee336.webp"
+    },
+    {
       "id": "8dd9e45b-c368-48de-8ca1-892716bbcc29",
       "title": "Розовый рассвет",
       "article": "BAB-066",

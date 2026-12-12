@@ -2,6 +2,52 @@
   "ok": true,
   "products": [
     {
+      "id": "15a6597d-59db-4ce9-8c53-7bd83568d2f1",
+      "title": "Черновик",
+      "article": null,
+      "price": 4600,
+      "short_description": "Фигура кубка, звезда с надписью и круги с футбольным рисунком.",
+      "full_description": "Композиция из золотого кубка, серебристой звезды с поздравительной надписью и футбольных шаров с чёрно-белым рисунком.",
+      "composition": [
+        "Большая звезда с надписью",
+        "Фигура",
+        "10 кругов с рисунком"
+      ],
+      "category": "Для мальчика",
+      "character": null,
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Шары «Золотой трофей» — футбольная композиция в Армавире",
+      "seo_description": "Композиция из шаров с кубком, звездой-поздравлением и футбольными мячами. Доставка по Армавиру.",
+      "slug": "chernovik-4",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg",
+        "photo_dhash": "0464a494e68ec4e0",
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg",
+      "status": "draft",
+      "show_on_site": true,
+      "created_at": "2026-12-11T09:38:28.948Z",
+      "updated_at": "2026-12-11T09:38:28.948Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1431b1f8-cb6d-4ba6-b9c4-17e7d8e7441d.webp"
+    },
+    {
       "id": "ea79a3e7-643d-4a8b-b036-23a9be57290f",
       "title": "Румяные щёчки",
       "article": "GRL-215",

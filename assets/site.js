@@ -796,9 +796,10 @@
   var NY_TITLE = '<span>Новый год</span><b class="hero-accent-pill">в шарах</b>';
   var NY_MESSAGE = 'Ёлочные шары с именем и фото, фигуры и композиции. Изготовим за 2–3 дня · заказы до 29 декабря.';
   var NY_PRIMARY_HREF = 'newyear.html';
-  var NY_PRIMARY_TEXT = 'Смотреть новогодние';
-  var NY_SECONDARY_HREF = '#ny-baubles-title';
-  var NY_SECONDARY_TEXT = 'Ёлочные шары';
+  var NY_PRIMARY_TEXT = 'Новогодние';
+  var NY_SECONDARY_HREF = 'catalog.html';
+  var NY_SECONDARY_TEXT = 'Весь каталог';
+  var NY_SECONDARY_CLASS = 'button button-outline';
 
   function restoreSeasonHero() {
     var hero = document.querySelector('main > section.hero');
@@ -841,13 +842,17 @@
         primary.removeAttribute('data-season-text');
       }
     }
-    var secondary = hero.querySelector('.hero-actions .hero-secondary-link');
+    var secondary = hero.querySelector('.hero-actions a.hero-secondary-link, .hero-actions a.button-outline');
     if (secondary && secondary.getAttribute('data-season-href') != null) {
       secondary.setAttribute('href', secondary.getAttribute('data-season-href'));
       secondary.removeAttribute('data-season-href');
       if (secondary.getAttribute('data-season-text') != null) {
         secondary.textContent = secondary.getAttribute('data-season-text');
         secondary.removeAttribute('data-season-text');
+      }
+      if (secondary.getAttribute('data-season-class') != null) {
+        secondary.className = secondary.getAttribute('data-season-class');
+        secondary.removeAttribute('data-season-class');
       }
     }
   }
@@ -901,12 +906,14 @@
       primary.setAttribute('href', NY_PRIMARY_HREF);
       primary.textContent = NY_PRIMARY_TEXT;
     }
-    var secondary = hero.querySelector('.hero-actions .hero-secondary-link');
+    var secondary = hero.querySelector('.hero-actions a.hero-secondary-link, .hero-actions a.button-outline');
     if (secondary) {
       if (!secondary.getAttribute('data-season-href')) {
         secondary.setAttribute('data-season-href', secondary.getAttribute('href') || '');
         secondary.setAttribute('data-season-text', secondary.textContent || '');
+        secondary.setAttribute('data-season-class', secondary.className || '');
       }
+      secondary.className = NY_SECONDARY_CLASS;
       secondary.setAttribute('href', NY_SECONDARY_HREF);
       secondary.textContent = NY_SECONDARY_TEXT;
     }

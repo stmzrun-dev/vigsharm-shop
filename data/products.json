@@ -152,7 +152,7 @@
       "id": "2ae0e350-48b8-41e0-ab8f-cbe9e4992f1c",
       "title": "Зелёный гость",
       "article": "NY-006",
-      "price": 3200,
+      "price": 5000,
       "short_description": "Напольная ёлка из шаров с двумя подарками по бокам в новогодней палитре.",
       "full_description": "Скрутка в форме ёлки с мордочкой из шаров стоит между двумя композициями-подарками из красных и рождественских печатных шаров.",
       "composition": [
@@ -161,7 +161,7 @@
       "category": "Новый год",
       "character": "Ёлка-персонаж",
       "age_group": "Для любого возраста",
-      "budget": "2 000–3 500 ₽",
+      "budget": "5 000–8 000 ₽",
       "series_name": "Гринч",
       "occasion": null,
       "target_audience": null,
@@ -189,7 +189,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-12-15T08:23:27.929Z",
-      "updated_at": "2026-12-15T08:23:57.262Z",
+      "updated_at": "2026-12-15T12:38:53.124Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5f819343-02aa-400e-938e-23193799172c.webp"
     },
     {

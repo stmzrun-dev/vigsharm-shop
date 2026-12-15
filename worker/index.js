@@ -2,6 +2,7 @@
 // Хранит ключ NordRouter, проксирует запросы, управляет D1 + R2 / Yandex Object Storage
 
 import { AwsClient } from 'aws4fetch';
+import { handleVkMarketPublish, handleVkMarketStatus } from './vk-market.js';
 
 export default {
   async fetch(request, env) {
@@ -136,6 +137,10 @@ async function handleRequest(request, env) {
         return handleProxyImage(request, env);
       if (path === '/api/admin/migrate-cloudinary' && method === 'POST')
         return json(await migrateCloudinaryBatch(env));
+      if (path === '/api/admin/vk-market' && method === 'GET')
+        return handleVkMarketStatus(env);
+      if (path === '/api/admin/vk-market' && method === 'POST')
+        return handleVkMarketPublish(request, env);
 
       return json({ ok: false, error: 'Not found' }, 404);
     } catch (e) {
@@ -4137,6 +4142,18 @@ async function handleUpdateProduct(path, request, env) {
       }, 400);
     }
 
+    let nextOpts = data.client_options;
+    if (nextOpts === undefined) {
+      try { nextOpts = JSON.parse(existing.client_options || '{}'); } catch { nextOpts = {}; }
+    }
+    if (!nextOpts || typeof nextOpts !== 'object') nextOpts = {};
+    let prevOpts = {};
+    try { prevOpts = JSON.parse(existing.client_options || '{}') || {}; } catch { prevOpts = {}; }
+    if (prevOpts.vk_market_id && !nextOpts.vk_market_id) {
+      nextOpts.vk_market_id = prevOpts.vk_market_id;
+      if (prevOpts.vk_market_url) nextOpts.vk_market_url = prevOpts.vk_market_url;
+    }
+
     const nextSlug = await ensureUniqueSlug(
       env,
       data.slug ?? existing.slug ?? data.title ?? existing.title ?? id,
@@ -4176,7 +4193,7 @@ async function handleUpdateProduct(path, request, env) {
       nextSlug,
       d1(data.scene ?? existing.scene) || 'auto',
       JSON.stringify(data.tags ?? JSON.parse(existing.tags || '[]')),
-      JSON.stringify(data.client_options ?? JSON.parse(existing.client_options || '{}')),
+      JSON.stringify(nextOpts),
       JSON.stringify(photos),
       d1(data.main_photo ?? existing.main_photo) || photos[0] || null,
       d1(data.thumb_photo !== undefined ? data.thumb_photo : existing.thumb_photo) || null,

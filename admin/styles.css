@@ -2365,3 +2365,18 @@ body.ai-review-open{overflow:hidden}
   margin-top:16px;width:100%;min-height:48px;border:0;border-radius:999px;color:#fff;font-weight:650;
   background:linear-gradient(135deg,#ff6b6b,#ff8e53)
 }
+
+.vk-market-block{
+  margin-top:20px;padding:16px;border:1px solid var(--admin-border);
+  border-radius:var(--admin-radius);background:var(--admin-info-soft)
+}
+.vk-market-title{font-size:14px;font-weight:650;margin:0 0 6px}
+.vk-market-block .text-muted{margin:0 0 12px;font-size:13px}
+.vk-market-actions{display:flex;flex-wrap:wrap;gap:8px}
+.vk-market-actions .btn{min-height:44px}
+.product-row-vk{
+  display:inline-block;padding:0 6px;border:0;border-radius:999px;
+  background:#e8f0fe;color:#2a5aa8;font:inherit;font-size:11px;font-weight:650;
+  letter-spacing:.02em;cursor:pointer;min-height:22px
+}
+.product-row-vk:hover{background:#d6e4fd}

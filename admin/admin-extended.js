@@ -2585,6 +2585,8 @@ Object.assign(app, {
 
     const prevGender = this.currentProduct?.client_options || {};
     if (prevGender.catalog_pin === true || prevGender.catalog_pin === 1) clientOptions.catalog_pin = true;
+    if (prevGender.vk_market_id) clientOptions.vk_market_id = prevGender.vk_market_id;
+    if (prevGender.vk_market_url) clientOptions.vk_market_url = prevGender.vk_market_url;
     if (prevGender.order_page) clientOptions.order_page = prevGender.order_page;
     if (prevGender.price_caption) clientOptions.price_caption = prevGender.price_caption;
     if (prevGender.balloon_size && !unit) clientOptions.balloon_size = prevGender.balloon_size;
@@ -2940,6 +2942,7 @@ Object.assign(app, {
     this.updateEditorAutosaveHint?.('');
     } finally {
       this._resettingForm = false;
+      this.syncVkMarketUi?.();
     }
   }
 });
@@ -3327,6 +3330,7 @@ app.loadProductToForm = function(product) {
   this.syncEditorSteps?.();
   this.syncStep2AiCardUi?.();
   this.syncRequiredFieldHighlights?.();
+  this.syncVkMarketUi?.();
   // При редактировании уважаем сохранённый текст аренды, если он был
   if (rentalItemEl && rental.item) {
     rentalItemEl.value = rental.item;

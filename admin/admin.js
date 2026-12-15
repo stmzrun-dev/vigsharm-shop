@@ -1521,6 +1521,7 @@ const app = {
     }
     if (tab === 'orders') this.loadOrders?.();
     if (tab === 'price') this.loadPriceList?.();
+    if (tab === 'settings') this.refreshVkSettingsStatus?.();
   },
 
   async loadProductsSnapshot() {
@@ -1721,6 +1722,11 @@ const app = {
     const idJs = String(p.id ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     const title = this.escapeHtml(p.title || 'Без названия');
     const article = this.escapeHtml(p.article || '—');
+    const vkCandidate = published && this.isVkMarketCandidate?.(p);
+    const vkIn = !!(p.client_options && p.client_options.vk_market_id);
+    const vkMark = vkCandidate
+      ? ` · <button type="button" class="product-row-vk" title="${vkIn ? 'Обновить товар во ВК' : 'Выложить в товары группы ВК'}" onclick="event.stopPropagation();app.publishToVkMarketFromList('${idJs}')">${vkIn ? 'ВК ✓' : 'ВК'}</button>`
+      : '';
     const category = this.escapeHtml(
       this.productListGroupId(p) === 'unit' ? this.productShelfLabel('unit', p) : (p.category || '—')
     );
@@ -1745,7 +1751,7 @@ const app = {
         <div${thumbAttrs}>${thumb}</div>
         <div class="product-row-info">
           <div class="product-row-title">${title}</div>
-          <div class="product-row-meta">${article} · ${category}</div>
+          <div class="product-row-meta">${article} · ${category}${vkMark}</div>
         </div>
         <div class="product-row-price">
           <label class="product-row-price-edit">
@@ -2659,6 +2665,7 @@ const app = {
         return;
       }
 
+      const savedId = isEdit ? this.currentProduct.id : result.id;
       this.toast(
         isEdit ? 'Товар обновлён' : (status === 'published' ? 'Товар опубликован!' : 'Черновик сохранён на сервере'),
         'success'
@@ -2667,6 +2674,9 @@ const app = {
       this.switchTab('products');
       this.loadProducts();
       this.updateParkedDraftBanner?.();
+      if (status === 'published' && savedId) {
+        this.offerVkMarketAfterPublish?.(savedId, data);
+      }
     } catch (e) {
       this.toast('Ошибка: ' + e.message, 'error');
       console.error('[saveProduct]', e);

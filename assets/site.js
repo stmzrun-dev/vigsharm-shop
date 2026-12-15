@@ -86,6 +86,67 @@
     return catalog.then(mergeExtra);
   };
 
+  /** Карточка по slug: API, затем снимок каталога. Один запрос на страницу. */
+  var cardProductCache = {};
+  var cardProductWait = {};
+  window.vigLoadCardProduct = function (slug, apply) {
+    function done(p) {
+      if (p && typeof apply === 'function') apply(p);
+      return p;
+    }
+    if (cardProductCache[slug]) return Promise.resolve(done(cardProductCache[slug]));
+    if (cardProductWait[slug]) return cardProductWait[slug].then(done);
+    function asProduct(data) {
+      if (!data) return null;
+      if (data.product && (data.product.slug || data.product.price != null)) return data.product;
+      if (data.slug || data.price != null) return data;
+      return null;
+    }
+    function remember(p) {
+      if (!p) return false;
+      cardProductCache[slug] = p;
+      return true;
+    }
+    function fromList(list) {
+      return remember((list || []).filter(function (item) { return item && item.slug === slug; })[0]);
+    }
+    var hosts = [
+      (window.VIG_API || 'https://api.vigsharm.ru') + '/api/products/' + encodeURIComponent(slug),
+      'https://vigsharm-api.vigsharm.workers.dev/api/products/' + encodeURIComponent(slug)
+    ];
+    function pull(i) {
+      if (i >= hosts.length) {
+        return fetch(window.vigSameOrigin('data/catalog-extra.json'), { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error('x');
+          return r.json();
+        }).then(function (data) {
+          var extra = Array.isArray(data) ? data : ((data && data.products) || []);
+          if (fromList(extra)) return;
+          if (!window.vigFetchProducts) return;
+          return window.vigFetchProducts().then(fromList);
+        }).catch(function () {
+          if (!window.vigFetchProducts) return;
+          return window.vigFetchProducts().then(fromList);
+        });
+      }
+      return fetch(hosts[i], { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('x');
+        return r.json();
+      }).then(function (data) {
+        if (!remember(asProduct(data))) throw new Error('empty');
+      }).catch(function () { return pull(i + 1); });
+    }
+    cardProductWait[slug] = pull(0).then(function () { return cardProductCache[slug] || null; });
+    return cardProductWait[slug].then(done);
+  };
+
+  window.vigBindCardPrice = function (slug, setPrice) {
+    return window.vigLoadCardProduct(slug, function (p) {
+      var n = Number(p && p.price);
+      if (n > 0 && typeof setPrice === 'function') setPrice(n);
+    });
+  };
+
   /** Галерея именного, фото и перьевого шара: все кадры из карточки, не запасные примеры. */
   window.vigLoadCardPhotos = function (slug, apply) {
     var LEGACY_PREVIEW = {
@@ -114,44 +175,11 @@
       }
       return list.slice(0, 10);
     }
-    function take(p) {
+    return window.vigLoadCardProduct(slug, function (p) {
       var list = photosOf(p);
-      if (!list.length || typeof apply !== 'function') return false;
+      if (!list.length || typeof apply !== 'function') return;
       apply(list);
-      return true;
-    }
-    var hosts = [
-      (window.VIG_API || 'https://api.vigsharm.ru') + '/api/products/' + encodeURIComponent(slug),
-      'https://vigsharm-api.vigsharm.workers.dev/api/products/' + encodeURIComponent(slug)
-    ];
-    function pull(i) {
-      if (i >= hosts.length) {
-        return fetch(window.vigSameOrigin('data/catalog-extra.json'), { cache: 'no-store' }).then(function (r) {
-          if (!r.ok) throw new Error('x');
-          return r.json();
-        }).then(function (data) {
-          var extra = Array.isArray(data) ? data : ((data && data.products) || []);
-          var hit = extra.filter(function (item) { return item && item.slug === slug; })[0];
-          if (take(hit)) return;
-          if (!window.vigFetchProducts) return;
-          return window.vigFetchProducts().then(function (list) {
-            take((list || []).filter(function (item) { return item && item.slug === slug; })[0]);
-          });
-        }).catch(function () {
-          if (!window.vigFetchProducts) return;
-          return window.vigFetchProducts().then(function (list) {
-            take((list || []).filter(function (item) { return item && item.slug === slug; })[0]);
-          });
-        });
-      }
-      return fetch(hosts[i], { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) throw new Error('x');
-        return r.json();
-      }).then(function (data) {
-        if (!take(data && (data.product || data))) throw new Error('empty');
-      }).catch(function () { return pull(i + 1); });
-    }
-    return pull(0);
+    });
   };
 
   // Приводит товар из Worker API (схема D1) к плоским полям витрины.

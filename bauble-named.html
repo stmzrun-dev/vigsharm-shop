@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Ёлочный шар с именем — VigSharm, Армавир</title>
-<meta name="description" content="Ёлочный шар с именем или пожеланием в подарочной коробочке. 550 ₽ за шар, готовим за 2–3 дня. Самовывоз и доставка по Армавиру."/>
+<meta name="description" content="Ёлочный шар с именем или пожеланием в подарочной коробочке. 450 ₽ за шар, готовим за 2–3 дня. Самовывоз и доставка по Армавиру."/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="ru_RU"/>
 <meta property="og:site_name" content="VigSharm"/>
@@ -884,7 +884,7 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
       <h1 id="title">Ёлочный шар с именем</h1>
       <p class="lead" id="lead">Имя или тёплые слова на шаре — подарок, который достают каждый Новый год.</p>
       <div class="price-row">
-        <p class="bn-price"><small>Цена за штуку</small><strong>550 ₽</strong></p>
+        <p class="bn-price"><small>Цена за штуку</small><strong>450 ₽</strong></p>
         <p class="season" id="season"></p>
       </div>
 
@@ -947,7 +947,7 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
           <output id="qty" aria-live="polite">1</output>
           <button type="button" id="qty-plus" aria-label="Больше">+</button>
         </div>
-        <p class="total"><small id="total-note">1 шар</small><strong id="total">550 ₽</strong></p>
+        <p class="total"><small id="total-note">1 шар</small><strong id="total">450 ₽</strong></p>
       </div>
       <p class="hint" id="qty-hint" hidden></p>
 
@@ -1040,10 +1040,10 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   </div>
 </div>
 
-<script src="assets/site.js?v=20261202-snow"></script>
+<script src="assets/site.js?v=20261215-bauble-price"></script>
 <script>
 (function () {
-  var PRICE = 550;
+  var PRICE = 450;
   var SEASON = {
     lastMonth: 11,
     lastDay: 29,
@@ -1305,6 +1305,13 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     $('pupil-count').textContent = p
       ? 'Посчитали ' + names(p) + ' — ' + balls(p) + '.'
       : 'Можно вставить список из чата класса — посчитаем шары сами.';
+  }
+
+  function applyCardPrice(n) {
+    PRICE = n;
+    var hero = document.querySelector('.bn-price strong');
+    if (hero) hero.textContent = rub(n);
+    paintQty();
   }
 
   function paint() {
@@ -1620,6 +1627,7 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
   });
 
   restore();
+  if (window.vigBindCardPrice) window.vigBindCardPrice('imennoj-elochnyj-shar', applyCardPrice);
   paintPhotos();
   paintColors();
   paintColor();

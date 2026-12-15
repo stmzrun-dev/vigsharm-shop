@@ -203,6 +203,7 @@ const app = {
     if (!this.adminApiKey) this.showAdminGate();
     else this.loadProducts();
     this.restoreStorefrontDirty?.();
+    this.restoreVkFeedStale?.();
     if (refreshedWhileOpen) this.saveOpenEditorAsDraftAfterRefresh?.();
     this.setupEditorAutosave?.();
     this.updateParkedDraftBanner?.();
@@ -272,6 +273,35 @@ const app = {
     this.updateStorefrontSyncUi();
   },
 
+  restoreVkFeedStale() {
+    try {
+      const raw = localStorage.getItem('vigsharm_vk_feed_stale');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && data.stale) {
+        this._vkFeedStale = true;
+        this.updateStorefrontSyncUi();
+      }
+    } catch { /* ignore */ }
+  },
+
+  markVkFeedStale() {
+    this._vkFeedStale = true;
+    try {
+      localStorage.setItem(
+        'vigsharm_vk_feed_stale',
+        JSON.stringify({ stale: true, at: Date.now() })
+      );
+    } catch { /* ignore */ }
+    this.updateStorefrontSyncUi();
+  },
+
+  clearVkFeedStale() {
+    this._vkFeedStale = false;
+    try { localStorage.removeItem('vigsharm_vk_feed_stale'); } catch { /* ignore */ }
+    this.updateStorefrontSyncUi();
+  },
+
   dismissStorefrontDirty() {
     this.clearStorefrontDirty();
     this.toast('Напоминание скрыто. Скачать каталог можно в меню «Ещё»', 'info');
@@ -281,8 +311,10 @@ const app = {
     const banner = document.getElementById('storefront-sync-banner');
     const reasonEl = document.getElementById('storefront-sync-reason');
     const btn = document.getElementById('export-storefront-btn');
+    const vkBtn = document.getElementById('vk-feed-copy-btn');
     const more = document.getElementById('products-more');
     const dirty = !!this._storefrontDirty;
+    const vkStale = !!this._vkFeedStale;
     if (banner) {
       banner.classList.toggle('hidden', !dirty);
       banner.hidden = !dirty;
@@ -303,7 +335,11 @@ const app = {
       btn.classList.toggle('is-attention', dirty);
       btn.textContent = dirty ? 'Выложить на сайт · нужно' : 'Выложить на сайт';
     }
-    if (more) more.classList.toggle('is-attention', dirty);
+    if (vkBtn) {
+      vkBtn.classList.toggle('is-attention', vkStale);
+      vkBtn.textContent = vkStale ? 'Ссылка каталога для ВК · обновить' : 'Ссылка каталога для ВК';
+    }
+    if (more) more.classList.toggle('is-attention', dirty || vkStale);
   },
 
   showPhotoUploadProgress(pct, text) {
@@ -1643,6 +1679,7 @@ const app = {
         throw new Error(data.error || `HTTP ${res.status}`);
       }
       this.clearStorefrontDirty();
+      this.markVkFeedStale?.();
       const msg = data.message ||
         'Синхронизация запущена. Через 2–5 минут каталог и цены будут на сайте.';
       if (quiet) this.toast(msg, 'success');

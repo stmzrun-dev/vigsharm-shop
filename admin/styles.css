@@ -213,7 +213,16 @@ legend{font-size:15px;font-weight:600;padding:0 12px;color:#212121}
 .storefront-sync-text strong{font-size:14px;color:#BF360C}
 .storefront-sync-actions{display:flex;flex-wrap:wrap;gap:8px;flex:none}
 #export-storefront-btn.is-attention,
-.products-more.is-attention > summary{border-color:#FF6B35;color:#E65100;background:#FFF8F3;font-weight:600;box-shadow:0 0 0 2px rgba(255,107,53,.15)}
+#vk-feed-copy-btn.is-attention{
+  border-color:#FF6B35;color:#fff;background:#FF6B35;font-weight:600;
+  box-shadow:0 0 0 2px rgba(255,107,53,.2)
+}
+#export-storefront-btn.is-attention:hover,
+#vk-feed-copy-btn.is-attention:hover{filter:brightness(.96)}
+.products-more.is-attention > summary{
+  border-color:#FF6B35;color:#fff;background:#FF6B35;font-weight:600;
+  box-shadow:0 0 0 2px rgba(255,107,53,.2)
+}
 .editor-park-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7}
 .editor-park-banner.hidden{display:none!important}
 .editor-park-text{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;min-width:0}

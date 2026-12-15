@@ -10,6 +10,7 @@ Object.assign(app, {
     if (input) input.value = url;
     try {
       await navigator.clipboard.writeText(url);
+      this.clearVkFeedStale?.();
       this.toast('Ссылка скопирована. Во ВК: Добавить товар → Из файла', 'success');
     } catch {
       this.toast('Скопируйте ссылку вручную: ' + url, 'info');

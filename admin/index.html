@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261215-admin-simplify"/>
+<link rel="stylesheet" href="styles.css?v=20261215-attention-btns"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -69,7 +69,7 @@
               <button type="button" class="btn outline" onclick="app.exportStorefrontSnapshot()" title="Скачать data/products.json вручную (запасной путь)">Скачать products.json</button>
               <button type="button" class="btn outline" id="bulk-thumb-btn" onclick="app.bulkGenerateThumbs()" title="Сгенерировать WebP-превью 480px для товаров без thumb_photo">Оптимизировать фото</button>
               <button type="button" class="btn outline" id="audit-cards-btn" onclick="app.auditCards()" title="Проверить все карточки: поля, дубли, категория, состав и цена">Проверить карточки</button>
-              <button type="button" class="btn outline" onclick="app.copyVkFeedUrl()" title="Ссылка YML для «Добавить товар → Из файла» во ВК">Ссылка каталога для ВК</button>
+              <button type="button" class="btn outline" id="vk-feed-copy-btn" onclick="app.copyVkFeedUrl()" title="Ссылка YML для «Добавить товар → Из файла» во ВК">Ссылка каталога для ВК</button>
             </div>
           </details>
         </div>
@@ -1153,7 +1153,7 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261215-admin-simplify"></script>
+<script src="admin.js?v=20261215-attention-btns"></script>
 <script src="admin-extended.js?v=20261215-admin-simplify"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
@@ -1164,7 +1164,7 @@
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>
-<script src="admin-vk.js?v=4"></script>
+<script src="admin-vk.js?v=5"></script>
 <script src="admin-publish-key.js?v=6"></script>
 <script src="publish-screen.js?v=1"></script>
 <script src="publish-master.js?v=1"></script>

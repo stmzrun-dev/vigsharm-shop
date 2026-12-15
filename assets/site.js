@@ -788,11 +788,140 @@
     ['#e2554a', 'rgba(226,85,74,.7)']
   ];
 
-  function clearSeason() {
+  var NY_HERO_SRC = 'images/season/ny-hero.webp?v=20261215';
+  var NY_HERO_ALT = 'Снеговик, Дед Мороз и ёлка из воздушных шаров';
+  var DEFAULT_TRUST = 'Доставка по Армавиру 200 ₽ · оплата при получении';
+  var NY_TRUST = 'Доставка по Армавиру 200 ₽ · к Новому году лучше заказать заранее';
+  var NY_EYEBROW = '<strong>Новый год</strong> · Армавир';
+  var NY_TITLE = '<span>Новый год</span><b class="hero-accent-pill">в шарах</b>';
+  var NY_MESSAGE = 'Ёлочные шары с именем и фото, фигуры и композиции. Изготовим за 2–3 дня · заказы до 29 декабря.';
+  var NY_PRIMARY_HREF = 'newyear.html';
+  var NY_PRIMARY_TEXT = 'Смотреть новогодние';
+  var NY_SECONDARY_HREF = '#ny-baubles-title';
+  var NY_SECONDARY_TEXT = 'Ёлочные шары';
+
+  function restoreSeasonHero() {
+    var hero = document.querySelector('main > section.hero');
+    if (!hero) return;
+    var img = hero.querySelector('.hero-media img');
+    if (img && img.getAttribute('data-season-src')) {
+      img.src = img.getAttribute('data-season-src');
+      img.removeAttribute('data-season-src');
+      if (img.getAttribute('data-season-alt') != null) {
+        img.alt = img.getAttribute('data-season-alt');
+        img.removeAttribute('data-season-alt');
+      }
+    }
+    var trust = hero.querySelector('.hero-trust');
+    if (trust && trust.getAttribute('data-season-trust')) {
+      trust.textContent = trust.getAttribute('data-season-trust');
+      trust.removeAttribute('data-season-trust');
+    }
+    var eyebrow = hero.querySelector('.hero-copy > .eyebrow');
+    if (eyebrow && eyebrow.getAttribute('data-season-html') != null) {
+      eyebrow.innerHTML = eyebrow.getAttribute('data-season-html');
+      eyebrow.removeAttribute('data-season-html');
+    }
+    var title = hero.querySelector('.playful-title');
+    if (title && title.getAttribute('data-season-html') != null) {
+      title.innerHTML = title.getAttribute('data-season-html');
+      title.removeAttribute('data-season-html');
+    }
+    var message = hero.querySelector('.hero-message');
+    if (message && message.getAttribute('data-season-html') != null) {
+      message.innerHTML = message.getAttribute('data-season-html');
+      message.removeAttribute('data-season-html');
+    }
+    var primary = hero.querySelector('.hero-actions .button-primary');
+    if (primary && primary.getAttribute('data-season-href') != null) {
+      primary.setAttribute('href', primary.getAttribute('data-season-href'));
+      primary.removeAttribute('data-season-href');
+      if (primary.getAttribute('data-season-text') != null) {
+        primary.textContent = primary.getAttribute('data-season-text');
+        primary.removeAttribute('data-season-text');
+      }
+    }
+    var secondary = hero.querySelector('.hero-actions .hero-secondary-link');
+    if (secondary && secondary.getAttribute('data-season-href') != null) {
+      secondary.setAttribute('href', secondary.getAttribute('data-season-href'));
+      secondary.removeAttribute('data-season-href');
+      if (secondary.getAttribute('data-season-text') != null) {
+        secondary.textContent = secondary.getAttribute('data-season-text');
+        secondary.removeAttribute('data-season-text');
+      }
+    }
+  }
+
+  function applyNewYearHero() {
+    var hero = document.querySelector('main > section.hero');
+    if (!hero) return;
+    var img = hero.querySelector('.hero-media img');
+    if (img && img.getAttribute('src') !== NY_HERO_SRC) {
+      if (!img.getAttribute('data-season-src')) {
+        img.setAttribute('data-season-src', img.getAttribute('src') || '');
+        img.setAttribute('data-season-alt', img.alt || '');
+      }
+      img.src = NY_HERO_SRC;
+      img.alt = NY_HERO_ALT;
+    }
+    var trust = hero.querySelector('.hero-trust');
+    if (trust) {
+      if (!trust.getAttribute('data-season-trust')) {
+        trust.setAttribute('data-season-trust', trust.textContent || DEFAULT_TRUST);
+      }
+      trust.textContent = NY_TRUST;
+    }
+    var eyebrow = hero.querySelector('.hero-copy > .eyebrow');
+    if (eyebrow) {
+      if (!eyebrow.getAttribute('data-season-html')) {
+        eyebrow.setAttribute('data-season-html', eyebrow.innerHTML);
+      }
+      eyebrow.innerHTML = NY_EYEBROW;
+    }
+    var title = hero.querySelector('.playful-title');
+    if (title) {
+      if (!title.getAttribute('data-season-html')) {
+        title.setAttribute('data-season-html', title.innerHTML);
+      }
+      title.innerHTML = NY_TITLE;
+    }
+    var message = hero.querySelector('.hero-message');
+    if (message) {
+      if (!message.getAttribute('data-season-html')) {
+        message.setAttribute('data-season-html', message.innerHTML);
+      }
+      message.textContent = NY_MESSAGE;
+    }
+    var primary = hero.querySelector('.hero-actions .button-primary');
+    if (primary) {
+      if (!primary.getAttribute('data-season-href')) {
+        primary.setAttribute('data-season-href', primary.getAttribute('href') || '');
+        primary.setAttribute('data-season-text', primary.textContent || '');
+      }
+      primary.setAttribute('href', NY_PRIMARY_HREF);
+      primary.textContent = NY_PRIMARY_TEXT;
+    }
+    var secondary = hero.querySelector('.hero-actions .hero-secondary-link');
+    if (secondary) {
+      if (!secondary.getAttribute('data-season-href')) {
+        secondary.setAttribute('data-season-href', secondary.getAttribute('href') || '');
+        secondary.setAttribute('data-season-text', secondary.textContent || '');
+      }
+      secondary.setAttribute('href', NY_SECONDARY_HREF);
+      secondary.textContent = NY_SECONDARY_TEXT;
+    }
+  }
+
+  function clearSeason(opts) {
     document.documentElement.removeAttribute('data-season');
     stopHomeSnowWatch();
+    restoreSeasonHero();
     var nodes = document.querySelectorAll('.season-mark, .season-strip, .season-banner, .season-motion, .season-garland');
     for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+    if (opts && opts.silent) return;
+    try {
+      document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: 'none' } }));
+    } catch (e) { /* ignore */ }
   }
 
   function buildGarland(kind) {
@@ -967,8 +1096,13 @@
   }
 
   function applySeason(season) {
-    clearSeason();
-    if (!season || season === 'none' || !SEASON_COPY[season]) return;
+    clearSeason({ silent: true });
+    if (!season || season === 'none' || !SEASON_COPY[season]) {
+      try {
+        document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: 'none' } }));
+      } catch (e) { /* ignore */ }
+      return;
+    }
     var header = document.querySelector('header.site-header');
     var logo = header && header.querySelector('.brand-logo');
     if (!header || !logo) return;
@@ -985,9 +1119,14 @@
       strip = document.createElement('a');
       strip.className = 'season-banner';
       if (season === 'newyear') {
-        strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('Новый год');
-        strip.innerHTML = '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="36" height="36"/>' +
-          '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
+        strip.href = 'newyear.html';
+        strip.className = 'season-banner season-banner--ny';
+        strip.innerHTML =
+          '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="40" height="40"/>' +
+          '<span class="season-banner-text">' +
+          '<strong>К Новому году</strong>' +
+          '<small>Ёлочные шары, фигуры и композиции · до 29 декабря</small>' +
+          '</span>';
       } else {
         strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
         strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20260926" alt="" width="36" height="36"/>' +
@@ -1000,6 +1139,7 @@
     }
     header.insertAdjacentElement('afterend', strip);
     if (season === 'newyear') {
+      applyNewYearHero();
       var garland = buildGarland('page');
       strip.insertAdjacentElement('afterend', garland);
       var nav = header.querySelector('nav.nav');
@@ -1009,10 +1149,16 @@
         garland.insertAdjacentElement('afterend', snow);
         watchHomeSnow();
       }
+      try {
+        document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: season } }));
+      } catch (e) { /* ignore */ }
       return;
     }
     var motion = buildMotion(season);
     if (motion) document.body.appendChild(motion);
+    try {
+      document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: season } }));
+    } catch (e) { /* ignore */ }
   }
 
   function readSeason(url, signal) {
@@ -1045,32 +1191,50 @@
   var seasonTicket = 0;
   var seasonRequest = 0;
   var seasonStartedAt = 0;
+  var seasonApplied = '';
   function loadSeason() {
     seasonStartedAt = Date.now();
     var ticket = ++seasonRequest;
-    readSeasonApi().then(function (season) {
-      if (ticket < seasonTicket) return;
+    var freshFile = seasonFileUrl + (seasonFileUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+    /* Сначала файл — декор сразу, без ожидания API */
+    readSeason(freshFile).then(function (season) {
+      if (ticket !== seasonRequest) return;
+      if (season && season !== 'none' && SEASON_COPY[season]) {
+        if (seasonApplied !== season) {
+          seasonTicket = ticket;
+          seasonApplied = season;
+          applySeason(season);
+        }
+      }
+    }).catch(function () {}).then(function () {
+      return readSeasonApi();
+    }).then(function (season) {
+      if (ticket !== seasonRequest) return;
       seasonTicket = ticket;
+      if (!season || season === 'none') {
+        if (seasonApplied) {
+          seasonApplied = '';
+          clearSeason();
+        }
+        return;
+      }
+      if (seasonApplied === season) return;
+      seasonApplied = season;
       applySeason(season);
     }).catch(function () {
-      if (ticket < seasonTicket || ticket !== seasonRequest) return;
-      if (document.documentElement.getAttribute('data-season')) return;
-      var freshFile = seasonFileUrl + (seasonFileUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
-      return readSeason(freshFile).then(function (season) {
-        if (ticket < seasonTicket || ticket !== seasonRequest) return;
-        if (!season || season === 'none') return;
-        if (document.documentElement.getAttribute('data-season')) return;
-        seasonTicket = ticket;
-        applySeason(season);
-      });
-    }).catch(function () {});
+      /* API недоступен — остаётся то, что дали из файла */
+    });
   }
   function recheckSeason() {
     if (Date.now() - seasonStartedAt < 1500) return;
     loadSeason();
   }
   window.addEventListener('pageshow', function () { loadSeason(); });
-  if (document.readyState === 'complete') loadSeason();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadSeason);
+  } else {
+    loadSeason();
+  }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') recheckSeason();
   });

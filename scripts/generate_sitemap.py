@@ -24,6 +24,7 @@ static = [
     ('/delivery.html', '0.7', 'monthly'),
     ('/price.html', '0.7', 'monthly'),
     ('/privacy.html', '0.3', 'yearly'),
+    ('/newyear.html', '0.8', 'weekly'),
 ]
 for path, pri, freq in static:
     lines.append('  <url>')

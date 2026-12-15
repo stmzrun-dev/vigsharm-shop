@@ -1687,7 +1687,35 @@
           '<div class="catalog-grid">' + sugg.map(cardHtml).join('') + '</div></section>';
       }
     }
-    resultsSection.innerHTML = head + budget + collections + body;
+    var nyBanner = '';
+    if (!loading && !loadError && group === 'holidays' && category === 'Новый год' && list.length) {
+      var mosaicSrc = [];
+      for (var mi = 0; mi < list.length && mosaicSrc.length < 4; mi++) {
+        var mk = (window.vigGridPhoto ? window.vigGridPhoto(list[mi]) : '') ||
+          list[mi].thumb_photo ||
+          (list[mi].image_keys && list[mi].image_keys[0]) ||
+          list[mi].main_photo || '';
+        if (!mk) continue;
+        var murl = window.vigImage ? window.vigImage(mk, 400) : mk;
+        if (mosaicSrc.indexOf(murl) >= 0) continue;
+        mosaicSrc.push(murl);
+      }
+      if (mosaicSrc.length) {
+        nyBanner =
+          '<aside class="catalog-ny-banner is-on" aria-label="Новый год">' +
+          '<div class="catalog-ny-banner-mosaic" aria-hidden="true">' +
+          mosaicSrc.map(function (src) {
+            return '<img src="' + src + '" alt="" width="400" height="400" loading="lazy" decoding="async"/>';
+          }).join('') +
+          '</div>' +
+          '<div class="catalog-ny-banner-copy">' +
+          '<strong>Новогодняя полка</strong>' +
+          '<span>Ёлочные шары, фигуры и композиции. Изготовим за 2–3 дня · заказы до 29 декабря.</span>' +
+          '<a href="newyear.html">Открыть подборку к Новому году <span aria-hidden="true">→</span></a>' +
+          '</div></aside>';
+      }
+    }
+    resultsSection.innerHTML = head + nyBanner + budget + collections + body;
     if (window.vigUnitList) window.vigUnitList.mount();
 
     var sa = resultsSection.querySelector('[data-showall]');

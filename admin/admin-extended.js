@@ -1322,10 +1322,8 @@ Object.assign(app, {
       const rentalEl = document.getElementById('opt-rental');
       const rentalItemEl = document.getElementById('rental-item');
       const pzBlock = document.getElementById('photozone-type-block');
-      const floorBlock = document.getElementById('floor-type-block');
 
       if (pzBlock) pzBlock.classList.toggle('hidden', !isPhotozone);
-      if (floorBlock) floorBlock.classList.add('hidden');
 
       if (this.cardFieldsAreManual()) {
         const chosen = Number(this.currentProduct?.digit_from_marker) || 0;
@@ -2869,7 +2867,6 @@ Object.assign(app, {
     this._resettingForm = true;
     try {
     this.currentProduct = { photos: [], scene: 'auto', tags: [], client_options: {} };
-    this._publishGapsAck = false;
     this.resetStudioDraftKey?.();
     if (!preserveStudioDraft) this.clearActiveStudioDraft?.();
     this.studioCutoutDataUrl = null;
@@ -3322,7 +3319,6 @@ app.loadProductToForm = function(product) {
   this.syncOccasionShelfFields?.();
   this.syncArchPriceLabel?.();
   this.syncPhotoLimitUi?.();
-  this._publishGapsAck = false;
   this._aiCardFilled = true;
   this.syncEditorSteps?.();
   this.syncStep2AiCardUi?.();

@@ -2569,18 +2569,6 @@ const app = {
       }
     }
 
-    if (status === 'published') {
-      const gaps = typeof this.getPublishSoftGaps === 'function' ? this.getPublishSoftGaps() : [];
-      if (gaps.length && !this._publishGapsAck) {
-        this._publishGapsAck = true;
-        this.toast(
-          `Не заполнено: ${gaps.join(', ')}. Нажмите «Опубликовать» ещё раз, чтобы продолжить`,
-          'info'
-        );
-        return;
-      }
-    }
-
     // Артикул — в момент публикации, по разделу, который оставил оператор.
     // Тот же раздел сохраняет номер. Другой раздел получает свой префикс.
     if (status === 'published') {
@@ -2679,7 +2667,6 @@ const app = {
         throw new Error(result.error || `Ошибка сохранения (HTTP ${res.status})`);
       }
 
-      this._publishGapsAck = false;
       if (status === 'published') {
         this.markStorefrontDirty(wasPublished ? 'updated' : 'published');
       } else if (wasPublished) {
@@ -2717,7 +2704,6 @@ const app = {
   },
 
   async saveDraft(opts = {}) {
-    this._publishGapsAck = false;
     const hasPhotos = (this.currentProduct?.photos || []).length > 0;
     const andNew = opts.andNew != null ? !!opts.andNew : hasPhotos;
     return this.saveProduct('draft', { andNew });

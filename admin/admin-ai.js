@@ -953,21 +953,6 @@ Object.assign(app, {
     this.syncAIFillGate();
   },
 
-  getPublishSoftGaps() {
-    const gaps = [];
-    const unit = this.isUnitBalloonMode?.();
-    const composition = (document.getElementById('product-composition')?.value || '').trim();
-    const shortDesc = (document.getElementById('product-short-desc')?.value || '').trim();
-    const budget = (document.getElementById('product-budget')?.value || '').trim();
-    const age = (document.getElementById('product-age')?.value || '').trim();
-
-    if (!unit && !composition) gaps.push('состав');
-    if (!unit && !shortDesc) gaps.push('краткое описание');
-    if (!unit && !budget) gaps.push('бюджет');
-    if (!unit && (!age || age === 'Для любого возраста')) gaps.push('возраст');
-    return gaps;
-  },
-
   /** Пустые обязательные поля — коралловая обводка (персонаж/серия не входят). */
   getRequiredFieldStates() {
     const unit = this.isUnitBalloonMode?.();

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261215-vk-yml"/>
+<link rel="stylesheet" href="styles.css?v=20261215-admin-simplify"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -24,7 +24,7 @@
     <a href="#price" class="header-link" data-tab="price">Прайс</a>
     <a href="#orders" class="header-link" data-tab="orders">Заявки</a>
     <a href="#create" class="header-link header-link-create" data-tab="create">+ Создать</a>
-    <a href="#publish" class="header-link" data-tab="publish">Ключ</a>
+    <a href="#publish" class="header-link" data-tab="publish">Соцсети</a>
     <a href="#settings" class="header-link" data-tab="settings">Настройки</a>
     <a href="../index.html" class="header-link header-link-storefront">Витрина</a>
     <button type="button" class="header-link header-logout" id="admin-logout">Выйти</button>
@@ -46,9 +46,8 @@
   <!-- Tab: Products List -->
   <section id="tab-products" class="tab-content">
     <div class="hero-section hero-compact">
-      <h2>Каталог</h2>
       <h1>Товары</h1>
-      <p>Фото, цены и публикация.</p>
+      <p>Фото, цены и публикация на сайт.</p>
     </div>
     
     <div class="card products-card">
@@ -114,9 +113,8 @@
 
   <section id="tab-price" class="tab-content hidden" hidden aria-hidden="true">
     <div class="hero-section hero-compact">
-      <h2>Витрина</h2>
       <h1>Прайс</h1>
-      <p>Цены за штуку/метр и доставка. После сохранения — JSON в <code>data/</code>.</p>
+      <p>Цены, доставка и украшение витрины к празднику.</p>
     </div>
     <div class="card holiday-card">
       <h3>Украшение к празднику</h3>
@@ -206,9 +204,8 @@
 
   <section id="tab-orders" class="tab-content hidden" hidden aria-hidden="true">
     <div class="hero-section hero-compact">
-      <h2>Витрина</h2>
       <h1>Заявки</h1>
-      <p>С карточки товара → Telegram.</p>
+      <p>Заказы с карточки товара на сайте.</p>
     </div>
     <div class="card">
       <div class="products-header">
@@ -228,9 +225,8 @@
 
   <section id="tab-publish" class="tab-content hidden" hidden aria-hidden="true">
     <div class="hero-section hero-compact">
-      <h2>Соцсети</h2>
-      <h1>Ключ публикации</h1>
-      <p>Сначала квадрат. Пост 4:5 снимается из него. Сторис — два крупных кропа из того же квадрата, в размер 9:16.</p>
+      <h1>Соцсети</h1>
+      <p>Кадры для поста и сторис: сначала квадрат, из него пост 4:5 и сторис 9:16.</p>
     </div>
     <div class="card publish-card">
       <div class="publish-layout">
@@ -599,26 +595,8 @@
               <p id="studio-story-status" class="studio-story-status">В карточку не попадает — только скачать.</p>
               <div class="studio-social-actions">
                 <button type="button" class="btn outline btn-sm" id="studio-story-download" onclick="app.downloadStudioStory()" hidden>Скачать сторис</button>
-                <button type="button" class="btn outline btn-sm" id="studio-social-crop" onclick="app.openSocialCrop()">Кроп</button>
-                <button type="button" class="btn outline btn-sm" id="studio-social-post" onclick="app.generateSocialPost()">Пост и музыка</button>
               </div>
-              <p id="studio-social-status" class="studio-story-status"></p>
-              <div id="studio-social-crops" class="studio-social-crops"></div>
-              <div id="studio-social-draft" class="studio-social-draft hidden" hidden>
-                <label class="studio-social-label" for="studio-social-caption">Пост</label>
-                <textarea id="studio-social-caption" rows="5"></textarea>
-                <label class="studio-social-label" for="studio-social-tags">Хэштеги</label>
-                <textarea id="studio-social-tags" rows="2"></textarea>
-                <p id="studio-social-ig" class="studio-social-track"></p>
-                <p id="studio-social-vk" class="studio-social-track"></p>
-                <p class="studio-social-note">Трек — название для поиска в Instagram или ВКонтакте. В файл песня не попадает.</p>
-                <div class="studio-social-actions">
-                  <button type="button" class="btn outline btn-sm" onclick="app.copySocialText('post')">Копировать пост</button>
-                  <button type="button" class="btn outline btn-sm" onclick="app.copySocialText('tags')">Хэштеги</button>
-                  <button type="button" class="btn outline btn-sm" onclick="app.copySocialText('ig')">Трек Instagram</button>
-                  <button type="button" class="btn outline btn-sm" onclick="app.copySocialText('vk')">Трек ВКонтакте</button>
-                </div>
-              </div>
+              <p class="studio-story-status">Пост, кроп и подписи — на вкладке «Соцсети».</p>
             </div>
           </div>
           <p class="step-1-hint hidden" id="step-1-hint" hidden>Шаг 1</p>
@@ -832,23 +810,10 @@
           <p class="lead">Включайте только настройки, подходящие этому товару.</p>
 
           <div id="photozone-type-block" class="photozone-type-block hidden">
-            <h4 class="photozone-type-title">Тип фотозоны</h4>
-            <p class="text-muted" style="margin:0 0 8px;font-size:13px;">Тот же выбор, что выше у Studio (каркас / мольберт). Можно уточнить по составу.</p>
-            <div class="option-cards photozone-type-cards">
-              <label class="option-card">
-                <input type="radio" name="photozone-type" id="pz-type-frame" value="frame" checked/>
-                <span class="option-card-body">
-                  <strong>На каркасе</strong>
-                  <small>В аренду: каркас фотозоны (Ø ~3 м) — крупный масштаб</small>
-                </span>
-              </label>
-              <label class="option-card">
-                <input type="radio" name="photozone-type" id="pz-type-easel" value="easel"/>
-                <span class="option-card-body">
-                  <strong>На мольберте с кругом</strong>
-                  <small>В аренду: мольберт + круг (~180 см) с надписью</small>
-                </span>
-              </label>
+            <p class="text-muted" style="margin:0 0 8px;font-size:13px;">Тип фотозоны — у сцены на шаге 1 (каркас / мольберт).</p>
+            <div class="hidden" aria-hidden="true">
+              <input type="radio" name="photozone-type" id="pz-type-frame" value="frame" checked tabindex="-1"/>
+              <input type="radio" name="photozone-type" id="pz-type-easel" value="easel" tabindex="-1"/>
             </div>
             <div class="form-group photozone-rental-summary">
               <label for="rental-item">Что сдаётся в аренду</label>
@@ -857,22 +822,10 @@
             </div>
           </div>
 
-          <div id="floor-type-block" class="photozone-type-block hidden">
-            <h4 class="photozone-type-title">Тип напольной</h4>
-            <p class="text-muted" style="margin:0 0 8px;font-size:13px;">Тот же чип, что у сцены «Пол». Не ставится сам — только вручную или если в составе коробка.</p>
-            <div class="option-cards photozone-type-cards">
-              <label class="option-card">
-                <input type="checkbox" name="floor-type" id="floor-type-air" value="air"/>
-                <span class="option-card-body">
-                  <strong>Заказ за 1–2 дня</strong>
-                  <small>Клиент увидит бейдж «заказывать заранее»</small>
-                </span>
-              </label>
-            </div>
-          </div>
+          <input type="checkbox" name="floor-type" id="floor-type-air" value="air" class="hidden" tabindex="-1" aria-hidden="true"/>
 
           <div class="option-cards">
-            <label class="option-card">
+            <label class="option-card" id="opt-advance-card">
               <input type="checkbox" id="opt-advance"/>
               <span class="option-card-body">
                 <strong>Заказ заранее за 1–2 дня</strong>
@@ -931,8 +884,7 @@
   <!-- Tab: Settings -->
   <section id="tab-settings" class="tab-content hidden" hidden aria-hidden="true">
     <div class="hero-section hero-compact">
-      <h2>Настройки</h2>
-      <h1>Сервисы</h1>
+      <h1>Настройки</h1>
       <p>Worker, ключ админки и хранилище фото.</p>
     </div>
     
@@ -989,27 +941,22 @@
       </details>
 
       <details class="settings-fold">
-        <summary>ImgBB (временный запасной)</summary>
+        <summary>Запасные хранилища (старое)</summary>
+        <p class="text-muted settings-fold-lead">
+          Основной путь — Yandex через Worker. ImgBB и Cloudinary только если Worker временно недоступен
+          или нужно открыть старые ссылки Cloudinary.
+        </p>
         <div class="form-group">
           <label>ImgBB API Key</label>
           <input type="text" id="imgbb-api-key" placeholder="вставьте ключ с api.imgbb.com" autocomplete="off"/>
-          <small class="text-muted">
-            Пока Yandex не настроен — Master берёт https отсюда.
-            После настройки Yandex можно очистить.
-          </small>
         </div>
-      </details>
-
-      <details class="settings-fold">
-        <summary>Cloudinary (устарело — только старые карточки)</summary>
         <div class="form-group">
-          <label>Cloud Name</label>
+          <label>Cloudinary Cloud Name</label>
           <input type="text" id="cloudinary-cloud-name" placeholder="например: my-cloud" autocomplete="off"/>
         </div>
         <div class="form-group">
-          <label>Upload Preset</label>
+          <label>Cloudinary Upload Preset</label>
           <input type="text" id="cloudinary-upload-preset" placeholder="например: vigsharm_unsigned" autocomplete="off"/>
-          <small class="text-muted">Новые загрузки сюда не идут, если работает Yandex или ImgBB.</small>
         </div>
       </details>
 
@@ -1206,37 +1153,14 @@
   </div>
 </div>
 
-<div class="studio-social-overlay hidden" id="studio-social-overlay" hidden>
-  <div class="studio-social-dialog" role="dialog" aria-labelledby="studio-social-crop-title">
-    <h3 id="studio-social-crop-title">Кроп для публикации</h3>
-    <p>Рамка держит выбранный размер. Фото карточки не меняется — кадр только скачивается.</p>
-    <div class="studio-social-chips" id="studio-social-sources" role="radiogroup" aria-label="Откуда кроп">
-      <button type="button" class="studio-social-chip is-on" data-social-source="card" onclick="app.setSocialCropSource('card')">Фото карточки</button>
-      <button type="button" class="studio-social-chip" data-social-source="story" onclick="app.setSocialCropSource('story')">Сторис</button>
-    </div>
-    <div class="studio-social-chips" id="studio-social-slots" role="radiogroup" aria-label="Размер кадра"></div>
-    <label class="studio-social-scale">Крупность
-      <input type="range" id="studio-social-scale" min="28" max="100" value="100" oninput="app.setSocialCropScale(this.value)"/>
-    </label>
-    <div class="studio-social-stage" id="studio-social-stage">
-      <img id="studio-social-crop-img" alt="Кадр для кропа"/>
-      <div class="studio-social-box" id="studio-social-box"></div>
-    </div>
-    <div class="studio-social-actions studio-social-dialog-actions">
-      <button type="button" class="btn outline btn-sm" onclick="app.closeSocialCrop()">Закрыть</button>
-      <button type="button" class="btn primary btn-sm" onclick="app.downloadSocialCrop()">Скачать</button>
-    </div>
-  </div>
-</div>
-
-<script src="admin.js?v=20261215-deploy-sync"></script>
-<script src="admin-extended.js?v=20261215-vk-yml"></script>
+<script src="admin.js?v=20261215-admin-simplify"></script>
+<script src="admin-extended.js?v=20261215-admin-simplify"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
-<script src="admin-studio-pro.js?v=20261126-story-4k"></script>
-<script src="admin-social.js?v=20261126-story-4k"></script>
-<script src="admin-ai.js?v=20261116-story"></script>
+<script src="admin-studio-pro.js?v=20261215-admin-simplify"></script>
+<script src="admin-social.js?v=20261215-admin-simplify"></script>
+<script src="admin-ai.js?v=20261215-admin-simplify"></script>
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>

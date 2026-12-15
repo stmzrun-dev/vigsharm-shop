@@ -644,3 +644,35 @@
 .pick-foot button{min-height:48px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}
 .pick-reset{flex:0 0 auto;padding:0 16px;border:1.5px solid #ebe6e3;background:#fff;color:#1e293b}
 .pick-done{flex:1;border:0;background:#ff6b5a;color:#fff}
+
+/* Sheet board: Кому / Повод / Что inside mobile Filters drawer */
+.catalog-filter-sheet-board{display:grid;gap:8px;margin-bottom:4px}
+.catalog-filter-sheet-board:empty{display:none}
+.catalog-filter-sheet-board .pick-band{
+  margin:0;
+  padding:8px 10px 10px;
+  border-radius:16px;
+}
+.catalog-filter-sheet-board .pick-kicker{margin:0 0 8px;font-size:12px}
+.catalog-filter-sheet-board .pick-heroes,
+.catalog-filter-sheet-board .pick-more{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  overflow-x:auto;
+  gap:8px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.catalog-filter-sheet-board .pick-heroes::-webkit-scrollbar,
+.catalog-filter-sheet-board .pick-more::-webkit-scrollbar{display:none}
+.catalog-filter-sheet-board .pick-hero{
+  width:72px!important;
+  flex:0 0 72px!important;
+}
+.catalog-filter-sheet-board .pick-more button{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.catalog-filter-sheet-body{
+  max-height:min(68vh, 560px);
+}

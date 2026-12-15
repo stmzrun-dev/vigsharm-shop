@@ -616,39 +616,9 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   }
 }
 
-/* Phone: one scrolling row per band, so the first balloons sit on the first screen. */
+/* Phone: доска «Кому / Повод / Что» уходит в штору «Фильтры», чтобы сразу видеть товары. */
 @media (max-width:1020px){
-  html body main#main-content.catalog-page .catalog-idea-board .pick-band{
-    margin:0 0 4px;
-    padding:4px 8px 6px;
-  }
-  html body main#main-content.catalog-page .catalog-idea-board .pick-kicker{
-    margin:2px 0 6px;
-  }
-  html body main#main-content.catalog-page .catalog-idea-board .pick-heroes,
-  html body main#main-content.catalog-page .catalog-idea-board .pick-more{
-    display:flex!important;
-    flex-wrap:nowrap!important;
-    justify-content:flex-start!important;
-    overflow-x:auto;
-    overscroll-behavior-x:contain;
-    gap:8px;
-    grid-template-columns:none!important;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-  html body main#main-content.catalog-page .catalog-idea-board .pick-heroes::-webkit-scrollbar,
-  html body main#main-content.catalog-page .catalog-idea-board .pick-more::-webkit-scrollbar{
-    display:none;
-  }
-  html body main#main-content.catalog-page .catalog-idea-board .pick-hero{
-    width:76px!important;
-    flex:0 0 76px!important;
-  }
-  html body main#main-content.catalog-page .catalog-idea-board .pick-more button{
-    flex:0 0 auto;
-    width:auto;
-    max-width:none;
-    white-space:nowrap;
+  html body main#main-content.catalog-page > #catalog-idea-board{
+    display:none!important;
   }
 }

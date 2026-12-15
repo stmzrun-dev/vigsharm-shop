@@ -1293,8 +1293,8 @@ a.category:hover{
   gap:16px!important;
   padding:0!important;
 }
-/* Collapse wall: two full rows (5×2) until «Показать всех» */
-.character-scroll:not(.characters-expanded) .character-card:nth-child(n+11){
+/* Collapse wall: ~12 карточек (чуть больше двух рядов 5) до «Показать всех» */
+.character-scroll:not(.characters-expanded) .character-card:nth-child(n+13){
   display:none!important;
 }
 .character-card,

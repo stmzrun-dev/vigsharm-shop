@@ -117,14 +117,15 @@
     }
     if (section) section.style.display = '';
     list.innerHTML = feed.slice(0, 4).map(function (p) {
-      var key = (window.vigGridPhoto ? window.vigGridPhoto(p) : '') ||
+      var key = (window.vigCatalogThumb ? window.vigCatalogThumb(p) : '') ||
+        (window.vigGridPhoto ? window.vigGridPhoto(p) : '') ||
         p.thumb_photo ||
         (p.image_keys && p.image_keys[0]) ||
         (p.photos && p.photos[0]) ||
         p.main_photo ||
         '';
       var img = key
-        ? '<img src="' + window.vigImage(key, 480) + '" data-key="' + escapeHtml(key) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" decoding="async" width="480" height="480"/>'
+        ? '<img src="' + window.vigImage(key, 640) + '" data-key="' + escapeHtml(key) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" decoding="async" width="640" height="640"/>'
         : '';
       var requestBadge = p.available_on_request ? '<em class="product-request-badge">Под заказ</em>' : '';
       var cat = String(p.category || '').trim();
@@ -196,11 +197,31 @@
   /* ---------- Characters expand/collapse ---------- */
   var scroll = document.querySelector('.character-scroll');
   var toggle = document.querySelector('.all-characters');
+  var CHAR_PREVIEW = 12;
   if (scroll && toggle) {
+    var cards = scroll.querySelectorAll('.character-card');
+    var total = cards.length || 33;
+    /* Не качаем фото скрытых героев, пока не нажали «Показать всех». */
+    cards.forEach(function (card, idx) {
+      if (idx < CHAR_PREVIEW) return;
+      var img = card.querySelector('img');
+      if (!img || !img.getAttribute('src')) return;
+      img.setAttribute('data-src', img.getAttribute('src'));
+      img.removeAttribute('src');
+    });
+    toggle.innerHTML = 'Показать всех персонажей (' + total + ')<span aria-hidden="true">↓</span>';
     toggle.addEventListener('click', function () {
       var expanded = scroll.classList.toggle('characters-expanded');
       toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      var total = scroll.querySelectorAll('.character-card').length || 33;
+      if (expanded) {
+        cards.forEach(function (card, idx) {
+          if (idx < CHAR_PREVIEW) return;
+          var img = card.querySelector('img');
+          if (!img) return;
+          var src = img.getAttribute('data-src');
+          if (src && !img.getAttribute('src')) img.setAttribute('src', src);
+        });
+      }
       toggle.innerHTML = expanded
         ? 'Свернуть список<span aria-hidden="true">↑</span>'
         : 'Показать всех персонажей (' + total + ')<span aria-hidden="true">↓</span>';

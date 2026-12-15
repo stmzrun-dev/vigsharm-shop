@@ -240,6 +240,16 @@
     }
     return p.thumb_photo || '';
   };
+  /**
+   * Плитка каталога / главной: берём готовое thumb_photo (WebP ~480),
+   * иначе тот же кадр, что на странице товара. Не мельчить — иначе мыло на Retina.
+   */
+  window.vigCatalogThumb = function (p) {
+    if (!p) return '';
+    var thumb = p.thumb_photo;
+    if (thumb && /^https?:\/\//i.test(String(thumb))) return String(thumb);
+    return window.vigGridPhoto ? window.vigGridPhoto(p) : '';
+  };
   window.vigNormalizeProduct = function (p) {
     if (!p) return p;
     p.sku = p.sku || p.article || '';

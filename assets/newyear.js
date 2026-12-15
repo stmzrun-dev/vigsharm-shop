@@ -22,14 +22,17 @@
   }
 
   function productPhoto(p, size) {
-    var key = (window.vigGridPhoto ? window.vigGridPhoto(p) : '') ||
+    var key = (window.vigCatalogThumb ? window.vigCatalogThumb(p) : '') ||
+      (window.vigGridPhoto ? window.vigGridPhoto(p) : '') ||
       p.thumb_photo ||
       (p.image_keys && p.image_keys[0]) ||
       (p.photos && p.photos[0]) ||
       p.main_photo ||
       '';
     if (!key) return '';
-    return window.vigImage ? window.vigImage(key, size || 480) : key;
+    var w = Number(size) || 640;
+    if (w < 400) w = 400;
+    return window.vigImage ? window.vigImage(key, w) : key;
   }
 
   function productHref(p) {

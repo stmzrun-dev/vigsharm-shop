@@ -8,7 +8,10 @@
 Мягкий clay/3D — меню, чипы групп, прайс/доставка, бюджет, recipient-тайлы, шаги заказа.  
 3D **не** вместо фото композиции, **не** на кнопках, **не** в chrome шапки/футера.
 
-Реализация стиля витрины: [`assets/site-marshmallow.css`](assets/site-marshmallow.css) (подключать последним). Не дублировать токены в `style.css` / `home-polish.css`.
+Реализация стиля витрины: [`assets/site-marshmallow.css`](assets/site-marshmallow.css)
+(внутри уже menu + emoji). Каскад страницы: `fonts` → `style` → page polish/`catalog-ui` →
+`site-marshmallow` → (`catalog-sections-place` / `unit-list` при необходимости) → `season.css` последним.
+Не дублировать токены в `style.css` / polish-файлах.
 
 ## Токены (как в CSS)
 ```

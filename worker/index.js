@@ -136,6 +136,8 @@ async function handleRequest(request, env) {
         return handleDeletePhoto(path, env);
       if (path === '/api/admin/proxy-image' && method === 'POST')
         return handleProxyImage(request, env);
+      if (path === '/api/admin/sync-storefront' && method === 'POST')
+        return handleSyncStorefront(request, env);
       if (path === '/api/admin/migrate-cloudinary' && method === 'POST')
         return json(await migrateCloudinaryBatch(env));
       if (path === '/api/vk-feed.yml' && (method === 'GET' || method === 'HEAD'))
@@ -4466,6 +4468,68 @@ async function handleUploadPhoto(request, env) {
     console.error('Upload error:', error);
     return json({ ok: false, error: 'Upload failed: ' + error.message }, 500);
   }
+}
+
+/**
+ * Запуск GitHub Actions: sync-products.yml (каталог, прайс, доставка → Pages).
+ * POST /api/admin/sync-storefront — только с Admin API Key.
+ * Секрет Worker: GITHUB_SYNC_TOKEN (PAT с Actions: write).
+ * Опционально vars: GITHUB_REPO=owner/name, GITHUB_SYNC_WORKFLOW=sync-products.yml, GITHUB_SYNC_REF=main
+ */
+async function handleSyncStorefront(request, env) {
+  const token = String(env.GITHUB_SYNC_TOKEN || '').trim();
+  if (!token) {
+    return json({
+      ok: false,
+      error: 'Не задан GITHUB_SYNC_TOKEN. В Worker: wrangler secret put GITHUB_SYNC_TOKEN (GitHub PAT с правом Actions).'
+    }, 503);
+  }
+  const repo = String(env.GITHUB_REPO || 'stmzrun-dev/vigsharm-shop').trim().replace(/^\/+|\/+$/g, '');
+  const workflow = String(env.GITHUB_SYNC_WORKFLOW || 'sync-products.yml').trim() || 'sync-products.yml';
+  const ref = String(env.GITHUB_SYNC_REF || 'main').trim() || 'main';
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    return json({ ok: false, error: 'Неверный GITHUB_REPO (нужен owner/name)' }, 500);
+  }
+  const endpoint =
+    `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
+  let res;
+  try {
+    res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: 'Bearer ' + token,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        'User-Agent': 'vigsharm-api'
+      },
+      body: JSON.stringify({ ref })
+    });
+  } catch (e) {
+    return json({ ok: false, error: 'GitHub недоступен: ' + (e.message || e) }, 502);
+  }
+  if (res.status === 204 || res.status === 200) {
+    return json({
+      ok: true,
+      queued: true,
+      repo,
+      workflow,
+      ref,
+      message: 'Синхронизация запущена. Через 2–5 минут цены и каталог будут на сайте.'
+    });
+  }
+  let detail = '';
+  try { detail = (await res.text() || '').slice(0, 400); } catch { /* ignore */ }
+  let hint = '';
+  if (res.status === 401 || res.status === 403) {
+    hint = ' Проверьте PAT: право Actions (write) и доступ к репозиторию.';
+  } else if (res.status === 404) {
+    hint = ' Нет workflow или нет доступа к репо (PAT / GITHUB_REPO).';
+  }
+  return json({
+    ok: false,
+    error: `GitHub HTTP ${res.status}${hint}${detail ? ': ' + detail : ''}`
+  }, 502);
 }
 
 /** Прокси для скачивания фото с Yandex/любого хоста без CORS.

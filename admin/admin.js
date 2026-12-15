@@ -289,18 +289,19 @@ const app = {
     }
     if (reasonEl && dirty) {
       const map = {
-        published: 'Только что опубликовали товар — без снимка на витрине останется старое.',
-        unpublished: 'Сняли с сайта — обновите products.json, чтобы карточка пропала с витрины.',
-        price: 'Цена на сайте в Worker изменилась — обновите снимок для витрины.',
-        deleted: 'Товар удалён в Worker — обновите снимок, чтобы убрать его с витрины.',
-        updated: 'Опубликованный товар изменили — витрине нужен свежий products.json.'
+        published: 'Только что опубликовали товар — нажмите «Выложить на сайт» или подождите часовой sync.',
+        unpublished: 'Сняли с сайта — выложите каталог, чтобы карточка пропала с витрины.',
+        price: 'Цена изменилась — выложите каталог, иначе на сайте останется старая до часового sync.',
+        deleted: 'Товар удалён — выложите каталог, чтобы убрать его с витрины.',
+        updated: 'Опубликованный товар изменили — выложите каталог на сайт.',
+        budget: 'Бюджет/цена изменились — выложите каталог на сайт.'
       };
       reasonEl.textContent = map[this._storefrontDirtyReason] ||
-        'Скачайте products.json и положите в data/ — иначе на сайте останется старое.';
+        'Нажмите «Выложить на сайт» — через 2–5 минут витрина подтянет каталог и цены.';
     }
     if (btn) {
       btn.classList.toggle('is-attention', dirty);
-      btn.textContent = dirty ? 'Обновить каталог · нужно' : 'Обновить каталог для сайта';
+      btn.textContent = dirty ? 'Выложить на сайт · нужно' : 'Выложить на сайт';
     }
     if (more) more.classList.toggle('is-attention', dirty);
   },
@@ -1612,21 +1613,67 @@ const app = {
   },
 
   /**
-   * Снимок каталога для витрины (data/products.json).
+   * Запуск sync-products.yml через Worker → GitHub Actions → Pages.
+   * Нужен секрет Worker GITHUB_SYNC_TOKEN (PAT с Actions: write).
+   */
+  async deployStorefrontSync(opts = {}) {
+    const quiet = !!opts.quiet;
+    const btn = document.getElementById('export-storefront-btn');
+    const bannerBtn = document.getElementById('deploy-storefront-btn');
+    const buttons = [btn, bannerBtn].filter(Boolean);
+    const prevTexts = buttons.map((el) => el.textContent);
+    if (!this.workerUrl) {
+      alert('Укажите Worker API URL во вкладке «Настройки».');
+      return;
+    }
+    buttons.forEach((el) => {
+      el.disabled = true;
+      el.textContent = 'Запуск…';
+    });
+    try {
+      const res = await fetch(`${this.workerUrl}/api/admin/sync-storefront`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+        body: '{}'
+      });
+      let data = {};
+      try { data = await res.json(); } catch { /* ignore */ }
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      this.clearStorefrontDirty();
+      const msg = data.message ||
+        'Синхронизация запущена. Через 2–5 минут каталог и цены будут на сайте.';
+      if (quiet) this.toast(msg, 'success');
+      else alert(msg);
+    } catch (e) {
+      console.error(e);
+      alert(
+        'Не удалось запустить выкладку.\n' +
+          (e.message || e) +
+          '\n\nПроверьте Admin API Key и секрет Worker GITHUB_SYNC_TOKEN.\n' +
+          'Запасной путь: «Скачать products.json» в меню «Ещё».'
+      );
+    } finally {
+      buttons.forEach((el, i) => {
+        el.disabled = false;
+        el.textContent = prevTexts[i] || el.textContent;
+      });
+      this.updateStorefrontSyncUi();
+    }
+  },
+
+  /**
+   * Снимок каталога для витрины (data/products.json) — ручной запасной путь.
    * Браузер не пишет в репозиторий — скачивает файл; дальше положить в data/ или:
    *   node scripts/export-products-snapshot.mjs
    */
   async exportStorefrontSnapshot(opts = {}) {
     const quiet = !!opts.quiet;
-    const btn = document.getElementById('export-storefront-btn');
-    const prev = btn ? btn.textContent : '';
     if (!this.workerUrl) {
       alert('Укажите Worker API URL во вкладке «Настройки».');
       return;
-    }
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Выгрузка…';
     }
     try {
       const res = await fetch(`${this.workerUrl}/api/products?full=1`, {
@@ -1647,13 +1694,13 @@ const app = {
       a.download = 'products.json';
       a.click();
       URL.revokeObjectURL(a.href);
-      this.clearStorefrontDirty();
       if (quiet) {
         this.toast(`Скачан products.json (${data.products.length} товаров) → data/`, 'success');
       } else {
         alert(
           `Скачан products.json (${data.products.length} товаров).\n\n` +
             'Положите файл в data/products.json в репозитории и задеплойте сайт.\n' +
+            'Или нажмите «Выложить на сайт» — деплой через GitHub Actions.\n' +
             'Или из корня проекта: node scripts/export-products-snapshot.mjs'
         );
       }
@@ -1664,15 +1711,6 @@ const app = {
           (e.message || e) +
           '\nЕсли Worker недоступен (РФ) — включите VPN или запустите скрипт с машины с доступом.'
       );
-    } finally {
-      if (btn) {
-        btn.disabled = false;
-        // clearStorefrontDirty уже выставил текст; если ошибка — вернём prev через update
-        this.updateStorefrontSyncUi();
-        if (!this._storefrontDirty && prev && !prev.includes('нужно') && prev !== 'Выгрузка…') {
-          btn.textContent = prev.includes('Обновить') ? 'Обновить каталог для сайта' : prev;
-        }
-      }
     }
   },
 

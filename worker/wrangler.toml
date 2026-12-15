@@ -47,6 +47,13 @@ STOREFRONT_ORIGIN = "https://stmzrun-dev.github.io/vigsharm-shop"
 #   Без него ВСЕ admin-only запросы (создание/изменение/удаление товаров, загрузка фото,
 #   ИИ-генерация, Studio Pro) будут отклоняться с 401. Установить: wrangler secret put ADMIN_API_KEY
 #   и вписать тот же ключ в админке → Настройки → Admin API Key.
+# GITHUB_SYNC_TOKEN — PAT для кнопки «Выложить на сайт» (POST /api/admin/sync-storefront).
+#   Нужен доступ к Actions: write на репозиторий. Classic: scope `repo` (или public_repo).
+#   Fine-grained: Permissions → Actions → Read and write, репозиторий vigsharm-shop.
+#   Установить: wrangler secret put GITHUB_SYNC_TOKEN
 # TELEGRAM_BOT_TOKEN — один токен или несколько через запятую (два сотрудника = два бота).
 # TELEGRAM_CHAT_ID — chat_id через запятую, в том же порядке. Если пусто — берём из /start.
 # MAX_BOT_TOKEN / MAX_USER_ID — позже, если подключите MAX.
+GITHUB_REPO = "stmzrun-dev/vigsharm-shop"
+GITHUB_SYNC_WORKFLOW = "sync-products.yml"
+GITHUB_SYNC_REF = "main"

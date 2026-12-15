@@ -66,7 +66,8 @@
           <details class="products-more" id="products-more">
             <summary class="btn outline">Ещё</summary>
             <div class="products-more-menu">
-              <button type="button" class="btn outline" id="export-storefront-btn" onclick="app.exportStorefrontSnapshot()" title="Скачать data/products.json для сайта (РФ без VPN)">Обновить каталог для сайта</button>
+              <button type="button" class="btn outline" id="export-storefront-btn" onclick="app.deployStorefrontSync()" title="Запустить sync каталога и цен на сайт (GitHub Actions → Pages)">Выложить на сайт</button>
+              <button type="button" class="btn outline" onclick="app.exportStorefrontSnapshot()" title="Скачать data/products.json вручную (запасной путь)">Скачать products.json</button>
               <button type="button" class="btn outline" id="bulk-thumb-btn" onclick="app.bulkGenerateThumbs()" title="Сгенерировать WebP-превью 480px для товаров без thumb_photo">Оптимизировать фото</button>
               <button type="button" class="btn outline" id="audit-cards-btn" onclick="app.auditCards()" title="Проверить все карточки: поля, дубли, категория, состав и цена">Проверить карточки</button>
               <button type="button" class="btn outline" onclick="app.copyVkFeedUrl()" title="Ссылка YML для «Добавить товар → Из файла» во ВК">Ссылка каталога для ВК</button>
@@ -84,10 +85,10 @@
       <div id="storefront-sync-banner" class="storefront-sync-banner hidden" role="status" hidden>
         <div class="storefront-sync-text">
           <strong>Каталог в админке новее витрины</strong>
-          <span id="storefront-sync-reason">Скачайте products.json и положите в data/ — иначе на сайте останется старое.</span>
+          <span id="storefront-sync-reason">Нажмите «Выложить на сайт» — через 2–5 минут витрина подтянет каталог и цены.</span>
         </div>
         <div class="storefront-sync-actions">
-          <button type="button" class="btn primary sm" onclick="app.exportStorefrontSnapshot()">Скачать для сайта</button>
+          <button type="button" class="btn primary sm" id="deploy-storefront-btn" onclick="app.deployStorefrontSync()">Выложить на сайт</button>
           <button type="button" class="btn outline sm" onclick="app.dismissStorefrontDirty()">Позже</button>
         </div>
       </div>
@@ -953,6 +954,8 @@
           Worker URL — ваш Cloudflare Worker. Admin API Key — тот же, что в
           <code>wrangler secret put ADMIN_API_KEY</code>. Нужен для товаров, заявок, фото, ИИ и Studio Pro.
           Ключ NordRouter хранится в Worker secrets, не в браузере.
+          Кнопка «Выложить на сайт» требует ещё секрет
+          <code>wrangler secret put GITHUB_SYNC_TOKEN</code> (GitHub PAT с правом Actions) и деплой Worker.
         </p>
       </details>
 
@@ -1226,7 +1229,7 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261215-vk-yml"></script>
+<script src="admin.js?v=20261215-deploy-sync"></script>
 <script src="admin-extended.js?v=20261215-vk-yml"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>

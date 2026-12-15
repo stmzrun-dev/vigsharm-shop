@@ -2,49 +2,244 @@
   "ok": true,
   "products": [
     {
-      "id": "15a6597d-59db-4ce9-8c53-7bd83568d2f1",
-      "title": "Черновик",
-      "article": null,
-      "price": 4600,
-      "short_description": "Фигура кубка, звезда с надписью и круги с футбольным рисунком.",
-      "full_description": "Композиция из золотого кубка, серебристой звезды с поздравительной надписью и футбольных шаров с чёрно-белым рисунком.",
+      "id": "7bb6b6e2-b3b1-4274-b011-7bf48959a886",
+      "title": "Серебро и зелень",
+      "article": "GRL-215",
+      "price": 3100,
+      "short_description": "Букет из зелёных и серебристых хром-шаров с конфетти и фольгированной цифрой.",
+      "full_description": "Композиция из зелёных и серебристых хромированных шаров с шарами-конфетти и крупной серебряной фольгированной цифрой на зелёной ленте.",
       "composition": [
-        "Большая звезда с надписью",
-        "Фигура",
-        "10 кругов с рисунком"
+        "цифра",
+        "2 шара с конфетти",
+        "8 шаров хром"
       ],
-      "category": "Для мальчика",
+      "category": "Для девочки",
       "character": null,
       "age_group": "Для детей",
-      "budget": "3 500–5 000 ₽",
+      "budget": "2 000–3 500 ₽",
       "series_name": null,
       "occasion": null,
       "target_audience": null,
-      "seo_title": "Шары «Золотой трофей» — футбольная композиция в Армавире",
-      "seo_description": "Композиция из шаров с кубком, звездой-поздравлением и футбольными мячами. Доставка по Армавиру.",
-      "slug": "chernovik-4",
+      "seo_title": "Шары с цифрой на день рождения ребёнка — зелёный хром, Армавир",
+      "seo_description": "Набор шаров с фольгированной цифрой, зелёными и серебристыми хром-шарами и конфетти. Оформление дня рождения в Армавире.",
+      "slug": "serebro-i-zelen",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/d9cc36ce-a339-402a-9366-d4918ee2fe6d.webp",
+        "photo_dhash": "812ea6c1d9f5d524",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/59c01735-6c56-46a2-a573-0989f7e31185.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/59c01735-6c56-46a2-a573-0989f7e31185.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-15T09:00:26.557Z",
+      "updated_at": "2026-12-15T09:00:26.557Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f5e324fb-3231-47fe-8bca-0561bd39ed83.webp"
+    },
+    {
+      "id": "126455dd-ddb9-453c-b9dd-c38c97d70728",
+      "title": "Сквозь паутину",
+      "article": "PHT-011",
+      "price": 6500,
+      "short_description": "Фотозона с аркой из красно-чёрных шаров, мольбертом и фольгированной цифрой в стиле Человека-паука.",
+      "full_description": "Напольная фотозона: арка из красных, чёрных и серебристых шаров обрамляет круглый стенд на мольберте с комиксовым принтом Человека-паука. Рядом стоит крупная фольгированная цифра на подставке из шаров.",
+      "composition": [
+        "Фотозона"
+      ],
+      "category": "Фотозона",
+      "character": "Человек-паук",
+      "age_group": "Для взрослых",
+      "budget": "5 000–8 000 ₽",
+      "series_name": "Человек-паук",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Фотозона Человек-паук на день рождения в Армавире",
+      "seo_description": "Фотозона с аркой из красно-чёрных шаров и стендом Человека-паука. Заказ в Армавире — оформление под любой возраст и имя.",
+      "slug": "photozoone-spiderman-red-black",
+      "scene": "photozone",
+      "tags": [
+        "Фотозона"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": true,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/17931238-4695-455b-bc23-1eabbeb5e0de.jpg",
+        "photo_dhash": "442b678c8ca48e55",
+        "photozone_type": "easel",
+        "rental": {
+          "enabled": true,
+          "item": "Мольберт с кругом из полистирола",
+          "days": 3,
+          "keep_price_delta": 500
+        },
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/70260d33-bbda-41cd-996d-509b69847d5c.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/70260d33-bbda-41cd-996d-509b69847d5c.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-15T08:32:16.512Z",
+      "updated_at": "2026-12-15T08:32:16.512Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/69d91b25-edc9-47d7-a846-c91c35f49440.webp"
+    },
+    {
+      "id": "ded2612e-444c-4376-8cfa-93a071dd65b3",
+      "title": "Маршал леденцов",
+      "article": "NY-009",
+      "price": 5500,
+      "short_description": "Высокая фигура гвардейца из шаров в розово-золотой форме с леденцом в руке.",
+      "full_description": "Скрутка в полный рост изображает усатого гвардейца в высоком колпаке, розовом мундире, белых штанах и чёрных сапогах; в руке — леденец на золотой трости.",
+      "composition": [
+        "Фигура из шаров"
+      ],
+      "category": "Новый год",
+      "character": "Щелкунчик",
+      "age_group": "Для детей",
+      "budget": "5 000–8 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Фигура из шаров Гвардеец Армавир — скрутка в полный рост",
+      "seo_description": "Фигура из шаров в виде усатого гвардейца с леденцом. Скрутка в полный рост в розово-золотой палитре. Оформление праздника в Армавире.",
+      "slug": "figura-gvardeets-rozovo-zolotoy",
       "scene": "floor",
       "tags": [
-        "Для мальчика"
+        "Новый год"
       ],
       "client_options": {
         "available_on_request": false,
         "advance_order_1_2_days": true,
         "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/fd633ca4-68d9-4af0-b972-9937defd3bbf.webp",
+        "photo_dhash": "7070f9e0f0362a6b",
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/b15c133e-00ab-4a6e-bcb9-8cad00071e7a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b15c133e-00ab-4a6e-bcb9-8cad00071e7a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-15T08:29:52.906Z",
+      "updated_at": "2026-12-15T08:29:52.906Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/28bd3af9-fa35-4b60-a64c-1bddc1bcf75f.webp"
+    },
+    {
+      "id": "2ae0e350-48b8-41e0-ab8f-cbe9e4992f1c",
+      "title": "Зелёный гость",
+      "article": "NY-006",
+      "price": 3200,
+      "short_description": "Напольная ёлка из шаров с двумя подарками по бокам в новогодней палитре.",
+      "full_description": "Скрутка в форме ёлки с мордочкой из шаров стоит между двумя композициями-подарками из красных и рождественских печатных шаров.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Новый год",
+      "character": "Ёлка-персонаж",
+      "age_group": "Для любого возраста",
+      "budget": "2 000–3 500 ₽",
+      "series_name": "Гринч",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Новогодняя напольная композиция из шаров — Армавир",
+      "seo_description": "Напольная ёлка из шаров с персонажем и двумя подарками. Новогоднее оформление в Армавире. Скрутка из зелёных, красных и белых шаров.",
+      "slug": "novogodnyaya-yolka-iz-sharov",
+      "scene": "floor",
+      "tags": [
+        "Новый год"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/6c860aac-cca3-4171-b1de-0d59c79b4052.webp",
+        "photo_dhash": "73713170aa362a2b",
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/6c131607-9783-4366-9ef5-6a300ac5bc65.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6c131607-9783-4366-9ef5-6a300ac5bc65.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-15T08:23:27.929Z",
+      "updated_at": "2026-12-15T08:23:57.262Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5f819343-02aa-400e-938e-23193799172c.webp"
+    },
+    {
+      "id": "15a6597d-59db-4ce9-8c53-7bd83568d2f1",
+      "title": "Сказочный галоп",
+      "article": "GRL-099",
+      "price": 4600,
+      "short_description": "Напольная композиция с единорогом, розовой цифрой и радугой в пастельной палитре.",
+      "full_description": "Крупная фольгированная фигура единорога на облаке из латексных шаров розового, сиреневого и белого цветов. Дополнена розовой цифрой с именем, золотыми звёздами и радугой.",
+      "composition": [
+        "Большая звезда с надписью",
+        "Фигура",
+        "10 кругов с рисунком"
+      ],
+      "category": "Для девочки",
+      "character": "Единорог",
+      "age_group": "Для детей",
+      "budget": "3 500–5 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Напольная композиция с единорогом для девочки — Армавир",
+      "seo_description": "Пастельная напольная композиция с фольгированным единорогом, розовой цифрой, радугой и звёздами. Оформление дня рождения девочки в Армавире.",
+      "slug": "skazochnyj-galop",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": false,
         "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg",
         "photo_dhash": "0464a494e68ec4e0",
-        "floor_type": "air"
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg"
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b9d193d-9d2c-4670-89fd-f3a70a819deb.jpg",
-      "status": "draft",
+      "status": "published",
       "show_on_site": true,
       "created_at": "2026-12-11T09:38:28.948Z",
-      "updated_at": "2026-12-11T09:38:28.948Z",
+      "updated_at": "2026-12-15T09:01:55.196Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1431b1f8-cb6d-4ba6-b9c4-17e7d8e7441d.webp"
     },
     {
@@ -513,51 +708,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5d132c23-bcf0-487e-8ed6-021217b741e1.webp"
     },
     {
-      "id": "76d10afe-809a-431f-bfae-6644813c1d62",
-      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура, ",
-      "article": null,
-      "price": 4300,
-      "short_description": "",
-      "full_description": "",
-      "composition": [
-        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
-      ],
-      "category": "",
-      "character": null,
-      "age_group": "Для любого возраста",
-      "budget": "3 500–5 000 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "",
-      "seo_description": "",
-      "slug": "2-shara-s-konfetti-4-shara-hrom-3-shara-figura",
-      "scene": "floor",
-      "tags": [],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "photo_dhash": "a5e9a4e6f296fae8",
-        "floor_type": "air",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/be5c1fb4-862d-4b11-a1c4-cd6155ead50f.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/be5c1fb4-862d-4b11-a1c4-cd6155ead50f.jpg",
-      "status": "draft",
-      "show_on_site": false,
-      "created_at": "2026-12-07T11:37:43.076Z",
-      "updated_at": "2026-12-07T11:37:43.076Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a161e0fe-f88c-4d00-a34c-875bada157d7.webp"
-    },
-    {
       "id": "80046893-c7af-4a0a-8c51-670ea755c4df",
       "title": "Карета до дворца",
       "article": "GRL-211",
@@ -608,98 +758,6 @@
       "created_at": "2026-12-07T09:25:34.486Z",
       "updated_at": "2026-12-07T09:41:30.911Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7f776c70-415b-4f34-bb15-1d448086d939.webp"
-    },
-    {
-      "id": "f1e83df9-fa5e-4e82-9c77-2c2f61a989c0",
-      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура,",
-      "article": null,
-      "price": 4300,
-      "short_description": "",
-      "full_description": "",
-      "composition": [
-        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
-      ],
-      "category": "",
-      "character": null,
-      "age_group": "Для любого возраста",
-      "budget": "3 500–5 000 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "",
-      "seo_description": "",
-      "slug": "kareta-mechty-3",
-      "scene": "floor",
-      "tags": [],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e88206fe-98cd-4805-bbcc-55645830555c.jpg",
-        "photo_dhash": "2f2b262f55b52933",
-        "floor_type": "air",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg",
-      "status": "draft",
-      "show_on_site": false,
-      "created_at": "2026-12-07T09:25:31.532Z",
-      "updated_at": "2026-12-07T09:25:31.532Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/25e23932-6bc3-4842-afbb-94c3237599d8.webp"
-    },
-    {
-      "id": "64b505f8-f460-4cf7-8cc2-8e4470f61cb8",
-      "title": "2 шара с конфетти, 4 шара хром, 3 шара, фигура, ",
-      "article": null,
-      "price": 4300,
-      "short_description": "",
-      "full_description": "",
-      "composition": [
-        "2 шара с конфетти, 4 шара хром, 3 шара, фигура, 2 напольные композиции"
-      ],
-      "category": "",
-      "character": null,
-      "age_group": "Для любого возраста",
-      "budget": "3 500–5 000 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "",
-      "seo_description": "",
-      "slug": "kareta-mechty-2",
-      "scene": "floor",
-      "tags": [],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/e88206fe-98cd-4805-bbcc-55645830555c.jpg",
-        "photo_dhash": "2f2b262f55b52933",
-        "floor_type": "air",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5d4d9bac-5a3a-4dc2-a2b2-0f4ad5330c43.jpg",
-      "status": "draft",
-      "show_on_site": false,
-      "created_at": "2026-12-07T09:25:28.613Z",
-      "updated_at": "2026-12-07T09:25:28.613Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/abc817a5-1270-4131-880b-d83a8a6a5d17.webp"
     },
     {
       "id": "68527381-ba4b-4d1d-9326-a35a899d0339",
@@ -991,53 +1049,6 @@
       "created_at": "2026-12-03T08:43:17.451Z",
       "updated_at": "2026-12-03T08:43:17.451Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/bfcdf91d-fa7f-4a65-9e34-ed5a4119c652.webp"
-    },
-    {
-      "id": "a90b9b92-40f1-4c44-b14a-156e72b2161a",
-      "title": "Крылья для мамы",
-      "article": "HER-061",
-      "price": 4380,
-      "short_description": "Фольгированная бабочка, большое сердце с надписью и связка шаров в розово-золотой палитре.",
-      "full_description": "Большое розовое сердце с надписью «Мама» и крупная бабочка. Рядом связка из латексных шаров и двух золотых сердец.",
-      "composition": [
-        "фигура",
-        "большое сердце с надписью",
-        "3 сердца",
-        "7 шаров"
-      ],
-      "category": "Для неё",
-      "character": "Бабочка",
-      "age_group": "Для взрослых",
-      "budget": "3 500–5 000 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Шары для мамы с бабочкой и сердцем в Армавире",
-      "seo_description": "Композиция для мамы: фольгированная бабочка, большое сердце с надписью и связка шаров. Розово-золотая гамма, заказ в Армавире.",
-      "slug": "krylya-dlya-mamy",
-      "scene": "wall_only",
-      "tags": [
-        "Для неё",
-        "Для мамы"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/f0803dde-fab5-46bd-b42c-41e4774dd77c.webp",
-        "photo_dhash": "dec4e5c9d5da9a51"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/30b9716d-07fd-4d31-805a-7f2f8fe73a06.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/30b9716d-07fd-4d31-805a-7f2f8fe73a06.jpg",
-      "status": "draft",
-      "show_on_site": false,
-      "created_at": "2026-12-03T08:40:45.693Z",
-      "updated_at": "2026-12-03T08:40:45.693Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/367dec44-e3a1-4377-b395-38b1146d49c8.webp"
     },
     {
       "id": "52828dff-b341-4172-b074-a07027620517",
@@ -1758,8 +1769,7 @@
       "slug": "s-perchinkoj",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "14 февраля"
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -1777,7 +1787,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-11-16T09:28:19.593Z",
-      "updated_at": "2026-11-17T15:30:07.986Z",
+      "updated_at": "2026-12-15T08:24:22.809Z",
       "thumb_photo": null
     },
     {
@@ -39095,55 +39105,6 @@
       "created_at": "2026-10-04T14:38:07.967Z",
       "updated_at": "2026-10-06T06:26:46.254Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0a8048f7-6683-4b17-8918-2f7d705f850b.webp"
-    },
-    {
-      "id": "3bd8e966-92c4-4f7f-ad9e-b71d6bd4c3f7",
-      "title": "Серебряная свежесть",
-      "article": "GRL-099",
-      "price": 3100,
-      "short_description": "Фольгированная цифра с букетом зелёных и серебряных шаров",
-      "full_description": "Композиция с серебряной фольгированной цифрой и букетом из зелёных хромированных и серебряных шаров с конфетти.",
-      "composition": [
-        "цифра",
-        "2 шара с конфетти",
-        "8 шаров хром"
-      ],
-      "category": "Для девочки",
-      "character": null,
-      "age_group": "Для детей",
-      "budget": "2 000–3 500 ₽",
-      "series_name": null,
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Шары с цифрой зелёные и серебряные — Армавир",
-      "seo_description": "Композиция с фольгированной цифрой, зелёными хромированными шарами и серебряными шарами с конфетти. Доставка по Армавиру.",
-      "slug": "serebryanaya-svezhest",
-      "scene": "wall_only",
-      "tags": [
-        "Для девочки"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/1a09611e-e860-4ad2-a150-5c3401929e32.jpg",
-        "photo_dhash": "8126a6c1d9f5d544",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/8b172f07-02f1-4414-b6c4-d3b96a8c32e5.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/8b172f07-02f1-4414-b6c4-d3b96a8c32e5.jpg",
-      "status": "draft",
-      "show_on_site": true,
-      "created_at": "2026-10-04T14:35:19.823Z",
-      "updated_at": "2026-10-04T19:51:35.329Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7e021c83-95da-453e-82b9-a91ef69ebcc4.webp"
     },
     {
       "id": "e7ba56c3-aeca-49a8-a1b1-52caa66ab968",

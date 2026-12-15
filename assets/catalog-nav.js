@@ -284,133 +284,7 @@
   var readySheet = null;
 
   function filterBadgeCount() {
-    var n = (priceIdx !== 0 ? 1 : 0) + (age ? 1 : 0) + (filter ? 1 : 0);
-    if (category !== 'Все товары') n += 1;
-    if (character) n += 1;
-    if (shape) n += 1;
-    return n;
-  }
-
-  function mobileBoardHtml() {
-    if (group === 'all' || q.trim()) return '';
-    return boardHtml();
-  }
-
-  function bindSheetBoard(scope) {
-    if (!scope) return;
-    scope.querySelectorAll('[data-idea]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = b.getAttribute('data-idea');
-        var next = category === name ? 'Все товары' : name;
-        if (next !== 'Для девочки' && next !== 'Для мальчика') {
-          if (AGE_PICKS.some(function (row) { return row[1] === age; })) age = '';
-        }
-        category = next;
-        character = '';
-        filter = '';
-        showAllReady = false;
-        render({ resultsOnly: true, keepVisible: true });
-        refreshFilterSheetBoard();
-        syncFilterToggle();
-      });
-    });
-    scope.querySelectorAll('[data-age-pick]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var value = b.getAttribute('data-age-pick');
-        age = age === value ? '' : value;
-        render({ resultsOnly: true, keepVisible: true });
-        refreshFilterSheetBoard();
-        syncFilterToggle();
-      });
-    });
-    scope.querySelectorAll('[data-pick]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = b.getAttribute('data-pick');
-        if (group === 'holidays') {
-          category = category === name ? 'Все товары' : name;
-          character = '';
-          filter = '';
-          render({ resultsOnly: true, keepVisible: true });
-          refreshFilterSheetBoard();
-          syncFilterToggle();
-          return;
-        }
-        if (group === 'characters') {
-          character = character === name ? '' : name;
-          category = 'Все товары';
-          filter = '';
-          render({ resultsOnly: true, keepVisible: true });
-          refreshFilterSheetBoard();
-          syncFilterToggle();
-          return;
-        }
-        var type = UNIT_TYPES.filter(function (row) { return row[0] === name; })[0];
-        var latex = LATEX_TYPES.filter(function (row) { return row[0] === name; })[0];
-        if (latex && activeUnitType() && activeUnitType()[2] === 'latex') {
-          category = category === latex[2] ? 'Латексные шары' : latex[2];
-          filter = '';
-          showAllReady = false;
-          render({ resultsOnly: true, keepVisible: true });
-          refreshFilterSheetBoard();
-          syncFilterToggle();
-          return;
-        }
-        if (type) {
-          var same = category === type[3] || (type[2] === 'latex' && LATEX_TYPES.some(function (row) { return row[2] === category; }));
-          category = same ? 'Все товары' : type[3];
-          filter = '';
-          character = '';
-          showAllReady = false;
-          render({ resultsOnly: true, keepVisible: true });
-          refreshFilterSheetBoard();
-          syncFilterToggle();
-        }
-      });
-    });
-    scope.querySelectorAll('[data-hero]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = b.getAttribute('data-hero');
-        character = character === name ? '' : name;
-        category = 'Все товары';
-        filter = '';
-        showAllReady = false;
-        render({ resultsOnly: true, keepVisible: true });
-        refreshFilterSheetBoard();
-        syncFilterToggle();
-      });
-    });
-    scope.querySelectorAll('[data-who]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var name = b.getAttribute('data-who');
-        filter = filter === name ? '' : name;
-        render({ resultsOnly: true, keepVisible: true });
-        refreshFilterSheetBoard();
-        syncFilterToggle();
-      });
-    });
-    scope.querySelectorAll('[data-shape]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var value = b.getAttribute('data-shape');
-        shape = shape === value ? '' : value;
-        render({ resultsOnly: true, keepVisible: true });
-        refreshFilterSheetBoard();
-        syncFilterToggle();
-      });
-    });
-    scope.querySelectorAll('[data-more-heroes]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        showAllHeroes = true;
-        refreshFilterSheetBoard();
-      });
-    });
-  }
-
-  function refreshFilterSheetBoard() {
-    if (!filterSheet) return;
-    var host = filterSheet.querySelector('[data-sheet-board]');
-    if (!host) return;
-    host.innerHTML = mobileBoardHtml();
-    bindSheetBoard(host);
+    return (priceIdx !== 0 ? 1 : 0) + (age ? 1 : 0) + (filter ? 1 : 0);
   }
 
   function isMobileFilters() {
@@ -460,7 +334,6 @@
       return;
     }
     filtersOpen = true;
-    closeReadySheet();
     filterSheet = document.createElement('div');
     filterSheet.className = 'catalog-filter-sheet';
     filterSheet.setAttribute('role', 'presentation');
@@ -472,18 +345,12 @@
       '<div><h2 id="catalog-filter-title">Фильтры</h2></div>' +
       '<button type="button" class="catalog-filter-sheet-close" aria-label="Закрыть">×</button>' +
       '</header>' +
-      '<div class="catalog-filter-sheet-body">' +
-      '<div class="catalog-filter-sheet-board" data-sheet-board></div>' +
-      '</div>' +
+      '<div class="catalog-filter-sheet-body"></div>' +
       '<footer class="catalog-filter-sheet-foot">' +
       '<button type="button" class="catalog-filter-sheet-reset" data-sheet-reset>Сбросить</button>' +
       '<button type="button" class="catalog-filter-sheet-done" data-sheet-done>Показать</button>' +
       '</footer></section>';
-    var sheetBody = filterSheet.querySelector('.catalog-filter-sheet-body');
-    var boardHost = filterSheet.querySelector('[data-sheet-board]');
-    boardHost.innerHTML = mobileBoardHtml();
-    bindSheetBoard(boardHost);
-    sheetBody.appendChild(filterPanel);
+    filterSheet.querySelector('.catalog-filter-sheet-body').appendChild(filterPanel);
     document.body.appendChild(filterSheet);
     document.body.style.overflow = 'hidden';
     syncFilterToggle();
@@ -495,14 +362,9 @@
       priceIdx = 0;
       age = '';
       filter = '';
-      shape = '';
-      category = 'Все товары';
-      character = '';
-      showAllReady = false;
       if (priceSelect) priceSelect.value = '0';
       if (ageSelect) ageSelect.value = '';
-      render({ resultsOnly: true, keepVisible: true });
-      refreshFilterSheetBoard();
+      render({ resultsOnly: true });
       syncFilterToggle();
     });
     filterSheet.querySelector('.catalog-filter-sheet-close').focus();
@@ -1594,7 +1456,7 @@
 
   function renderBoard() {
     var old = document.getElementById('catalog-idea-board');
-    if (group === 'all' || q.trim() || isMobileFilters()) {
+    if (group === 'all' || q.trim()) {
       if (old) old.remove();
       return;
     }

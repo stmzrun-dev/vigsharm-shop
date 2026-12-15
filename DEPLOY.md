@@ -128,6 +128,21 @@ wrangler d1 execute vigsharm-db --command="SELECT name FROM sqlite_master WHERE 
 wrangler secret list  # проверяем секреты
 ```
 
+### NordRouter: имена моделей
+Нужен префикс провайдера:
+- ✅ `openai/gpt-4o-mini`
+- ❌ `gpt-4o-mini` (unknown model)
+
+Документация: https://nordrouter.com/docs/guide/quickstart
+
+### Wrangler зависает в текущем терминале
+Деплой лучше запускать в **новом** окне PowerShell:
+```bash
+cd c:\vigsharm-shop\worker
+npx wrangler deploy
+```
+Или через `deploy-worker.bat` в корне репозитория.
+
 ---
 
 ## 🌐 Деплой админки на GitHub Pages (опционально)

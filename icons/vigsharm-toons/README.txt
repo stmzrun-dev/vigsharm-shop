@@ -1,2 +1,2 @@
-Toon set archived to _archive/style-exploration/vigsharm-toons/
-Live chrome uses icons/line-*.svg via vigEmoji / catalog chips.
+Toon set was exploratory and has been removed from the repo.
+Live UI uses icons/line-*.svg via vigEmoji.

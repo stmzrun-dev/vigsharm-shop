@@ -65,7 +65,7 @@ CSS-first редизайн админки без смены Studio/AI/фото J
 | `delivery.html` | `20260925-rwd2` | sync |
 | `price.html` | `20260925-rwd2` | sync |
 
-Не витрина (не трогать в UI-спринтах без явной задачи): `admin/*`, `preview-*.html`, `test-*.html`, `check-remove-bg.html`, `_archive/**`.
+Не витрина (не трогать в UI-спринтах без явной задачи): `admin/*`, `preview-*.html`, `test-*.html`, `check-remove-bg.html`.
 
 ## 2. Задача, которую решали прямо сейчас
 

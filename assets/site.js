@@ -486,7 +486,7 @@
   var VIG_EMOJI_SRC = {
     phone: 'icons/phone-smartphone.webp?v=1',
     pin: 'icons/clay-pin.webp?v=1',
-    chat: 'icons/footer-chat.png?v=2',
+    chat: 'icons/footer-chat.webp?v=20261215-perf',
     car: 'icons/line-delivery.svg',
     balloon: 'icons/line-balloon.svg',
     heart: 'icons/line-heart.svg',

@@ -12,12 +12,12 @@
   var SINGLE_GIFTS = ['Фигуры из шаров', 'Букеты'].concat(BOUQUET_KINDS, ['Арки', 'Арка из шаров', 'Шар-сюрприз', 'Крафтовый букет', 'Коробка-сюрприз', 'Гендер-пати', 'Из роз', 'Мишки из роз', 'Мыльные розы']);
   var AUDIENCE = ['Для девочки', 'Для мальчика', 'Универсальные', 'Для неё', 'Для него', 'Для мамы', 'На выписку', '1 годик', 'Юбилей', 'Свадьба и девичник', 'Крещение'];
   var GROUPS = [
-    { id: 'ready', title: 'Готовые решения', mobile: 'Готовые', icon: 'ready', chipImg: 'icons/group-ready.webp?v=7', note: 'Композиции для любого повода' },
-    { id: 'characters', title: 'Персонажи', mobile: 'Персонажи', icon: 'characters', chipImg: 'icons/group-characters.webp?v=7', note: 'Любимые герои детей' },
-    { id: 'unit', title: 'Шары поштучно', mobile: 'Шары', icon: 'unit', chipImg: 'icons/group-balloons.webp?v=7', note: 'Отдельные шары и фигуры' },
-    { id: 'holidays', title: 'Праздники', mobile: 'Праздники', icon: 'holidays', chipImg: 'icons/group-holidays.webp?v=7', note: 'Сезонные коллекции' }
+    { id: 'ready', title: 'Готовые решения', mobile: 'Готовые', icon: 'ready', chipImg: 'icons/group-ready.webp?v=8', note: 'Композиции для любого повода' },
+    { id: 'characters', title: 'Персонажи', mobile: 'Персонажи', icon: 'characters', chipImg: 'icons/group-characters.webp?v=8', note: 'Любимые герои детей' },
+    { id: 'unit', title: 'Шары поштучно', mobile: 'Шары', icon: 'unit', chipImg: 'icons/group-balloons.webp?v=8', note: 'Отдельные шары и фигуры' },
+    { id: 'holidays', title: 'Праздники', mobile: 'Праздники', icon: 'holidays', chipImg: 'icons/group-holidays.webp?v=8', note: 'Сезонные коллекции' }
   ];
-  var ALL_CHIP_IMG = 'icons/group-all.webp?v=7';
+  var ALL_CHIP_IMG = 'icons/group-all.webp?v=8';
   var PRICES = [
     { label: 'Любая стоимость', min: 0, max: Infinity },
     { label: 'до 1 000 ₽', min: 0, max: 1000 },
@@ -851,22 +851,22 @@
     ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20260924c']
   ];
   var HERO_PHOTOS = [
-    ['Hello Kitty', 'images/characters/hero-hello-kitty.webp'],
-    ['Три кота', 'images/characters/hero-three-cats.webp'],
-    ['Бэтмен', 'images/characters/hero-batman.webp'],
-    ['Миньоны', 'images/characters/hero-minions.webp'],
-    ['Человек-паук', 'images/characters/hero-spiderman.webp'],
-    ['Леди Баг', 'images/characters/hero-ladybug.webp'],
-    ['Гарри Поттер', 'images/characters/hero-harry-potter.webp'],
-    ['Буба', 'images/characters/hero-booba.webp'],
-    ['Пеппа', 'images/characters/hero-peppa.webp'],
-    ['Синий трактор', 'images/characters/hero-blue-tractor.webp'],
-    ['Куклы LOL', 'images/characters/hero-lol.webp'],
-    ['Щенячий патруль', 'images/characters/hero-paw-patrol.webp'],
-    ['Единорог', 'images/characters/hero-unicorn.webp'],
-    ['Соник', 'images/characters/hero-sonic.webp'],
-    ['Лабубу', 'images/characters/hero-labubu.webp'],
-    ['Холодное сердце', 'images/characters/hero-frozen.webp']
+    ['Hello Kitty', 'images/characters/hero-hello-kitty.webp?v=20261215-perf'],
+    ['Три кота', 'images/characters/hero-three-cats.webp?v=20261215-perf'],
+    ['Бэтмен', 'images/characters/hero-batman.webp?v=20261215-perf'],
+    ['Миньоны', 'images/characters/hero-minions.webp?v=20261215-perf'],
+    ['Человек-паук', 'images/characters/hero-spiderman.webp?v=20261215-perf'],
+    ['Леди Баг', 'images/characters/hero-ladybug.webp?v=20261215-perf'],
+    ['Гарри Поттер', 'images/characters/hero-harry-potter.webp?v=20261215-perf'],
+    ['Буба', 'images/characters/hero-booba.webp?v=20261215-perf'],
+    ['Пеппа', 'images/characters/hero-peppa.webp?v=20261215-perf'],
+    ['Синий трактор', 'images/characters/hero-blue-tractor.webp?v=20261215-perf'],
+    ['Куклы LOL', 'images/characters/hero-lol.webp?v=20261215-perf'],
+    ['Щенячий патруль', 'images/characters/hero-paw-patrol.webp?v=20261215-perf'],
+    ['Единорог', 'images/characters/hero-unicorn.webp?v=20261215-perf'],
+    ['Соник', 'images/characters/hero-sonic.webp?v=20261215-perf'],
+    ['Лабубу', 'images/characters/hero-labubu.webp?v=20261215-perf'],
+    ['Холодное сердце', 'images/characters/hero-frozen.webp?v=20261215-perf']
   ];
   var sheetQuery = '';
 

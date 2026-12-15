@@ -997,20 +997,40 @@ html body main#main-content .hero .hero-actions a.button-primary:hover{
   to{opacity:1;transform:translateY(0)}
 }
 html body main#main-content .hero .hero-media{
-  aspect-ratio:1488/1394!important;
+  aspect-ratio:1200/1124!important;
   width:100%!important;
 }
 html body main#main-content .hero .hero-media img{
   width:100%!important;
   height:auto!important;
   max-height:none!important;
-  aspect-ratio:1488/1394!important;
+  aspect-ratio:1200/1124!important;
   object-fit:contain!important;
   object-position:center!important;
   animation:heroPhotoIn .28s ease-out both!important;
 }
+@keyframes heroCopyIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+html body main#main-content .hero .eyebrow,
+html body main#main-content .hero .playful-title,
+html body main#main-content .hero .hero-message,
+html body main#main-content .hero .hero-actions,
+html body main#main-content .hero .hero-trust{
+  animation:heroCopyIn .34s ease-out both!important;
+}
+html body main#main-content .hero .playful-title{animation-delay:.04s!important}
+html body main#main-content .hero .hero-message{animation-delay:.08s!important}
+html body main#main-content .hero .hero-actions{animation-delay:.12s!important}
+html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
 @media (prefers-reduced-motion:reduce){
-  html body main#main-content .hero .hero-media img{
+  html body main#main-content .hero .hero-media img,
+  html body main#main-content .hero .eyebrow,
+  html body main#main-content .hero .playful-title,
+  html body main#main-content .hero .hero-message,
+  html body main#main-content .hero .hero-actions,
+  html body main#main-content .hero .hero-trust{
     animation:none!important;
   }
   html body main#main-content .hero .hero-actions .button-primary,
@@ -4092,9 +4112,22 @@ html body main#main-content footer .footer-contacts img{
 @media (max-width:1020px){
   html body main#main-content #budget,
   html body main#main-content #characters,
+  html body main#main-content #catalog,
+  html body main#main-content #products,
   html body main#main-content #delivery,
   html body main#main-content #about{
     scroll-margin-top:88px!important;
+  }
+}
+/* Desktop anchors under fixed/sticky chrome */
+@media (min-width:1021px){
+  html body main#main-content #budget,
+  html body main#main-content #characters,
+  html body main#main-content #catalog,
+  html body main#main-content #products,
+  html body main#main-content #delivery,
+  html body main#main-content #about{
+    scroll-margin-top:96px!important;
   }
 }
 @media (max-width:650px){

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261207-vk-market"/>
+<link rel="stylesheet" href="styles.css?v=20261215-vk-yml"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -69,6 +69,7 @@
               <button type="button" class="btn outline" id="export-storefront-btn" onclick="app.exportStorefrontSnapshot()" title="Скачать data/products.json для сайта (РФ без VPN)">Обновить каталог для сайта</button>
               <button type="button" class="btn outline" id="bulk-thumb-btn" onclick="app.bulkGenerateThumbs()" title="Сгенерировать WebP-превью 480px для товаров без thumb_photo">Оптимизировать фото</button>
               <button type="button" class="btn outline" id="audit-cards-btn" onclick="app.auditCards()" title="Проверить все карточки: поля, дубли, категория, состав и цена">Проверить карточки</button>
+              <button type="button" class="btn outline" onclick="app.copyVkFeedUrl()" title="Ссылка YML для «Добавить товар → Из файла» во ВК">Ссылка каталога для ВК</button>
             </div>
           </details>
         </div>
@@ -914,14 +915,6 @@
             </label>
           </div>
 
-          <div id="vk-market-block" class="vk-market-block hidden">
-            <p class="vk-market-title">Группа ВКонтакте</p>
-            <p id="vk-market-status" class="text-muted">Карточка появится в разделе «Товары» группы vigsharm. Поштучные шары туда не выкладываем.</p>
-            <div class="vk-market-actions">
-              <button type="button" class="btn outline" id="vk-market-btn" onclick="app.publishToVkMarket()">Выложить во ВК</button>
-              <a id="vk-market-link" class="btn outline hidden" href="#" target="_blank" rel="noreferrer">Открыть во ВК</a>
-            </div>
-          </div>
         </section>
 
         <div class="action-bar">
@@ -980,17 +973,16 @@
       <details class="settings-fold">
         <summary>ВКонтакте — товары группы</summary>
         <p class="text-muted settings-fold-lead">
-          Кнопка «Выложить во ВК» в карточке композиции создаёт товар в
-          <a href="https://vk.com/vigsharm" target="_blank" rel="noopener">группе vigsharm</a>.
-          Ключ хранится на сервере, не в браузере. Поштучные шары не выкладываются.
+          Каталог композиций (без поштучных шаров) отдаётся файлом YML.
+          Во ВК: Товары → Добавить товар → Из файла → вставить ссылку.
+          После новых карточек на сайте откройте импорт ещё раз по той же ссылке.
         </p>
-        <ol class="text-muted settings-fold-list">
-          <li>Группа → Управление → Разделы → включить «Товары»</li>
-          <li>Управление → Работа с API → создать ключ с правами «Товары» и «Фотографии»</li>
-          <li>В папке <code>worker</code>: <code>wrangler secret put VK_ACCESS_TOKEN</code> и вставить ключ</li>
-          <li><code>wrangler deploy</code></li>
-        </ol>
-        <p id="vk-settings-status" class="text-muted">Проверка подключения — при открытии этой вкладки.</p>
+        <p class="vk-feed-row">
+          <input id="vk-feed-url" type="url" readonly value="https://api.vigsharm.ru/api/vk-feed.yml"/>
+          <button type="button" class="btn outline" onclick="app.copyVkFeedUrl()">Скопировать ссылку</button>
+          <a class="btn outline" href="https://api.vigsharm.ru/api/vk-feed.yml" target="_blank" rel="noopener">Открыть фид</a>
+        </p>
+        <p id="vk-settings-status" class="text-muted">Проверка фида — при открытии этой вкладки.</p>
       </details>
 
       <details class="settings-fold">
@@ -1234,8 +1226,8 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261214-vk-market"></script>
-<script src="admin-extended.js?v=20261207-vk-market"></script>
+<script src="admin.js?v=20261215-vk-yml"></script>
+<script src="admin-extended.js?v=20261215-vk-yml"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
@@ -1245,7 +1237,7 @@
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>
-<script src="admin-vk.js?v=2"></script>
+<script src="admin-vk.js?v=4"></script>
 <script src="admin-publish-key.js?v=6"></script>
 <script src="publish-screen.js?v=1"></script>
 <script src="publish-master.js?v=1"></script>

@@ -50,10 +50,3 @@ STOREFRONT_ORIGIN = "https://stmzrun-dev.github.io/vigsharm-shop"
 # TELEGRAM_BOT_TOKEN — один токен или несколько через запятую (два сотрудника = два бота).
 # TELEGRAM_CHAT_ID — chat_id через запятую, в том же порядке. Если пусто — берём из /start.
 # MAX_BOT_TOKEN / MAX_USER_ID — позже, если подключите MAX.
-# VK_ACCESS_TOKEN — ключ сообщества (Управление → Работа с API), права «Товары» и «Фотографии».
-#   wrangler secret put VK_ACCESS_TOKEN
-VK_GROUP_SCREEN = "vigsharm"
-# Числовой id группы, если экранное имя не сработает. Можно оставить пустым.
-# VK_GROUP_ID = "123456789"
-# Категория товара ВК. 1 — если не знаете id. Подарки часто 9000.
-VK_MARKET_CATEGORY_ID = "1"

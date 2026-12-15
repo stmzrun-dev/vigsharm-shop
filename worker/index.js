@@ -2,7 +2,7 @@
 // Хранит ключ NordRouter, проксирует запросы, управляет D1 + R2 / Yandex Object Storage
 
 import { AwsClient } from 'aws4fetch';
-import { handleVkMarketPublish, handleVkMarketStatus } from './vk-market.js';
+import { handleVkYmlFeed } from './vk-yml.js';
 
 export default {
   async fetch(request, env) {
@@ -38,13 +38,14 @@ async function handleRequest(request, env) {
       // Всё остальное (создание/изменение/удаление товаров, загрузка фото,
       // ИИ-генерация, Studio Pro) требует заголовок Authorization: Bearer <ADMIN_API_KEY>.
       const isPublicMedia = method === 'GET' && /^\/api\/media\/[^/]+$/.test(path);
-      const isPublicRead = method === 'GET' && (
+      const isPublicVkFeed = (method === 'GET' || method === 'HEAD') && path === '/api/vk-feed.yml';
+      const isPublicRead = isPublicVkFeed || (method === 'GET' && (
         path === '/api/products' || /^\/api\/products\/[^/]+$/.test(path)
         || path === '/api/price-list'
         || path === '/api/delivery'
         || path === '/api/season'
         || isPublicMedia
-      );
+      ));
       const isPublicOrder = path === '/api/orders' && method === 'POST';
       if (!isPublicRead && !isPublicOrder) {
         const authHeader = request.headers.get('Authorization') || '';
@@ -137,10 +138,8 @@ async function handleRequest(request, env) {
         return handleProxyImage(request, env);
       if (path === '/api/admin/migrate-cloudinary' && method === 'POST')
         return json(await migrateCloudinaryBatch(env));
-      if (path === '/api/admin/vk-market' && method === 'GET')
-        return handleVkMarketStatus(env);
-      if (path === '/api/admin/vk-market' && method === 'POST')
-        return handleVkMarketPublish(request, env);
+      if (path === '/api/vk-feed.yml' && (method === 'GET' || method === 'HEAD'))
+        return handleVkYmlFeed(env);
 
       return json({ ok: false, error: 'Not found' }, 404);
     } catch (e) {
@@ -4147,13 +4146,6 @@ async function handleUpdateProduct(path, request, env) {
       try { nextOpts = JSON.parse(existing.client_options || '{}'); } catch { nextOpts = {}; }
     }
     if (!nextOpts || typeof nextOpts !== 'object') nextOpts = {};
-    let prevOpts = {};
-    try { prevOpts = JSON.parse(existing.client_options || '{}') || {}; } catch { prevOpts = {}; }
-    if (prevOpts.vk_market_id && !nextOpts.vk_market_id) {
-      nextOpts.vk_market_id = prevOpts.vk_market_id;
-      if (prevOpts.vk_market_url) nextOpts.vk_market_url = prevOpts.vk_market_url;
-    }
-
     const nextSlug = await ensureUniqueSlug(
       env,
       data.slug ?? existing.slug ?? data.title ?? existing.title ?? id,

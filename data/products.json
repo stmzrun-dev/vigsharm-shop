@@ -848,18 +848,18 @@
         "photo_dhash": "c26e771555515b4f"
       },
       "photos": [
-        "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-home.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-blue.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-red.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-kristina.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-couple.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-peach.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-family.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-mint.webp?v=1",
-        "https://vigsharm.ru/preview/bauble-feather-clear.webp?v=1"
+        "https://vigsharm.ru/preview/bauble-feather-box.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-home.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-blue.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-red.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-kristina.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-couple.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-peach.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-family.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-mint.jpg?v=20261216vk",
+        "https://vigsharm.ru/preview/bauble-feather-clear.jpg?v=20261216vk"
       ],
-      "main_photo": "https://vigsharm.ru/preview/bauble-feather-box.webp?v=1",
+      "main_photo": "https://vigsharm.ru/preview/bauble-feather-box.jpg?v=20261216vk",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-12-04T18:43:32.468Z",
@@ -8968,14 +8968,14 @@
         "catalog_pin": true
       },
       "photos": [
-        "images/wedding/hen-party.webp?v=20261022f"
+        "https://vigsharm.ru/images/wedding/hen-party.jpg?v=20261216vk"
       ],
-      "main_photo": "images/wedding/hen-party.webp?v=20261022f",
+      "main_photo": "https://vigsharm.ru/images/wedding/hen-party.jpg?v=20261216vk",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-22T08:40:00.000Z",
       "updated_at": "2026-10-22T08:40:00.000Z",
-      "thumb_photo": "images/wedding/hen-party.webp?v=20261022f"
+      "thumb_photo": "https://vigsharm.ru/images/wedding/hen-party.jpg?v=20261216vk"
     },
     {
       "id": "134cfc85-80a7-4b09-ad5f-53827405012d",
@@ -10089,14 +10089,14 @@
         "catalog_pin": true
       },
       "photos": [
-        "/images/balloons/gender/gender-out.webp?v=20261015"
+        "https://vigsharm.ru/images/balloons/gender/gender-out.jpg?v=20261216vk"
       ],
-      "main_photo": "/images/balloons/gender/gender-out.webp?v=20261015",
+      "main_photo": "https://vigsharm.ru/images/balloons/gender/gender-out.jpg?v=20261216vk",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-10-15T08:10:00.000Z",
       "updated_at": "2026-10-25T04:00:00.000Z",
-      "thumb_photo": "/images/balloons/gender/gender-out.webp?v=20261015"
+      "thumb_photo": "https://vigsharm.ru/images/balloons/gender/gender-out.jpg?v=20261216vk"
     },
     {
       "id": "584df92d-f648-44c4-95a0-a4407ff539bc",
@@ -64725,9 +64725,9 @@
         "photo_dhash": "7ff3c3a1e1e1e978"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/278a5780-f2d1-4f2d-bf69-fbc3916deb45.webp"
+        "https://vigsharm.ru/images/vk-jpg/GMR-002.jpg?v=20261216vk"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/278a5780-f2d1-4f2d-bf69-fbc3916deb45.webp",
+      "main_photo": "https://vigsharm.ru/images/vk-jpg/GMR-002.jpg?v=20261216vk",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-09-23T20:14:13.414Z",
@@ -74007,9 +74007,9 @@
         "photo_dhash": "737170c8d8f0f0f0"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/44665c4f-cc5d-40e8-a6dd-1817cf4ca4ad.webp"
+        "https://vigsharm.ru/images/vk-jpg/FIG-003.jpg?v=20261216vk"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/44665c4f-cc5d-40e8-a6dd-1817cf4ca4ad.webp",
+      "main_photo": "https://vigsharm.ru/images/vk-jpg/FIG-003.jpg?v=20261216vk",
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-09-18T11:57:30.456Z",

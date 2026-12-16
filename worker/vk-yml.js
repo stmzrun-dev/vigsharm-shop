@@ -78,8 +78,9 @@ function productUrl(product, env) {
 function httpUrl(raw) {
   const s = typeof raw === 'string' ? raw : (raw && raw.url) || '';
   if (/^https:\/\//i.test(s)) return s;
-  if (s.startsWith('preview/')) return 'https://vigsharm.ru/' + s;
-  if (s.startsWith('/preview/')) return 'https://vigsharm.ru' + s;
+  // Относительные пути сайта → абсолютный URL для ВК.
+  if (s.startsWith('preview/') || s.startsWith('images/')) return 'https://vigsharm.ru/' + s;
+  if (s.startsWith('/preview/') || s.startsWith('/images/')) return 'https://vigsharm.ru' + s;
   return '';
 }
 

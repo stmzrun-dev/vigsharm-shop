@@ -1240,14 +1240,14 @@
         strip.href = 'newyear.html';
         strip.className = 'season-banner season-banner--ny';
         strip.innerHTML =
-          '<img src="images/holidays/holiday-newyear.webp?v=20261216nostroke" alt="" width="40" height="40"/>' +
+          '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="40" height="40"/>' +
           '<span class="season-banner-text">' +
           '<strong>К Новому году</strong>' +
           '<small>Ёлочные шары, фигуры и композиции · до 30 декабря</small>' +
           '</span>';
       } else {
         strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
-        strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20261216nostroke" alt="" width="36" height="36"/>' +
+        strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20260926" alt="" width="36" height="36"/>' +
           '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
       }
     } else {

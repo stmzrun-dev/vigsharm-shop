@@ -908,15 +908,15 @@
     ['Сердце Ассорти', '', 'Сердце Ассорти']
   ];
   var HOLIDAY_PHOTOS = [
-    ['Новый год', 'images/holidays/holiday-newyear.webp?v=20261216nostroke'],
-    ['14 февраля', 'images/holidays/holiday-feb14.webp?v=20261216nostroke'],
-    ['23 февраля', 'images/holidays/holiday-feb23.webp?v=20261216nostroke'],
-    ['8 марта', 'images/holidays/holiday-mar8.webp?v=20261216nostroke'],
-    ['9 мая', 'images/holidays/holiday-may9.webp?v=20261216nostroke'],
-    ['Выпускной', 'images/holidays/holiday-grad.webp?v=20261216nostroke'],
-    ['1 сентября', 'images/holidays/holiday-sep1.webp?v=20261216nostroke'],
-    ['День учителя', 'images/holidays/holiday-teacher.webp?v=20261216nostroke'],
-    ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20261216nostroke']
+    ['Новый год', 'images/holidays/holiday-newyear.webp?v=20260924c'],
+    ['14 февраля', 'images/holidays/holiday-feb14.webp?v=20260924c'],
+    ['23 февраля', 'images/holidays/holiday-feb23.webp?v=20260926'],
+    ['8 марта', 'images/holidays/holiday-mar8.webp?v=20260926'],
+    ['9 мая', 'images/holidays/holiday-may9.webp?v=20260924c'],
+    ['Выпускной', 'images/holidays/holiday-grad.webp?v=20260924c'],
+    ['1 сентября', 'images/holidays/holiday-sep1.webp?v=20260924c'],
+    ['День учителя', 'images/holidays/holiday-teacher.webp?v=20260926'],
+    ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20260924c']
   ];
   /* Same 33 as homepage character-scroll — keep names in sync with index.html links */
   var HERO_PHOTOS = [
@@ -1059,10 +1059,10 @@
       title = 'Кому и что';
       lead = '';
       var who = [
-        ['Для девочки', 'images/who/who-girl.webp?v=20261216revert'],
-        ['Для мальчика', 'images/who/who-boy.webp?v=20261216old'],
-        ['Для неё', 'images/who/who-her.webp?v=20261216revert'],
-        ['Для него', 'images/who/who-him.webp?v=20261216revert']
+        ['Для девочки', 'images/who/who-girl.webp?v=20260924'],
+        ['Для мальчика', 'images/who/who-boy.webp?v=20260924'],
+        ['Для неё', 'images/who/who-her.webp?v=20260924'],
+        ['Для него', 'images/who/who-him.webp?v=20260924']
       ];
       var occasions = READY_MORE.concat(['Гендер-пати']);
       var what = READY_WHAT.filter(function (name) { return name !== 'Гендер-пати'; }).map(function (name) {
@@ -1079,7 +1079,7 @@
       var days = HOLIDAY_PHOTOS.filter(function (row) {
         return products.some(function (p) { return inGroup(p, 'holidays') && productHasLabel(p, row[0]); });
       });
-      html = '<div class="pick-band pick-band-holidays">' + photoButtons(days.length ? days : HOLIDAY_PHOTOS, false) + '</div>';
+      html = photoButtons(days.length ? days : HOLIDAY_PHOTOS, true);
     } else if (group === 'unit' && unitStep === 'latex') {
       title = 'Какое ассорти?';
       lead = '';
@@ -1301,10 +1301,10 @@
 
   function readyBands() {
     var who = [
-      ['Для девочки', 'images/who/who-girl.webp?v=20261216revert'],
-      ['Для мальчика', 'images/who/who-boy.webp?v=20261216old'],
-      ['Для неё', 'images/who/who-her.webp?v=20261216revert'],
-      ['Для него', 'images/who/who-him.webp?v=20261216revert']
+      ['Для девочки', 'images/who/who-girl.webp?v=20260924'],
+      ['Для мальчика', 'images/who/who-boy.webp?v=20260924'],
+      ['Для неё', 'images/who/who-her.webp?v=20260924'],
+      ['Для него', 'images/who/who-him.webp?v=20260924']
     ];
     var occasions = READY_MORE.concat(['Гендер-пати']);
     var what = READY_WHAT.filter(function (name) { return name !== 'Гендер-пати'; });
@@ -1464,7 +1464,7 @@
   function boardHtml() {
     if (group === 'ready') return readyBands();
     if (group === 'holidays') {
-      return bandCircles(HOLIDAY_PHOTOS, category, 'pick-band-why pick-band-holidays', 'Праздник');
+      return bandCircles(HOLIDAY_PHOTOS, category, 'pick-band-why', 'Праздник');
     }
     if (group === 'characters') {
       var heroes = HERO_PHOTOS.filter(function (h) {

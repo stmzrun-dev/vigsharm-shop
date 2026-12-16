@@ -162,13 +162,36 @@ main#main-content{
   font-weight:700!important;
 }
 
-/* Section jump links — coral, not legacy teal --rose-dark */
-.quick-recipient-heading>a{
-  color:#ff6b5a!important;
-  font-weight:800!important;
+/* Section jump pills — базовые; финально перекрывает site-marshmallow */
+a.section-jump,
+a.ny-baubles-all{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  min-height:36px;
+  color:#e2554a;
+  font-weight:750;
+  font-size:14px;
+  line-height:1.2;
+  text-decoration:none;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  padding:8px 14px;
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(30,30,40,.06),0 1px 0 rgba(255,255,255,.8) inset;
+  border:1px solid rgba(255,107,90,.18);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
 }
-.quick-recipient-heading>a:hover{
-  color:#e85a4a!important;
+@media (max-width:1020px){
+  a.section-jump,
+  a.ny-baubles-all{
+    font-size:13px;
+    min-height:34px;
+    padding:7px 12px;
+  }
 }
 
 /* hero actions / title accents */
@@ -1246,7 +1269,7 @@ a.category:hover{
   box-shadow:none!important;
   width:min(1280px,100% - 64px)!important;
   margin:36px auto 0!important;
-  padding:0 0 8px!important;
+  padding:0 0 28px!important;
   position:relative!important;
   overflow:visible!important;
 }
@@ -1440,7 +1463,7 @@ a.character-card:hover{
   .characters-section,
   #characters.characters-section{
     margin-top:24px!important;
-    padding:0 0 0!important;
+    padding:0 0 24px!important;
   }
   .character-heading{
     margin-bottom:12px!important;
@@ -1514,7 +1537,7 @@ a.character-card:hover{
   }
   .all-characters{
     width:calc(100% - 32px)!important;
-    margin:16px 16px 0!important;
+    margin:16px 16px 4px!important;
     min-height:48px!important;
   }
 }
@@ -1676,7 +1699,7 @@ a.character-card:hover{
   #delivery.steps-section{
     width:100%!important;
     margin-top:28px!important;
-    padding:0 16px!important;
+    padding:8px 20px 24px!important;
     box-sizing:border-box!important;
   }
   .steps-section > .section-heading,
@@ -1716,7 +1739,7 @@ a.character-card:hover{
   .steps-section,
   #delivery.steps-section{
     margin-top:24px!important;
-    padding:0 16px!important;
+    padding:8px 20px 24px!important;
   }
   .steps{
     grid-template-columns:1fr!important;
@@ -1770,11 +1793,12 @@ a.character-card:hover{
   width:100%!important;
   max-width:none!important;
   margin:36px auto 0!important;
-  padding:0 max(32px,calc((100% - 1280px) / 2))!important;
+  padding:12px max(40px,calc((100% - 1280px) / 2 + 8px)) 28px!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
   gap:16px!important;
+  overflow:visible!important;
 }
 .service-info:before,
 .service-info:after{
@@ -1954,8 +1978,9 @@ a.character-card:hover{
   .service-info.section,
   .service-info{
     margin-top:28px!important;
-    padding:0 16px!important;
+    padding:12px 24px 40px!important;
     gap:10px!important;
+    overflow:visible!important;
   }
   .service-info article,
   .service-info .delivery-card,
@@ -1979,7 +2004,9 @@ a.character-card:hover{
   .service-info{
     grid-template-columns:1fr!important;
     margin-top:24px!important;
-    gap:8px!important;
+    gap:12px!important;
+    padding:12px 20px 40px!important;
+    overflow:visible!important;
   }
   .service-info article,
   .service-info .delivery-card,

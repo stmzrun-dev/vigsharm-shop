@@ -804,9 +804,9 @@
   var NY_TRUST = 'Доставка по Армавиру 200 ₽ · к Новому году лучше заказать заранее';
   var NY_EYEBROW = '<strong>Новый год</strong> · Армавир';
   var NY_TITLE = '<span>Новый год</span><b class="hero-accent-pill">в шарах</b>';
-  var NY_MESSAGE = 'Ёлочные шары с именем и фото, фигуры и композиции. Изготовим за 2–3 дня · заказы до 29 декабря.';
+  var NY_MESSAGE = 'Ёлочные шары с именем и фото, фигуры и композиции. Изготовим за 2–3 дня · заказы до 30 декабря.';
   var NY_PRIMARY_HREF = 'newyear.html';
-  var NY_PRIMARY_TEXT = 'Новогодние';
+  var NY_PRIMARY_TEXT = 'К Новому году';
   var NY_SECONDARY_HREF = 'catalog.html';
   var NY_SECONDARY_TEXT = 'Весь каталог';
   var NY_SECONDARY_CLASS = 'button button-outline';
@@ -929,12 +929,34 @@
     }
   }
 
-  function clearSeason(opts) {
-    document.documentElement.removeAttribute('data-season');
+  var SEASON_CACHE_KEY = 'vig_season';
+
+  function rememberSeason(season) {
+    try {
+      if (!season || season === 'none') localStorage.removeItem(SEASON_CACHE_KEY);
+      else localStorage.setItem(SEASON_CACHE_KEY, season);
+    } catch (e) { /* ignore */ }
+  }
+
+  function readCachedSeason() {
+    try {
+      var s = localStorage.getItem(SEASON_CACHE_KEY) || '';
+      if (s && s !== 'none' && SEASON_COPY[s]) return s;
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function removeSeasonGarnish() {
     stopHomeSnowWatch();
-    restoreSeasonHero();
     var nodes = document.querySelectorAll('.season-mark, .season-strip, .season-banner, .season-motion, .season-garland');
     for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+  }
+
+  function clearSeason(opts) {
+    document.documentElement.removeAttribute('data-season');
+    rememberSeason('');
+    removeSeasonGarnish();
+    restoreSeasonHero();
     if (opts && opts.silent) return;
     try {
       document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: 'none' } }));
@@ -1113,8 +1135,12 @@
   }
 
   function applySeason(season) {
-    clearSeason({ silent: true });
+    /* Не restoreSeasonHero здесь: иначе после season-boot герой мигнёт обратно в обычный. */
+    removeSeasonGarnish();
     if (!season || season === 'none' || !SEASON_COPY[season]) {
+      document.documentElement.removeAttribute('data-season');
+      rememberSeason('');
+      restoreSeasonHero();
       try {
         document.documentElement.dispatchEvent(new CustomEvent('vigseason', { detail: { season: 'none' } }));
       } catch (e) { /* ignore */ }
@@ -1123,7 +1149,9 @@
     var header = document.querySelector('header.site-header');
     var logo = header && header.querySelector('.brand-logo');
     if (!header || !logo) return;
+    if (season !== 'newyear') restoreSeasonHero();
     document.documentElement.setAttribute('data-season', season);
+    rememberSeason(season);
     if (SEASON_MARK[season]) {
       var mark = document.createElement('span');
       mark.className = 'season-mark';
@@ -1142,7 +1170,7 @@
           '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="40" height="40"/>' +
           '<span class="season-banner-text">' +
           '<strong>К Новому году</strong>' +
-          '<small>Ёлочные шары, фигуры и композиции · до 29 декабря</small>' +
+          '<small>Ёлочные шары, фигуры и композиции · до 30 декабря</small>' +
           '</span>';
       } else {
         strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
@@ -1212,6 +1240,12 @@
   function loadSeason() {
     seasonStartedAt = Date.now();
     var ticket = ++seasonRequest;
+    var cached = readCachedSeason();
+    if (cached && seasonApplied !== cached) {
+      seasonTicket = ticket;
+      seasonApplied = cached;
+      applySeason(cached);
+    }
     var freshFile = seasonFileUrl + (seasonFileUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
     /* Сначала файл — декор сразу, без ожидания API */
     readSeason(freshFile).then(function (season) {

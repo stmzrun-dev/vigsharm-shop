@@ -685,9 +685,11 @@ html body .catalog-filter-sheet-panel{
   background:#fff!important;
   border-radius:24px 24px 0 0!important;
   box-shadow:0 -18px 40px rgba(30,20,20,.14)!important;
-  padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;
+  /* Extra bottom inset so button shadows aren't shaved by the screen edge */
+  padding:10px 16px calc(36px + env(safe-area-inset-bottom,0px))!important;
   max-height:min(82vh,560px)!important;
   gap:12px!important;
+  overflow:visible!important;
 }
 html body .catalog-filter-sheet-handle{
   background:#eadcd6!important;
@@ -721,29 +723,36 @@ html body .catalog-filter-sheet-body select{
   min-height:48px!important;
   width:100%!important;
   max-width:100%!important;
-  border:0!important;
+  box-sizing:border-box!important;
+  border:1.5px solid #ead8d2!important;
   background:#fff8f4!important;
   border-radius:16px!important;
-  box-shadow:var(--mm-shadow)!important;
+  /* No soft shadow — body overflow:hidden clips it on the sheet edges */
+  box-shadow:none!important;
   color:#1e293b!important;
 }
 html body .catalog-filter-sheet-body select:focus,
 html body .catalog-filter-sheet-body select:focus-visible{
-  border:0!important;
-  box-shadow:var(--mm-shadow),var(--mm-focus)!important;
+  border-color:#ff6b5a!important;
+  box-shadow:none!important;
 }
 html body .catalog-filter-sheet-foot{
   display:grid!important;
   grid-template-columns:1fr 1.2fr!important;
-  gap:8px!important;
+  gap:10px!important;
+  margin-top:4px!important;
+  padding:12px 0 0!important;
+  border-top:1px solid #f0e8e4!important;
+  overflow:visible!important;
 }
 html body .catalog-filter-sheet-reset{
   min-height:48px!important;
-  border:0!important;
-  background:#fff8f4!important;
+  border:1.5px solid #ead8d2!important;
+  background:#fff!important;
   color:#8a6e68!important;
   border-radius:16px!important;
-  box-shadow:var(--mm-shadow)!important;
+  /* No downward shadow — body overflow:hidden + screen edge always clips it */
+  box-shadow:none!important;
 }
 html body .catalog-filter-sheet-done{
   min-height:48px!important;
@@ -751,7 +760,7 @@ html body .catalog-filter-sheet-done{
   background:linear-gradient(135deg,#ff6b6b,#ff8e53)!important;
   color:#fff!important;
   border-radius:16px!important;
-  box-shadow:0 10px 22px rgba(255,107,90,.28)!important;
+  box-shadow:none!important;
 }
 
 html body main#main-content.catalog-page .catalog-results-heading h2{
@@ -1235,19 +1244,56 @@ html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
 html body main#main-content .quick-recipient-section{
   background:transparent!important;
 }
-html body main#main-content .quick-recipient-heading>a{
-  color:#ff6b5a!important;
-  font-size:15px!important;
-  font-weight:800!important;
-  line-height:1.2!important;
-  min-height:44px!important;
+html body main#main-content .quick-recipient-heading>a.section-jump,
+html body main#main-content a.section-jump,
+html body main#main-content a.ny-baubles-all{
+  flex:0 0 auto!important;
   display:inline-flex!important;
   align-items:center!important;
-  padding:10px 0!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  min-height:36px!important;
+  height:auto!important;
+  color:#e2554a!important;
+  font-size:14px!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  letter-spacing:-.01em!important;
+  white-space:nowrap!important;
   text-decoration:none!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  border:1px solid rgba(255,107,90,.18)!important;
+  box-shadow:0 4px 14px rgba(30,30,40,.06),0 1px 0 rgba(255,255,255,.8) inset!important;
+  transform:none!important;
 }
-html body main#main-content .quick-recipient-heading>a:hover{
-  color:#e85a4a!important;
+html body main#main-content .quick-recipient-heading>a.section-jump:hover,
+html body main#main-content .quick-recipient-heading>a.section-jump:focus-visible,
+html body main#main-content a.section-jump:hover,
+html body main#main-content a.section-jump:focus-visible,
+html body main#main-content a.ny-baubles-all:hover,
+html body main#main-content a.ny-baubles-all:focus-visible{
+  color:#d9483d!important;
+  background:#fff8f6!important;
+  box-shadow:0 8px 20px rgba(255,107,90,.16),0 2px 6px rgba(30,30,40,.04)!important;
+  transform:translateY(-1px)!important;
+  outline:none!important;
+}
+html body main#main-content .quick-recipient-heading>a.section-jump:active,
+html body main#main-content a.section-jump:active,
+html body main#main-content a.ny-baubles-all:active{
+  transform:none!important;
+  box-shadow:0 2px 8px rgba(30,30,40,.06)!important;
+}
+@media (max-width:1020px){
+  html body main#main-content .quick-recipient-heading>a.section-jump,
+  html body main#main-content a.section-jump,
+  html body main#main-content a.ny-baubles-all{
+    font-size:13px!important;
+    min-height:34px!important;
+    padding:7px 12px!important;
+  }
 }
 html body main#main-content .quick-recipient-card{
   display:grid!important;
@@ -1936,6 +1982,8 @@ html body main#main-content #characters.characters-section{
   background:transparent!important;
   box-shadow:none!important;
   border:0!important;
+  overflow:visible!important;
+  padding-bottom:28px!important;
 }
 html body main#main-content #characters a.character-card,
 html body main#main-content #characters .character-card{
@@ -1995,8 +2043,7 @@ html body main#main-content #characters .character-card>strong{
   letter-spacing:-.02em!important;
 }
 html body main#main-content #characters .all-characters{
-  border:0!important;
-  border-width:0!important;
+  border:1px solid rgba(30,30,40,.08)!important;
   background:#fff!important;
   background-image:none!important;
   box-shadow:var(--mm-shadow)!important;
@@ -2007,8 +2054,7 @@ html body main#main-content #characters .all-characters{
 html body main#main-content #characters .all-characters:hover{
   transform:translateY(-1px)!important;
   box-shadow:var(--mm-shadow-hover)!important;
-  border:0!important;
-  border-color:transparent!important;
+  border-color:rgba(30,30,40,.12)!important;
 }
 
 @media (max-width:1100px){
@@ -2039,7 +2085,7 @@ html body main#main-content .steps-section{
   width:100%!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  padding:0 max(32px, calc((100% - 1280px) / 2))!important;
+  padding:8px max(40px, calc((100% - 1280px) / 2 + 8px)) 28px!important;
   box-sizing:border-box!important;
   overflow:visible!important;
   position:relative!important;
@@ -2204,7 +2250,7 @@ html body main#main-content .step-card p{
   html body main#main-content #delivery.steps-section,
   html body main#main-content .steps-section{
     margin-top:28px!important;
-    padding:0 16px!important;
+    padding:8px 20px 24px!important;
   }
   html body main#main-content #delivery .steps,
   html body main#main-content .steps{
@@ -2228,7 +2274,7 @@ html body main#main-content .step-card p{
   html body main#main-content #delivery.steps-section,
   html body main#main-content .steps-section{
     margin-top:24px!important;
-    padding:0 16px!important;
+    padding:8px 20px 24px!important;
   }
   html body main#main-content #delivery .steps,
   html body main#main-content .steps{
@@ -2287,7 +2333,8 @@ html body main#main-content .service-info.section{
   width:100%!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  padding:0 max(32px, calc((100% - 1280px) / 2))!important;
+  /* Extra inset so card shadows aren't shaved at the edges */
+  padding:12px max(40px, calc((100% - 1280px) / 2 + 8px)) 28px!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
@@ -2474,7 +2521,7 @@ html body main#main-content .service-info .price-card:hover .info-page-link > b{
   html body main#main-content .service-info,
   html body main#main-content .service-info.section{
     margin-top:28px!important;
-    padding:0 16px!important;
+    padding:12px 24px 40px!important;
     gap:12px!important;
   }
   html body main#main-content .service-info a.delivery-card,
@@ -2502,8 +2549,8 @@ html body main#main-content .service-info .price-card:hover .info-page-link > b{
   html body main#main-content .service-info.section{
     grid-template-columns:1fr!important;
     margin-top:24px!important;
-    gap:10px!important;
-    padding:0 16px!important;
+    gap:12px!important;
+    padding:12px 20px 40px!important;
   }
   html body main#main-content .service-info a.delivery-card,
   html body main#main-content .service-info a.price-card,
@@ -3173,7 +3220,7 @@ html body main#main-content.catalog-page .related-custom-card.catalog-custom-ord
 /* Footer sits beside <main>, not inside it — old selectors never reached catalog */
 html body footer.site-footer,
 html body footer.catalog-footer,
-html body footer{
+html body footer:not(.catalog-filter-sheet-foot){
   background:#fffaf8!important;
   background-image:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,180,150,.12) 0%,transparent 70%)!important;
   border:0!important;
@@ -4238,9 +4285,60 @@ html body.delivery-page main#main-content .info-step-pic{
    Design review polish (phases 1–5) — loaded last, wins cascade
    ============================================================ */
 
-/* Phase 1: touch targets + readable menu messengers + no page x-scroll */
+/* Phase 1: touch targets + readable menu messengers + no page x-scroll.
+   Do NOT set overflow-x on html/body: with overflow-y:visible it computes to
+   auto and clips box-shadows (кнопки/карточки выглядят «обрезанными»). */
 html, body{
-  overflow-x:clip;
+  max-width:100%;
+}
+html body main#main-content,
+html body .site-header,
+html body .header{
+  max-width:100%;
+  box-sizing:border-box;
+}
+html body main#main-content img,
+html body main#main-content video,
+html body main#main-content canvas,
+html body main#main-content svg{
+  max-width:100%;
+}
+/* Room for marshmallow shadows — all home card sections */
+html body main#main-content .quick-recipient-section,
+html body main#main-content #products.live-products-section,
+html body main#main-content #catalog.section,
+html body main#main-content #characters.characters-section,
+html body main#main-content #delivery.steps-section,
+html body main#main-content .service-info,
+html body main#main-content .service-info.section,
+html body main#main-content #about.studio-story,
+html body main#main-content .faq-section,
+html body main#main-content .budget-section{
+  overflow:visible!important;
+}
+html body main#main-content #characters.characters-section,
+html body main#main-content .quick-recipient-section,
+html body main#main-content #products.live-products-section,
+html body main#main-content #catalog.section,
+html body main#main-content #delivery.steps-section,
+html body main#main-content .service-info,
+html body main#main-content .service-info.section,
+html body main#main-content .budget-section,
+html body main#main-content .faq-section{
+  /* Must clear marshmallow blur (≈ offset 10 + blur 30) */
+  padding-bottom:40px!important;
+}
+@media (max-width:1100px){
+  html body main#main-content #catalog.section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section,
+  html body main#main-content .budget-section,
+  html body main#main-content .quick-recipient-section,
+  html body main#main-content #products.live-products-section{
+    padding-left:20px!important;
+    padding-right:20px!important;
+  }
 }
 @media (max-width:1020px){
   html body .site-header .menu-button,

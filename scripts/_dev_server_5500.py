@@ -23,7 +23,8 @@ mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/svg+xml", ".svg")
 
 _TEXT_EXT = {".html", ".htm", ".css", ".js", ".mjs", ".json", ".svg"}
-_CACHE_LONG = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".css", ".js", ".mjs"}
+# Images/fonts only — CSS/JS stay no-store so local edits show without a server restart.
+_CACHE_LONG = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf"}
 _CONN_ERR = (
     BrokenPipeError,
     ConnectionResetError,

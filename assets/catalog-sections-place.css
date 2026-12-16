@@ -194,6 +194,21 @@ html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > b
   justify-items:center;
   gap:12px 8px;
 }
+/* Characters: always a wrapping grid (all 33), never a clipped horizontal strip */
+.catalog-idea-board .pick-band-who .pick-heroes{
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  overflow:visible;
+}
+@media (min-width:651px){
+  .catalog-idea-board .pick-band-who .pick-heroes{
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width:1040px){
+  .catalog-idea-board .pick-band-who .pick-heroes{
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+  }
+}
 .catalog-idea-board .pick-band-rail .pick-heroes{
   flex-wrap:nowrap;
   overflow-x:auto;
@@ -560,6 +575,10 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:14px 10px;
   }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band-who .pick-heroes{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px 6px;
+  }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero{
     width:100%;
     flex-basis:auto;
@@ -651,26 +670,52 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     max-width:none;
     white-space:nowrap;
   }
+  /* Characters keep a full wrapping grid on phones too */
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-heroes{
+    display:grid!important;
+    grid-template-columns:repeat(4, minmax(0, 1fr))!important;
+    flex-wrap:unset!important;
+    justify-items:center!important;
+    overflow:visible!important;
+    gap:10px 6px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero{
+    width:100%!important;
+    max-width:84px!important;
+    flex:none!important;
+  }
 
   /* Sticky search + shelf tabs under the 76px header while browsing products */
   html body main#main-content.catalog-page > .catalog-controls{
     position:sticky;
     top:var(--catalog-sticky-top, 76px);
     z-index:45;
-    background:#fff;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
     margin-top:0!important;
-    padding-top:8px;
-    padding-bottom:6px;
+    box-sizing:border-box!important;
+    padding:8px max(var(--cat-pad, 16px), env(safe-area-inset-right, 0px)) 6px max(var(--cat-pad, 16px), env(safe-area-inset-left, 0px))!important;
+    background:#fff!important;
+    background-image:none!important;
     box-shadow:0 8px 18px rgba(30,41,59,.06);
   }
   html body main#main-content.catalog-page > .catalog-group-nav,
-  html body main#main-content.catalog-page > nav.catalog-group-nav{
+  html body main#main-content.catalog-page > nav.catalog-group-nav,
+  html body main#main-content.catalog-page > nav.catalog-group-nav.catalog-sections,
+  html body main#main-content.catalog-page > .catalog-group-nav.catalog-sections{
     position:sticky;
     top:calc(var(--catalog-sticky-top, 76px) + var(--catalog-controls-h, 56px));
     z-index:44;
-    background:#fff;
-    padding-top:4px;
-    padding-bottom:8px;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+    padding:6px max(var(--cat-pad, 16px), env(safe-area-inset-right, 0px)) 10px max(var(--cat-pad, 16px), env(safe-area-inset-left, 0px))!important;
+    background:#fff!important;
+    background-image:none!important;
     box-shadow:0 10px 20px rgba(30,41,59,.05);
   }
 

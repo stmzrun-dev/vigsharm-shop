@@ -1,0 +1,96 @@
+/* Filter sheet: all chips visible at once — compact, no inner scroll. */
+html body .catalog-filter-sheet-panel{
+  display:grid!important;
+  grid-template-rows:auto auto auto auto!important;
+  max-height:none!important;
+  padding:8px 14px 20px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  gap:0!important;
+}
+html body .catalog-filter-sheet-handle{
+  width:32px!important;
+  height:3px!important;
+  margin:0 auto 2px!important;
+}
+html body .catalog-filter-sheet-head{
+  min-height:36px!important;
+  margin:0 0 4px!important;
+}
+html body .catalog-filter-sheet-head h2{
+  font-size:20px!important;
+  margin:0!important;
+}
+html body .catalog-filter-sheet-close{
+  width:36px!important;
+  height:36px!important;
+  border-radius:12px!important;
+  font-size:22px!important;
+}
+html body .catalog-filter-sheet-body{
+  display:block!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding:0!important;
+}
+html body .catalog-filter-kicker{
+  margin:8px 0 6px!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  color:#8a6e68!important;
+}
+html body .catalog-filter-kicker:first-child{margin-top:2px!important}
+html body .catalog-filter-chips{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:6px!important;
+}
+html body .catalog-filter-chip{
+  appearance:none!important;
+  margin:0!important;
+  min-height:34px!important;
+  padding:6px 11px!important;
+  border:1.5px solid #ead8d2!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#1e293b!important;
+  font:inherit!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:1.15!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .catalog-filter-chip.is-on{
+  border-color:#ff6b5a!important;
+  background:#fff5f3!important;
+  color:#e2554a!important;
+  box-shadow:none!important;
+}
+html body footer.catalog-filter-sheet-foot,
+html body .catalog-filter-sheet-foot{
+  display:grid!important;
+  grid-template-columns:1fr 1.2fr!important;
+  gap:8px!important;
+  margin:10px 0 0!important;
+  padding:10px 0 0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:1px solid #f0e8e4!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html body .catalog-filter-sheet-reset,
+html body .catalog-filter-sheet-done{
+  min-height:44px!important;
+  box-shadow:none!important;
+}
+html body .catalog-filter-sheet-reset{
+  border:1.5px solid #ead8d2!important;
+  background:#fff!important;
+}

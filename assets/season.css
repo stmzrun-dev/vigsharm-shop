@@ -451,16 +451,7 @@ html[data-season="newyear"] .ny-baubles{
   color:#475569;
   font-weight:550;
 }
-.ny-baubles-all{
-  flex:0 0 auto;
-  color:#FF6B5A;
-  font-weight:750;
-  font-size:15px;
-  text-decoration:none;
-  letter-spacing:-0.01em;
-  white-space:nowrap;
-  padding-bottom:2px;
-}
+/* Pill для .ny-baubles-all — в home-polish.css (.section-jump) */
 .ny-baubles-list{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -552,8 +543,8 @@ html[data-season="newyear"] .hero .hero-actions .button-primary:before{
   top:-26px;
   height:42px;
   pointer-events:none;
-  background:url("../images/season/ny-btn-snow.webp?v=20261215b") center bottom / 100% 100% no-repeat;
-  filter:drop-shadow(0 1px 1px rgba(100,120,140,.25));
+  background:url("../images/season/ny-btn-snow.webp?v=20261216f") center bottom / 100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(100,120,140,.22));
   z-index:2;
 }
 
@@ -779,7 +770,6 @@ html body main#main-content a.ny-bauble small{
   }
   .ny-baubles-head h2{font-size:22px;}
   .ny-baubles-note{font-size:13px;}
-  .ny-baubles-all{font-size:14px;}
   .ny-baubles-list{gap:8px;}
   html body main#main-content a.ny-bauble{border-radius:16px;}
   html body main#main-content a.ny-bauble > span{padding:8px 8px 10px;}

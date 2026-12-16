@@ -322,8 +322,47 @@
     syncFilterToggle();
   }
 
+  function paintFilterSheetBody() {
+    if (!filterSheet) return;
+    var body = filterSheet.querySelector('.catalog-filter-sheet-body');
+    if (!body) return;
+    var ages = collectAges();
+    var html = '<p class="catalog-filter-kicker">Стоимость</p><div class="catalog-filter-chips" role="listbox" aria-label="Стоимость">';
+    PRICES.forEach(function (p, i) {
+      html += '<button type="button" role="option" class="catalog-filter-chip' + (priceIdx === i ? ' is-on' : '') + '" aria-selected="' + (priceIdx === i ? 'true' : 'false') + '" data-price-idx="' + i + '">' + esc(p.label) + '</button>';
+    });
+    html += '</div>';
+    if (ages.length) {
+      html += '<p class="catalog-filter-kicker">Возраст</p><div class="catalog-filter-chips" role="listbox" aria-label="Возраст">';
+      html += '<button type="button" role="option" class="catalog-filter-chip' + (!age ? ' is-on' : '') + '" aria-selected="' + (!age ? 'true' : 'false') + '" data-age-val="">Любой возраст</button>';
+      ages.forEach(function (a) {
+        html += '<button type="button" role="option" class="catalog-filter-chip' + (age === a ? ' is-on' : '') + '" aria-selected="' + (age === a ? 'true' : 'false') + '" data-age-val="' + esc(a) + '">' + esc(a) + '</button>';
+      });
+      html += '</div>';
+    }
+    body.innerHTML = html;
+    body.querySelectorAll('[data-price-idx]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        priceIdx = Number(b.getAttribute('data-price-idx')) || 0;
+        if (priceSelect) priceSelect.value = String(priceIdx);
+        render({ resultsOnly: true, keepVisible: false });
+        paintFilterSheetBody();
+        syncFilterToggle();
+      });
+    });
+    body.querySelectorAll('[data-age-val]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        age = b.getAttribute('data-age-val') || '';
+        if (ageSelect) ageSelect.value = age;
+        render({ resultsOnly: true, keepVisible: false });
+        paintFilterSheetBody();
+        syncFilterToggle();
+      });
+    });
+  }
+
   function openFilterSheet() {
-    if (!isMobileFilters() || !filterPanel) {
+    if (!isMobileFilters()) {
       filtersOpen = !filtersOpen;
       if (controlsEl) controlsEl.classList.toggle('mobile-filters-open', filtersOpen);
       syncFilterToggle();
@@ -350,9 +389,24 @@
       '<button type="button" class="catalog-filter-sheet-reset" data-sheet-reset>Сбросить</button>' +
       '<button type="button" class="catalog-filter-sheet-done" data-sheet-done>Показать</button>' +
       '</footer></section>';
-    filterSheet.querySelector('.catalog-filter-sheet-body').appendChild(filterPanel);
+    var panel = filterSheet.querySelector('.catalog-filter-sheet-panel');
+    if (panel) {
+      panel.style.setProperty('padding', '8px 14px 20px', 'important');
+      panel.style.setProperty('overflow', 'visible', 'important');
+      panel.style.setProperty('max-height', 'none', 'important');
+    }
+    var foot = filterSheet.querySelector('.catalog-filter-sheet-foot');
+    if (foot) {
+      foot.style.setProperty('padding', '12px 0 0', 'important');
+      foot.style.setProperty('margin', '8px 0 0', 'important');
+      foot.style.setProperty('background', 'transparent', 'important');
+      foot.style.setProperty('box-shadow', 'none', 'important');
+      foot.style.setProperty('border-radius', '0', 'important');
+      foot.style.setProperty('border-top', '1px solid #f0e8e4', 'important');
+    }
     document.body.appendChild(filterSheet);
     document.body.style.overflow = 'hidden';
+    paintFilterSheetBody();
     syncFilterToggle();
     syncControls();
     filterSheet.querySelector('.catalog-filter-sheet-backdrop').addEventListener('click', closeFilterSheet);
@@ -365,6 +419,7 @@
       if (priceSelect) priceSelect.value = '0';
       if (ageSelect) ageSelect.value = '';
       render({ resultsOnly: true });
+      paintFilterSheetBody();
       syncFilterToggle();
     });
     filterSheet.querySelector('.catalog-filter-sheet-close').focus();
@@ -850,23 +905,41 @@
     ['День учителя', 'images/holidays/holiday-teacher.webp?v=20260926'],
     ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20260924c']
   ];
+  /* Same 33 as homepage character-scroll — keep names in sync with index.html links */
   var HERO_PHOTOS = [
     ['Hello Kitty', 'images/characters/hero-hello-kitty.webp?v=20261215-perf'],
+    ['My Little Pony', 'images/characters/hero-my-little-pony.webp?v=20261215-perf'],
+    ['Микки Маус и Минни Маус', 'images/characters/hero-mickey-minnie.webp?v=20261215-perf'],
     ['Три кота', 'images/characters/hero-three-cats.webp?v=20261215-perf'],
+    ['Герои в масках', 'images/characters/hero-pj-masks.webp?v=20261215-perf'],
+    ['Brawl Stars', 'images/characters/hero-brawl-stars.webp?v=20261215-perf'],
+    ['Roblox', 'images/characters/hero-roblox.webp?v=20261215-perf'],
     ['Бэтмен', 'images/characters/hero-batman.webp?v=20261215-perf'],
     ['Миньоны', 'images/characters/hero-minions.webp?v=20261215-perf'],
+    ['Minecraft', 'images/characters/hero-minecraft.webp?v=20261215-perf'],
+    ['Хагги Вагги', 'images/characters/hero-hagi-wagi.webp?v=20261215-perf'],
+    ['Уэнсдей', 'images/characters/hero-wednesday.webp?v=20261215-perf'],
+    ['Щенячий патруль', 'images/characters/hero-paw-patrol.webp?v=20261215-perf'],
     ['Человек-паук', 'images/characters/hero-spiderman.webp?v=20261215-perf'],
-    ['Леди Баг', 'images/characters/hero-ladybug.webp?v=20261215-perf'],
-    ['Гарри Поттер', 'images/characters/hero-harry-potter.webp?v=20261215-perf'],
-    ['Буба', 'images/characters/hero-booba.webp?v=20261215-perf'],
-    ['Пеппа', 'images/characters/hero-peppa.webp?v=20261215-perf'],
+    ['Мстители', 'images/characters/hero-avengers.webp?v=20261215-perf'],
     ['Синий трактор', 'images/characters/hero-blue-tractor.webp?v=20261215-perf'],
     ['Куклы LOL', 'images/characters/hero-lol.webp?v=20261215-perf'],
-    ['Щенячий патруль', 'images/characters/hero-paw-patrol.webp?v=20261215-perf'],
+    ['Трансформеры', 'images/characters/hero-transformers.webp?v=20261215-perf'],
+    ['Леди Баг', 'images/characters/hero-ladybug.webp?v=20261215-perf'],
+    ['Гарри Поттер', 'images/characters/hero-harry-potter.webp?v=20261215-perf'],
+    ['Черепашки-ниндзя', 'images/characters/hero-tmnt.webp?v=20261215-perf'],
+    ['Вспыш', 'images/characters/hero-blaze.webp?v=20261215-perf'],
+    ['Холодное сердце', 'images/characters/hero-frozen.webp?v=20261215-perf'],
     ['Единорог', 'images/characters/hero-unicorn.webp?v=20261215-perf'],
+    ['Фламинго', 'images/characters/hero-flamingo.webp?v=20261215-perf'],
+    ['Among Us', 'images/characters/hero-among-us.webp?v=20261215-perf'],
+    ['Спанч Боб', 'images/characters/hero-spongebob.webp?v=20261215-perf'],
+    ['Буба', 'images/characters/hero-booba.webp?v=20261215-perf'],
+    ['Сказочный патруль', 'images/characters/hero-fairy-patrol.webp?v=20261215-perf'],
+    ['Свинка Пеппа', 'images/characters/hero-peppa.webp?v=20261215-perf', 'Пеппа'],
+    ['Фиксики', 'images/characters/hero-fixies.webp?v=20261215-perf'],
     ['Соник', 'images/characters/hero-sonic.webp?v=20261215-perf'],
-    ['Лабубу', 'images/characters/hero-labubu.webp?v=20261215-perf'],
-    ['Холодное сердце', 'images/characters/hero-frozen.webp?v=20261215-perf']
+    ['Лабубу', 'images/characters/hero-labubu.webp?v=20261215-perf']
   ];
   var sheetQuery = '';
 
@@ -1014,14 +1087,18 @@
       html = photoButtons(UNIT_TYPES, false);
     } else if (group === 'characters') {
       title = 'Кого позовём?';
-      lead = 'Сначала те, кого чаще заказывают';
+      lead = 'Все персонажи из каталога';
       var heroes = HERO_PHOTOS.filter(function (h) { return !sheetQuery || norm(h[0]).indexOf(sheetQuery) >= 0; });
       var known = {};
-      HERO_PHOTOS.forEach(function (h) { known[norm(h[0])] = 1; });
+      HERO_PHOTOS.forEach(function (h) {
+        known[norm(h[0])] = 1;
+        if (h[2]) known[norm(h[2])] = 1;
+        if (h[3]) known[norm(h[3])] = 1;
+      });
       var extra = subcatList().filter(function (name) {
         return !known[norm(name)] && (!sheetQuery || norm(name).indexOf(sheetQuery) >= 0);
       });
-      html = '<p class="pick-kicker">Часто заказывают</p>' + photoButtons(heroes, false);
+      html = '<p class="pick-kicker">Персонажи</p>' + photoButtons(heroes, false);
       if (extra.length) {
         html += '<p class="pick-kicker">Ещё в ассортименте</p><div class="pick-more">' + extra.map(function (name) {
           return '<button type="button" class="' + (sheetDraft === name ? 'is-on' : '') + '" data-pick="' + esc(name) + '">' + esc(name) + '</button>';
@@ -1312,6 +1389,16 @@
       '<button type="button" class="catalog-filter-sheet-reset" data-ready-reset>Сбросить</button>' +
       '<button type="button" class="catalog-filter-sheet-done" data-ready-done>Показать</button>' +
       '</footer></section>';
+    var readyPanel = readySheet.querySelector('.catalog-filter-sheet-panel');
+    if (readyPanel) {
+      readyPanel.style.setProperty('padding', '12px 16px 32px', 'important');
+      readyPanel.style.setProperty('overflow', 'visible', 'important');
+    }
+    var readyFoot = readySheet.querySelector('.catalog-filter-sheet-foot');
+    if (readyFoot) {
+      readyFoot.style.setProperty('padding', '12px 0 8px', 'important');
+      readyFoot.style.setProperty('margin-top', '8px', 'important');
+    }
     document.body.appendChild(readySheet);
     document.body.style.overflow = 'hidden';
     paintReadySheet();
@@ -1367,9 +1454,17 @@
       return bandCircles(HOLIDAY_PHOTOS, category, 'pick-band-why', 'Праздник');
     }
     if (group === 'characters') {
-      var heroes = HERO_PHOTOS.filter(function (h) { return !sheetQuery || norm(h[0]).indexOf(sheetQuery) >= 0; });
+      var heroes = HERO_PHOTOS.filter(function (h) {
+        if (!sheetQuery) return true;
+        var q = norm(sheetQuery);
+        return norm(h[0]).indexOf(q) >= 0 || (h[2] && norm(h[2]).indexOf(q) >= 0);
+      });
       var known = {};
-      HERO_PHOTOS.forEach(function (h) { known[norm(h[0])] = 1; });
+      HERO_PHOTOS.forEach(function (h) {
+        known[norm(h[0])] = 1;
+        if (h[2]) known[norm(h[2])] = 1;
+        if (h[3]) known[norm(h[3])] = 1;
+      });
       var extra = subcatList().filter(function (name) {
         return !known[norm(name)] && (!sheetQuery || norm(name).indexOf(sheetQuery) >= 0);
       });
@@ -1380,7 +1475,7 @@
           return '<button type="button" class="' + (character === name ? 'is-on' : '') + '" data-hero="' + esc(name) + '">' + esc(name) + '</button>';
         }).join('') + '</div></div>';
       } else if (extra.length) {
-        html += '<div class="catalog-load-more catalog-hero-more"><button type="button" data-more-heroes>Все персонажи <span>' + extra.length + '</span></button></div>';
+        html += '<div class="catalog-load-more catalog-hero-more"><button type="button" data-more-heroes>Ещё персонажи <span>' + extra.length + '</span></button></div>';
       }
       return html;
     }
@@ -1758,7 +1853,7 @@
           '</div>' +
           '<div class="catalog-ny-banner-copy">' +
           '<strong>Новогодняя полка</strong>' +
-          '<span>Ёлочные шары, фигуры и композиции. Изготовим за 2–3 дня · заказы до 29 декабря.</span>' +
+          '<span>Ёлочные шары, фигуры и композиции. Изготовим за 2–3 дня · заказы до 30 декабря.</span>' +
           '<a href="newyear.html">Открыть подборку к Новому году <span aria-hidden="true">→</span></a>' +
           '</div></aside>';
       }

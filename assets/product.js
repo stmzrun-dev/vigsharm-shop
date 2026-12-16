@@ -1449,6 +1449,8 @@
     setMeta('property', 'og:description', desc);
     setMeta('property', 'og:image', imgUrl);
     setMeta('property', 'og:image:alt', String(p.title));
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '1200');
     setMeta('property', 'og:url', pageUrl);
     setMeta('property', 'og:type', 'product');
     setMeta('property', 'product:price:amount', String(p.price));

@@ -651,4 +651,12 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     max-width:none;
     white-space:nowrap;
   }
+
+  /* Keep filter/results jump targets below sticky header + catalog chrome */
+  html body main#main-content.catalog-page .catalog-results,
+  html body main#main-content.catalog-page .catalog-results-heading,
+  html body main#main-content.catalog-page .catalog-idea-board,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band{
+    scroll-margin-top:120px;
+  }
 }

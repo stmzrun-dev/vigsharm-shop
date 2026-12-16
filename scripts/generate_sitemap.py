@@ -34,11 +34,20 @@ for path, pri, freq in static:
     lines.append('    <priority>' + pri + '</priority>')
     lines.append('  </url>')
 
-# Product pages — canonical URL as used in orderMessage: /p/<slug>.html
+# Product pages — only published + visible on site
+# Canonical share URL: /p/<slug>.html (also used in orderMessage)
 count = 0
+skipped = 0
 for p in prods:
     slug = str(p.get('slug') or '').strip()
     if not slug:
+        continue
+    status = str(p.get('status') or '').strip().lower()
+    if status and status != 'published':
+        skipped += 1
+        continue
+    if p.get('show_on_site') is False:
+        skipped += 1
         continue
     lines.append('  <url>')
     lines.append('    <loc>' + BASE + '/p/' + slug + '.html</loc>')
@@ -54,4 +63,7 @@ out_path = os.path.join(ROOT, 'sitemap.xml')
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines) + '\n')
 
-print(f'sitemap.xml written: {len(static)} static + {count} products = {len(static)+count} URLs total')
+print(
+    f'sitemap.xml written: {len(static)} static + {count} products '
+    f'(skipped {skipped} draft/hidden) = {len(static)+count} URLs total'
+)

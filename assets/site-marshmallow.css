@@ -5513,9 +5513,7 @@ html body footer .footer-bottom span a{
     content:none!important;
     height:0!important;
   }
-  html body .header .nav .mobile-menu-footer{
-    margin-top:auto!important;
-  }
+  /* Keep the stack tight at the top — empty white only under the tray */
   html body .header .nav > .season-garland-menu,
   html body .header .nav .mobile-menu-head,
   html body .header .nav > a,
@@ -5566,7 +5564,7 @@ html body footer .footer-bottom span a{
     max-height:30px!important;
   }
   html body .header .nav .mobile-menu-footer{
-    margin-top:auto!important;
+    margin-top:8px!important;
     padding:10px!important;
     border-radius:14px!important;
     gap:4px!important;

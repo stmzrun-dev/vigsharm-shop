@@ -348,6 +348,25 @@ html body main#main-content.catalog-page .catalog-ready-audience button.is-on{
   width:52px;
   height:52px;
 }
+.catalog-idea-board .pick-band-holidays .pick-hero-ring{
+  background:#fff7e8;
+  overflow:hidden;
+  box-shadow:none;
+}
+.catalog-idea-board .pick-band-holidays .pick-hero-ring img{
+  width:100%;
+  height:100%;
+  padding:0;
+  background:#fff7e8;
+  object-fit:contain; /* вся сцена видна, без обрезки */
+  border-radius:50%;
+}
+.catalog-idea-board .pick-band-holidays .pick-hero b{
+  min-height:2.6em;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
 .catalog-idea-board .pick-hero b{
   display:block;
   max-width:100%;
@@ -387,6 +406,7 @@ html body main#main-content.catalog-page .catalog-ready-audience button.is-on{
   .catalog-idea-board .pick-hero{width:96px;flex-basis:96px}
   .catalog-idea-board .pick-hero-ring{width:76px;height:76px}
   .catalog-idea-board .pick-hero-ring img{width:64px;height:64px}
+  .catalog-idea-board .pick-band-holidays .pick-hero-ring img{width:100%;height:100%}
   .catalog-idea-board .pick-hero b{font-size:12px}
 }
 @media (min-width:1040px){
@@ -394,6 +414,7 @@ html body main#main-content.catalog-page .catalog-ready-audience button.is-on{
   .catalog-idea-board .pick-hero{width:104px;flex-basis:104px}
   .catalog-idea-board .pick-hero-ring{width:84px;height:84px}
   .catalog-idea-board .pick-hero-ring img{width:70px;height:70px}
+  .catalog-idea-board .pick-band-holidays .pick-hero-ring img{width:100%;height:100%}
 }
 .catalog-block{
   border-radius:18px;
@@ -612,6 +633,11 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring img{
     width:66px;
     height:66px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band-holidays .pick-hero-ring img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero b{
     font-size:13.5px;

@@ -5490,15 +5490,38 @@ html body footer .footer-bottom span a{
    garland + links + gray contacts tray stay fully visible.
    ============================================================ */
 @media (max-width:767px){
+  /* Full-height sheet: white panel fills the visible viewport,
+     gray contacts tray sits at the bottom with real padding. */
   html body .header .nav.nav-open{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:stretch!important;
     width:min(94vw,400px)!important;
+    height:var(--menu-vvh,100svh)!important;
     max-height:var(--menu-vvh,100svh)!important;
-    padding:8px 12px 0!important;
-    overflow:hidden!important; /* no scroll if content fits */
-    border-radius:0 0 0 18px!important;
+    top:0!important;
+    bottom:auto!important;
+    padding:8px 12px 14px!important;
+    overflow:hidden!important;
+    border-radius:0!important;
+    gap:0!important;
+    box-sizing:border-box!important;
   }
   html body .header .nav.nav-open::after{
-    height:10px!important;
+    display:none!important;
+    content:none!important;
+    height:0!important;
+  }
+  html body .header .nav .mobile-menu-footer{
+    margin-top:auto!important;
+  }
+  html body .header .nav > .season-garland-menu,
+  html body .header .nav .mobile-menu-head,
+  html body .header .nav > a,
+  html body .header .nav > button,
+  html body .header .nav .mobile-menu-footer{
+    flex-shrink:0!important;
   }
   html body .header .nav .mobile-menu-head{
     min-height:34px!important;
@@ -5543,8 +5566,8 @@ html body footer .footer-bottom span a{
     max-height:30px!important;
   }
   html body .header .nav .mobile-menu-footer{
-    margin-top:6px!important;
-    padding:8px!important;
+    margin-top:auto!important;
+    padding:10px!important;
     border-radius:14px!important;
     gap:4px!important;
   }

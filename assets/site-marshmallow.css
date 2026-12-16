@@ -5490,9 +5490,9 @@ html body footer .footer-bottom span a{
    garland + links + gray contacts tray stay fully visible.
    ============================================================ */
 @media (max-width:767px){
-  /* Hug content again — no empty white under the address.
-     Cap to visualViewport, keep a gap above the Android chrome,
-     soft bottom-left radius over the dimmed backdrop. */
+  /* Hug content — no tall empty sheet. Lock vertical scroll so a finger
+     swipe cannot drag the tray under the cut edge; only horizontal
+     close-swipe stays. Soft radius on both bottom corners + real pad. */
   html body .header .nav.nav-open{
     display:flex!important;
     flex-direction:column!important;
@@ -5500,19 +5500,23 @@ html body footer .footer-bottom span a{
     align-items:stretch!important;
     width:min(94vw,400px)!important;
     height:auto!important;
-    max-height:calc(var(--menu-vvh,100svh) - 12px)!important;
+    max-height:calc(var(--menu-vvh,100svh) - 16px)!important;
     top:0!important;
     bottom:auto!important;
-    padding:8px 12px 12px!important;
+    padding:8px 12px 0!important;
     overflow:hidden!important;
-    border-radius:0 0 0 20px!important;
+    overscroll-behavior:none!important;
+    touch-action:pan-x!important;
+    border-radius:0 0 18px 18px!important;
     gap:0!important;
     box-sizing:border-box!important;
   }
+  /* Real bottom breathing room (padding-bottom is flaky with overflow). */
   html body .header .nav.nav-open::after{
-    display:none!important;
-    content:none!important;
-    height:0!important;
+    content:""!important;
+    display:block!important;
+    flex-shrink:0!important;
+    height:16px!important;
   }
   html body .header .nav > .season-garland-menu,
   html body .header .nav .mobile-menu-head,
@@ -5618,10 +5622,12 @@ html body footer .footer-bottom span a{
     height:22px!important;
   }
 }
-/* Very short phones: allow scroll only as last resort */
+/* Very short phones: still no finger-scroll — keep the tray whole */
 @media (max-width:767px) and (max-height:560px){
   html body .header .nav.nav-open{
-    overflow:auto!important;
+    overflow:hidden!important;
+    overscroll-behavior:none!important;
+    touch-action:pan-x!important;
   }
 }
 

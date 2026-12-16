@@ -2073,6 +2073,21 @@ html body main#main-content #characters .all-characters:hover{
   html body main#main-content #characters .character-picture{
     padding:6px!important;
   }
+  /* Carousel: no mandatory snap (it ate side pad); width from track */
+  html body main#main-content #characters .character-scroll:not(.characters-expanded){
+    padding:12px 0 24px!important;
+    scroll-snap-type:none!important;
+    gap:10px!important;
+    scrollbar-width:none!important;
+  }
+  html body main#main-content #characters .character-scroll:not(.characters-expanded) .character-card,
+  html body main#main-content #characters .character-scroll:not(.characters-expanded) a.character-card{
+    min-width:0!important;
+    max-width:none!important;
+    width:calc(42% - 5px)!important;
+    flex:0 0 calc(42% - 5px)!important;
+    scroll-snap-align:none!important;
+  }
 }
 
 /* ===== How-to-order (#delivery) — marshmallow like budget/ideas ===== */
@@ -4375,16 +4390,99 @@ html body .header .nav .mobile-contact-options > a span{
     overflow-x:auto!important;
     overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch;
-    scroll-snap-type:x mandatory;
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:12px;
+    scrollbar-width:none;
     gap:12px!important;
-    padding-inline:16px!important;
+    /* Side pad stays inside the section; card width is % of this track, not of the screen. */
+    padding:12px 12px 28px!important;
+  }
+  html body main#main-content #products .live-products::-webkit-scrollbar{
+    display:none;
   }
   html body main#main-content #products a.live-product-card,
   html body main#main-content #products .live-product-card{
-    min-width:min(78vw,320px)!important;
-    max-width:320px!important;
-    flex:0 0 auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    width:calc(100% - 40px)!important;
+    flex:0 0 calc(100% - 40px)!important;
     scroll-snap-align:start;
+  }
+
+  /* ===== Home phone gutter: all card sections inset 16px (same as #products) ===== */
+  html body main#main-content .ny-baubles,
+  html body main#main-content .quick-recipient-section,
+  html body main#main-content #products.live-products-section,
+  html body main#main-content #products.homepage-first-products,
+  html body main#main-content #catalog.section,
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section,
+  html body main#main-content #about.studio-story,
+  html body main#main-content .faq-section,
+  html body main#main-content .faq-section.section{
+    width:calc(100% - 32px)!important;
+    max-width:none!important;
+    margin-left:16px!important;
+    margin-right:16px!important;
+    box-sizing:border-box!important;
+  }
+  html body main#main-content .ny-baubles{
+    padding:16px 16px 12px!important;
+  }
+  html body main#main-content #characters.characters-section{
+    margin-top:24px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  /* Headings inside characters already have 16px — keep; scroll flush to section pad edge */
+  html body main#main-content #characters .character-heading{
+    padding-inline:16px!important;
+  }
+  html body main#main-content #characters .all-characters{
+    width:calc(100% - 32px)!important;
+    margin-left:16px!important;
+    margin-right:16px!important;
+  }
+  html body main#main-content #characters .character-scroll:not(.characters-expanded),
+  html body main#main-content #characters .character-scroll.characters-expanded{
+    padding-inline:16px!important;
+  }
+
+  /* «Композиции и фигуры» — width from track; align with bauble heading */
+  html body main#main-content .ny-showcase{
+    margin-inline:0!important;
+  }
+  html body main#main-content .ny-showcase-label{
+    padding-inline:0!important;
+  }
+  html body main#main-content .ny-showcase-scroll{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:none!important;
+    scrollbar-width:none;
+    gap:10px!important;
+    margin-inline:-16px!important;
+    padding:12px 16px 20px!important;
+  }
+  html body main#main-content .ny-showcase-scroll::-webkit-scrollbar{
+    display:none;
+  }
+  html body main#main-content a.ny-showcase-card{
+    min-width:0!important;
+    max-width:none!important;
+    width:calc(46% - 5px)!important;
+    flex:0 0 calc(46% - 5px)!important;
+    scroll-snap-align:none!important;
+  }
+
+  /* Popular: keep snap soft off so side pad stays */
+  html body main#main-content #products .live-products{
+    scroll-snap-type:none!important;
   }
 }
 
@@ -4947,6 +5045,20 @@ html body footer .footer-bottom span a{
   touch-action:manipulation;
 }
 
+/* Backdrop — soft dim, matches drawer timing */
+.menu-backdrop{
+  z-index:55!important;
+  background:rgba(20,22,32,.52)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  backdrop-filter:blur(8px)!important;
+  transition:opacity .22s ease, visibility .22s ease!important;
+}
+.menu-backdrop-open{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+
 /* GPU drawer: keep the panel off-canvas with transform, not left/width/display.
    --nav-drag lets swipe-to-close follow the finger without fighting !important. */
 .header .nav{
@@ -4976,14 +5088,14 @@ html body footer .footer-bottom span a{
 /* Panel — hug content; scroll only on very short viewports.
    NOTE: overflow-x:hidden + overflow-y:visible computes to auto (CSS quirk). */
 .header .nav.nav-open{
-  width:min(92vw,380px)!important;
+  width:min(94vw,400px)!important;
   height:auto!important;
   max-height:min(100dvh,100vh)!important;
   top:0!important;
   bottom:auto!important;
   left:auto!important;
   background:#fff!important;
-  padding:12px 14px max(14px, env(safe-area-inset-bottom))!important;
+  padding:14px 16px max(16px, env(safe-area-inset-bottom))!important;
   gap:0!important;
   box-shadow:-14px 0 40px rgba(30,30,40,.10)!important;
   overflow:auto!important;
@@ -5012,10 +5124,10 @@ html body footer .footer-bottom span a{
 }
 /* Header — denser title row */
 .header .nav .mobile-menu-head{
-  min-height:40px!important;
-  margin-bottom:6px!important;
-  padding:0 2px 6px!important;
-  gap:10px!important;
+  min-height:44px!important;
+  margin-bottom:8px!important;
+  padding:0 2px 8px!important;
+  gap:12px!important;
   align-items:center!important;
   border-bottom:1px solid #f1f4f8!important;
 }
@@ -5026,20 +5138,21 @@ html body footer .footer-bottom span a{
   color:#8b8b93!important;
 }
 .header .nav .mobile-menu-head strong{
-  font-size:20px!important;
+  font-size:22px!important;
   letter-spacing:-.03em!important;
   color:#1e293b!important;
   line-height:1.15!important;
 }
 .header .nav .mobile-menu-head > button{
-  width:40px!important;
-  height:40px!important;
-  font-size:20px!important;
+  width:44px!important;
+  height:44px!important;
+  font-size:22px!important;
   border:1.5px solid #e8e8ec!important;
-  border-radius:12px!important;
+  border-radius:14px!important;
   background:#fff!important;
   box-shadow:none!important;
   color:#2a2a32!important;
+  transition:border-color .15s ease, background .15s ease!important;
 }
 .header .nav .mobile-menu-head > button:hover,
 .header .nav .mobile-menu-head > button:active{
@@ -5048,107 +5161,120 @@ html body footer .footer-bottom span a{
   box-shadow:none!important;
 }
 
-/* Rows — even tap targets, soft dividers */
+/* Rows — quiet list, no hairline dividers */
 .header .nav > a,
 .header .nav > button{
-  min-height:54px!important;
-  margin:0!important;
-  padding:7px 10px!important;
+  min-height:60px!important;
+  margin:0 0 4px!important;
+  padding:9px 12px!important;
   border:0!important;
-  border-radius:14px!important;
+  border-radius:16px!important;
   box-shadow:none!important;
-  grid-template-columns:42px minmax(0,1fr)!important;
-  gap:12px!important;
-  font-size:15.5px!important;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  gap:14px!important;
+  font-size:16.5px!important;
   font-weight:700!important;
   letter-spacing:-.01em!important;
   color:#1e293b!important;
-  border-bottom:1px solid #f1f4f8!important;
+  border-bottom:0!important;
   white-space:normal!important;
   background:transparent!important;
+  transition:background .15s ease, box-shadow .15s ease!important;
+}
+.header .nav > a:hover,
+.header .nav > button:hover{
+  background:#f5f7fa!important;
 }
 .header .nav > a:active,
 .header .nav > button:active{
-  background:#f8fafc!important;
+  background:#fff5f3!important;
 }
-/* Catalog — primary path accent */
+/* Catalog — soft primary wash only when not the current page accent */
 .header .nav > a:first-of-type{
-  margin:2px 0 4px!important;
-  background:linear-gradient(135deg,rgba(255,141,107,.10) 0%,rgba(255,214,102,.08) 100%)!important;
-  border-bottom:0!important;
-  box-shadow:inset 0 0 0 1px rgba(255,141,107,.12)!important;
+  margin:2px 0 6px!important;
+  background:linear-gradient(135deg,rgba(255,141,107,.08) 0%,rgba(255,214,102,.06) 100%)!important;
+  box-shadow:none!important;
+}
+.header .nav > a:first-of-type:hover{
+  background:linear-gradient(135deg,rgba(255,141,107,.12) 0%,rgba(255,214,102,.09) 100%)!important;
 }
 .header .nav > a:first-of-type .nav-icon{
-  background:rgba(255,255,255,.72)!important;
+  background:rgba(255,255,255,.8)!important;
 }
 .header .nav > a:last-of-type,
 .header .nav > button:last-of-type{
-  border-bottom:0!important;
+  margin-bottom:0!important;
 }
 .header .nav .nav-icon{
-  width:42px!important;
-  height:42px!important;
-  border-radius:13px!important;
-  background:#f8fafc!important;
+  width:48px!important;
+  height:48px!important;
+  border-radius:14px!important;
+  background:#f4f6f9!important;
   box-shadow:none!important;
   overflow:visible!important;
 }
 .header .nav .nav-icon img{
-  max-width:34px!important;
-  max-height:34px!important;
+  max-width:38px!important;
+  max-height:38px!important;
   width:auto!important;
   height:auto!important;
 }
 .header .nav > a strong,
 .header .nav > button strong{
   font-weight:800!important;
-  letter-spacing:-.01em!important;
+  letter-spacing:-.015em!important;
   color:#1e293b!important;
 }
 
-/* Active — soft wash, no heavy glow card */
+/* Active page — clear coral wash */
 .header .nav a[aria-current="page"],
 .header .nav.nav-open a[aria-current="page"]{
-  background:linear-gradient(135deg,rgba(255,141,107,.14) 0%,rgba(255,214,102,.11) 100%)!important;
+  background:linear-gradient(135deg,rgba(255,141,107,.16) 0%,rgba(255,214,102,.12) 100%)!important;
   border:0!important;
   border-bottom:0!important;
-  box-shadow:inset 0 0 0 1px rgba(255,141,107,.14)!important;
+  box-shadow:inset 0 0 0 1.5px rgba(255,107,90,.2)!important;
 }
 .header .nav > a:first-of-type[aria-current="page"]{
   background:linear-gradient(135deg,rgba(255,141,107,.18) 0%,rgba(255,214,102,.14) 100%)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,141,107,.18)!important;
+  box-shadow:inset 0 0 0 1.5px rgba(255,107,90,.24)!important;
 }
 
-/* Footer contacts — denser card, no gray wells */
+/* Footer contacts — soft tray */
 .header .nav .mobile-menu-footer{
-  margin-top:10px!important;
-  padding:12px!important;
+  margin-top:14px!important;
+  padding:14px!important;
   border:1.5px solid #eef1f5!important;
-  border-radius:18px!important;
-  background:#fff!important;
+  border-radius:20px!important;
+  background:#fafbfc!important;
   box-shadow:none!important;
-  gap:8px!important;
+  gap:10px!important;
 }
 .header .nav .mobile-menu-footer > a.mobile-phone{
-  min-height:48px!important;
-  padding:6px 12px 6px 6px!important;
-  border:0!important;
+  min-height:52px!important;
+  padding:8px 14px 8px 8px!important;
+  border:1.5px solid #eef1f5!important;
   border-radius:999px!important;
-  background:#f8fafc!important;
+  background:#fff!important;
   box-shadow:none!important;
-  grid-template-columns:32px minmax(0,1fr)!important;
-  gap:8px!important;
+  grid-template-columns:36px minmax(0,1fr)!important;
+  gap:10px!important;
   overflow:hidden!important;
   width:100%!important;
   max-width:100%!important;
   box-sizing:border-box!important;
   color:#2a2a32!important;
+  transition:background .15s ease, border-color .15s ease!important;
+}
+.header .nav .mobile-menu-footer > a.mobile-phone:hover,
+.header .nav .mobile-menu-footer > a.mobile-phone:active{
+  background:#fff5f3!important;
+  border-color:#ffc4bc!important;
 }
 .header .nav .mobile-phone > img,
 .header .nav .mobile-phone .vig-emoji{
-  width:32px!important;
-  height:32px!important;
-  max-width:32px!important;
+  width:34px!important;
+  height:34px!important;
+  max-width:34px!important;
   padding:0!important;
   background:transparent!important;
   border-radius:0!important;
@@ -5165,7 +5291,7 @@ html body footer .footer-bottom span a{
   display:none!important;
 }
 .header .nav .mobile-phone strong{
-  font-size:14px!important;
+  font-size:15px!important;
   font-weight:800!important;
   letter-spacing:-.02em!important;
   color:#2a2a32!important;
@@ -5179,7 +5305,7 @@ html body footer .footer-bottom span a{
 
 .header .nav .mobile-contact-title{
   color:#8b8b93!important;
-  font-size:10px!important;
+  font-size:10.5px!important;
   font-weight:700!important;
   letter-spacing:.06em!important;
   text-transform:uppercase!important;
@@ -5187,36 +5313,37 @@ html body footer .footer-bottom span a{
   text-align:center!important;
 }
 
-/* Messenger tiles — even compact brand chips */
+/* Messenger tiles — compact group in the center */
 .header .nav .mobile-contact-options{
   display:flex!important;
   grid-template-columns:none!important;
-  justify-content:space-evenly!important;
+  justify-content:center!important;
   align-items:flex-start!important;
-  gap:8px!important;
+  gap:16px!important;
   margin-top:2px!important;
   width:100%!important;
 }
 .header .nav .mobile-contact-options > a{
-  flex:1 1 0!important;
+  flex:0 0 auto!important;
   width:auto!important;
   min-width:0!important;
   min-height:0!important;
-  padding:4px 2px!important;
+  padding:6px 8px!important;
   border:0!important;
-  border-radius:12px!important;
+  border-radius:14px!important;
   box-shadow:none!important;
-  font-size:11px!important;
+  font-size:12px!important;
   font-weight:700!important;
   color:#2a2a32!important;
   letter-spacing:0!important;
-  gap:4px!important;
+  gap:5px!important;
   white-space:normal!important;
   overflow:visible!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
+  transition:background .15s ease!important;
 }
 .header .nav .mobile-contact-options > a span{
   white-space:nowrap!important;
@@ -5228,8 +5355,8 @@ html body footer .footer-bottom span a{
 .header .nav .mobile-contact-options > a svg,
 .header .nav .mobile-contact-options > a img,
 .header .nav .mobile-contact-options > a:nth-child(3) img{
-  width:40px!important;
-  height:40px!important;
+  width:44px!important;
+  height:44px!important;
   display:block!important;
   object-fit:contain!important;
   flex-shrink:0!important;
@@ -5253,10 +5380,86 @@ html body footer .footer-bottom span a{
 
 /* Location */
 .header .nav .mobile-menu-footer > span{
-  font-size:11.5px!important;
+  font-size:12px!important;
   line-height:1.35!important;
   color:#8b8b93!important;
   margin-top:4px!important;
   text-align:center!important;
+}
+
+/* Tablet: wider drawer + larger rows */
+@media (min-width:768px) and (max-width:1020px){
+  .header .nav.nav-open{
+    width:min(86vw,440px)!important;
+    padding:16px 18px max(18px, env(safe-area-inset-bottom))!important;
+    border-radius:0 0 0 24px!important;
+  }
+  .header .nav .mobile-menu-head{
+    min-height:48px!important;
+    margin-bottom:10px!important;
+    padding:0 2px 10px!important;
+  }
+  .header .nav .mobile-menu-head strong{
+    font-size:24px!important;
+  }
+  .header .nav .mobile-menu-head > button{
+    width:46px!important;
+    height:46px!important;
+    font-size:24px!important;
+  }
+  .header .nav > a,
+  .header .nav > button{
+    min-height:66px!important;
+    padding:10px 14px!important;
+    border-radius:18px!important;
+    grid-template-columns:54px minmax(0,1fr)!important;
+    gap:16px!important;
+    font-size:17.5px!important;
+  }
+  .header .nav .nav-icon{
+    width:54px!important;
+    height:54px!important;
+    border-radius:16px!important;
+  }
+  .header .nav .nav-icon img{
+    max-width:42px!important;
+    max-height:42px!important;
+  }
+  .header .nav .mobile-menu-footer{
+    margin-top:14px!important;
+    padding:16px!important;
+    border-radius:22px!important;
+    gap:12px!important;
+  }
+  .header .nav .mobile-menu-footer > a.mobile-phone{
+    min-height:56px!important;
+    padding:8px 16px 8px 8px!important;
+    grid-template-columns:38px minmax(0,1fr)!important;
+  }
+  .header .nav .mobile-phone > img,
+  .header .nav .mobile-phone .vig-emoji{
+    width:36px!important;
+    height:36px!important;
+    max-width:36px!important;
+  }
+  .header .nav .mobile-phone strong{
+    font-size:16px!important;
+  }
+  .header .nav .mobile-contact-options{
+    gap:18px!important;
+  }
+  .header .nav .mobile-contact-options > a{
+    font-size:12.5px!important;
+    padding:6px 10px!important;
+  }
+  .header .nav .mobile-contact-options > a svg,
+  .header .nav .mobile-contact-options > a img,
+  .header .nav .mobile-contact-options > a:nth-child(3) img{
+    width:48px!important;
+    height:48px!important;
+  }
+  .header .nav .mobile-menu-footer > span{
+    font-size:12.5px!important;
+  }
 }
 }

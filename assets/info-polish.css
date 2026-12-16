@@ -475,6 +475,33 @@
   width:auto!important;
   min-width:0!important;
   flex:none!important;
+  background:#fff!important;
+  border:1.5px solid #d4d0dc!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 12px rgba(40,36,60,.06)!important;
+  text-decoration:none!important;
+}
+
+.price-page .info-contact-options>a>span,
+.delivery-page .info-contact-options>a>span{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:none!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  -webkit-text-stroke:0!important;
+  padding:0!important;
+  margin:0!important;
+  line-height:1.2!important;
+}
+
+.price-page .info-contact-options>a.max>span,
+.delivery-page .info-contact-options>a.max>span{
+  letter-spacing:.02em!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
 }
 
 .price-page .info-contact-options>a.max img,
@@ -483,6 +510,11 @@
   height:28px!important;
   object-fit:contain!important;
   display:block!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
 }
 
 .delivery-page .delivery-ask .button-primary{

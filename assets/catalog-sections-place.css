@@ -59,16 +59,21 @@ html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > b
   border-bottom-color:#ff6b5a!important;
 }
 
-@media (max-width:650px){
+@media (max-width:767px){
   html body main#main-content.catalog-page nav.catalog-group-nav.catalog-sections,
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections{
-    column-gap:8px!important;
+    justify-content:space-between!important;
+    column-gap:6px!important;
   }
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button{
-    flex:0 0 auto!important;
+    flex:1 1 0!important;
     max-width:none!important;
-    font-size:13px!important;
-    padding:4px 0 8px!important;
+    font-size:14px!important;
+    font-weight:800!important;
+    letter-spacing:-.01em!important;
+    padding:6px 2px 10px!important;
+    border-bottom-width:2.5px!important;
+    text-align:center!important;
   }
 }
 @media (min-width:651px){
@@ -86,24 +91,37 @@ html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > b
     max-width:100%!important;
   }
 }
-@media (min-width:1040px){
+@media (min-width:1021px){
   html body main#main-content.catalog-page nav.catalog-group-nav.catalog-sections,
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections{
     justify-content:center!important;
-    column-gap:48px!important;
-    width:auto!important;
-    max-width:none!important;
-    margin-top:24px!important;
+    column-gap:56px!important;
+    width:min(1280px,calc(100% - 2 * var(--cat-pad, 24px)))!important;
+    max-width:min(1280px,100%)!important;
+    margin-top:22px!important;
+    margin-bottom:14px!important;
     margin-left:auto!important;
     margin-right:auto!important;
   }
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button{
-    font-size:18px!important;
+    font-size:20px!important;
     font-weight:800!important;
-    padding:6px 4px 10px!important;
+    letter-spacing:-.01em!important;
+    padding:8px 6px 12px!important;
+    border-bottom-width:3px!important;
   }
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button img{
     height:clamp(52px, 4.2vw, 68px)!important;
+  }
+}
+@media (min-width:1400px){
+  html body main#main-content.catalog-page nav.catalog-group-nav.catalog-sections,
+  html body main#main-content.catalog-page .catalog-group-nav.catalog-sections{
+    width:min(1360px,calc(100% - 2 * var(--cat-pad, 24px)))!important;
+    column-gap:64px!important;
+  }
+  html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button{
+    font-size:22px!important;
   }
 }
 
@@ -338,7 +356,7 @@ html body main#main-content.catalog-page .catalog-ready-audience button.is-on{
 .catalog-idea-board .pick-hero{
   width:72px;
   max-width:100%;
-  overflow:hidden;
+  overflow:visible;
 }
 .catalog-idea-board .pick-hero-ring{
   width:64px;
@@ -546,126 +564,260 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   }
 }
 
-/* Desktop: filters as a compact strip above the full-width grid (not a fat sidebar). */
+/* Desktop: large centered catalog navigator (not a left-stuck mobile strip). */
 @media (min-width:1021px){
   main#main-content.catalog-page{
     display:block;
   }
+  html body main#main-content.catalog-page > .catalog-controls{
+    width:min(1280px,calc(100% - 2 * var(--cat-pad, 24px)))!important;
+    max-width:min(1280px,100%)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    margin-top:16px!important;
+    margin-bottom:6px!important;
+    column-gap:12px!important;
+  }
+  html body main#main-content.catalog-page > .catalog-search-hit{
+    width:min(1280px,calc(100% - 2 * var(--cat-pad, 24px)))!important;
+    max-width:min(1280px,100%)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  html body main#main-content.catalog-page .catalog-search,
+  html body main#main-content.catalog-page .catalog-controls select{
+    min-height:54px!important;
+    font-size:15px!important;
+  }
   main#main-content.catalog-page > .catalog-idea-board{
-    width:100%;
-    margin:4px 0 14px;
+    width:min(1280px,100%);
+    margin:8px auto 18px;
     position:static;
     max-height:none;
     overflow:visible;
     padding:0;
     display:flex;
     flex-direction:column;
-    gap:8px;
+    gap:12px;
   }
   main#main-content.catalog-page > .catalog-results{
     margin-top:0!important;
   }
-  /* All filter bands: kicker on top, heroes fill the row (not stuck left) */
+  main#main-content.catalog-page > .catalog-idea-board .pick-band,
   main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-heroes){
-    flex-direction:column;
-    align-items:stretch;
-    gap:12px;
-    margin:0;
-    padding:14px 16px 16px;
-    border-radius:18px;
-  }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band{
     display:flex;
-    flex-wrap:wrap;
+    flex-direction:column;
+    flex-wrap:nowrap;
     align-items:center;
-    gap:10px 14px;
+    justify-content:flex-start;
+    gap:14px;
     margin:0;
-    padding:12px 16px;
-    border-radius:18px;
+    padding:18px 28px 22px;
+    border-radius:22px;
+    overflow:visible;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-kicker{
     flex:0 0 auto;
+    width:100%;
     margin:0;
-    font-size:13px;
-    letter-spacing:0.05em;
+    font-size:14px;
+    letter-spacing:0.06em;
+    text-align:center;
     min-width:0;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-heroes{
-    display:flex;
-    flex-wrap:wrap;
+    display:flex!important;
+    flex-wrap:wrap!important;
     align-items:flex-start;
-    justify-content:space-evenly;
-    gap:16px 20px;
-    flex:1 1 auto;
+    justify-content:center!important;
+    gap:22px 28px;
+    flex:0 1 auto;
     width:100%;
+    max-width:1100px;
     min-width:0;
+    margin:0 auto;
+    grid-template-columns:none!important;
+    overflow:visible;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero{
-    width:auto;
-    flex:0 0 auto;
-    max-width:110px;
+    width:120px!important;
+    flex:0 0 120px!important;
+    max-width:120px!important;
+    overflow:visible!important;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring{
-    width:80px;
-    height:80px;
+    width:104px!important;
+    height:104px!important;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring img{
-    width:66px;
-    height:66px;
+    width:88px!important;
+    height:88px!important;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero b{
-    font-size:13.5px;
+    font-size:14.5px!important;
     line-height:1.25;
-    margin-top:7px;
+    margin-top:8px;
+    font-weight:800;
   }
-  /* Many heroes (Персонажи…): full-width grid, same ring size */
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-heroes{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+  /* Dense character / holiday / unit grids stay centered, no empty 1fr columns */
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-heroes{
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(118px,118px))!important;
+    justify-content:center!important;
     justify-items:center;
-    gap:16px 14px;
+    gap:20px 22px;
     width:100%;
+    max-width:1180px;
   }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero{
-    width:100%;
-    max-width:112px;
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero{
+    width:118px!important;
+    max-width:118px!important;
+    flex:none!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring{
+    width:96px!important;
+    height:96px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring img{
+    width:80px!important;
+    height:80px!important;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more{
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    justify-content:flex-start;
-    gap:8px;
-    flex:1 1 auto;
+    justify-content:center;
+    gap:10px 12px;
+    flex:0 1 auto;
+    width:100%;
     min-width:0;
     padding:0;
-    max-width:none;
+    max-width:980px;
+    margin:0 auto;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button{
-    min-height:38px;
-    padding:8px 15px;
-    font-size:14.5px;
+    min-height:46px;
+    padding:10px 20px;
+    font-size:16px;
+    border-radius:999px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-age{
-    min-height:42px;
-    padding:7px 15px;
+    min-height:52px;
+    padding:8px 18px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more:has(button.pick-shape){
     display:flex;
     flex-wrap:wrap;
-    gap:6px;
+    justify-content:center;
+    gap:8px 10px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-shape{
     width:auto;
     max-width:none;
     box-sizing:border-box;
-    padding:5px 11px;
+    padding:8px 16px;
+    font-size:15px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-age small{
-    font-size:11px;
+    font-size:12px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-kind{
+    min-height:48px;
+    padding:8px 16px 8px 8px;
+    font-size:15px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-kind img{
+    width:34px;
+    height:34px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .catalog-hero-more{
+    display:flex;
+    justify-content:center;
+    margin:4px 0 0;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .catalog-hero-more button{
+    width:auto;
+    min-width:220px;
+    min-height:48px;
+    padding:0 28px;
+    font-size:15px;
+  }
+  /* Quiet hover — readable on large PC targets */
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero{
+    transition:color .18s ease;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring{
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero:hover .pick-hero-ring{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(30,41,59,.10);
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero:hover:not(.is-on) .pick-hero-ring{
+    border-color:rgba(255,107,90,.42);
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero:hover b{
+    color:#1e293b;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button{
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button:hover{
+    transform:translateY(-1px);
+    border-color:#ffb0a6;
+    box-shadow:0 8px 16px rgba(30,41,59,.07);
   }
   .catalog-page:has(#catalog-idea-board) .catalog-grid{
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring,
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button{
+    transition:none!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero:hover .pick-hero-ring,
+  main#main-content.catalog-page > .catalog-idea-board .pick-more button:hover{
+    transform:none!important;
+  }
+}
+@media (min-width:1400px){
+  html body main#main-content.catalog-page > .catalog-controls,
+  html body main#main-content.catalog-page > .catalog-search-hit{
+    width:min(1360px,calc(100% - 2 * var(--cat-pad, 24px)))!important;
+    max-width:min(1360px,100%)!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board{
+    width:min(1360px,100%);
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero{
+    width:128px!important;
+    flex-basis:128px!important;
+    max-width:128px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring{
+    width:112px!important;
+    height:112px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring img{
+    width:94px!important;
+    height:94px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-heroes{
+    grid-template-columns:repeat(auto-fit,minmax(124px,124px))!important;
+    max-width:1280px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero{
+    width:124px!important;
+    max-width:124px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring{
+    width:104px!important;
+    height:104px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring img{
+    width:88px!important;
+    height:88px!important;
   }
 }
 @media (min-width:1600px){
@@ -675,13 +827,20 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
 }
 
 /* Phone: one scrolling row per band, so the first balloons sit on the first screen. */
-@media (max-width:1020px){
+@media (max-width:767px){
+  main#main-content.catalog-page > .catalog-idea-board{
+    gap:8px;
+    margin-bottom:12px;
+  }
   html body main#main-content.catalog-page .catalog-idea-board .pick-band{
-    margin:0 0 4px;
-    padding:4px 8px 6px;
+    margin:0;
+    padding:10px 10px 12px;
+    border-radius:16px;
   }
   html body main#main-content.catalog-page .catalog-idea-board .pick-kicker{
-    margin:2px 0 6px;
+    margin:0 0 8px;
+    font-size:12.5px;
+    letter-spacing:.05em;
   }
   html body main#main-content.catalog-page .catalog-idea-board .pick-heroes,
   html body main#main-content.catalog-page .catalog-idea-board .pick-more{
@@ -690,7 +849,8 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     justify-content:flex-start!important;
     overflow-x:auto;
     overscroll-behavior-x:contain;
-    gap:8px;
+    gap:10px;
+    padding:0 2px 2px;
     grid-template-columns:none!important;
     scrollbar-width:none;
     -webkit-overflow-scrolling:touch;
@@ -700,14 +860,44 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     display:none;
   }
   html body main#main-content.catalog-page .catalog-idea-board .pick-hero{
-    width:76px!important;
-    flex:0 0 76px!important;
+    width:84px!important;
+    flex:0 0 84px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero-ring{
+    width:72px!important;
+    height:72px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero-ring img{
+    width:60px!important;
+    height:60px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero b{
+    font-size:12px!important;
+    line-height:1.2;
+    margin-top:6px;
+    font-weight:800;
   }
   html body main#main-content.catalog-page .catalog-idea-board .pick-more button{
     flex:0 0 auto;
     width:auto;
     max-width:none;
     white-space:nowrap;
+    min-height:40px;
+    padding:8px 14px;
+    font-size:13.5px;
+    border-radius:999px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button.pick-kind{
+    min-height:42px;
+    padding:6px 12px 6px 6px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button.pick-kind img{
+    width:28px;
+    height:28px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button.pick-age{
+    min-height:44px;
+    padding:6px 12px;
   }
   /* Characters keep a full wrapping grid on phones too */
   html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-heroes{
@@ -716,15 +906,195 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     flex-wrap:unset!important;
     justify-items:center!important;
     overflow:visible!important;
-    gap:10px 6px!important;
+    gap:12px 8px!important;
+    padding:0!important;
   }
   html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero{
     width:100%!important;
-    max-width:84px!important;
+    max-width:88px!important;
     flex:none!important;
   }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero-ring{
+    width:72px!important;
+    height:72px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero-ring img{
+    width:60px!important;
+    height:60px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .catalog-hero-more{
+    display:flex;
+    justify-content:center;
+    margin:6px 0 0;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .catalog-hero-more button{
+    width:100%;
+    max-width:280px;
+    min-height:46px;
+    font-size:14px;
+  }
+}
 
-  /* Sticky search + shelf tabs under the 76px header while browsing products */
+/* Tablet: centered wrapping navigator — between phone scroll and PC scale */
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content.catalog-page > .catalog-controls{
+    width:min(920px,calc(100% - 40px))!important;
+    max-width:min(920px,100%)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    margin-top:12px!important;
+    margin-bottom:4px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    column-gap:10px!important;
+  }
+  html body main#main-content.catalog-page > .catalog-search-hit{
+    width:min(920px,calc(100% - 40px))!important;
+    max-width:min(920px,100%)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  html body main#main-content.catalog-page .catalog-search{
+    min-height:52px!important;
+  }
+  html body main#main-content.catalog-page .catalog-mobile-filter-toggle{
+    width:52px!important;
+    min-width:52px!important;
+    max-width:52px!important;
+    height:52px!important;
+    min-height:52px!important;
+  }
+  html body main#main-content.catalog-page nav.catalog-group-nav.catalog-sections,
+  html body main#main-content.catalog-page .catalog-group-nav.catalog-sections{
+    justify-content:center!important;
+    column-gap:32px!important;
+    width:min(920px,calc(100% - 40px))!important;
+    max-width:min(920px,100%)!important;
+    margin:14px auto 10px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button{
+    font-size:17px!important;
+    font-weight:800!important;
+    letter-spacing:-.01em!important;
+    padding:6px 4px 11px!important;
+    border-bottom-width:3px!important;
+  }
+  main#main-content.catalog-page > .catalog-idea-board{
+    width:min(920px,calc(100% - 40px));
+    margin:6px auto 16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band:has(.pick-heroes){
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:12px!important;
+    margin:0!important;
+    padding:16px 20px 18px!important;
+    border-radius:20px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-kicker{
+    width:100%;
+    margin:0!important;
+    text-align:center;
+    font-size:13.5px;
+    letter-spacing:.05em;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-heroes,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    align-items:flex-start;
+    overflow:visible!important;
+    gap:16px 18px!important;
+    width:100%;
+    max-width:860px;
+    margin:0 auto;
+    grid-template-columns:none!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero{
+    width:96px!important;
+    flex:0 0 96px!important;
+    max-width:96px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero-ring{
+    width:84px!important;
+    height:84px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero-ring img{
+    width:70px!important;
+    height:70px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero b{
+    font-size:13px!important;
+    line-height:1.2;
+    margin-top:7px;
+    font-weight:800;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-heroes,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-heroes{
+    display:grid!important;
+    grid-template-columns:repeat(auto-fit,minmax(100px,100px))!important;
+    justify-content:center!important;
+    justify-items:center!important;
+    gap:16px 14px!important;
+    max-width:900px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero{
+    width:100px!important;
+    max-width:100px!important;
+    flex:none!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero-ring,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring{
+    width:84px!important;
+    height:84px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band-who .pick-hero-ring img,
+  html body main#main-content.catalog-page .catalog-idea-board .pick-band:has(.pick-hero:nth-child(8)) .pick-hero-ring img{
+    width:70px!important;
+    height:70px!important;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button{
+    flex:0 0 auto;
+    min-height:44px;
+    padding:9px 17px;
+    font-size:15px;
+    white-space:nowrap;
+    border-radius:999px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button.pick-kind{
+    min-height:46px;
+    padding:8px 14px 8px 8px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button.pick-kind img{
+    width:30px;
+    height:30px;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .catalog-hero-more{
+    display:flex;
+    justify-content:center;
+    margin:4px 0 0;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .catalog-hero-more button{
+    width:auto;
+    min-width:200px;
+    min-height:46px;
+    padding:0 24px;
+    font-size:14.5px;
+  }
+}
+
+/* Sticky search + shelf tabs on phone and tablet */
+@media (max-width:1020px){
   html body main#main-content.catalog-page > .catalog-controls{
     position:sticky;
     top:var(--catalog-sticky-top, 76px);
@@ -764,5 +1134,48 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   html body main#main-content.catalog-page .catalog-idea-board,
   html body main#main-content.catalog-page .catalog-idea-board .pick-band{
     scroll-margin-top:calc(var(--catalog-sticky-top, 76px) + var(--catalog-controls-h, 56px) + 72px);
+  }
+}
+
+/* Tablet: sticky bar full-bleed, tabs/search content stay centered */
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content.catalog-page > .catalog-controls{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding:10px max(20px, calc((100% - 920px) / 2)) 8px!important;
+  }
+  html body main#main-content.catalog-page > nav.catalog-group-nav.catalog-sections,
+  html body main#main-content.catalog-page > .catalog-group-nav.catalog-sections{
+    justify-content:center!important;
+    column-gap:32px!important;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding:8px max(20px, calc((100% - 920px) / 2)) 12px!important;
+  }
+}
+
+/* Quiet hover on tablet when a real pointer is available */
+@media (min-width:768px) and (max-width:1020px) and (hover:hover) and (pointer:fine){
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero-ring{
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero:hover .pick-hero-ring{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(30,41,59,.09);
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-hero:hover:not(.is-on) .pick-hero-ring{
+    border-color:rgba(255,107,90,.4);
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button{
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  html body main#main-content.catalog-page .catalog-idea-board .pick-more button:hover{
+    transform:translateY(-1px);
+    border-color:#ffb0a6;
+    box-shadow:0 6px 14px rgba(30,41,59,.07);
   }
 }

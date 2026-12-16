@@ -129,7 +129,7 @@
   var draftRestored = false, draftReady = false;
   var shareState = '', copyState = '';
   var todayMin = '';
-  var photoGrown = false;
+  var photoLightbox = false;
   var datePickerOpen = false;
   var timePickerOpen = false;
   var calView = { y: 0, m: 0 };
@@ -1674,7 +1674,7 @@
       '<button type="button" data-act="share"><span aria-hidden="true">↗</span>' +
       (shareState === 'shared' ? 'Отправлено ✓' : shareState === 'copied' ? 'Ссылка скопирована ✓' : shareState === 'failed' ? 'Не удалось скопировать' : 'Поделиться') + '</button></nav>' +
       '<section class="product-page-card"><div class="product-page-gallery">' +
-      '<div class="product-page-main-image' + (photoGrown ? ' is-grown' : '') + '" role="button" aria-label="Фото композиции. Нажмите, чтобы увеличить" tabindex="0" data-gallery>' +
+      '<div class="product-page-main-image" role="button" aria-label="Фото композиции. Нажмите, чтобы увеличить" tabindex="0" data-gallery>' +
       galleryImgHtml(galleryKey || mainKey, p.title, 'fetchpriority="high" width="1200" height="1200"') +
       namedOverlayHtml() +
       '</div>' +
@@ -2347,13 +2347,8 @@
     });
     var gal = root.querySelector('[data-gallery]');
     if (gal) {
-      function togglePhoto() {
-        photoGrown = !photoGrown;
-        gal.classList.toggle('is-grown', photoGrown);
-      }
       gal.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhoto(); return; }
-        if (e.key === 'Escape' && photoGrown) { e.preventDefault(); photoGrown = false; gal.classList.remove('is-grown'); return; }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhotoLightbox(); return; }
         if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
         if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       });
@@ -2368,14 +2363,15 @@
         }
         if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
           skipClick = true;
-          togglePhoto();
+          openPhotoLightbox();
         }
       }, { passive: true });
       gal.addEventListener('click', function () {
         if (skipClick) { skipClick = false; return; }
-        togglePhoto();
+        openPhotoLightbox();
       });
     }
+    if (photoLightbox) syncPhotoLightbox();
     if (!dateDocBound) {
       dateDocBound = true;
       document.addEventListener('click', function (e) {
@@ -2535,11 +2531,106 @@
     }
   }
 
+  function ensurePhotoLightbox() {
+    var lb = document.getElementById('product-photo-lightbox');
+    if (lb) return lb;
+    lb = document.createElement('div');
+    lb.id = 'product-photo-lightbox';
+    lb.className = 'product-photo-lightbox';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Увеличенное фото');
+    lb.innerHTML =
+      '<button type="button" class="product-photo-lightbox-close" data-lb-close aria-label="Закрыть">×</button>' +
+      '<button type="button" class="product-photo-lightbox-nav is-prev" data-lb-prev aria-label="Предыдущее фото">‹</button>' +
+      '<img alt="" decoding="async"/>' +
+      '<button type="button" class="product-photo-lightbox-nav is-next" data-lb-next aria-label="Следующее фото">›</button>' +
+      '<p class="product-photo-lightbox-count" hidden></p>';
+    document.body.appendChild(lb);
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.getAttribute('data-lb-close') != null) {
+        closePhotoLightbox();
+        return;
+      }
+      if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
+      if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
+    });
+    var sx = 0, sy = 0;
+    lb.addEventListener('touchstart', function (e) {
+      var t = e.touches[0];
+      sx = t.clientX;
+      sy = t.clientY;
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx;
+      var dy = t.clientY - sy;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+        step(dx < 0 ? 1 : -1);
+        return;
+      }
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && e.target.tagName !== 'BUTTON') {
+        closePhotoLightbox();
+      }
+    }, { passive: true });
+    if (!document.documentElement._vigPhotoLbEsc) {
+      document.documentElement._vigPhotoLbEsc = true;
+      document.addEventListener('keydown', function (e) {
+        if (!photoLightbox) return;
+        if (e.key === 'Escape') { e.preventDefault(); closePhotoLightbox(); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      });
+    }
+    return lb;
+  }
+
+  function syncPhotoLightbox() {
+    if (!photoLightbox || !p) return;
+    var lb = ensurePhotoLightbox();
+    var keys = p.image_keys || [];
+    var key = resolveGalleryKey() || mainImageKey();
+    var img = lb.querySelector('img');
+    if (img && key && window.vigImage) {
+      img.src = window.vigImage(key, 1800);
+      img.alt = p.title || '';
+    }
+    var count = lb.querySelector('.product-photo-lightbox-count');
+    if (count) {
+      if (keys.length > 1) {
+        count.hidden = false;
+        count.textContent = (imgIdx + 1) + ' / ' + keys.length;
+      } else {
+        count.hidden = true;
+      }
+    }
+    var prev = lb.querySelector('[data-lb-prev]');
+    var next = lb.querySelector('[data-lb-next]');
+    if (prev) prev.hidden = keys.length < 2;
+    if (next) next.hidden = keys.length < 2;
+    lb.hidden = false;
+    document.body.classList.add('has-photo-lightbox');
+  }
+
+  function openPhotoLightbox() {
+    photoLightbox = true;
+    syncPhotoLightbox();
+  }
+
+  function closePhotoLightbox() {
+    photoLightbox = false;
+    var lb = document.getElementById('product-photo-lightbox');
+    if (lb) lb.hidden = true;
+    document.body.classList.remove('has-photo-lightbox');
+  }
+
   function step(d) {
     var keys = p.image_keys || [];
     if (keys.length < 2) return;
     imgIdx = (imgIdx + d + keys.length) % keys.length;
     render();
+    if (photoLightbox) syncPhotoLightbox();
   }
 
   function share() {

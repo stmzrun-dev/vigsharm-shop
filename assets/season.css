@@ -124,10 +124,14 @@ a.season-banner--ny .season-banner-text small{
 }
 html[data-season="halloween"] .season-strip{background:#fff1e8;}
 html[data-season="newyear"] .season-strip,
-html[data-season="newyear"] a.season-banner:not(.season-banner--ny),
-html[data-season="newyear"] .season-garland{
+html[data-season="newyear"] a.season-banner:not(.season-banner--ny){
   background:#fff6ee;
   animation:season-warm 1.7s ease-in-out infinite;
+}
+html[data-season="newyear"] .season-garland:not(.season-garland-menu){
+  background:transparent;
+  animation:none;
+  margin-top:10px;
 }
 html[data-season="newyear"] a.season-banner{
   position:relative;
@@ -388,12 +392,24 @@ html[data-season="newyear"] .season-motion{
   }
   html[data-season="newyear"] .header .nav > .season-garland-menu{
     display:block;
-    margin:0 0 10px;
-    padding:0 4px;
-    height:34px;
+    margin:2px 0 12px;
+    padding:2px 2px 4px;
+    height:36px;
     overflow:visible;
     background:transparent!important;
     animation:none!important;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  html[data-season="newyear"] .header .nav > .season-garland-menu{
+    margin:4px 0 14px;
+    height:40px;
+    padding:4px 4px 6px;
+  }
+  html[data-season="newyear"] .header .nav > .season-garland-menu .season-bulb,
+  html[data-season="newyear"] .header .nav > .season-garland-menu .season-bulb i{
+    width:11px;
+    height:14px;
   }
 }
 @media (max-width:720px){

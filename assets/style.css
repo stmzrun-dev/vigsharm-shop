@@ -1594,11 +1594,11 @@ body:has(.product-page) footer .footer-cta{
   display:grid!important;
   grid-template-columns:1fr!important;
   gap:12px!important;
-  margin-top:18px!important;
-  width:calc(100% - 24px)!important;
-  max-width:960px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
+  margin-top:14px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
   padding:0!important;
   overflow:visible!important;
   scroll-snap-type:none!important;
@@ -1625,11 +1625,11 @@ body:has(.product-page) footer .footer-cta{
 }
 }
 
-@media (width<=650px){
+@media (width<=767px){
 .product-page .product-page-description{
-  width:calc(100% - 16px)!important;
+  width:100%!important;
   gap:10px!important;
-  margin-top:14px!important;
+  margin-top:12px!important;
 }
 .product-page .product-composition-card{
   padding:14px 12px!important;
@@ -1732,7 +1732,7 @@ body:has(.product-page) footer .footer-cta{
 
 /* product page — related grid: no overlapping cards / broken flex carousel */
 .product-page .related-products{
-  width:min(1320px,calc(100% - 32px))!important;
+  width:min(1280px,calc(100% - 64px))!important;
   margin-left:auto!important;
   margin-right:auto!important;
   padding-left:0!important;
@@ -2375,7 +2375,7 @@ body:has(.product-page) footer .footer-cta{
   }
 }
 
-@media (width<=650px){
+@media (width<=767px){
   .delivery-page .delivery-info-hero{
     min-height:0!important;
     padding:16px 14px 14px!important;
@@ -2409,7 +2409,7 @@ body:has(.product-page) footer .footer-cta{
   .delivery-page .delivery-grid{
     margin-top:14px!important;
     gap:12px!important;
-    width:calc(100% - 20px)!important;
+    width:calc(100% - 32px)!important;
   }
   .delivery-page .info-card{
     min-height:0!important;
@@ -2438,7 +2438,7 @@ body:has(.product-page) footer .footer-cta{
   .delivery-page .info-steps{
     margin-top:22px!important;
     gap:10px!important;
-    width:calc(100% - 20px)!important;
+    width:calc(100% - 32px)!important;
   }
   .delivery-page .info-cta{
     margin-top:22px!important;
@@ -2560,20 +2560,17 @@ body:has(.product-page) footer .footer-cta{
   color:#71717A;
 }
 
-@media (width>650px) and (width<=1020px){
+@media (width>=768px) and (width<=1020px){
   .price-page .price-groups{
-    grid-template-columns:1fr!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
     width:calc(100% - 40px)!important;
   }
   .price-jump,.price-includes{width:calc(100% - 40px)}
 }
 
-@media (width<=1020px){
+@media (width<=767px){
   .price-page .info-page{padding-top:8px}
   .price-page .price-groups{margin-top:16px!important}
-}
-
-@media (width<=650px){
   .price-page .price-info-hero{
     min-height:0!important;
     padding:16px 14px 14px!important;
@@ -2605,12 +2602,12 @@ body:has(.product-page) footer .footer-cta{
     height:32px!important;
   }
   .price-page .info-hero-emoji>span{display:none!important}
-  .price-jump,.price-includes{width:calc(100% - 20px)}
+  .price-jump,.price-includes{width:calc(100% - 32px)}
   .price-includes{font-size:12px;padding:9px 12px}
   .price-page .price-groups{
     margin-top:14px!important;
     gap:12px!important;
-    width:calc(100% - 20px)!important;
+    width:calc(100% - 32px)!important;
   }
   .price-page .price-group{
     padding:14px 12px!important;
@@ -2644,7 +2641,7 @@ body:has(.product-page) footer .footer-cta{
   .price-ask .button{width:100%}
   .price-page .price-explanation{
     margin-top:18px!important;
-    width:calc(100% - 20px)!important;
+    width:calc(100% - 32px)!important;
     padding:16px 14px!important;
     gap:10px!important;
   }

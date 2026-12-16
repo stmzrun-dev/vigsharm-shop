@@ -2552,12 +2552,9 @@
     lb.addEventListener('click', function (e) {
       if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
       if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
-      if (e.target.getAttribute('data-lb-close') != null) {
-        closePhotoLightbox();
-        return;
-      }
-      /* Ignore the ghost click that follows a mobile tap which opened this overlay. */
-      if (e.target === lb && !lightboxJustOpened()) closePhotoLightbox();
+      /* Close on any click (photo, backdrop, ×) except gallery arrows.
+         Ignore the ghost click that follows a mobile tap which opened this overlay. */
+      if (!lightboxJustOpened()) closePhotoLightbox();
     });
     var sx = 0, sy = 0;
     lb.addEventListener('touchstart', function (e) {

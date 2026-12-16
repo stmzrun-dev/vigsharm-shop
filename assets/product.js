@@ -2549,11 +2549,14 @@
     function lightboxJustOpened() {
       return photoLightbox && (Date.now() - photoLightboxOpenedAt) < 400;
     }
+    var skipLbClick = false;
     lb.addEventListener('click', function (e) {
+      if (skipLbClick) { skipLbClick = false; return; }
       if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
       if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
       /* Close on any click (photo, backdrop, ×) except gallery arrows.
-         Ignore the ghost click that follows a mobile tap which opened this overlay. */
+         Open/close only on click — touchend close lets the ghost click hit the
+         gallery under a just-hidden overlay and reopen it on phones. */
       if (!lightboxJustOpened()) closePhotoLightbox();
     });
     var sx = 0, sy = 0;
@@ -2567,12 +2570,10 @@
       var t = e.changedTouches[0];
       var dx = t.clientX - sx;
       var dy = t.clientY - sy;
+      /* Swipe only — tap close is handled by the click listener above. */
       if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+        skipLbClick = true;
         step(dx < 0 ? 1 : -1);
-        return;
-      }
-      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && e.target.tagName !== 'BUTTON') {
-        closePhotoLightbox();
       }
     }, { passive: true });
     if (!document.documentElement._vigPhotoLbEsc) {

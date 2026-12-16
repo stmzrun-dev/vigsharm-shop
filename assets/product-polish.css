@@ -283,14 +283,15 @@
 }
 
 /* Fullscreen photo lightbox — fill the useful viewport on phone / tablet / PC.
-   Use explicit dvh/svh caps: max-height:100% fails with place-items:center
-   (percentage often resolves as none → tall portraits crop at the bottom). */
+   Never use max-height:100% here: with flex/grid centering the % often fails,
+   the img keeps intrinsic height, and overflow:hidden crops the bottom. */
 .product-photo-lightbox{
   position:fixed;
   inset:0;
   z-index:1200;
-  display:grid;
-  place-items:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   box-sizing:border-box;
   padding:
     max(52px, calc(env(safe-area-inset-top, 0px) + 10px))
@@ -300,7 +301,7 @@
   background:rgba(10,10,14,.94);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
-  touch-action:pan-y;
+  touch-action:manipulation;
   overflow:hidden;
 }
 .product-photo-lightbox[hidden]{
@@ -310,13 +311,14 @@
   display:block;
   width:auto;
   height:auto;
-  max-width:100%;
-  max-height:min(100%, calc(100dvh - 100px), calc(100svh - 100px));
+  max-width:calc(100vw - 20px);
+  max-height:calc(100svh - 100px);
+  max-height:calc(100dvh - 100px);
   object-fit:contain;
   border-radius:0;
   box-shadow:none;
   background:transparent;
-  pointer-events:none;
+  cursor:zoom-out;
   user-select:none;
   -webkit-user-drag:none;
 }
@@ -393,7 +395,8 @@ body.has-photo-lightbox{
   }
   .product-photo-lightbox img{
     max-width:100vw;
-    max-height:min(100%, calc(100dvh - 92px), calc(100svh - 92px));
+    max-height:calc(100svh - 92px);
+    max-height:calc(100dvh - 92px);
     width:auto;
     height:auto;
   }
@@ -418,8 +421,9 @@ body.has-photo-lightbox{
       56px;
   }
   .product-photo-lightbox img{
-    max-width:100%;
-    max-height:min(100%, calc(100dvh - 108px), calc(100svh - 108px));
+    max-width:calc(100vw - 112px);
+    max-height:calc(100svh - 108px);
+    max-height:calc(100dvh - 108px);
     border-radius:10px;
   }
   .product-photo-lightbox-nav{
@@ -439,8 +443,9 @@ body.has-photo-lightbox{
       72px;
   }
   .product-photo-lightbox img{
-    max-width:min(100%, 1600px);
-    max-height:min(100%, calc(100dvh - 120px), calc(100svh - 120px));
+    max-width:min(1600px, calc(100vw - 144px));
+    max-height:calc(100svh - 120px);
+    max-height:calc(100dvh - 120px);
     border-radius:14px;
     box-shadow:0 24px 64px rgba(0,0,0,.4);
   }

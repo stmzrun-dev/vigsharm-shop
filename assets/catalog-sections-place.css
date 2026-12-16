@@ -90,12 +90,17 @@ html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > b
   html body main#main-content.catalog-page nav.catalog-group-nav.catalog-sections,
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections{
     justify-content:center!important;
-    column-gap:40px!important;
+    column-gap:48px!important;
     width:auto!important;
     max-width:none!important;
     margin-top:24px!important;
     margin-left:auto!important;
     margin-right:auto!important;
+  }
+  html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button{
+    font-size:18px!important;
+    font-weight:800!important;
+    padding:6px 4px 10px!important;
   }
   html body main#main-content.catalog-page .catalog-group-nav.catalog-sections > button img{
     height:clamp(52px, 4.2vw, 68px)!important;
@@ -560,87 +565,76 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   main#main-content.catalog-page > .catalog-results{
     margin-top:0!important;
   }
+  /* All filter bands: kicker on top, heroes fill the row (not stuck left) */
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-heroes){
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin:0;
+    padding:14px 16px 16px;
+    border-radius:18px;
+  }
   main#main-content.catalog-page > .catalog-idea-board .pick-band{
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    gap:8px 12px;
+    gap:10px 14px;
     margin:0;
-    padding:8px 12px;
-    border-radius:16px;
+    padding:12px 16px;
+    border-radius:18px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-kicker{
     flex:0 0 auto;
     margin:0;
-    font-size:12px;
-    letter-spacing:0.04em;
-    min-width:4.5em;
+    font-size:13px;
+    letter-spacing:0.05em;
+    min-width:0;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-heroes{
     display:flex;
     flex-wrap:wrap;
     align-items:flex-start;
-    justify-content:flex-start;
-    gap:10px 14px;
+    justify-content:space-evenly;
+    gap:16px 20px;
     flex:1 1 auto;
+    width:100%;
     min-width:0;
   }
-  /* Short rows («Кому» ≤4): readable on PC, not phone-tiny */
   main#main-content.catalog-page > .catalog-idea-board .pick-hero{
     width:auto;
     flex:0 0 auto;
-    max-width:96px;
+    max-width:110px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring{
-    width:64px;
-    height:64px;
+    width:80px;
+    height:80px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring img{
-    width:52px;
-    height:52px;
+    width:66px;
+    height:66px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero b{
-    font-size:13px;
+    font-size:13.5px;
     line-height:1.25;
-    margin-top:6px;
+    margin-top:7px;
   }
-  /* Dense grids (Персонажи, праздники, «Что заказать»…): readable rings, full width */
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)){
-    flex-direction:column;
-    align-items:stretch;
-    gap:10px;
-    padding:12px 14px 14px;
-  }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-kicker{
-    min-width:0;
-  }
+  /* Many heroes (Персонажи…): full-width grid, same ring size */
   main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-heroes{
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(88px,1fr));
+    grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
     justify-items:center;
-    gap:14px 12px;
+    gap:16px 14px;
     width:100%;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero{
     width:100%;
-    max-width:100px;
-  }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero-ring{
-    width:72px;
-    height:72px;
-  }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero-ring img{
-    width:60px;
-    height:60px;
-  }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero b{
-    font-size:13px;
-    line-height:1.25;
+    max-width:112px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more{
     display:flex;
     flex-wrap:wrap;
     align-items:center;
+    justify-content:flex-start;
     gap:8px;
     flex:1 1 auto;
     min-width:0;
@@ -648,13 +642,13 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     max-width:none;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button{
-    min-height:36px;
-    padding:7px 14px;
-    font-size:14px;
+    min-height:38px;
+    padding:8px 15px;
+    font-size:14.5px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-age{
-    min-height:40px;
-    padding:6px 14px;
+    min-height:42px;
+    padding:7px 15px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more:has(button.pick-shape){
     display:flex;

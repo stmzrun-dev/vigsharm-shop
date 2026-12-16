@@ -152,7 +152,7 @@ html[data-season="newyear"] .season-mark svg{
   position:relative;
   height:36px;
   z-index:4;
-  overflow:hidden;
+  overflow:visible;
   pointer-events:none;
 }
 .season-wire{
@@ -166,8 +166,8 @@ html[data-season="newyear"] .season-mark svg{
 }
 .season-bulbs{
   position:absolute;
-  left:8px;
-  right:8px;
+  left:4px;
+  right:4px;
   top:7px;
   display:flex;
   justify-content:space-between;
@@ -208,8 +208,16 @@ html[data-season="newyear"] .season-mark svg{
   background:transparent!important;
   animation:none!important;
 }
-.season-garland-menu .season-wire{height:18px;}
-.season-garland-menu .season-bulbs{top:5px;}
+.season-garland-menu .season-wire{
+  left:0;
+  right:0;
+  height:18px;
+}
+.season-garland-menu .season-bulbs{
+  left:4px;
+  right:4px;
+  top:5px;
+}
 .season-garland-menu .season-bulb,
 .season-garland-menu .season-bulb i{
   width:10px;

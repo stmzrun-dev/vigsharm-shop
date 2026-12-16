@@ -602,9 +602,16 @@
   var backdrop = document.querySelector('.menu-backdrop');
   var closeBtn = document.querySelector('.mobile-menu-head button');
 
+  function clearNavDrag() {
+    if (!nav) return;
+    nav.classList.remove('nav-dragging');
+    nav.style.removeProperty('--nav-drag');
+    nav.style.transition = '';
+  }
   function setMenu(open) {
     if (!nav) return;
     var wasOpen = nav.classList.contains('nav-open');
+    clearNavDrag();
     nav.classList.toggle('nav-open', open);
     if (header) header.classList.toggle('menu-active', open);
     if (backdrop) backdrop.classList.toggle('menu-backdrop-open', open);
@@ -660,6 +667,72 @@
     }
     setMenu(false);
   });
+
+  /* Swipe right to close the drawer. Vertical scroll stays free until
+     the finger clearly chooses a horizontal path. */
+  if (nav) {
+    var swipe = { x0: 0, y0: 0, dx: 0, tracking: false, axis: '' };
+    var reduceMotion = false;
+    try {
+      reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {}
+    var SWIPE_LOCK = 12;
+    var SWIPE_CLOSE = 72;
+
+    nav.addEventListener('touchstart', function (e) {
+      if (!nav.classList.contains('nav-open') || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      swipe.x0 = t.clientX;
+      swipe.y0 = t.clientY;
+      swipe.dx = 0;
+      swipe.tracking = true;
+      swipe.axis = '';
+    }, { passive: true });
+
+    nav.addEventListener('touchmove', function (e) {
+      if (!swipe.tracking) return;
+      var t = e.touches[0];
+      var dx = t.clientX - swipe.x0;
+      var dy = t.clientY - swipe.y0;
+      if (!swipe.axis) {
+        if (Math.abs(dx) < SWIPE_LOCK && Math.abs(dy) < SWIPE_LOCK) return;
+        swipe.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (swipe.axis !== 'x' || dx < 0) {
+          swipe.tracking = false;
+          return;
+        }
+        if (!reduceMotion) nav.classList.add('nav-dragging');
+      }
+      if (swipe.axis !== 'x') return;
+      swipe.dx = Math.max(0, dx);
+      if (!reduceMotion) nav.style.setProperty('--nav-drag', swipe.dx + 'px');
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+
+    function endNavSwipe() {
+      if (!swipe.tracking && swipe.axis !== 'x') {
+        swipe.axis = '';
+        swipe.dx = 0;
+        return;
+      }
+      var dx = swipe.dx;
+      var wasX = swipe.axis === 'x';
+      swipe.tracking = false;
+      swipe.axis = '';
+      swipe.dx = 0;
+      if (!wasX) return;
+      if (dx >= SWIPE_CLOSE) {
+        setMenu(false);
+        return;
+      }
+      nav.classList.remove('nav-dragging');
+      nav.style.setProperty('--nav-drag', '0px');
+      window.setTimeout(clearNavDrag, reduceMotion ? 0 : 240);
+    }
+
+    nav.addEventListener('touchend', endNavSwipe);
+    nav.addEventListener('touchcancel', endNavSwipe);
+  }
 
   /* ---------- Header shadow on scroll ---------- */
   function onScrollHeader() {
@@ -967,7 +1040,7 @@
     var garland = document.createElement('div');
     garland.className = 'season-garland' + (kind === 'menu' ? ' season-garland-menu' : '');
     garland.setAttribute('aria-hidden', 'true');
-    garland.innerHTML = '<svg class="season-wire" viewBox="0 0 360 22" preserveAspectRatio="none"><path d="M8 4 Q28 18 48 6 T88 6 T128 6 T168 6 T208 6 T248 6 T288 6 T328 6 T352 4" fill="none" stroke="#2f4a32" stroke-width="1.6" stroke-linecap="round"/></svg><div class="season-bulbs"></div>';
+    garland.innerHTML = '<svg class="season-wire" viewBox="0 0 360 22" preserveAspectRatio="none" overflow="visible"><path d="M0 5 Q20 17 40 7 T80 7 T120 7 T160 7 T200 7 T240 7 T280 7 T320 7 T360 5" fill="none" stroke="#2f4a32" stroke-width="1.6" stroke-linecap="round"/></svg><div class="season-bulbs"></div>';
     var wide = window.matchMedia && window.matchMedia('(min-width:1021px)').matches;
     var count = kind === 'menu' ? 8 : (wide ? 28 : 16);
     var bulbs = garland.querySelector('.season-bulbs');
@@ -1167,14 +1240,14 @@
         strip.href = 'newyear.html';
         strip.className = 'season-banner season-banner--ny';
         strip.innerHTML =
-          '<img src="images/holidays/holiday-newyear.webp?v=20260924c" alt="" width="40" height="40"/>' +
+          '<img src="images/holidays/holiday-newyear.webp?v=20261216c" alt="" width="40" height="40"/>' +
           '<span class="season-banner-text">' +
           '<strong>К Новому году</strong>' +
           '<small>Ёлочные шары, фигуры и композиции · до 30 декабря</small>' +
           '</span>';
       } else {
         strip.href = 'catalog.html?group=holidays&category=' + encodeURIComponent('День учителя');
-        strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20260926" alt="" width="36" height="36"/>' +
+        strip.innerHTML = '<img src="images/holidays/holiday-teacher.webp?v=20261216c" alt="" width="36" height="36"/>' +
           '<span>' + SEASON_COPY[season] + '</span><b aria-hidden="true">→</b>';
       }
     } else {

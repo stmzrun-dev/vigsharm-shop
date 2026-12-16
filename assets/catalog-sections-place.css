@@ -541,95 +541,140 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
   }
 }
 
-/* Desktop: filters in a left column, products beside them. Phones stay stacked. */
+/* Desktop: filters as a compact strip above the full-width grid (not a fat sidebar). */
 @media (min-width:1021px){
   main#main-content.catalog-page{
-    display:grid;
-    grid-template-columns:312px minmax(0,1fr);
-    column-gap:28px;
-    align-items:start;
-  }
-  main#main-content.catalog-page > .catalog-controls,
-  main#main-content.catalog-page > .catalog-group-nav,
-  main#main-content.catalog-page > .catalog-subcategories{
-    grid-column:1 / -1;
+    display:block;
   }
   main#main-content.catalog-page > .catalog-idea-board{
-    grid-column:1;
     width:100%;
-    margin:0;
-    position:sticky;
-    top:88px;
-    max-height:calc(100vh - 104px);
-    overflow:auto;
-    padding-right:4px;
+    margin:4px 0 14px;
+    position:static;
+    max-height:none;
+    overflow:visible;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
   }
   main#main-content.catalog-page > .catalog-results{
-    grid-column:2;
     margin-top:0!important;
   }
-  main#main-content.catalog-page:not(:has(#catalog-idea-board)) > .catalog-results{
-    grid-column:1 / -1;
+  main#main-content.catalog-page > .catalog-idea-board .pick-band{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px 12px;
+    margin:0;
+    padding:8px 12px;
+    border-radius:16px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-kicker{
+    flex:0 0 auto;
+    margin:0;
+    font-size:12px;
+    letter-spacing:0.04em;
+    min-width:4.5em;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-heroes{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:14px 10px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:10px 14px;
+    flex:1 1 auto;
+    min-width:0;
   }
-  main#main-content.catalog-page > .catalog-idea-board .pick-band-who .pick-heroes{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px 6px;
-  }
+  /* Short rows («Кому» ≤4): readable on PC, not phone-tiny */
   main#main-content.catalog-page > .catalog-idea-board .pick-hero{
-    width:100%;
-    flex-basis:auto;
+    width:auto;
+    flex:0 0 auto;
+    max-width:96px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring{
-    width:84px;
-    height:84px;
+    width:64px;
+    height:64px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero-ring img{
-    width:68px;
-    height:68px;
+    width:52px;
+    height:52px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-hero b{
     font-size:13px;
+    line-height:1.25;
+    margin-top:6px;
   }
-  main#main-content.catalog-page > .catalog-idea-board .pick-kicker{
+  /* Dense grids (Персонажи, праздники, «Что заказать»…): readable rings, full width */
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)){
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+    padding:12px 14px 14px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-kicker{
+    min-width:0;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-heroes{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(88px,1fr));
+    justify-items:center;
+    gap:14px 12px;
+    width:100%;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero{
+    width:100%;
+    max-width:100px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero-ring{
+    width:72px;
+    height:72px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero-ring img{
+    width:60px;
+    height:60px;
+  }
+  main#main-content.catalog-page > .catalog-idea-board .pick-band:has(.pick-hero:nth-child(5)) .pick-hero b{
     font-size:13px;
+    line-height:1.25;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more{
     display:flex;
     flex-wrap:wrap;
+    align-items:center;
     gap:8px;
+    flex:1 1 auto;
+    min-width:0;
+    padding:0;
+    max-width:none;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button{
     min-height:36px;
-    padding:8px 12px;
+    padding:7px 14px;
     font-size:14px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-age{
-    min-height:50px;
-    padding:7px 16px;
+    min-height:40px;
+    padding:6px 14px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more:has(button.pick-shape){
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-shape{
-    width:100%;
+    width:auto;
     max-width:none;
     box-sizing:border-box;
-    padding:7px 12px;
+    padding:5px 11px;
   }
   main#main-content.catalog-page > .catalog-idea-board .pick-more button.pick-age small{
-    font-size:12px;
+    font-size:11px;
   }
   .catalog-page:has(#catalog-idea-board) .catalog-grid{
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
   }
 }
-@media (min-width:1500px){
+@media (min-width:1600px){
   .catalog-page:has(#catalog-idea-board) .catalog-grid{
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
   }

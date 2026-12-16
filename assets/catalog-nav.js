@@ -716,6 +716,19 @@
       ? '<em class="product-advance-badge">Заказ за 1–2 дня</em>'
       : '';
     var badge = requestBadge || advanceBadge;
+    /* Don't echo «кому» / active filter on every card — duplicates the pick strip */
+    var whoCats = READY_MAIN || ['Для девочки', 'Для мальчика', 'Для неё', 'Для него'];
+    var hideMetaCat = !cat
+      || cat === category
+      || whoCats.indexOf(cat) >= 0
+      || cat === 'Для мамы'
+      || cat === 'Универсальные';
+    var metaCatHtml = hideMetaCat
+      ? ''
+      : (categoryMark(cat) + esc(displayCategory(cat)));
+    var metaRow = (metaCatHtml || badge)
+      ? '<span class="catalog-card-meta">' + (metaCatHtml ? '<small>' + metaCatHtml + '</small>' : '') + badge + '</span>'
+      : '';
     var isPiece = priceNote === 'Цена за штуку';
     var perMeter = (p.tags || []).indexOf('Цена за метр') >= 0;
     function unitFillKind(product) {
@@ -743,7 +756,7 @@
     var thumb = key && window.vigImage ? window.vigImage(key, 160) : '';
     var photo = namedCard && key && window.vigImage ? window.vigImage(key, 640) : '';
     var cardInner = '<span class="catalog-card-image">' + img + '</span>' +
-      '<span class="catalog-card-copy"><span class="catalog-card-meta"><small>' + categoryMark(cat) + esc(displayCategory(cat)) + '</small>' + badge + '</span>' +
+      '<span class="catalog-card-copy">' + metaRow +
       '<strong>' + esc(p.title) + '</strong>' +
       (function () {
         var sizeOpts = p.client_options || {};
@@ -862,11 +875,11 @@
     ['Круги и звёзды', 'images/balloons/balloon-shapes.webp?v=20260924c', 'who', 'Круги, звёзды и сердца'],
     ['Конфетти', 'images/balloons/balloon-confetti.webp?v=20260924c', '', 'Шары с конфетти'],
     ['Хром', 'images/balloons/balloon-chrome.webp?v=20260924e', '', 'Шары хром'],
-    ['Браш', 'images/balloons/balloon-brush.webp?v=20260924c', '', 'Шары Brush'],
-    ['Дабл стафф', 'images/balloons/balloon-double.webp?v=20261005', '', 'Дабл стафф'],
-    ['Парящие', 'images/balloons/balloon-float.webp?v=20261004', '', 'Парящие шары'],
+    ['Браш', 'images/balloons/balloon-brush.webp?v=20261216', '', 'Шары Brush'],
+    ['Дабл стафф', 'images/balloons/balloon-double.webp?v=20261216', '', 'Дабл стафф'],
+    ['Парящие', 'images/balloons/balloon-float.webp?v=20261216c', '', 'Парящие шары'],
     ['Super Agate', 'images/balloons/balloon-agate.webp?v=20260924e', '', 'Шары Super Agate'],
-    ['Bubble', 'images/balloons/balloon-bubble.webp?v=20260924e', '', 'Шары Bubble'],
+    ['Bubble', 'images/balloons/balloon-bubble.webp?v=20261216b', '', 'Шары Bubble'],
     ['Цифры', 'images/balloons/balloon-digit.webp?v=20260924c', '', 'Фольгированные цифры'],
     ['С надписью', 'images/balloons/balloon-name.webp?v=20260926n5', '', 'Именные шары']
   ];
@@ -895,15 +908,15 @@
     ['Сердце Ассорти', '', 'Сердце Ассорти']
   ];
   var HOLIDAY_PHOTOS = [
-    ['Новый год', 'images/holidays/holiday-newyear.webp?v=20260924c'],
-    ['14 февраля', 'images/holidays/holiday-feb14.webp?v=20260924c'],
-    ['23 февраля', 'images/holidays/holiday-feb23.webp?v=20260926'],
-    ['8 марта', 'images/holidays/holiday-mar8.webp?v=20260926'],
-    ['9 мая', 'images/holidays/holiday-may9.webp?v=20260924c'],
-    ['Выпускной', 'images/holidays/holiday-grad.webp?v=20260924c'],
-    ['1 сентября', 'images/holidays/holiday-sep1.webp?v=20260924c'],
-    ['День учителя', 'images/holidays/holiday-teacher.webp?v=20260926'],
-    ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20260924c']
+    ['Новый год', 'images/holidays/holiday-newyear.webp?v=20261216c'],
+    ['14 февраля', 'images/holidays/holiday-feb14.webp?v=20261216c'],
+    ['23 февраля', 'images/holidays/holiday-feb23.webp?v=20261216c'],
+    ['8 марта', 'images/holidays/holiday-mar8.webp?v=20261216c'],
+    ['9 мая', 'images/holidays/holiday-may9.webp?v=20261216c'],
+    ['Выпускной', 'images/holidays/holiday-grad.webp?v=20261216c'],
+    ['1 сентября', 'images/holidays/holiday-sep1.webp?v=20261216c'],
+    ['День учителя', 'images/holidays/holiday-teacher.webp?v=20261216c'],
+    ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20261216c']
   ];
   /* Same 33 as homepage character-scroll — keep names in sync with index.html links */
   var HERO_PHOTOS = [
@@ -1066,7 +1079,7 @@
       var days = HOLIDAY_PHOTOS.filter(function (row) {
         return products.some(function (p) { return inGroup(p, 'holidays') && productHasLabel(p, row[0]); });
       });
-      html = photoButtons(days.length ? days : HOLIDAY_PHOTOS, true);
+      html = photoButtons(days.length ? days : HOLIDAY_PHOTOS, false);
     } else if (group === 'unit' && unitStep === 'latex') {
       title = 'Какое ассорти?';
       lead = '';
@@ -1437,11 +1450,11 @@
     })[0];
   }
 
-  function bandCircles(rows, selected, bandClass, kicker) {
+  function bandCircles(rows, selected, bandClass, kicker, contain) {
     var buttons = rows.map(function (row) {
       var on = circleOn(selected, row);
       return '<button type="button" class="pick-hero' + (on ? ' is-on' : '') + '" data-pick="' + esc(row[0]) + '">' +
-        '<span class="pick-hero-ring">' + (row[1] ? '<img src="' + row[1] + '" alt=""/>' : '') + '</span><b>' + esc(row[0]) + '</b></button>';
+        '<span class="pick-hero-ring">' + (row[1] ? '<img class="' + (contain ? 'is-contain' : '') + '" src="' + row[1] + '" alt=""/>' : '') + '</span><b>' + esc(row[0]) + '</b></button>';
     }).join('');
     return '<div class="pick-band ' + bandClass + '">' +
       (kicker ? '<p class="pick-kicker">' + kicker + '</p>' : '') +

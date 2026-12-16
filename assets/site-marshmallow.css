@@ -5490,21 +5490,22 @@ html body footer .footer-bottom span a{
    garland + links + gray contacts tray stay fully visible.
    ============================================================ */
 @media (max-width:767px){
-  /* Full-height sheet: white panel fills the visible viewport,
-     gray contacts tray sits at the bottom with real padding. */
+  /* Hug content again — no empty white under the address.
+     Cap to visualViewport, keep a gap above the Android chrome,
+     soft bottom-left radius over the dimmed backdrop. */
   html body .header .nav.nav-open{
     display:flex!important;
     flex-direction:column!important;
     flex-wrap:nowrap!important;
     align-items:stretch!important;
     width:min(94vw,400px)!important;
-    height:var(--menu-vvh,100svh)!important;
-    max-height:var(--menu-vvh,100svh)!important;
+    height:auto!important;
+    max-height:calc(var(--menu-vvh,100svh) - 12px)!important;
     top:0!important;
     bottom:auto!important;
-    padding:8px 12px 14px!important;
+    padding:8px 12px 12px!important;
     overflow:hidden!important;
-    border-radius:0!important;
+    border-radius:0 0 0 20px!important;
     gap:0!important;
     box-sizing:border-box!important;
   }
@@ -5513,7 +5514,6 @@ html body footer .footer-bottom span a{
     content:none!important;
     height:0!important;
   }
-  /* Keep the stack tight at the top — empty white only under the tray */
   html body .header .nav > .season-garland-menu,
   html body .header .nav .mobile-menu-head,
   html body .header .nav > a,
@@ -5949,5 +5949,61 @@ html body main#main-content .all-characters{
   }
   html body main#main-content .all-characters{
     min-height:48px!important;
+  }
+}
+
+/* Contact / «Написать» modals — gutters match catalog rail (16 / 20 / 32) */
+@media (max-width:767px){
+  html body .modal-backdrop{
+    padding:16px 16px max(16px, env(safe-area-inset-bottom,0px))!important;
+    align-items:end!important;
+  }
+  html body .contact-modal{
+    width:100%!important;
+    margin:0!important;
+    padding:20px 16px 16px!important;
+    border-radius:22px 22px 18px 18px!important;
+  }
+  html body .contact-modal h2{
+    font-size:22px!important;
+    padding-right:48px!important;
+  }
+  html body .contact-options{
+    gap:8px!important;
+    margin-top:14px!important;
+  }
+  html body .contact-option{
+    min-height:54px!important;
+    padding:10px 12px 10px 10px!important;
+    border-radius:16px!important;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  html body .modal-backdrop{
+    padding:24px 20px!important;
+    align-items:center!important;
+  }
+  html body .contact-modal{
+    width:min(480px,100%)!important;
+    padding:24px 22px 20px!important;
+    border-radius:22px!important;
+  }
+}
+@media (min-width:1021px){
+  html body .modal-backdrop{
+    padding:32px!important;
+    align-items:center!important;
+  }
+  html body .contact-modal{
+    width:min(520px,100%)!important;
+    padding:28px 26px 22px!important;
+    border-radius:24px!important;
+  }
+  html body .contact-modal h2{
+    font-size:26px!important;
+    letter-spacing:-.03em!important;
+  }
+  html body .contact-option:hover{
+    box-shadow:var(--mm-shadow-hover)!important;
   }
 }

@@ -1370,7 +1370,7 @@ html body main#main-content .quick-recipient-card>b{
   html body main#main-content .quick-recipient-list{
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    gap:14px!important;
+    gap:16px!important;
     overflow:visible!important;
   }
   html body main#main-content .quick-recipient-card{
@@ -1770,7 +1770,7 @@ html body main#main-content #catalog .category-arrow{
   html body main#main-content #catalog .categories{
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    gap:14px!important;
+    gap:16px!important;
   }
   html body main#main-content #catalog a.category,
   html body main#main-content #catalog .category{
@@ -1849,7 +1849,7 @@ html body main#main-content #budget .budget-heading{
 html body main#main-content #budget .budgets{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:14px!important;
+  gap:16px!important;
 }
 html body main#main-content #budget a.budget-card,
 html body main#main-content #budget .budget-card{
@@ -2098,10 +2098,10 @@ html body main#main-content .steps-section{
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  padding:8px max(40px, calc((100% - 1280px) / 2 + 8px)) 28px!important;
+  padding:8px 0 28px!important;
   box-sizing:border-box!important;
   overflow:visible!important;
   position:relative!important;
@@ -2154,7 +2154,7 @@ html body main#main-content #delivery .steps,
 html body main#main-content .steps{
   display:grid!important;
   grid-template-columns:repeat(3, minmax(0, 1fr))!important;
-  gap:14px!important;
+  gap:16px!important;
   margin:0!important;
   padding:0!important;
   list-style:none!important;
@@ -2346,11 +2346,10 @@ html body main#main-content .service-info.section{
   background-image:none!important;
   border:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  /* Extra inset so card shadows aren't shaved at the edges */
-  padding:12px max(40px, calc((100% - 1280px) / 2 + 8px)) 28px!important;
+  padding:12px 0 28px!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
@@ -2596,10 +2595,10 @@ html body main#main-content .studio-story{
   background-image:none!important;
   border:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  padding:0 max(32px, calc((100% - 1280px) / 2))!important;
+  padding:0!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:minmax(0, 0.95fr) minmax(0, 1.05fr)!important;
@@ -2799,10 +2798,10 @@ html body main#main-content .faq-section.section{
   background-image:none!important;
   border:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:40px auto 0!important;
-  padding:0 max(32px, calc((100% - 1280px) / 2))!important;
+  padding:0!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:minmax(0, .72fr) minmax(0, 1.28fr)!important;
@@ -5085,41 +5084,42 @@ html body footer .footer-bottom span a{
   }
 }
 
-/* Panel — hug content; scroll only on very short viewports.
+/* Panel — hug content; scroll when taller than the visible viewport.
+   Prefer 100svh (small viewport) so Android Chrome UI does not clip the footer.
    NOTE: overflow-x:hidden + overflow-y:visible computes to auto (CSS quirk). */
 .header .nav.nav-open{
   width:min(94vw,400px)!important;
   height:auto!important;
-  max-height:min(100dvh,100vh)!important;
+  max-height:min(100svh,100dvh,100vh)!important;
   top:0!important;
   bottom:auto!important;
   left:auto!important;
   background:#fff!important;
-  padding:14px 16px max(16px, env(safe-area-inset-bottom))!important;
+  padding:14px 16px max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px))!important;
   gap:0!important;
   box-shadow:-14px 0 40px rgba(30,30,40,.10)!important;
   overflow:auto!important;
   overscroll-behavior:contain!important;
   -webkit-overflow-scrolling:touch!important;
   border-radius:0 0 0 22px!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#e2e5ea transparent!important;
+}
+.header .nav.nav-open::-webkit-scrollbar{
+  width:4px!important;
+}
+.header .nav.nav-open::-webkit-scrollbar-thumb{
+  background:#e2e5ea!important;
+  border-radius:4px!important;
+}
+.header .nav.nav-open::-webkit-scrollbar-track{
+  background:transparent!important;
 }
 @media (max-height:560px){
   .header .nav.nav-open{
-    max-height:min(100dvh,100vh)!important;
+    max-height:min(100svh,100dvh,100vh)!important;
     overflow:auto!important;
     -webkit-overflow-scrolling:touch!important;
-    scrollbar-width:thin!important;
-    scrollbar-color:#e2e5ea transparent!important;
-  }
-  .header .nav.nav-open::-webkit-scrollbar{
-    width:4px!important;
-  }
-  .header .nav.nav-open::-webkit-scrollbar-thumb{
-    background:#e2e5ea!important;
-    border-radius:4px!important;
-  }
-  .header .nav.nav-open::-webkit-scrollbar-track{
-    background:transparent!important;
   }
 }
 /* Header — denser title row */
@@ -5391,7 +5391,7 @@ html body footer .footer-bottom span a{
 @media (min-width:768px) and (max-width:1020px){
   .header .nav.nav-open{
     width:min(86vw,440px)!important;
-    padding:16px 18px max(18px, env(safe-area-inset-bottom))!important;
+    padding:16px 18px max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px))!important;
     border-radius:0 0 0 24px!important;
   }
   .header .nav .mobile-menu-head{
@@ -5462,4 +5462,331 @@ html body footer .footer-bottom span a{
     font-size:12.5px!important;
   }
 }
+} /* close @media (width<=1020px) menu polish */
+
+/* ============================================================
+   Home shell — one content rail on phone / tablet / PC (like catalog)
+   ============================================================ */
+
+/* Shared section list */
+/* Desktop ≥1021: same 1280 centered rail for every home block */
+@media (min-width:1021px){
+  html body main#main-content .ny-baubles,
+  html body main#main-content .quick-recipient-section,
+  html body main#main-content #products.live-products-section,
+  html body main#main-content #products.homepage-first-products,
+  html body main#main-content #catalog.section,
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section,
+  html body main#main-content #about.studio-story,
+  html body main#main-content .faq-section,
+  html body main#main-content .faq-section.section{
+    width:min(1280px,100% - 64px)!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-top:12px!important;
+    padding-bottom:28px!important;
+  }
+  html body main#main-content .quick-recipient-heading,
+  html body main#main-content .quick-recipient-list{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body main#main-content .quick-recipient-list{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+
+/* Tablet 768–1020: one inset, no nested side pads */
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content .ny-baubles,
+  html body main#main-content .quick-recipient-section,
+  html body main#main-content #products.live-products-section,
+  html body main#main-content #products.homepage-first-products,
+  html body main#main-content #catalog.section,
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section,
+  html body main#main-content #about.studio-story,
+  html body main#main-content .faq-section,
+  html body main#main-content .faq-section.section{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+    margin-left:20px!important;
+    margin-right:20px!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-top:12px!important;
+    padding-bottom:28px!important;
+  }
+  html body main#main-content #delivery.steps-section{
+    padding-top:8px!important;
+    padding-bottom:24px!important;
+  }
+  html body main#main-content .quick-recipient-heading,
+  html body main#main-content .quick-recipient-list{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body main#main-content .quick-recipient-list{
+    gap:10px!important;
+  }
+  html body main#main-content #characters .character-heading{
+    padding-inline:0!important;
+  }
+  html body main#main-content #characters .character-scroll:not(.characters-expanded),
+  html body main#main-content #characters .character-scroll.characters-expanded{
+    padding-inline:0!important;
+  }
+  html body main#main-content #characters .all-characters{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
+
+/* Narrow tablet stack (768–900): hero side pad = section inset */
+@media (min-width:768px) and (max-width:900px){
+  html body main#main-content .hero .eyebrow,
+  html body main#main-content .hero .playful-title,
+  html body main#main-content .hero .hero-message,
+  html body main#main-content .hero .hero-media,
+  html body main#main-content .hero .hero-actions,
+  html body main#main-content .hero .hero-trust{
+    padding-left:20px!important;
+    padding-right:20px!important;
+  }
+}
+
+/* Phone ≤767: 16px gutter (match catalog phone cut) */
+@media (max-width:767px){
+  html body main#main-content .ny-baubles,
+  html body main#main-content .quick-recipient-section,
+  html body main#main-content #products.live-products-section,
+  html body main#main-content #products.homepage-first-products,
+  html body main#main-content #catalog.section,
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section,
+  html body main#main-content #about.studio-story,
+  html body main#main-content .faq-section,
+  html body main#main-content .faq-section.section{
+    width:calc(100% - 32px)!important;
+    max-width:none!important;
+    margin-left:16px!important;
+    margin-right:16px!important;
+    box-sizing:border-box!important;
+  }
+  html body main#main-content .quick-recipient-heading,
+  html body main#main-content .quick-recipient-list{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body main#main-content #characters.characters-section{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+  html body main#main-content #characters .character-heading{
+    padding-inline:16px!important;
+  }
+  html body main#main-content #characters .character-scroll:not(.characters-expanded),
+  html body main#main-content #characters .character-scroll.characters-expanded{
+    padding-inline:16px!important;
+  }
+  html body main#main-content #characters .all-characters{
+    width:calc(100% - 32px)!important;
+    margin-left:16px!important;
+    margin-right:16px!important;
+  }
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+}
+
+/* ============================================================
+   Home polish — quiet hover (mouse only) + density by device
+   ============================================================ */
+
+/* Base: smooth surface, no sticky touch hover */
+html body main#main-content .quick-recipient-card,
+html body main#main-content #products .live-product-card,
+html body main#main-content #products a.live-product-card,
+html body main#main-content #catalog a.category,
+html body main#main-content #catalog .category,
+html body main#main-content .budget-card,
+html body main#main-content a.budget-card,
+html body main#main-content .character-card,
+html body main#main-content a.character-card,
+html body main#main-content .step-card,
+html body main#main-content .service-info a.delivery-card,
+html body main#main-content .service-info a.price-card,
+html body main#main-content a.ny-bauble,
+html body main#main-content a.ny-showcase-card,
+html body main#main-content .faq-list details,
+html body main#main-content .all-characters{
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease!important;
+}
+
+/* Touch / coarse: keep cards still on tap */
+@media (hover:none), (pointer:coarse){
+  html body main#main-content .quick-recipient-card:hover,
+  html body main#main-content #products .live-product-card:hover,
+  html body main#main-content #products a.live-product-card:hover,
+  html body main#main-content #catalog a.category:hover,
+  html body main#main-content #catalog .category:hover,
+  html body main#main-content .budget-card:hover,
+  html body main#main-content a.budget-card:hover,
+  html body main#main-content .character-card:hover,
+  html body main#main-content a.character-card:hover,
+  html body main#main-content .step-card:hover,
+  html body main#main-content .service-info a.delivery-card:hover,
+  html body main#main-content .service-info a.price-card:hover,
+  html body main#main-content a.ny-bauble:hover,
+  html body main#main-content a.ny-showcase-card:hover{
+    transform:none!important;
+  }
+}
+
+/* Desktop: more air + quiet lift */
+@media (min-width:1021px){
+  html body main#main-content .quick-recipient-list,
+  html body main#main-content #popular-list,
+  html body main#main-content #catalog .categories,
+  html body main#main-content .budgets,
+  html body main#main-content .ny-baubles-list,
+  html body main#main-content .steps,
+  html body main#main-content .service-info{
+    gap:16px!important;
+  }
+  html body main#main-content #characters .character-scroll{
+    gap:18px!important;
+  }
+  html body main#main-content .ny-baubles-head,
+  html body main#main-content .quick-recipient-heading,
+  html body main#main-content #products .section-heading,
+  html body main#main-content #catalog .section-heading,
+  html body main#main-content #characters .character-heading{
+    margin-bottom:18px!important;
+  }
+}
+@media (min-width:1021px) and (hover:hover) and (pointer:fine){
+  html body main#main-content .quick-recipient-card:hover,
+  html body main#main-content #products .live-product-card:hover,
+  html body main#main-content #products a.live-product-card:hover,
+  html body main#main-content #catalog a.category:hover,
+  html body main#main-content #catalog .category:hover,
+  html body main#main-content .budget-card:hover,
+  html body main#main-content a.budget-card:hover,
+  html body main#main-content .character-card:hover,
+  html body main#main-content a.character-card:hover,
+  html body main#main-content .step-card:hover,
+  html body main#main-content .service-info a.delivery-card:hover,
+  html body main#main-content .service-info a.price-card:hover,
+  html body main#main-content a.ny-bauble:hover,
+  html body main#main-content a.ny-showcase-card:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 16px 36px rgba(30,41,59,.10),0 4px 12px rgba(30,41,59,.04)!important;
+  }
+  html body main#main-content .budget-card:hover,
+  html body main#main-content a.budget-card:hover,
+  html body main#main-content .character-card:hover,
+  html body main#main-content a.character-card:hover,
+  html body main#main-content .step-card:hover{
+    border-color:#d8d8de!important;
+  }
+  html body main#main-content .all-characters:hover{
+    transform:translateY(-1px)!important;
+    border-color:#ffb0a6!important;
+  }
+  html body main#main-content .faq-list details:hover:not([open]){
+    border-color:#d8d8de!important;
+    box-shadow:0 8px 22px rgba(30,30,40,.05)!important;
+  }
+}
+
+/* Tablet: middle density + light hover */
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content .quick-recipient-list,
+  html body main#main-content #popular-list,
+  html body main#main-content #catalog .categories,
+  html body main#main-content .budgets,
+  html body main#main-content .ny-baubles-list,
+  html body main#main-content .steps,
+  html body main#main-content .service-info,
+  html body main#main-content #characters .character-scroll{
+    gap:12px!important;
+  }
+  html body main#main-content .budget-card,
+  html body main#main-content a.budget-card{
+    padding:14px 16px!important;
+    min-height:88px!important;
+  }
+  html body main#main-content .budget-icon{
+    width:64px!important;
+    height:64px!important;
+    flex-basis:64px!important;
+  }
+}
+@media (min-width:768px) and (max-width:1020px) and (hover:hover) and (pointer:fine){
+  html body main#main-content .quick-recipient-card:hover,
+  html body main#main-content #products .live-product-card:hover,
+  html body main#main-content #products a.live-product-card:hover,
+  html body main#main-content #catalog a.category:hover,
+  html body main#main-content #catalog .category:hover,
+  html body main#main-content .budget-card:hover,
+  html body main#main-content a.budget-card:hover,
+  html body main#main-content .character-card:hover,
+  html body main#main-content a.character-card:hover,
+  html body main#main-content .step-card:hover,
+  html body main#main-content .service-info a.delivery-card:hover,
+  html body main#main-content .service-info a.price-card:hover,
+  html body main#main-content a.ny-bauble:hover,
+  html body main#main-content a.ny-showcase-card:hover{
+    transform:translateY(-2px)!important;
+    box-shadow:0 12px 28px rgba(30,41,59,.09),0 3px 10px rgba(30,41,59,.03)!important;
+  }
+}
+
+/* Phone: compact rhythm, no hover theatre */
+@media (max-width:767px){
+  html body main#main-content .quick-recipient-list,
+  html body main#main-content #catalog .categories,
+  html body main#main-content .budgets,
+  html body main#main-content .ny-baubles-list{
+    gap:8px!important;
+  }
+  html body main#main-content .ny-baubles-head,
+  html body main#main-content .quick-recipient-heading{
+    margin-bottom:10px!important;
+  }
+  html body main#main-content .section-jump,
+  html body main#main-content a.ny-baubles-all,
+  html body main#main-content .quick-recipient-heading>a.section-jump{
+    min-height:40px!important;
+  }
+  html body main#main-content .faq-list details summary{
+    min-height:52px!important;
+  }
+  html body main#main-content .all-characters{
+    min-height:48px!important;
+  }
 }

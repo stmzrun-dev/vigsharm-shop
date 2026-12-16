@@ -781,11 +781,33 @@ html body main#main-content a.ny-bauble small{
     transform:translateY(-2px);
   }
 }
-@media (max-width:1020px){
+@media (min-width:768px) and (max-width:1020px){
   html[data-season="newyear"] .ny-baubles{
-    width:100%;
-    margin:0;
+    width:calc(100% - 40px);
+    margin:0 20px;
+    padding:16px 0 8px;
+    box-sizing:border-box;
+  }
+  .ny-baubles-head{
+    margin-bottom:10px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .ny-baubles-head h2{font-size:22px;}
+  .ny-baubles-note{font-size:13px;}
+  .ny-baubles-list{gap:8px;}
+  html body main#main-content a.ny-bauble{border-radius:16px;}
+  html body main#main-content a.ny-bauble > span{padding:8px 8px 10px;}
+  html body main#main-content a.ny-bauble strong{font-size:13px;}
+  html body main#main-content a.ny-bauble small{font-size:12px;}
+  a.ny-showcase-card{flex-basis:min(46vw,168px);border-radius:14px;}
+}
+@media (max-width:767px){
+  html[data-season="newyear"] .ny-baubles{
+    width:calc(100% - 32px);
+    margin:0 16px;
     padding:16px 16px 8px;
+    box-sizing:border-box;
   }
   .ny-baubles-head{
     margin-bottom:10px;

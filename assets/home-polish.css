@@ -449,8 +449,8 @@ a.ny-baubles-all{
   color:#ff6b5a!important;
 }
 
-/* Desktop: 4 equal studio tiles */
-@media (min-width:1101px){
+/* Desktop: 4 equal studio tiles (same rail as catalog ≥1021) */
+@media (min-width:1021px){
   .quick-recipient-section{
     width:min(1280px,100% - 64px)!important;
     margin-inline:auto!important;
@@ -494,7 +494,7 @@ a.ny-baubles-all{
 }
 
 /* Tablet + phone: 2×2 — avoid cramped 4-col truncation */
-@media (max-width:1100px){
+@media (max-width:1020px){
   .quick-recipient-section{
     padding-top:20px!important;
   }
@@ -1550,10 +1550,10 @@ a.character-card:hover{
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:36px auto 0!important;
-  padding:0 max(32px,calc((100% - 1280px) / 2))!important;
+  padding:0!important;
   box-sizing:border-box!important;
   overflow:visible!important;
   position:relative!important;
@@ -1790,10 +1790,10 @@ a.character-card:hover{
 .service-info{
   background:#fff!important;
   background-image:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:36px auto 0!important;
-  padding:12px max(40px,calc((100% - 1280px) / 2 + 8px)) 28px!important;
+  padding:12px 0 28px!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:1fr 1fr!important;
@@ -2035,10 +2035,10 @@ a.character-card:hover{
   border-radius:0!important;
   box-shadow:none!important;
   color:#2a2a32!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:48px auto 0!important;
-  padding:0 max(32px,calc((100% - 1280px) / 2))!important;
+  padding:0!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr)!important;
@@ -2310,10 +2310,10 @@ a.character-card:hover{
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  width:100%!important;
+  width:min(1280px,100% - 64px)!important;
   max-width:none!important;
   margin:48px auto 0!important;
-  padding:0 max(32px,calc((100% - 1280px) / 2))!important;
+  padding:0!important;
   box-sizing:border-box!important;
   display:grid!important;
   grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;

@@ -149,12 +149,11 @@
 }
 }
 
-/* mobile drawer: fit viewport without scroll */
 /* mobile drawer: height hugs content (not full viewport) */
 .header .nav{
   bottom:auto!important;
   height:auto!important;
-  max-height:min(100dvh,100vh)!important;
+  max-height:min(100svh,100dvh,100vh)!important;
 }
 
 /* Site header rhythm — mobile/tablet (all storefront pages) */
@@ -219,8 +218,8 @@
   top:0!important;
   bottom:auto!important;
   height:auto!important;
-  max-height:min(100dvh,100vh)!important;
-  padding:10px 12px max(12px, env(safe-area-inset-bottom))!important;
+  max-height:min(100svh,100dvh,100vh)!important;
+  padding:10px 12px max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px))!important;
   gap:2px!important;
   overflow-y:auto;
   overscroll-behavior:contain;

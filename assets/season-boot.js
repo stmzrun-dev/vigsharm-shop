@@ -6,7 +6,7 @@
   var NY_HERO_ALT = 'Снеговик, Дед Мороз и ёлка из воздушных шаров';
   var NY_TRUST = 'Доставка по Армавиру 200 ₽ · к Новому году лучше заказать заранее';
   var NY_EYEBROW = '<strong>Новый год</strong> · Армавир';
-  var NY_TITLE = '<span>Новый год</span><b class="hero-accent-pill">в шарах</b>';
+  var NY_TITLE = '<span>Новый год</span> <b class="hero-accent-pill">в шарах</b>';
   var NY_MESSAGE = 'Ёлочные шары с именем и фото, фигуры и композиции. Изготовим за 2–3 дня · заказы до 30 декабря.';
   var NY_PRIMARY_HREF = 'newyear.html';
   var NY_PRIMARY_TEXT = 'К Новому году';

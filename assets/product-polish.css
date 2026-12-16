@@ -282,7 +282,9 @@
   aspect-ratio:1/1!important;
 }
 
-/* Fullscreen photo lightbox — fill the useful viewport on phone / tablet / PC */
+/* Fullscreen photo lightbox — fill the useful viewport on phone / tablet / PC.
+   Use explicit dvh/svh caps: max-height:100% fails with place-items:center
+   (percentage often resolves as none → tall portraits crop at the bottom). */
 .product-photo-lightbox{
   position:fixed;
   inset:0;
@@ -299,6 +301,7 @@
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
   touch-action:pan-y;
+  overflow:hidden;
 }
 .product-photo-lightbox[hidden]{
   display:none!important;
@@ -308,7 +311,7 @@
   width:auto;
   height:auto;
   max-width:100%;
-  max-height:100%;
+  max-height:min(100%, calc(100dvh - 100px), calc(100svh - 100px));
   object-fit:contain;
   border-radius:0;
   box-shadow:none;
@@ -390,7 +393,7 @@ body.has-photo-lightbox{
   }
   .product-photo-lightbox img{
     max-width:100vw;
-    max-height:100%;
+    max-height:min(100%, calc(100dvh - 92px), calc(100svh - 92px));
     width:auto;
     height:auto;
   }
@@ -416,7 +419,7 @@ body.has-photo-lightbox{
   }
   .product-photo-lightbox img{
     max-width:100%;
-    max-height:100%;
+    max-height:min(100%, calc(100dvh - 108px), calc(100svh - 108px));
     border-radius:10px;
   }
   .product-photo-lightbox-nav{
@@ -437,7 +440,7 @@ body.has-photo-lightbox{
   }
   .product-photo-lightbox img{
     max-width:min(100%, 1600px);
-    max-height:100%;
+    max-height:min(100%, calc(100dvh - 120px), calc(100svh - 120px));
     border-radius:14px;
     box-shadow:0 24px 64px rgba(0,0,0,.4);
   }

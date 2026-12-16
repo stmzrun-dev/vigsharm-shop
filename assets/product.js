@@ -130,6 +130,7 @@
   var shareState = '', copyState = '';
   var todayMin = '';
   var photoLightbox = false;
+  var photoLightboxOpenedAt = 0;
   var datePickerOpen = false;
   var timePickerOpen = false;
   var calView = { y: 0, m: 0 };
@@ -2352,6 +2353,8 @@
         if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
         if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       });
+      /* Swipe changes photo; open only on click. Opening on touchend races the
+         browser's ghost click onto the new overlay and closes it immediately. */
       var sx = 0, sy = 0, skipClick = false;
       gal.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
       gal.addEventListener('touchend', function (e) {
@@ -2359,11 +2362,6 @@
         if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
           skipClick = true;
           step(dx < 0 ? 1 : -1);
-          return;
-        }
-        if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
-          skipClick = true;
-          openPhotoLightbox();
         }
       }, { passive: true });
       gal.addEventListener('click', function () {
@@ -2548,13 +2546,18 @@
       '<button type="button" class="product-photo-lightbox-nav is-next" data-lb-next aria-label="Следующее фото">›</button>' +
       '<p class="product-photo-lightbox-count" hidden></p>';
     document.body.appendChild(lb);
+    function lightboxJustOpened() {
+      return photoLightbox && (Date.now() - photoLightboxOpenedAt) < 400;
+    }
     lb.addEventListener('click', function (e) {
-      if (e.target === lb || e.target.getAttribute('data-lb-close') != null) {
+      if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
+      if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
+      if (e.target.getAttribute('data-lb-close') != null) {
         closePhotoLightbox();
         return;
       }
-      if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
-      if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
+      /* Ignore the ghost click that follows a mobile tap which opened this overlay. */
+      if (e.target === lb && !lightboxJustOpened()) closePhotoLightbox();
     });
     var sx = 0, sy = 0;
     lb.addEventListener('touchstart', function (e) {
@@ -2563,6 +2566,7 @@
       sy = t.clientY;
     }, { passive: true });
     lb.addEventListener('touchend', function (e) {
+      if (lightboxJustOpened()) return;
       var t = e.changedTouches[0];
       var dx = t.clientX - sx;
       var dy = t.clientY - sy;
@@ -2615,6 +2619,7 @@
 
   function openPhotoLightbox() {
     photoLightbox = true;
+    photoLightboxOpenedAt = Date.now();
     syncPhotoLightbox();
   }
 

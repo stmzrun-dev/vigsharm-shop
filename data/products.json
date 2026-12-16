@@ -8965,7 +8965,8 @@
         "hen_main_phrase": "Bye-bye,",
         "hen_heart_phrase": "Hello,",
         "hen_inside_photo": "images/wedding/hen-party-inside.webp?v=20261022f",
-        "catalog_pin": true
+        "catalog_pin": true,
+        "photo_dhash": "1b19397933171713"
       },
       "photos": [
         "https://vigsharm.ru/images/wedding/hen-party.jpg?v=20261216vk"
@@ -10086,7 +10087,8 @@
         "gender_choice": true,
         "gender_girl_photo": "/images/balloons/gender/gender-girl.webp?v=20261015",
         "gender_boy_photo": "/images/balloons/gender/gender-boy.webp?v=20261015",
-        "catalog_pin": true
+        "catalog_pin": true,
+        "photo_dhash": "73f1d4e460333717"
       },
       "photos": [
         "https://vigsharm.ru/images/balloons/gender/gender-out.jpg?v=20261216vk"

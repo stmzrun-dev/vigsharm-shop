@@ -219,7 +219,7 @@
   bottom:auto!important;
   height:auto!important;
   max-height:min(100svh,100dvh,100vh)!important;
-  padding:10px 12px max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px))!important;
+  padding:10px 12px 0!important;
   gap:2px!important;
   overflow-y:auto;
   overscroll-behavior:contain;

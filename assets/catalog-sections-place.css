@@ -652,11 +652,33 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     white-space:nowrap;
   }
 
+  /* Sticky search + shelf tabs under the 76px header while browsing products */
+  html body main#main-content.catalog-page > .catalog-controls{
+    position:sticky;
+    top:var(--catalog-sticky-top, 76px);
+    z-index:45;
+    background:#fff;
+    margin-top:0!important;
+    padding-top:8px;
+    padding-bottom:6px;
+    box-shadow:0 8px 18px rgba(30,41,59,.06);
+  }
+  html body main#main-content.catalog-page > .catalog-group-nav,
+  html body main#main-content.catalog-page > nav.catalog-group-nav{
+    position:sticky;
+    top:calc(var(--catalog-sticky-top, 76px) + var(--catalog-controls-h, 56px));
+    z-index:44;
+    background:#fff;
+    padding-top:4px;
+    padding-bottom:8px;
+    box-shadow:0 10px 20px rgba(30,41,59,.05);
+  }
+
   /* Keep filter/results jump targets below sticky header + catalog chrome */
   html body main#main-content.catalog-page .catalog-results,
   html body main#main-content.catalog-page .catalog-results-heading,
   html body main#main-content.catalog-page .catalog-idea-board,
   html body main#main-content.catalog-page .catalog-idea-board .pick-band{
-    scroll-margin-top:120px;
+    scroll-margin-top:calc(var(--catalog-sticky-top, 76px) + var(--catalog-controls-h, 56px) + 72px);
   }
 }

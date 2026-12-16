@@ -5099,7 +5099,7 @@ html body footer .footer-bottom span a{
 .header .nav.nav-open{
   width:min(94vw,400px)!important;
   height:auto!important;
-  max-height:min(var(--menu-vvh,100svh),100dvh,100vh)!important;
+  max-height:none!important;
   top:0!important;
   bottom:auto!important;
   left:auto!important;
@@ -5107,36 +5107,16 @@ html body footer .footer-bottom span a{
   padding:12px 14px 0!important;
   gap:0!important;
   box-shadow:-14px 0 40px rgba(30,30,40,.10)!important;
-  overflow:auto!important;
-  overscroll-behavior:contain!important;
-  -webkit-overflow-scrolling:touch!important;
-  border-radius:0 0 0 22px!important;
-  scrollbar-width:thin!important;
-  scrollbar-color:#e2e5ea transparent!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+  border-radius:0 0 20px 20px!important;
 }
-/* Padding-bottom on overflow:auto is often ignored — spacer on last child. */
+/* Bottom pad after the address — not padding-bottom (unreliable). */
 .header .nav.nav-open::after{
   content:""!important;
   display:block!important;
   flex-shrink:0!important;
-  height:max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px))!important;
-}
-.header .nav.nav-open::-webkit-scrollbar{
-  width:4px!important;
-}
-.header .nav.nav-open::-webkit-scrollbar-thumb{
-  background:#e2e5ea!important;
-  border-radius:4px!important;
-}
-.header .nav.nav-open::-webkit-scrollbar-track{
-  background:transparent!important;
-}
-@media (max-height:560px){
-  .header .nav.nav-open{
-    max-height:min(100svh,100dvh,100vh)!important;
-    overflow:auto!important;
-    -webkit-overflow-scrolling:touch!important;
-  }
+  height:18px!important;
 }
 /* Header — denser title row */
 .header .nav .mobile-menu-head{
@@ -5408,10 +5388,10 @@ html body footer .footer-bottom span a{
   .header .nav.nav-open{
     width:min(86vw,440px)!important;
     padding:16px 18px 0!important;
-    border-radius:0 0 0 24px!important;
+    border-radius:0 0 22px 22px!important;
   }
   .header .nav.nav-open::after{
-    height:max(22px, calc(env(safe-area-inset-bottom, 0px) + 14px))!important;
+    height:20px!important;
   }
   .header .nav .mobile-menu-head{
     min-height:48px!important;
@@ -5490,9 +5470,8 @@ html body footer .footer-bottom span a{
    garland + links + gray contacts tray stay fully visible.
    ============================================================ */
 @media (max-width:767px){
-  /* Hug content — no tall empty sheet. Lock vertical scroll so a finger
-     swipe cannot drag the tray under the cut edge; only horizontal
-     close-swipe stays. Soft radius on both bottom corners + real pad. */
+  /* Hug content, no max-height clip (that was cutting the tray and
+     inviting a finger scroll). Vertical pan blocked; swipe-right closes. */
   html body .header .nav.nav-open{
     display:flex!important;
     flex-direction:column!important;
@@ -5500,7 +5479,7 @@ html body footer .footer-bottom span a{
     align-items:stretch!important;
     width:min(94vw,400px)!important;
     height:auto!important;
-    max-height:calc(var(--menu-vvh,100svh) - 16px)!important;
+    max-height:none!important;
     top:0!important;
     bottom:auto!important;
     padding:8px 12px 0!important;
@@ -5511,12 +5490,11 @@ html body footer .footer-bottom span a{
     gap:0!important;
     box-sizing:border-box!important;
   }
-  /* Real bottom breathing room (padding-bottom is flaky with overflow). */
   html body .header .nav.nav-open::after{
     content:""!important;
     display:block!important;
     flex-shrink:0!important;
-    height:16px!important;
+    height:18px!important;
   }
   html body .header .nav > .season-garland-menu,
   html body .header .nav .mobile-menu-head,
@@ -5620,14 +5598,6 @@ html body footer .footer-bottom span a{
     margin:0 0 4px!important;
     padding:0!important;
     height:22px!important;
-  }
-}
-/* Very short phones: still no finger-scroll — keep the tray whole */
-@media (max-width:767px) and (max-height:560px){
-  html body .header .nav.nav-open{
-    overflow:hidden!important;
-    overscroll-behavior:none!important;
-    touch-action:pan-x!important;
   }
 }
 

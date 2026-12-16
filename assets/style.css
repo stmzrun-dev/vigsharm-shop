@@ -218,12 +218,11 @@
   top:0!important;
   bottom:auto!important;
   height:auto!important;
-  max-height:min(100svh,100dvh,100vh)!important;
+  max-height:none!important;
   padding:10px 12px 0!important;
   gap:2px!important;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
 }
 .header .nav .mobile-menu-head{
   min-height:48px!important;

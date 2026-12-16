@@ -638,7 +638,10 @@
     if (header) header.classList.toggle('menu-active', open);
     if (backdrop) backdrop.classList.toggle('menu-backdrop-open', open);
     if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overscrollBehavior = open ? 'none' : '';
+    document.body.style.overscrollBehavior = open ? 'none' : '';
     if (open) {
       syncMenuViewport();
       nav.scrollTop = 0;
@@ -722,12 +725,17 @@
         if (Math.abs(dx) < SWIPE_LOCK && Math.abs(dy) < SWIPE_LOCK) return;
         swipe.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
         if (swipe.axis !== 'x' || dx < 0) {
+          /* Vertical finger = do not scroll/bounce the drawer. */
           swipe.tracking = false;
+          if (e.cancelable) e.preventDefault();
           return;
         }
         if (!reduceMotion) nav.classList.add('nav-dragging');
       }
-      if (swipe.axis !== 'x') return;
+      if (swipe.axis !== 'x') {
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
       swipe.dx = Math.max(0, dx);
       if (!reduceMotion) nav.style.setProperty('--nav-drag', swipe.dx + 'px');
       if (e.cancelable) e.preventDefault();

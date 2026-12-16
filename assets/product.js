@@ -131,6 +131,7 @@
   var todayMin = '';
   var photoLightbox = false;
   var photoLightboxOpenedAt = 0;
+  var suppressGalleryOpenUntil = 0;
   var datePickerOpen = false;
   var timePickerOpen = false;
   var calView = { y: 0, m: 0 };
@@ -2366,6 +2367,7 @@
       }, { passive: true });
       gal.addEventListener('click', function () {
         if (skipClick) { skipClick = false; return; }
+        if (Date.now() < suppressGalleryOpenUntil) return;
         openPhotoLightbox();
       });
     }
@@ -2554,9 +2556,7 @@
       if (skipLbClick) { skipLbClick = false; return; }
       if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
       if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
-      /* Close on any click (photo, backdrop, ×) except gallery arrows.
-         Open/close only on click — touchend close lets the ghost click hit the
-         gallery under a just-hidden overlay and reopen it on phones. */
+      /* Desktop / fallback: close on any click except gallery arrows. */
       if (!lightboxJustOpened()) closePhotoLightbox();
     });
     var sx = 0, sy = 0;
@@ -2565,17 +2565,37 @@
       sx = t.clientX;
       sy = t.clientY;
     }, { passive: true });
+    /* Phones often skip click on non-buttons; close on touchend and
+       preventDefault so the ghost click cannot reopen the gallery. */
     lb.addEventListener('touchend', function (e) {
       if (lightboxJustOpened()) return;
       var t = e.changedTouches[0];
       var dx = t.clientX - sx;
       var dy = t.clientY - sy;
-      /* Swipe only — tap close is handled by the click listener above. */
       if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
         skipLbClick = true;
+        e.preventDefault();
         step(dx < 0 ? 1 : -1);
+        return;
       }
-    }, { passive: true });
+      if (Math.abs(dx) >= 12 || Math.abs(dy) >= 12) return;
+      var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (btn && btn.getAttribute('data-lb-prev') != null) {
+        skipLbClick = true;
+        e.preventDefault();
+        step(-1);
+        return;
+      }
+      if (btn && btn.getAttribute('data-lb-next') != null) {
+        skipLbClick = true;
+        e.preventDefault();
+        step(1);
+        return;
+      }
+      skipLbClick = true;
+      e.preventDefault();
+      closePhotoLightbox();
+    }, { passive: false });
     if (!document.documentElement._vigPhotoLbEsc) {
       document.documentElement._vigPhotoLbEsc = true;
       document.addEventListener('keydown', function (e) {
@@ -2623,6 +2643,7 @@
 
   function closePhotoLightbox() {
     photoLightbox = false;
+    suppressGalleryOpenUntil = Date.now() + 500;
     var lb = document.getElementById('product-photo-lightbox');
     if (lb) lb.hidden = true;
     document.body.classList.remove('has-photo-lightbox');

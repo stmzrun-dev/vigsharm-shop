@@ -303,6 +303,7 @@
   backdrop-filter:blur(10px);
   touch-action:manipulation;
   overflow:hidden;
+  cursor:pointer;
 }
 .product-photo-lightbox[hidden]{
   display:none!important;
@@ -318,7 +319,8 @@
   border-radius:0;
   box-shadow:none;
   background:transparent;
-  cursor:zoom-out;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-drag:none;
 }

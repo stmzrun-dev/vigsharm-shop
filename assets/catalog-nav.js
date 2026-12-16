@@ -1406,11 +1406,27 @@
     return '';
   }
 
+  function syncCatalogStickyPad() {
+    var root = document.documentElement;
+    if (!(window.matchMedia && window.matchMedia('(max-width:1020px)').matches)) {
+      root.style.removeProperty('--catalog-sticky-top');
+      root.style.removeProperty('--catalog-controls-h');
+      return;
+    }
+    var header = document.querySelector('.site-header');
+    var controls = document.querySelector('.catalog-controls');
+    var headerH = header ? Math.round(header.getBoundingClientRect().height) : 76;
+    var controlsH = controls ? Math.round(controls.getBoundingClientRect().height) : 56;
+    root.style.setProperty('--catalog-sticky-top', headerH + 'px');
+    root.style.setProperty('--catalog-controls-h', controlsH + 'px');
+  }
+
   function catalogScrollGap() {
     var gap = 12;
     var header = document.querySelector('.site-header');
     if (header) gap += header.getBoundingClientRect().height;
     if (window.matchMedia && window.matchMedia('(max-width:1020px)').matches) {
+      syncCatalogStickyPad();
       var controls = document.querySelector('.catalog-controls');
       var nav = document.querySelector('.catalog-group-nav');
       if (controls) gap += controls.getBoundingClientRect().height;
@@ -1623,6 +1639,7 @@
     }
     if (!opts.resultsOnly) renderRecent();
     renderResults();
+    syncCatalogStickyPad();
     if (opts.scroll === 'age') {
       requestAnimationFrame(function () { scrollToAgeBand(); });
     } else if (opts.scroll === 'unitExtra') {
@@ -1978,5 +1995,10 @@
   readUrl();
   fromUrl = true;
   if (searchInput) searchWasActive = !!q.trim();
+  syncCatalogStickyPad();
+  window.addEventListener('resize', syncCatalogStickyPad);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncCatalogStickyPad);
+  }
   load();
 })();

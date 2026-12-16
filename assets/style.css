@@ -351,8 +351,8 @@
   border:1.5px solid #e8e8ec!important;
   border-radius:16px!important;
   box-shadow:none!important;
-  min-height:56px!important;
-  padding:10px 6px!important;
+  min-height:0!important;
+  padding:6px!important;
   font-size:11px!important;
   font-weight:700!important;
   color:#2a2a32!important;
@@ -361,7 +361,7 @@
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:6px!important;
+  gap:4px!important;
 }
 .header .nav .mobile-contact-options > a:hover,
 .header .nav .mobile-contact-options > a:active{

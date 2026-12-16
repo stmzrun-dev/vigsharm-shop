@@ -608,6 +608,28 @@
     nav.style.removeProperty('--nav-drag');
     nav.style.transition = '';
   }
+  /* visualViewport height — Android Chrome's 100svh still sits under the
+     system nav; without this the gray contacts tray is clipped until scroll. */
+  function syncMenuViewport() {
+    if (!nav) return;
+    var h = window.innerHeight || 0;
+    try {
+      if (window.visualViewport && window.visualViewport.height) {
+        h = window.visualViewport.height;
+      }
+    } catch (e) {}
+    if (h > 0) nav.style.setProperty('--menu-vvh', Math.round(h) + 'px');
+  }
+  function onMenuViewportChange() {
+    if (nav && nav.classList.contains('nav-open')) syncMenuViewport();
+  }
+  try {
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', onMenuViewportChange);
+      window.visualViewport.addEventListener('scroll', onMenuViewportChange);
+    }
+  } catch (e) {}
+  window.addEventListener('resize', onMenuViewportChange);
   function setMenu(open) {
     if (!nav) return;
     var wasOpen = nav.classList.contains('nav-open');
@@ -618,8 +640,10 @@
     if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
+      syncMenuViewport();
       nav.scrollTop = 0;
       requestAnimationFrame(function () {
+        syncMenuViewport();
         nav.scrollTop = 0;
         if (closeBtn) closeBtn.focus({ preventScroll: true });
       });

@@ -392,9 +392,9 @@ html[data-season="newyear"] .season-motion{
   }
   html[data-season="newyear"] .header .nav > .season-garland-menu{
     display:block;
-    margin:0 0 6px;
-    padding:0 2px 2px;
-    height:28px;
+    margin:0 0 4px;
+    padding:0;
+    height:22px;
     overflow:visible;
     background:transparent!important;
     animation:none!important;

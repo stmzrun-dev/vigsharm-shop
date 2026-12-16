@@ -3884,17 +3884,17 @@ html body.delivery-page main#main-content footer .footer-contacts>button{
   }
 }
 
-@media (width<=720px){
+@media (width<=767px){
   html body.delivery-page main#main-content .delivery-grid{
     grid-template-columns:1fr!important;
   }
   html body.delivery-page main#main-content .info-hero-emoji{
-    width:56px!important;
-    height:56px!important;
+    width:48px!important;
+    height:48px!important;
   }
   html body.delivery-page main#main-content .info-hero-emoji img{
-    width:100%!important;
-    height:100%!important;
+    width:38px!important;
+    height:38px!important;
   }
 }
 
@@ -5099,7 +5099,7 @@ html body footer .footer-bottom span a{
 .header .nav.nav-open{
   width:min(94vw,400px)!important;
   height:auto!important;
-  max-height:min(100svh,100dvh,100vh)!important;
+  max-height:min(var(--menu-vvh,100svh),100dvh,100vh)!important;
   top:0!important;
   bottom:auto!important;
   left:auto!important;
@@ -5119,7 +5119,7 @@ html body footer .footer-bottom span a{
   content:""!important;
   display:block!important;
   flex-shrink:0!important;
-  height:max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px))!important;
+  height:max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px))!important;
 }
 .header .nav.nav-open::-webkit-scrollbar{
   width:4px!important;
@@ -5483,6 +5483,126 @@ html body footer .footer-bottom span a{
   }
 }
 } /* close @media (width<=1020px) menu polish */
+
+/* ============================================================
+   Phone menu — MUST fit one screen, no finger-nudge scroll.
+   Uses --menu-vvh from visualViewport (site.js). Crush density so
+   garland + links + gray contacts tray stay fully visible.
+   ============================================================ */
+@media (max-width:767px){
+  html body .header .nav.nav-open{
+    width:min(94vw,400px)!important;
+    max-height:var(--menu-vvh,100svh)!important;
+    padding:8px 12px 0!important;
+    overflow:hidden!important; /* no scroll if content fits */
+    border-radius:0 0 0 18px!important;
+  }
+  html body .header .nav.nav-open::after{
+    height:10px!important;
+  }
+  html body .header .nav .mobile-menu-head{
+    min-height:34px!important;
+    margin-bottom:4px!important;
+    padding:0 2px 4px!important;
+    gap:8px!important;
+  }
+  html body .header .nav .mobile-menu-head small{
+    font-size:9px!important;
+  }
+  html body .header .nav .mobile-menu-head strong{
+    font-size:18px!important;
+  }
+  html body .header .nav .mobile-menu-head > button{
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+    font-size:18px!important;
+    border-radius:11px!important;
+  }
+  html body .header .nav > a,
+  html body .header .nav > button{
+    min-height:44px!important;
+    margin:0!important;
+    padding:5px 8px!important;
+    border-radius:12px!important;
+    grid-template-columns:36px minmax(0,1fr)!important;
+    gap:10px!important;
+    font-size:15px!important;
+  }
+  html body .header .nav > a:first-of-type{
+    margin:0 0 2px!important;
+  }
+  html body .header .nav .nav-icon{
+    width:36px!important;
+    height:36px!important;
+    border-radius:10px!important;
+  }
+  html body .header .nav .nav-icon img{
+    max-width:30px!important;
+    max-height:30px!important;
+  }
+  html body .header .nav .mobile-menu-footer{
+    margin-top:6px!important;
+    padding:8px!important;
+    border-radius:14px!important;
+    gap:4px!important;
+  }
+  html body .header .nav .mobile-menu-footer > a.mobile-phone{
+    min-height:40px!important;
+    padding:4px 10px 4px 4px!important;
+    grid-template-columns:28px minmax(0,1fr)!important;
+    gap:8px!important;
+  }
+  html body .header .nav .mobile-phone > img,
+  html body .header .nav .mobile-phone .vig-emoji{
+    width:26px!important;
+    height:26px!important;
+    max-width:26px!important;
+  }
+  html body .header .nav .mobile-phone strong{
+    font-size:14px!important;
+  }
+  /* Drop the “write in messenger” label — saves a row */
+  html body .header .nav .mobile-contact-title{
+    display:none!important;
+  }
+  html body .header .nav .mobile-contact-options{
+    gap:8px!important;
+    margin:0!important;
+  }
+  html body .header .nav .mobile-contact-options > a{
+    min-height:0!important;
+    padding:2px 4px!important;
+    gap:2px!important;
+    font-size:10px!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body .header .nav .mobile-contact-options > a svg,
+  html body .header .nav .mobile-contact-options > a img,
+  html body .header .nav .mobile-contact-options > a:nth-child(3) img{
+    width:32px!important;
+    height:32px!important;
+  }
+  html body .header .nav .mobile-menu-footer > span{
+    font-size:11px!important;
+    line-height:1.25!important;
+    margin-top:0!important;
+  }
+  html[data-season="newyear"] body .header .nav > .season-garland-menu{
+    margin:0 0 4px!important;
+    padding:0!important;
+    height:22px!important;
+  }
+}
+/* Very short phones: allow scroll only as last resort */
+@media (max-width:767px) and (max-height:560px){
+  html body .header .nav.nav-open{
+    overflow:auto!important;
+  }
+}
 
 /* ============================================================
    Home shell — one content rail on phone / tablet / PC (like catalog)

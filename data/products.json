@@ -2,6 +2,342 @@
   "ok": true,
   "products": [
     {
+      "id": "e68ae2ad-7b92-4638-8e75-6f19cb9b2500",
+      "title": "Матрешка Золотая Роспись",
+      "article": "UNT-714",
+      "price": 750,
+      "short_description": "Матрешка Золотая Роспись",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": "Матрешка",
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-9",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Фольгированные фигуры",
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/54eb8bda-e4a3-473e-a807-2af30345a9d6.jpg",
+        "photo_dhash": "f0e8e8e8f0e8e8f0",
+        "unit_type": "foil",
+        "balloon_size": "80 см",
+        "unit_who": [
+          "Для девочки"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/42a3e564-e981-428f-ad43-4fc49990bc09.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/42a3e564-e981-428f-ad43-4fc49990bc09.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T16:05:42.382Z",
+      "updated_at": "2026-12-17T16:05:42.382Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f53f8931-12a3-4c71-9237-4880889d0ce5.webp"
+    },
+    {
+      "id": "a65d7beb-f849-47a4-8ee4-0138c76f4d69",
+      "title": "Конфета Батончик",
+      "article": "UNT-677",
+      "price": 700,
+      "short_description": "Конфета Батончик",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-8",
+      "scene": "unit_balloon",
+      "tags": [
+        "Для девочки",
+        "Шары поштучно",
+        "Фольгированные фигуры"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/322225cb-64e1-477f-9312-af0a91f2a3d0.jpg",
+        "photo_dhash": "006161b2f2710000",
+        "unit_type": "foil",
+        "balloon_size": "107 см",
+        "unit_who": [
+          "Для девочки"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/fdf59396-cb64-4971-8dcc-215dae8264a7.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/fdf59396-cb64-4971-8dcc-215dae8264a7.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T16:03:01.084Z",
+      "updated_at": "2026-12-17T16:06:04.932Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/15e31b86-64dd-44c2-b7a1-d373fe71d3f2.webp"
+    },
+    {
+      "id": "a058c2c5-3a10-4775-b8f1-eebf77558f32",
+      "title": "Бутылка, Водка",
+      "article": "UNT-124",
+      "price": 650,
+      "short_description": "Бутылка, Водка",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-7",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Фольгированные фигуры",
+        "Для него"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/556958b9-37dd-4b85-8f97-fe7239bf272e.jpg",
+        "photo_dhash": "3030707870707070",
+        "unit_type": "foil",
+        "balloon_size": "94 см",
+        "unit_who": [
+          "Для него"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/863f7241-c791-48c6-a542-171b3d2d9429.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/863f7241-c791-48c6-a542-171b3d2d9429.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T15:59:43.119Z",
+      "updated_at": "2026-12-17T15:59:43.119Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/10dd31f5-b5a1-4e54-8043-a31c4d2736e0.webp"
+    },
+    {
+      "id": "e149458d-c7e3-400f-908c-a5c87d355939",
+      "title": "Леденец Петушок на Палочке",
+      "article": "UNT-123",
+      "price": 700,
+      "short_description": "Леденец Петушок на Палочке",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": "Петушок",
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-6",
+      "scene": "unit_balloon",
+      "tags": [
+        "Для девочки",
+        "Шары поштучно",
+        "Фольгированные фигуры"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/2f02fec3-ed0d-4b87-a812-b1c3d6d40724.jpg",
+        "photo_dhash": "ceece6ceccd8d8d8",
+        "unit_type": "foil",
+        "balloon_size": "97 см",
+        "unit_who": [
+          "Для девочки"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a05456f0-bcd2-4ff3-bb41-36860f2b7240.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a05456f0-bcd2-4ff3-bb41-36860f2b7240.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T15:57:58.511Z",
+      "updated_at": "2026-12-17T16:06:40.281Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/52a1b875-da07-4feb-9923-f90707ba57f3.webp"
+    },
+    {
+      "id": "83663813-623b-461b-bf59-1f53d7c6d0eb",
+      "title": "Матрешка",
+      "article": "UNT-121",
+      "price": 700,
+      "short_description": "Матрешка",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": "Матрешка",
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-5",
+      "scene": "unit_balloon",
+      "tags": [
+        "Для девочки",
+        "Шары поштучно",
+        "Фольгированные фигуры"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/75a40054-b7d5-418b-a00b-cc6634c9fab9.jpg",
+        "photo_dhash": "e8e8f8f0f0d4d0f8",
+        "unit_type": "foil",
+        "balloon_size": "107 см",
+        "unit_who": [
+          "Для девочки"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/6a3ff36a-6797-469a-b9e3-212da0e59500.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6a3ff36a-6797-469a-b9e3-212da0e59500.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T15:56:32.671Z",
+      "updated_at": "2026-12-17T16:06:35.595Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7de1b002-949e-45c2-9d4d-dc3d81079923.webp"
+    },
+    {
+      "id": "f67f5b7f-d0c3-4fc8-8666-d46532147f9a",
+      "title": "Неваляшка Красная",
+      "article": "UNT-119",
+      "price": 700,
+      "short_description": "Неваляшка Красная",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": "Неваляшка",
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-4",
+      "scene": "unit_balloon",
+      "tags": [
+        "Для девочки",
+        "Шары поштучно",
+        "Фольгированные фигуры"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/efaa432e-85dd-4a55-a7d0-8c57879bbb3f.jpg",
+        "photo_dhash": "f0f8f0e0e8f0f0f0",
+        "unit_type": "foil",
+        "balloon_size": "111 см",
+        "unit_who": [
+          "Для девочки"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/512e8f59-d3a4-4983-ad2c-38ededf96fa9.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/512e8f59-d3a4-4983-ad2c-38ededf96fa9.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T15:54:57.977Z",
+      "updated_at": "2026-12-17T16:06:28.195Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f78b3162-7a6b-47ed-9191-3053e0cf9e14.webp"
+    },
+    {
+      "id": "aac282a4-325c-4e4f-9c2b-31c3ed5ee795",
+      "title": "Соленый Огурец",
+      "article": "UNT-116",
+      "price": 650,
+      "short_description": "Соленый Огурец",
+      "full_description": "",
+      "composition": [],
+      "category": "Шары поштучно",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": null,
+      "series_name": "Русский народный стиль",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "skazochnyj-galop-2",
+      "scene": "unit_balloon",
+      "tags": [
+        "Для него",
+        "Шары поштучно",
+        "Фольгированные фигуры"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/bb0e869a-382f-499e-877b-cb4ccc8792bc.jpg",
+        "photo_dhash": "7676fbf2f2b44080",
+        "unit_type": "foil",
+        "balloon_size": "73 см",
+        "unit_who": [
+          "Для него"
+        ]
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/76554a40-49ed-4567-91b7-cbce88a13e97.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/76554a40-49ed-4567-91b7-cbce88a13e97.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T15:53:06.994Z",
+      "updated_at": "2026-12-17T16:06:48.314Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b7bc38b6-3c27-4c65-87ad-7b3a65526780.webp"
+    },
+    {
       "id": "7bb6b6e2-b3b1-4274-b011-7bf48959a886",
       "title": "Серебро и зелень",
       "article": "GRL-215",
@@ -200,9 +536,7 @@
       "short_description": "Напольная композиция с единорогом, розовой цифрой и радугой в пастельной палитре.",
       "full_description": "Крупная фольгированная фигура единорога на облаке из латексных шаров розового, сиреневого и белого цветов. Дополнена розовой цифрой с именем, золотыми звёздами и радугой.",
       "composition": [
-        "Большая звезда с надписью",
-        "Фигура",
-        "10 кругов с рисунком"
+        "Напольная композиция"
       ],
       "category": "Для девочки",
       "character": "Единорог",
@@ -239,7 +573,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-12-11T09:38:28.948Z",
-      "updated_at": "2026-12-15T09:01:55.196Z",
+      "updated_at": "2026-12-17T15:47:04.042Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1431b1f8-cb6d-4ba6-b9c4-17e7d8e7441d.webp"
     },
     {

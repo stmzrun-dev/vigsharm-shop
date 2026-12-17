@@ -172,6 +172,7 @@
   var flowEditTarget = '';
   var flowMedia = null;
   var deltaAck = false;
+  var digitEditOpen = false;
   var stepUnlockTimer = null;
   var softScrollTimer = null;
 
@@ -1048,6 +1049,24 @@
         '</span></button>';
     }).join('') + '</div>';
   }
+  function showDigitPad() {
+    return !digitsOk() || digitEditOpen;
+  }
+  function digitsCompactHtml() {
+    var list = pickedDigitList();
+    if (!list.length) return '';
+    var label = list.length >= 2 ? (list[0] + list[1]) : list[0];
+    var faces = list.map(function (d) {
+      return '<span class="digit-picked-face" aria-hidden="true">' +
+        '<img class="digit-clay" src="icons/digits/on-' + d + '.webp?v=1" alt="" width="120" height="120" decoding="async"/>' +
+        '</span>';
+    }).join('');
+    return '<div class="digit-picked-card">' +
+      '<div class="digit-picked-row" aria-label="Выбрано: ' + esc(label) + '">' + faces + '</div>' +
+      '<div class="digit-picked-meta"><strong>' + esc(label) + '</strong><span>на композиции</span></div>' +
+      '<button type="button" class="digit-picked-edit" data-act="digits-edit">Изменить</button>' +
+      '</div>';
+  }
   function applyDigitTap(v) {
     v = String(v);
     if (effDigits() < 2) {
@@ -1065,6 +1084,7 @@
     var key = (effDigits() >= 2 && digit && digit2) ? (digit + digit2) : digit;
     if (!(p.digit_images && key && p.digit_images[key])) imgIdx = 0;
     clearFlowEditIf(digit2 ? 'digit2' : 'digit1');
+    if (digitsOk()) digitEditOpen = false;
     render();
     afterDigitsMaybeScroll();
   }
@@ -1176,12 +1196,15 @@
 
     if (clientStepVisible('client-digits')) {
       html += '<section class="client-block' + (next === 'client-digits' ? ' is-next' : digitsOk() ? ' is-done' : '') + '" id="client-digits">' +
-        '<h3 class="client-block-title">Цифры на композиции</h3>' +
-        '<p class="client-digit-picked">' + esc(digit
+        '<h3 class="client-block-title">Цифры на композиции</h3>';
+      if (showDigitPad()) {
+        html += '<p class="client-digit-picked">' + esc(digit
           ? ('Выбрано: ' + ((U >= 2 && digit2) ? (digit + digit2) : digit))
           : (U === 2 ? 'Выберите обе цифры' : 'Выберите цифру')) + '</p>';
-
-      html += storyDigitsPad();
+        html += storyDigitsPad();
+      } else {
+        html += digitsCompactHtml();
+      }
       if (isDigitUnit() && digitsOk()) {
         html += '<button type="button" class="button product-unit-add" data-act="unit-add">В набор</button>';
       }
@@ -1650,8 +1673,12 @@
           qtyStepperHtml() + '</div>';
       }
       if (p.has_digit_choice && U >= 1) {
-        inner += '<fieldset class="' + (needDigit ? 'needs-pick' : '') + '"><legend>Какая цифра нужна?</legend>' +
-          storyDigitsPad() + '</fieldset>';
+        if (showDigitPad()) {
+          inner += '<fieldset class="' + (needDigit ? 'needs-pick' : '') + '"><legend>Какая цифра нужна?</legend>' +
+            storyDigitsPad() + '</fieldset>';
+        } else {
+          inner += digitsCompactHtml();
+        }
         if (p.digit_count_locked || p.is_floor_composition) {
           inner += '<p class="digit-count-note">' + (U === 2
             ? 'В этой композиции две цифры — выберите обе. Количество менять нельзя.'
@@ -1996,9 +2023,9 @@
         });
       } else if (act === 'digits-edit') {
         el.addEventListener('click', function () {
-          digit = '';
-          digit2 = '';
+          digitEditOpen = true;
           render();
+          softScrollTo('client-digits');
         });
       } else if (act === 'digit2') {
         el.addEventListener('click', function () {
@@ -2014,6 +2041,8 @@
           if (effDigits() < 2 && digit2) digit2 = '';
           deltaAck = true;
           clearFlowEditIf('delta');
+          if (!digitsOk()) digitEditOpen = true;
+          else digitEditOpen = false;
           render();
           afterDigitsMaybeScroll();
         });

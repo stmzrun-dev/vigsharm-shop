@@ -197,6 +197,95 @@
 }
 .order-story-digit:active .order-story-digit-face{transform:scale(.96)}
 
+/* After digit pick — compact clay preview + change */
+.digit-picked-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:4px;
+  padding:10px 12px;
+  border:1.5px solid #ffd9d0;
+  border-radius:18px;
+  background:#fff8f5;
+}
+.digit-picked-row{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  flex:0 0 auto;
+}
+.digit-picked-face{
+  width:72px;
+  height:72px;
+  display:grid;
+  place-items:center;
+}
+.digit-picked-face .digit-clay{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.digit-picked-meta{
+  flex:1 1 auto;
+  min-width:0;
+  display:grid;
+  gap:2px;
+}
+.digit-picked-meta strong{
+  font-size:22px;
+  font-weight:800;
+  color:#2a2a32;
+  line-height:1.1;
+  letter-spacing:.02em;
+}
+.digit-picked-meta span{
+  font-size:12px;
+  font-weight:600;
+  color:#9a9aa3;
+}
+.digit-picked-edit{
+  flex:0 0 auto;
+  margin:0;
+  padding:10px 14px;
+  border:1.5px solid #e8e8ec;
+  border-radius:999px;
+  background:#fff;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  color:#2a2a32;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.digit-picked-edit:active{
+  transform:scale(.97);
+}
+@media (max-width:767px){
+  .digit-picked-face{
+    width:64px;
+    height:64px;
+  }
+  .digit-picked-meta strong{
+    font-size:20px;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  .digit-picked-face{
+    width:76px;
+    height:76px;
+  }
+}
+@media (width>1020px){
+  .digit-picked-card{
+    max-width:420px;
+  }
+  .digit-picked-face{
+    width:88px;
+    height:88px;
+  }
+}
+
 /* CTA — surface owned by site-marshmallow.css (--mm-accent-grad) */
 .product-page .product-order-button.button-primary,
 .product-page .button.button-primary.product-order-button{

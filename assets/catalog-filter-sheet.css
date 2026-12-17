@@ -24,8 +24,19 @@ html body .catalog-filter-sheet-head h2{
 html body .catalog-filter-sheet-close{
   width:36px!important;
   height:36px!important;
+  min-width:36px!important;
+  min-height:36px!important;
+  max-width:36px!important;
+  max-height:36px!important;
+  aspect-ratio:1 / 1!important;
+  padding:0!important;
+  box-sizing:border-box!important;
   border-radius:12px!important;
   font-size:22px!important;
+  line-height:1!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:none!important;
 }
 html body .catalog-filter-sheet-body{
   display:block!important;

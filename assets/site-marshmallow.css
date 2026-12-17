@@ -3547,25 +3547,50 @@ html body .contact-modal > p:not(.modal-note){
 html body .contact-modal .modal-note{
   color:#a07870!important;
 }
-html body .contact-modal .modal-close{
-  background:#fff5f2!important;
-  border:0!important;
-  box-shadow:none!important;
-  color:#ff6b5a!important;
-  border-radius:14px!important;
-}
-html body .product-order-modal .modal-close{
+/* Circle close — lock min/max so coarse-pointer min-height:44px cannot oval it */
+html body .contact-modal .modal-close,
+html body .product-order-modal .modal-close,
+html body .modal-backdrop .modal-close{
+  top:14px!important;
+  right:14px!important;
   width:36px!important;
   height:36px!important;
+  min-width:36px!important;
+  min-height:36px!important;
+  max-width:36px!important;
+  max-height:36px!important;
+  aspect-ratio:1 / 1!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
   border-radius:50%!important;
-  border:2.5px solid #ff6b5a!important;
+  border:2px solid #ff6b5a!important;
   background:#fff!important;
   color:#ff6b5a!important;
   box-shadow:none!important;
   font-size:20px!important;
+  font-weight:700!important;
   line-height:1!important;
   display:grid!important;
   place-items:center!important;
+  flex:none!important;
+  align-self:flex-start!important;
+  z-index:2!important;
+}
+/* Soft modal sheet — no ellipse wash that reads as a second oval */
+html body .contact-modal,
+html body .product-order-modal{
+  background:#fff!important;
+  background-image:none!important;
+  border:1.5px solid #f0e6e0!important;
+  box-shadow:0 16px 40px rgba(30,24,28,.14)!important;
+}
+html body .product-order-modal .order-modal-summary{
+  margin-top:12px!important;
+  padding:12px 14px!important;
+  border-radius:14px!important;
+  border:1.5px solid #ffd9d0!important;
+  background:#fff5f3!important;
 }
 html body .contact-options{
   gap:8px!important;

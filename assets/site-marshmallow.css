@@ -4581,9 +4581,19 @@ html body .header .nav .mobile-menu-head > button{
     min-height:46px!important;
   }
 }
+html body .header .nav .mobile-contact-options{
+  display:grid!important;
+  grid-template-columns:repeat(3,72px)!important;
+  justify-content:center!important;
+  justify-items:center!important;
+  align-items:start!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin-inline:auto!important;
+}
 html body .header .nav .mobile-contact-options > a{
   font-size:11px!important;
-  padding:0!important;
+  width:100%!important;
   min-height:0!important;
   gap:4px!important;
 }
@@ -5737,22 +5747,26 @@ html body footer .footer-bottom span a{
   text-align:center!important;
 }
 
-/* Messenger tiles — compact group in the center */
+/* Messenger tiles — compact equal trio, centered under the phone */
 .header .nav .mobile-contact-options{
-  display:flex!important;
-  grid-template-columns:none!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,72px)!important;
   justify-content:center!important;
-  align-items:flex-start!important;
-  gap:12px!important;
+  justify-items:center!important;
+  align-items:start!important;
+  gap:14px!important;
   margin-top:0!important;
-  width:100%!important;
+  margin-inline:auto!important;
+  width:auto!important;
+  max-width:100%!important;
 }
 .header .nav .mobile-contact-options > a{
-  flex:0 0 auto!important;
-  width:auto!important;
+  flex:none!important;
+  width:100%!important;
+  max-width:100%!important;
   min-width:0!important;
   min-height:0!important;
-  padding:4px 6px!important;
+  padding:4px 2px!important;
   border:0!important;
   border-radius:12px!important;
   box-shadow:none!important;
@@ -5760,14 +5774,15 @@ html body footer .footer-bottom span a{
   font-weight:700!important;
   color:#2a2a32!important;
   letter-spacing:0!important;
-  gap:3px!important;
+  gap:4px!important;
   white-space:normal!important;
   overflow:visible!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
-  justify-content:center!important;
+  justify-content:flex-start!important;
   transition:background .15s ease!important;
+  box-sizing:border-box!important;
 }
 .header .nav .mobile-contact-options > a span{
   white-space:nowrap!important;
@@ -5775,19 +5790,24 @@ html body footer .footer-bottom span a{
   text-overflow:ellipsis!important;
   max-width:100%!important;
   text-align:center!important;
+  line-height:1.15!important;
 }
 .header .nav .mobile-contact-options > a svg,
 .header .nav .mobile-contact-options > a img,
 .header .nav .mobile-contact-options > a:nth-child(3) img{
   width:38px!important;
   height:38px!important;
+  min-width:38px!important;
+  min-height:38px!important;
   display:block!important;
   object-fit:contain!important;
+  object-position:center!important;
   flex-shrink:0!important;
   filter:none!important;
   background:transparent!important;
   border-radius:0!important;
   padding:0!important;
+  margin:0 auto!important;
 }
 .header .nav .mobile-contact-options > a:nth-child(1),
 .header .nav .mobile-contact-options > a:nth-child(2),
@@ -5874,17 +5894,22 @@ html body footer .footer-bottom span a{
     font-size:16px!important;
   }
   .header .nav .mobile-contact-options{
-    gap:18px!important;
+    grid-template-columns:repeat(3,80px)!important;
+    gap:16px!important;
+    width:auto!important;
+    margin-inline:auto!important;
   }
   .header .nav .mobile-contact-options > a{
     font-size:12.5px!important;
-    padding:6px 10px!important;
+    padding:6px 4px!important;
   }
   .header .nav .mobile-contact-options > a svg,
   .header .nav .mobile-contact-options > a img,
   .header .nav .mobile-contact-options > a:nth-child(3) img{
     width:48px!important;
     height:48px!important;
+    min-width:48px!important;
+    min-height:48px!important;
   }
   .header .nav .mobile-menu-footer > span{
     font-size:12.5px!important;
@@ -5999,13 +6024,21 @@ html body footer .footer-bottom span a{
     display:none!important;
   }
   html body .header .nav .mobile-contact-options{
-    gap:10px!important;
-    margin:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(3,70px)!important;
+    justify-content:center!important;
+    justify-items:center!important;
+    align-items:start!important;
+    gap:12px!important;
+    width:auto!important;
+    max-width:100%!important;
+    margin:0 auto!important;
   }
   html body .header .nav .mobile-contact-options > a{
+    width:100%!important;
     min-height:0!important;
-    padding:2px 4px!important;
-    gap:2px!important;
+    padding:2px 2px!important;
+    gap:3px!important;
     font-size:11px!important;
     border:0!important;
     background:transparent!important;
@@ -6016,6 +6049,8 @@ html body footer .footer-bottom span a{
   html body .header .nav .mobile-contact-options > a:nth-child(3) img{
     width:36px!important;
     height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
   }
   html body .header .nav .mobile-menu-footer > span{
     font-size:12px!important;

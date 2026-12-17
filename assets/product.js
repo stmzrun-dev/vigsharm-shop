@@ -91,7 +91,7 @@
     if (isFlowerBouquet() && (!key || key === 'latex')) key = 'tulip';
     if (isTeddyBouquet() && (key === 'figure' || !key) && !/фольг/.test(String(label || ''))) key = 'teddy';
     if (!key) key = 'latex';
-    var v = (key === 'gender' || key === 'crystal') ? '1' : (key === 'float' ? '1' : ((key === 'butterfly' || key === 'teddy') ? '2' : ((key === 'rose' || key === 'bouquet' || key === 'tulip') ? '19' : ((key === 'rosebear' || key === 'hatbox' || key === 'ribbon') ? '1' : (key === 'arch' ? '1' : (key === 'walker' ? '19' : '18'))))));
+    var v = (key === 'figure') ? '20261217f' : ((key === 'gender' || key === 'crystal') ? '1' : (key === 'float' ? '1' : ((key === 'butterfly' || key === 'teddy') ? '2' : ((key === 'rose' || key === 'bouquet' || key === 'tulip') ? '19' : ((key === 'rosebear' || key === 'hatbox' || key === 'ribbon') ? '1' : (key === 'arch' ? '1' : (key === 'walker' ? '19' : '18')))))));
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32" onerror="this.onerror=null;this.src=\'icons/comp-' + key + '.svg\'"/>';
   }
 
@@ -1401,14 +1401,49 @@
   }
 
   function related() {
+    if (!p || !allProducts.length) return [];
     var mine = {};
     [p.category].concat(p.tags || []).filter(Boolean).forEach(function (t) { mine[t] = 1; });
-    function score(o) {
-      var common = [o.category].concat(o.tags || []).filter(function (t) { return mine[t]; }).length;
-      var same = o.category === p.category ? 12 : 0;
-      return same + common * 4 + Math.max(0, 8 - Math.abs(o.price - p.price) / 500);
+    var myChar = String(p.character_name || p.character || '').trim().toLowerCase().replace(/ё/g, 'е');
+    var myAge = String(p.age_group || '').trim();
+    var mySeries = String(p.series_name || '').trim().toLowerCase();
+    var myPrice = Number(p.price) || 0;
+    var viewingUnit = isUnit();
+
+    function relatedIsUnit(o) {
+      var cat = o.category || '';
+      var tags = o.tags || [];
+      if (cat === 'Шары поштучно' || tags.indexOf('Шары поштучно') >= 0) return true;
+      return !!(o.client_options && o.client_options.unit_type);
     }
-    return allProducts.filter(function (o) { return o.id !== p.id; }).sort(function (a, b) { return score(b) - score(a); }).slice(0, 3);
+    function charOf(o) {
+      return String(o.character_name || o.character || '').trim().toLowerCase().replace(/ё/g, 'е');
+    }
+    function score(o) {
+      var s = 0;
+      if (o.category === p.category) s += 12;
+      s += [o.category].concat(o.tags || []).filter(function (t) { return mine[t]; }).length * 4;
+      var och = charOf(o);
+      if (myChar && och && (och === myChar || och.indexOf(myChar) >= 0 || myChar.indexOf(och) >= 0)) s += 22;
+      else if (myChar) {
+        var title = String(o.title || '').toLowerCase().replace(/ё/g, 'е');
+        if (title.indexOf(myChar) >= 0) s += 14;
+      }
+      if (myAge && o.age_group === myAge) s += 10;
+      if (mySeries && String(o.series_name || '').trim().toLowerCase() === mySeries) s += 10;
+      s += Math.max(0, 8 - Math.abs((Number(o.price) || 0) - myPrice) / 500);
+      /* Looking at a composition — prefer other compositions over piece balloons */
+      if (!viewingUnit && relatedIsUnit(o)) s -= 16;
+      return s;
+    }
+    return allProducts
+      .filter(function (o) { return o.id !== p.id; })
+      .sort(function (a, b) {
+        var d = score(b) - score(a);
+        if (d) return d;
+        return Math.abs((Number(a.price) || 0) - myPrice) - Math.abs((Number(b.price) || 0) - myPrice);
+      })
+      .slice(0, 3);
   }
 
   /* ---------------- OG / Schema.org sync ---------------- */

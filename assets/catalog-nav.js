@@ -39,6 +39,35 @@
   function norm(s) {
     return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
   }
+  /* One typo / insert / delete — for words from 4 letters (котф → кота). */
+  function nearTypo(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    if (la > lb) return nearTypo(b, a);
+    var i = 0, j = 0, misses = 0;
+    while (i < la && j < lb) {
+      if (a.charAt(i) === b.charAt(j)) { i++; j++; continue; }
+      if (++misses > 1) return false;
+      if (la === lb) { i++; j++; }
+      else j++;
+    }
+    return true;
+  }
+  function termInHay(term, hay) {
+    if (!term) return true;
+    if (hay.indexOf(term) >= 0) return true;
+    var words = hay.split(' ');
+    var i, w;
+    for (i = 0; i < words.length; i++) {
+      w = words[i];
+      if (!w) continue;
+      if (w.indexOf(term) === 0 && term.length >= 3) return true;
+      if (term.indexOf(w) === 0 && w.length >= 3) return true;
+      if (term.length >= 4 && w.length >= 3 && nearTypo(term, w)) return true;
+    }
+    return false;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -285,11 +314,30 @@
   var sheetDraft = '';
   var filtersOpen = false;
   var fromUrl = false;
+  var pendingScrollFromUrl = false;
   var navSignature = '';
   var searchTimer = null;
   var visibleCount = PAGE_SIZE;
   var showAllReady = false;
   var showAllHeroes = false;
+
+  function urlHasDeepLink() {
+    return category !== 'Все товары'
+      || !!character
+      || !!filter
+      || !!age
+      || !!shape
+      || priceIdx !== 0
+      || !!q.trim()
+      || (group !== 'ready' && group !== 'all');
+  }
+
+  /* Girl/boy open the age band first; everything else lands on the grid. */
+  function deepLinkScrollMode() {
+    if (!urlHasDeepLink()) return null;
+    if ((category === 'Для девочки' || category === 'Для мальчика') && !age) return 'age';
+    return true;
+  }
 
   function readUrl() {
     var sp = new URLSearchParams(window.location.search);
@@ -651,23 +699,24 @@
 
   function filtered() {
     var terms = norm(q).split(' ').filter(Boolean);
+    var searched = terms.length > 0;
     var list = products.filter(function (p) {
-      var searched = terms.length > 0;
       var audienceOnly = group === 'ready' && category === 'Все товары' && !searched;
       var hideIdea = audienceOnly && !!p.category && AUDIENCE.indexOf(p.category) < 0;
       /* Герой не прячет карточку из выбранного кружка. В общей ленте «Готовые» она остаётся только у персонажа. */
       var inChosenCircle = group === 'ready' && category !== 'Все товары'
         && productHasLabel(p, category)
         && (!isUnitProduct(p) || category === 'Гендер-пати');
+      /* Search looks across the whole shop (ready + unit), chips don't narrow it. */
       var inG = searched || inChosenCircle || (group === 'all' ? !inGroup(p, 'unit') : inGroup(p, group));
       var hay = norm([p.title, p.sku, p.short_description, p.description, p.composition, p.category, p.character_name, p.age_group].concat(p.tags || []).filter(Boolean).join(' '));
-      var matchQ = terms.every(function (t) { return hay.indexOf(t) >= 0; });
-      var matchC = category === 'Все товары' || productHasLabel(p, category);
+      var matchQ = !searched || terms.every(function (t) { return termInHay(t, hay); });
+      var matchC = searched || category === 'Все товары' || productHasLabel(p, category);
       var matchP = priceInBucket(p.price, priceIdx);
-      var matchF = !filter || p.category === filter || (p.tags || []).indexOf(filter) >= 0;
-      var matchCh = !character || characterMatches(p, character);
-      var matchA = !age || p.age_group === age;
-      var matchShape = !shape || namedShapeKey(p) === shape;
+      var matchF = searched || !filter || p.category === filter || (p.tags || []).indexOf(filter) >= 0;
+      var matchCh = searched || !character || characterMatches(p, character);
+      var matchA = searched || !age || p.age_group === age;
+      var matchShape = searched || !shape || namedShapeKey(p) === shape;
       return !hideIdea && inG && matchQ && matchC && matchP && matchF && matchCh && matchA && matchShape;
     });
     if (sortMode === 'price-asc' || sortMode === 'price-desc') {
@@ -677,13 +726,13 @@
         if (d) return d * dir;
         return String(a.id || a.slug || '').localeCompare(String(b.id || b.slug || ''), 'ru');
       });
-    } else if (group === 'characters' || group === 'holidays') {
+    } else if (searched || group === 'characters' || group === 'holidays') {
       list = list.slice().sort(function (a, b) {
         return (isUnitProduct(a) ? 1 : 0) - (isUnitProduct(b) ? 1 : 0);
       });
     }
-    /* Закрепление — только внутри выбранной полки. В «Популярном» карточка идёт своим местом. Сортировка по цене закрепление снимает. */
-    if (sortMode !== 'price-asc' && sortMode !== 'price-desc' && category !== 'Все товары') {
+    /* Закрепление — только внутри выбранной полки. Поиск и сортировка по цене снимают. */
+    if (!searched && sortMode !== 'price-asc' && sortMode !== 'price-desc' && category !== 'Все товары') {
       var pinned = [];
       var rest = [];
       list.forEach(function (p) {
@@ -1931,10 +1980,10 @@
   }
 
   function groupTitle() {
+    if (q.trim()) return 'Поиск: «' + q.trim() + '»';
     if (filter) return filter;
     if (character) return character;
     if (category !== 'Все товары') return displayCategory(category);
-    if (q.trim()) return 'Поиск';
     return '';
   }
 
@@ -2296,17 +2345,22 @@
         products = (window.vigStorefrontProducts || window.vigNormalizeProducts)(raw || []);
         loading = false;
         navSignature = '';
-        render();
+        var scrollIn = pendingScrollFromUrl;
+        pendingScrollFromUrl = false;
+        render(scrollIn ? { scroll: scrollIn } : {});
       })
       .catch(function () {
         products = []; loading = false; loadError = true;
         navSignature = '';
-        render();
+        var scrollIn = pendingScrollFromUrl;
+        pendingScrollFromUrl = false;
+        render(scrollIn ? { scroll: scrollIn } : {});
       });
   }
 
   readUrl();
   fromUrl = true;
+  pendingScrollFromUrl = deepLinkScrollMode();
   if (searchInput) searchWasActive = !!q.trim();
   syncCatalogStickyPad();
   window.addEventListener('resize', syncCatalogStickyPad);

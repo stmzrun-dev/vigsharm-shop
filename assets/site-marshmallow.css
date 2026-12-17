@@ -1717,6 +1717,12 @@ html body main#main-content #products .popular-footer a.button-outline{
 html body main#main-content #catalog.section{
   background:transparent!important;
 }
+/* Drop max-content so the title cannot spill past the section pad */
+html body main#main-content #catalog .section-heading h2{
+  width:auto!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
 html body main#main-content #catalog a.category,
 html body main#main-content #catalog .category{
   display:grid!important;
@@ -6219,6 +6225,11 @@ html body footer .footer-bottom span a{
   html body main#main-content .service-info.section{
     padding-left:0!important;
     padding-right:0!important;
+  }
+  html body main#main-content #catalog .section-heading h2{
+    font-size:clamp(28px,8.2vw,32px)!important;
+    letter-spacing:-.03em!important;
+    line-height:1.12!important;
   }
 }
 

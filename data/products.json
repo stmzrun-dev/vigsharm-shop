@@ -2,6 +2,55 @@
   "ok": true,
   "products": [
     {
+      "id": "4eb7d96c-9943-4e54-b90b-76b68f474af2",
+      "title": "Волшебница морей",
+      "article": "GRL-217",
+      "price": 5000,
+      "short_description": "Напольная композиция с русалочкой, цифрой 4 и морскими атрибутами в голубо-белой гамме.",
+      "full_description": "Фольгированная фигура русалочки с красными волосами и хвостом окружена латексными шарами, золотыми элементами и морскими деталями. Композиция украшена цифрой 4 и подходит для детского праздника.",
+      "composition": [
+        "5 латексных шаров",
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Русалочка",
+      "age_group": "Для детей",
+      "budget": "5 000–8 000 ₽",
+      "series_name": "Русалочка",
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "Композиция с русалочкой и цифрой 4 в Армавире",
+      "seo_description": "Напольная композиция с фигурой русалочки, латексными шарами и цифрой 4. Идеальный подарок для девочки на день рождения.",
+      "slug": "rusalonka-pod-vodoy",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/766e5621-a5a6-4720-b903-98d3c5c0a37f.jpg",
+        "photo_dhash": "cc9cd4e9f9a8dacc",
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/7513cb90-49d3-403b-9b1c-5bb305cb75f3.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7513cb90-49d3-403b-9b1c-5bb305cb75f3.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "created_at": "2026-12-17T20:27:47.682Z",
+      "updated_at": "2026-12-17T20:27:47.682Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1df5c349-c1c7-4140-a25a-cdd5b10f0772.webp"
+    },
+    {
       "id": "e68ae2ad-7b92-4638-8e75-6f19cb9b2500",
       "title": "Матрешка Золотая Роспись",
       "article": "UNT-714",
@@ -536,7 +585,8 @@
       "short_description": "Напольная композиция с единорогом, розовой цифрой и радугой в пастельной палитре.",
       "full_description": "Крупная фольгированная фигура единорога на облаке из латексных шаров розового, сиреневого и белого цветов. Дополнена розовой цифрой с именем, золотыми звёздами и радугой.",
       "composition": [
-        "Напольная композиция"
+        "Напольная композиция",
+        "3 шара"
       ],
       "category": "Для девочки",
       "character": "Единорог",
@@ -573,7 +623,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-12-11T09:38:28.948Z",
-      "updated_at": "2026-12-17T15:47:04.042Z",
+      "updated_at": "2026-12-17T20:28:09.892Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1431b1f8-cb6d-4ba6-b9c4-17e7d8e7441d.webp"
     },
     {

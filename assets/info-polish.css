@@ -1608,3 +1608,63 @@ html body.privacy-page main#main-content footer{
     margin-top:28px!important;
   }
 }
+
+/* ========== PC: slightly larger service icons ========== */
+@media (min-width:1021px){
+  html body.price-page .info-hero-emoji,
+  html body.price-page .price-info-hero .info-hero-emoji,
+  html body.privacy-page .info-hero-emoji,
+  html body.privacy-page main#main-content .info-hero-emoji{
+    width:84px!important;
+    height:84px!important;
+    min-width:84px!important;
+    min-height:84px!important;
+    border-radius:22px!important;
+  }
+  html body.price-page .info-hero-emoji img,
+  html body.price-page .price-info-hero .info-hero-emoji img,
+  html body.privacy-page .info-hero-emoji img,
+  html body.privacy-page main#main-content .info-hero-emoji img{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+  }
+
+  html body.price-page .price-explanation>span{
+    width:56px!important;
+    height:56px!important;
+    min-width:56px!important;
+    display:grid!important;
+    place-items:center!important;
+    border-radius:16px!important;
+    box-sizing:border-box!important;
+  }
+  html body.price-page .price-explanation>span img{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+  }
+
+  html body.delivery-page .info-card-icon,
+  html body.delivery-page main#main-content .info-card-icon,
+  html body.privacy-page .info-card-icon,
+  html body.privacy-page main#main-content .info-card-icon{
+    width:72px!important;
+    height:72px!important;
+    min-width:72px!important;
+    min-height:72px!important;
+    flex:0 0 72px!important;
+    border-radius:18px!important;
+  }
+  html body.delivery-page .info-card-icon img,
+  html body.delivery-page main#main-content .info-card-icon img,
+  html body.privacy-page .info-card-icon img,
+  html body.privacy-page main#main-content .info-card-icon img{
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+  }
+}

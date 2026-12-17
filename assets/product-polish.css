@@ -1823,6 +1823,19 @@ html body .product-page .composition-item{
   padding:10px 12px!important;
 }
 
+/* Composition card must not lift — base article:hover translateY clips the top */
+html body .product-page .product-page-description article,
+html body .product-page .product-page-description article:hover,
+html body .product-page .product-composition-card,
+html body .product-page .product-composition-card:hover{
+  transform:none!important;
+}
+html body .product-page .product-composition-inline,
+html body .product-page .product-composition-card,
+html body .product-page .composition-list{
+  overflow:visible!important;
+}
+
 html body .product-page .product-page-info h1{
   letter-spacing:-.03em!important;
   line-height:1.12!important;
@@ -1836,6 +1849,24 @@ html body .product-page .product-page-info h1{
     color:#ff6b5a!important;
   }
 
+  /* No lift on composition card — parent clips translateY(-7px) from base styles */
+  html body .product-page .product-page-description article,
+  html body .product-page .product-page-description article:hover,
+  html body .product-page .product-composition-card,
+  html body .product-page .product-composition-card:hover,
+  html body .product-page .product-composition-inline .product-composition-card,
+  html body .product-page .product-composition-inline .product-composition-card:hover{
+    transform:none!important;
+  }
+  html body .product-page .product-composition-inline,
+  html body .product-page .product-composition-card,
+  html body .product-page .composition-list{
+    overflow:visible!important;
+  }
+  html body .product-page .composition-item,
+  html body .product-page .composition-item:hover{
+    transform:none!important;
+  }
   html body .product-page .composition-item:hover:hover{
     border-color:rgba(42,42,50,.14)!important;
     box-shadow:0 6px 16px rgba(40,36,60,.06)!important;

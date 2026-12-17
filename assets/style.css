@@ -51,10 +51,12 @@
   object-position:center;
   display:block;
 }
+@media (max-width:1020px){
 .header .nav a[aria-current="page"]{
   background:#fff5f3!important;
   border-color:#ffc4bc!important;
   box-shadow:none!important;
+}
 }
 .header .nav .mobile-menu-footer{
   margin-top:12px!important;
@@ -397,12 +399,14 @@
   background:transparent!important;
   mix-blend-mode:normal!important;
 }
-/* active nav row — coral wash, match menu icons */
+/* active nav row — coral wash only in mobile/tablet drawer */
+@media (max-width:1020px){
 .header .nav a[aria-current="page"],
 .header .nav.nav-open a[aria-current="page"]{
   background:#fff5f3!important;
   border-color:#ffc4bc!important;
   box-shadow:none!important;
+}
 }
 
 /* mobile sticky CTA — quiet bar, no loud bubble */

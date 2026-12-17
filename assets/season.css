@@ -13,6 +13,35 @@ html[data-season] header.site-header > .brand-logo > img{
   height:auto!important;
   flex:0 1 auto;
 }
+@media (min-width:1021px){
+  html[data-season] header.site-header > .brand-logo{
+    max-width:320px!important;
+    gap:8px!important;
+  }
+  html[data-season] header.site-header > .brand-logo > picture img,
+  html[data-season] header.site-header > .brand-logo > img{
+    width:188px!important;
+  }
+  html[data-season] header.site-header > .brand-logo .season-mark{
+    flex-basis:46px;
+    width:46px;
+    height:56px;
+  }
+  html[data-season] header.site-header > .brand-logo .season-mark svg,
+  html[data-season] header.site-header > .brand-logo .season-mark img{
+    width:46px;
+    height:56px;
+  }
+  html[data-season="newyear"] header.site-header > .brand-logo .season-mark{
+    flex-basis:48px;
+    width:48px;
+    height:58px;
+  }
+  html[data-season="newyear"] header.site-header > .brand-logo .season-mark svg{
+    width:48px;
+    height:58px;
+  }
+}
 
 .season-mark{
   flex:0 0 34px;

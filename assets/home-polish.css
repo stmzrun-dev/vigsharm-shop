@@ -2538,7 +2538,7 @@ main#main-content footer:after{
   animation:none!important;
 }
 
-/* CTA strip */
+/* CTA strip — icon | text | button (marshmallow finishes look) */
 main#main-content .footer-cta{
   z-index:1!important;
   min-height:0!important;
@@ -2548,8 +2548,8 @@ main#main-content .footer-cta{
   border:1.5px solid #e8e8ec!important;
   border-radius:22px!important;
   box-shadow:none!important;
-  display:grid!important;
-  grid-template-columns:1fr auto!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
   align-items:center!important;
   gap:18px 28px!important;
   margin:0!important;
@@ -2559,10 +2559,12 @@ main#main-content .footer-cta{
   transform:none!important;
 }
 main#main-content .footer-cta-icon{
-  display:none!important;
+  display:grid!important;
 }
 main#main-content .footer-cta > div{
   min-width:0!important;
+  flex:1 1 16em!important;
+  max-width:36em!important;
 }
 main#main-content .footer-cta small{
   display:block!important;
@@ -2590,13 +2592,12 @@ main#main-content .footer-cta p{
   line-height:1.45!important;
 }
 main#main-content .footer-cta > button{
-  justify-self:end!important;
   align-self:center!important;
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
   gap:6px!important;
-  margin:0!important;
+  margin:0 0 0 auto!important;
   padding:0 20px!important;
   min-height:48px!important;
   white-space:nowrap!important;
@@ -2919,12 +2920,11 @@ main#main-content .footer-bottom a:hover{
 
 @media (max-width:900px){
   main#main-content .footer-cta{
-    grid-template-columns:1fr!important;
     gap:16px!important;
     text-align:left!important;
   }
   main#main-content .footer-cta > button{
-    justify-self:start!important;
+    margin-left:0!important;
     width:auto!important;
     max-width:100%!important;
   }
@@ -2945,6 +2945,8 @@ main#main-content .footer-bottom a:hover{
     gap:18px!important;
   }
   main#main-content .footer-cta{
+    flex-direction:column!important;
+    align-items:stretch!important;
     padding:18px 16px!important;
     border-radius:18px!important;
     gap:14px!important;
@@ -2957,6 +2959,7 @@ main#main-content .footer-bottom a:hover{
     font-size:13px!important;
   }
   main#main-content .footer-cta > button{
+    margin-left:0!important;
     width:100%!important;
     min-height:46px!important;
   }

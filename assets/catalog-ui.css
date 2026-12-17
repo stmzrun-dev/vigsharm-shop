@@ -22,8 +22,9 @@
 .catalog-load-more button span{color:#ff6b5a}
 .catalog-load-more small{color:var(--muted);font-size:12px;font-weight:700}
 
-/* Catalog grid photo zoom — tap image to enlarge */
-.catalog-page .catalog-card-image img{cursor:zoom-in}
+/* Catalog grid photo zoom — only unit/piece cards (compositions go to product page) */
+.catalog-page a.catalog-card .catalog-card-image img{cursor:pointer}
+.catalog-page .catalog-card-wrap .catalog-card-image img{cursor:zoom-in}
 .catalog-photo-lightbox{
   position:fixed;
   inset:0;

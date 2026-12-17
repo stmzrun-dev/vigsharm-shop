@@ -136,6 +136,10 @@
       var img = e.target && e.target.closest ? e.target.closest('.catalog-card-image img') : null;
       if (!img || !resultsSection.contains(img)) return;
       if (img.closest('.catalog-card-skeleton')) return;
+      /* Zoom only for unit/piece cards — compositions open the product page */
+      var wrap = img.closest('.catalog-card-wrap');
+      var isUnitCard = !!(wrap && wrap.querySelector('[data-unit-step]'));
+      if (!isUnitCard) return;
       e.preventDefault();
       e.stopPropagation();
       var key = img.getAttribute('data-key');

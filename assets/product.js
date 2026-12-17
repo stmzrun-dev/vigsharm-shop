@@ -94,6 +94,26 @@
     var v = (key === 'figure') ? '20261217f' : ((key === 'gender' || key === 'crystal') ? '1' : (key === 'float' ? '1' : ((key === 'butterfly' || key === 'teddy') ? '2' : ((key === 'rose' || key === 'bouquet' || key === 'tulip') ? '19' : ((key === 'rosebear' || key === 'hatbox' || key === 'ribbon') ? '1' : (key === 'arch' ? '1' : (key === 'walker' ? '19' : '18')))))));
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32" onerror="this.onerror=null;this.src=\'icons/comp-' + key + '.svg\'"/>';
   }
+  /* Hide «Состав» when one generic shelf label adds nothing beyond the photo/title. */
+  function isGenericCompositionLabel(label) {
+    var t = String(label || '').toLowerCase()
+      .replace(/[;.,!?]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!t) return true;
+    if (/\d/.test(t)) return false;
+    if (/цифр|хром|конфетт|надпис|лент|бант|грузик|\bсм\b|бабл|bubble|агат|браш|ходяч|парящ|двойн|дабл|мини|маленьк|больш|стеклян|гелиев|латекс|фольг/.test(t)) return false;
+    if (p && p.category) {
+      var cat = String(p.category).toLowerCase().replace(/\s+/g, ' ').trim();
+      if (cat && (t === cat || t.indexOf(cat) === 0 || cat.indexOf(t) === 0)) return true;
+    }
+    return /^(фигур[аы](\s+из\s+шаров)?|букет(ы)?(\s+из\s+шаров)?|цвет(ы|ок|ов)(\s+из\s+шаров)?|(плюшев(ый|ая)\s+)?мишк[аи](\s+из\s+шаров)?|букет\s+с\s+мишк\w*|арк[аи]|коробк[аи]?([\s-]*сюрприз)?|сюрприз|шар[\s-]*сюрприз|фотозон[аы]?|гендер[\s-]?пати|композици[яи]|оформлени[ея])$/i.test(t);
+  }
+  function compositionWorthShowing(items) {
+    if (!items || !items.length) return false;
+    if (items.length >= 2) return true;
+    return !isGenericCompositionLabel(items[0]);
+  }
 
   var root = document.getElementById('product-root');
   var slug = new URLSearchParams(window.location.search).get('slug') || '';
@@ -1694,7 +1714,7 @@
     var compItems = String(p.composition || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
     var rel = related();
     var leadText = p.short_description || (desc ? desc.split(/\n+/)[0] : '');
-    var compositionHtml = compItems.length
+    var compositionHtml = compositionWorthShowing(compItems)
       ? ('<section class="product-page-description product-page-description--solo product-composition-inline" aria-label="Состав композиции"><article class="product-composition-card">' +
         '<h2>Состав</h2>' +
         '<div class="composition-list">' + compItems.map(function (t, i) {

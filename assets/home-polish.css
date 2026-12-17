@@ -2444,6 +2444,16 @@ a.character-card:hover{
   line-height:1.55!important;
   background:transparent!important;
 }
+.faq-list details[open] > p{
+  animation:faqAnswerIn .28s ease both;
+}
+@keyframes faqAnswerIn{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .faq-list details[open] > p{animation:none!important}
+}
 
 @media (max-width:1100px){
   .faq-section,

@@ -6453,3 +6453,37 @@ html body main#main-content .all-characters{
     height:2px!important;
   }
 }
+
+/* Soft scroll reveals — home sections (phone / tablet / desktop) */
+html.js-mm-motion .mm-reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .42s ease,transform .42s ease;
+  will-change:opacity,transform;
+}
+html.js-mm-motion .mm-reveal.is-in{
+  opacity:1;
+  transform:none;
+  will-change:auto;
+}
+html.js-mm-motion .mm-reveal-child{
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .38s ease,transform .38s ease;
+  transition-delay:var(--mm-d,0ms);
+  will-change:opacity,transform;
+}
+html.js-mm-motion .mm-reveal-child.is-in{
+  opacity:1;
+  transform:none;
+  will-change:auto;
+}
+@media (prefers-reduced-motion:reduce){
+  html.js-mm-motion .mm-reveal,
+  html.js-mm-motion .mm-reveal-child{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+}

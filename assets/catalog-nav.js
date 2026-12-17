@@ -410,18 +410,26 @@
     }
   }
 
-  function closeFilterSheet() {
+  function closeFilterSheet(opts) {
     filtersOpen = false;
-    if (filterSheet) {
-      if (filterPanel && controlsEl && filterSheet.contains(filterPanel)) {
-        controlsEl.appendChild(filterPanel);
-      }
-      filterSheet.remove();
-      filterSheet = null;
-    }
-    document.body.style.overflow = '';
     if (controlsEl) controlsEl.classList.remove('mobile-filters-open');
     syncFilterToggle();
+    if (!filterSheet) {
+      document.body.style.overflow = '';
+      return;
+    }
+    var sheet = filterSheet;
+    filterSheet = null;
+    function finish() {
+      if (filterPanel && controlsEl && sheet.contains(filterPanel)) {
+        controlsEl.appendChild(filterPanel);
+      }
+      sheet.remove();
+      if (!readySheet) document.body.style.overflow = '';
+    }
+    if (opts && opts.instant) finish();
+    else if (window.vigCloseMotion) window.vigCloseMotion(sheet, finish);
+    else finish();
   }
 
   function paintFilterSheetBody() {
@@ -1104,8 +1112,18 @@
 
   function closePickSheet() {
     var el = document.getElementById('catalog-pick-sheet');
-    if (el) el.hidden = true;
-    document.body.style.overflow = '';
+    if (!el || el.hidden) {
+      document.body.style.overflow = '';
+      return;
+    }
+    function finish() {
+      el.hidden = true;
+      el.classList.remove('is-leaving');
+      el.removeAttribute('data-leaving');
+      document.body.style.overflow = '';
+    }
+    if (window.vigCloseMotion) window.vigCloseMotion(el, finish);
+    else finish();
   }
 
   function openPickSheet() {
@@ -1116,7 +1134,10 @@
     var search = document.getElementById('catalog-pick-search');
     if (search) search.value = '';
     paintPickSheet();
-    document.getElementById('catalog-pick-sheet').hidden = false;
+    var el = document.getElementById('catalog-pick-sheet');
+    el.classList.remove('is-leaving');
+    el.removeAttribute('data-leaving');
+    el.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
@@ -1456,9 +1477,18 @@
   }
 
   function closeReadySheet() {
-    if (readySheet) readySheet.remove();
+    if (!readySheet) {
+      if (!filterSheet) document.body.style.overflow = '';
+      return;
+    }
+    var sheet = readySheet;
     readySheet = null;
-    if (!filterSheet) document.body.style.overflow = '';
+    function finish() {
+      sheet.remove();
+      if (!filterSheet) document.body.style.overflow = '';
+    }
+    if (window.vigCloseMotion) window.vigCloseMotion(sheet, finish);
+    else finish();
   }
 
   function paintReadySheet() {
@@ -1493,7 +1523,7 @@
 
   function openReadySheet() {
     if (readySheet) return;
-    closeFilterSheet();
+    closeFilterSheet({ instant: true });
     readySheet = document.createElement('div');
     readySheet.className = 'catalog-filter-sheet catalog-ready-sheet';
     readySheet.setAttribute('role', 'presentation');
@@ -2047,6 +2077,7 @@
       b.addEventListener('click', function () { openCatalogModal(); });
     });
     revealReadyPhotos(resultsSection);
+    settleCatalogCards(resultsSection);
   }
 
   function bindLoadMoreButton() {
@@ -2095,6 +2126,9 @@
       bindLoadMoreButton();
     }
     revealReadyPhotos(grid);
+    settleCatalogCards(null, added.filter(function (n) {
+      return n && n.classList && n.classList.contains('catalog-card');
+    }));
     var card = added[0];
     if (!card) return;
     requestAnimationFrame(function () {
@@ -2159,7 +2193,14 @@
       '<a class="contact-option max" target="_blank" rel="noreferrer" href="' + MAX_URL + '"><span>' + MAX_ICON + '</span><div><strong>MAX</strong><small>Текст обращения скопируется</small></div></a>' +
       '<a class="contact-option phone" href="tel:+' + PHONE + '"><span>' + PHONE_ICON + '</span><div><strong>Позвонить</strong><small>' + PHONE_LABEL + '</small></div></a>' +
       '</div><p class="modal-note">Заказ оформляется только после нашего подтверждения.</p></section>';
-    function close() { wrap.remove(); document.body.style.overflow = ''; }
+    function close() {
+      function finish() {
+        wrap.remove();
+        document.body.style.overflow = '';
+      }
+      if (window.vigCloseMotion) window.vigCloseMotion(wrap, finish);
+      else finish();
+    }
     wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) close(); });
     wrap.querySelector('.modal-close').addEventListener('click', close);
     wrap.querySelector('.contact-option.telegram').addEventListener('click', function () {
@@ -2173,6 +2214,26 @@
     document.body.appendChild(wrap);
     document.body.style.overflow = 'hidden';
     wrap.querySelector('.modal-close').focus();
+  }
+
+  function settleCatalogCards(scope, nodes) {
+    var reduce = window.vigPrefersReducedMotion
+      ? window.vigPrefersReducedMotion()
+      : false;
+    if (reduce) return;
+    var list = nodes;
+    if (!list || !list.length) {
+      if (!scope) return;
+      list = scope.querySelectorAll('.catalog-grid > .catalog-card:not(.catalog-card-skeleton)');
+    }
+    var max = Math.min(list.length, 8);
+    for (var i = 0; i < max; i++) {
+      list[i].classList.remove('catalog-card-enter');
+      list[i].style.removeProperty('--mm-d');
+      void list[i].offsetWidth;
+      list[i].style.setProperty('--mm-d', (i * 40) + 'ms');
+      list[i].classList.add('catalog-card-enter');
+    }
   }
 
   // ---------- events ----------

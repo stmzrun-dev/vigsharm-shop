@@ -228,4 +228,84 @@
     });
   }
 
+  /* ---------- Soft section reveals (phone / tablet / desktop) ---------- */
+  function initSoftReveals() {
+    var reduce = window.vigPrefersReducedMotion
+      ? window.vigPrefersReducedMotion()
+      : (function () {
+          try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+          catch (e) { return false; }
+        })();
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    document.documentElement.classList.add('js-mm-motion');
+
+    var sectionSels = [
+      '.ny-baubles',
+      '.quick-recipient-section',
+      '#products',
+      '#catalog',
+      '#budget',
+      '#characters',
+      '#delivery',
+      '.service-info',
+      '#about',
+      '.faq-section'
+    ];
+    var targets = [];
+    sectionSels.forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el && targets.indexOf(el) < 0) targets.push(el);
+    });
+
+    function markChildren(parentSel, childSel, max) {
+      var parent = document.querySelector(parentSel);
+      if (!parent) return;
+      var kids = parent.querySelectorAll(childSel);
+      var n = Math.min(kids.length, max || 4);
+      for (var i = 0; i < n; i++) {
+        kids[i].classList.add('mm-reveal-child');
+        kids[i].style.setProperty('--mm-d', (i * 55) + 'ms');
+        if (targets.indexOf(kids[i]) < 0) targets.push(kids[i]);
+      }
+    }
+    markChildren('.quick-recipient-section', '.quick-recipient-card', 4);
+    markChildren('#budget', '.budget-card', 4);
+
+    targets.forEach(function (el) {
+      if (el.classList.contains('mm-reveal-child')) return;
+      el.classList.add('mm-reveal');
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.14 });
+
+    targets.forEach(function (el) {
+      if (el.hidden) return;
+      io.observe(el);
+    });
+
+    /* NY showcase fills later — reveal when it becomes visible. */
+    var ny = document.getElementById('ny-showcase');
+    if (ny) {
+      var mo = new MutationObserver(function () {
+        if (ny.hidden || ny.classList.contains('mm-reveal')) return;
+        ny.classList.add('mm-reveal');
+        io.observe(ny);
+      });
+      mo.observe(ny, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSoftReveals);
+  } else {
+    initSoftReveals();
+  }
+
 })();

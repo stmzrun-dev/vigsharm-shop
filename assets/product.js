@@ -2837,7 +2837,14 @@
       '<span><small>Телефон</small><strong>' + esc(customerPhone) + '</strong></span>' +
       '</div>' +
       '<p class="modal-note">Если передумали — просто скажите при звонке.</p></section>';
-    function close() { wrap.remove(); document.body.style.overflow = ''; }
+    function close() {
+      function finish() {
+        wrap.remove();
+        document.body.style.overflow = '';
+      }
+      if (window.vigCloseMotion) window.vigCloseMotion(wrap, finish);
+      else finish();
+    }
     wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) close(); });
     wrap.querySelector('.modal-close').addEventListener('click', close);
     document.body.appendChild(wrap);
@@ -2873,12 +2880,19 @@
       '</div>' +
       '<div class="order-choice-msg" hidden>' + messengerListHtml() + '</div>' +
       '<p class="modal-note">Оплата не списывается: сначала подтвердим наличие и время.</p></section>';
-    function close() { wrap.remove(); document.body.style.overflow = ''; }
+    function close(then) {
+      function finish() {
+        wrap.remove();
+        document.body.style.overflow = '';
+        if (typeof then === 'function') then();
+      }
+      if (window.vigCloseMotion) window.vigCloseMotion(wrap, finish);
+      else finish();
+    }
     wrap.addEventListener('mousedown', function (e) { if (e.target === wrap) close(); });
     wrap.querySelector('.modal-close').addEventListener('click', close);
     wrap.querySelector('[data-choice="site"]').addEventListener('click', function () {
-      close();
-      submitOrder();
+      close(function () { submitOrder(); });
     });
     wrap.querySelector('[data-choice="msg"]').addEventListener('click', function () {
       var box = wrap.querySelector('.order-choice-msg');

@@ -782,6 +782,28 @@
   var modalEl = null;
   var lastFocus = null;
 
+  /* Shared close motion for modals / sheets (site, catalog, product). */
+  window.vigPrefersReducedMotion = function () {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch (e) { return false; }
+  };
+  window.vigCloseMotion = function (el, done, ms) {
+    if (!el) {
+      if (done) done();
+      return;
+    }
+    if (window.vigPrefersReducedMotion()) {
+      if (done) done();
+      return;
+    }
+    if (el.getAttribute('data-leaving') === '1') return;
+    el.setAttribute('data-leaving', '1');
+    el.classList.add('is-leaving');
+    setTimeout(function () {
+      if (done) done();
+    }, ms || 240);
+  };
+
   function buildModal() {
     var wrap = document.createElement('div');
     wrap.className = 'modal-backdrop';
@@ -828,12 +850,15 @@
   }
   function closeModal() {
     if (!modalEl) return;
-    modalEl.remove();
+    var el = modalEl;
     modalEl = null;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) {
-      try { lastFocus.focus(); } catch (e) {}
-    }
+    window.vigCloseMotion(el, function () {
+      el.remove();
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus(); } catch (e) {}
+      }
+    });
   }
   window.vigContact = openModal;
 

@@ -645,7 +645,9 @@
   }
   .contact-modal,
   .contact-option,
-  .modal-backdrop{
+  .modal-backdrop,
+  .modal-backdrop.is-leaving,
+  .modal-backdrop.is-leaving .contact-modal{
     animation:none!important;
     transition:none!important;
   }
@@ -805,6 +807,48 @@
 @keyframes contactSheetIn{
   from{opacity:0;transform:translateY(18px)}
   to{opacity:1;transform:translateY(0)}
+}
+@keyframes contactSheetOut{
+  from{opacity:1;transform:translateY(0)}
+  to{opacity:0;transform:translateY(16px)}
+}
+@keyframes mmBackdropIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes mmModalIn{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@keyframes mmBackdropOut{
+  from{opacity:1}
+  to{opacity:0}
+}
+@keyframes mmModalOut{
+  from{opacity:1;transform:none}
+  to{opacity:0;transform:translateY(10px) scale(.985)}
+}
+
+/* Tablet/desktop: soft centered enter (phone keeps contactSheetIn above) */
+@media (width>650px){
+  .modal-backdrop{
+    animation:mmBackdropIn .22s ease both!important;
+  }
+  .contact-modal{
+    animation:mmModalIn .28s ease-out both!important;
+  }
+}
+.modal-backdrop.is-leaving{
+  animation:mmBackdropOut .22s ease forwards!important;
+  pointer-events:none!important;
+}
+.modal-backdrop.is-leaving .contact-modal{
+  animation:mmModalOut .22s ease forwards!important;
+}
+@media (width<=650px){
+  .modal-backdrop.is-leaving .contact-modal{
+    animation:contactSheetOut .22s ease forwards!important;
+  }
 }
 
 /* footer + «Не нашли…»: light card polish — all viewports */

@@ -46,6 +46,15 @@ main#main-content footer{
   background:transparent!important;
   background-image:none!important;
 }
+/* Info heroes keep a warm wash (not wiped by the transparent section sheet) */
+html body.price-page main#main-content .info-hero,
+html body.price-page main#main-content .price-info-hero,
+html body.delivery-page main#main-content .info-hero,
+html body.privacy-page main#main-content .info-hero{
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  background-image:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
+}
 /* Ambient pastel auras — fixed, sit under everything, never create banding */
 body:before,
 body:after{
@@ -1049,17 +1058,17 @@ html body main#main-content.catalog-page .catalog-subcategories > button[data-su
    High specificity to beat home-polish stacked layouts. */
 html body main#main-content .hero .hero-actions .button-primary,
 html body main#main-content .hero .hero-actions a.button-primary{
-  background:#ff6b5a!important;
-  background-image:none!important;
-  box-shadow:0 6px 16px rgba(255,107,90,.18)!important;
+  background:var(--mm-accent-grad)!important;
+  background-image:var(--mm-accent-grad)!important;
+  box-shadow:0 10px 24px rgba(255,107,107,.28),0 4px 10px rgba(255,142,83,.16)!important;
   transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
 }
 html body main#main-content .hero .hero-actions .button-primary:hover,
 html body main#main-content .hero .hero-actions a.button-primary:hover{
-  background:#e85a4a!important;
-  background-image:none!important;
+  background:linear-gradient(135deg,#ff5a5a 0%,#ff7a3d 100%)!important;
+  background-image:linear-gradient(135deg,#ff5a5a 0%,#ff7a3d 100%)!important;
   transform:translateY(-2px)!important;
-  box-shadow:0 12px 26px rgba(255,107,90,.3)!important;
+  box-shadow:0 14px 30px rgba(255,107,107,.34),0 6px 14px rgba(255,142,83,.2)!important;
 }
 @keyframes heroPhotoIn{
   from{opacity:0;transform:translateY(8px)}
@@ -1191,7 +1200,7 @@ html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
     margin:0!important;
   }
   html body main#main-content .hero .hero-media img{
-    aspect-ratio:1488/1394!important;
+    aspect-ratio:1200/1124!important;
     max-height:none!important;
     width:100%!important;
     height:auto!important;
@@ -1205,7 +1214,7 @@ html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content .hero{
     padding:0 0 12px!important;
   }
@@ -1229,7 +1238,7 @@ html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
     padding-right:16px!important;
   }
   html body main#main-content .hero .hero-media img{
-    aspect-ratio:1488/1394!important;
+    aspect-ratio:1200/1124!important;
     max-height:none!important;
     height:auto!important;
     object-fit:contain!important;
@@ -1292,7 +1301,7 @@ html body main#main-content .hero .hero-trust{animation-delay:.16s!important}
     background:#fff!important;
   }
   html body main#main-content .hero .hero-media img{
-    aspect-ratio:1488/1394!important;
+    aspect-ratio:1200/1124!important;
     max-height:none!important;
     height:auto!important;
     object-fit:contain!important;
@@ -1425,7 +1434,7 @@ html body main#main-content .quick-recipient-card>b{
   display:none!important;
 }
 
-@media (min-width:1101px){
+@media (min-width:1021px){
   html body main#main-content .quick-recipient-list{
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -1443,7 +1452,7 @@ html body main#main-content .quick-recipient-card>b{
   }
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content .quick-recipient-list{
     display:grid!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -1463,7 +1472,7 @@ html body main#main-content .quick-recipient-card>b{
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content .quick-recipient-section{
     padding-top:12px!important;
   }
@@ -1537,7 +1546,7 @@ html body .product-page .ful-icon img{
   overflow:visible!important;
   mix-blend-mode:multiply!important;
 }
-@media (max-width:720px){
+@media (max-width:767px){
   html body #main-content .fulfillment-options,
   html body #product-root .fulfillment-options,
   html body main.product-page .fulfillment-options,
@@ -1659,13 +1668,13 @@ html body main#main-content #products .popular-footer a.button-outline{
   font-weight:800!important;
 }
 
-@media (min-width:721px){
+@media (min-width:768px){
   html body main#main-content #products .popular-footer>span{
     display:none!important;
   }
 }
 
-@media (min-width:721px) and (max-width:1020px){
+@media (min-width:768px) and (max-width:1020px){
   html body main#main-content #products .live-products{
     display:grid!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -1691,7 +1700,7 @@ html body main#main-content #products .popular-footer a.button-outline{
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content #products.live-products-section,
   html body main#main-content #products.homepage-first-products{
     padding-bottom:28px!important;
@@ -1831,7 +1840,7 @@ html body main#main-content #catalog .category-arrow{
   display:none!important;
 }
 
-@media (min-width:1101px){
+@media (min-width:1021px){
   html body main#main-content #catalog .categories{
     display:grid!important;
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -1858,7 +1867,7 @@ html body main#main-content #catalog .category-arrow{
 }
 
 /* Tablet */
-@media (min-width:768px) and (max-width:1100px){
+@media (min-width:768px) and (max-width:1020px){
   html body main#main-content #catalog .categories{
     display:grid!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -2008,7 +2017,7 @@ html body main#main-content #budget .budget-icon img{
   background:transparent!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content #budget .budgets{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
     gap:10px!important;
@@ -2025,7 +2034,7 @@ html body main#main-content #budget .budget-icon img{
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content #budget.budget-section{
     margin-top:20px!important;
     padding:0!important;
@@ -2138,14 +2147,14 @@ html body main#main-content #characters .all-characters:hover{
   border-color:rgba(30,30,40,.12)!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content #characters a.character-card,
   html body main#main-content #characters .character-card{
     border-radius:18px!important;
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content #characters a.character-card,
   html body main#main-content #characters .character-card{
     border-radius:18px!important;
@@ -2342,7 +2351,7 @@ html body main#main-content .step-card p{
   max-width:28em!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content #delivery.steps-section,
   html body main#main-content .steps-section{
     margin-top:28px!important;
@@ -2366,7 +2375,7 @@ html body main#main-content .step-card p{
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content #delivery.steps-section,
   html body main#main-content .steps-section{
     margin-top:24px!important;
@@ -2612,7 +2621,7 @@ html body main#main-content .service-info .price-card:hover .info-page-link > b{
   transform:translateX(2px)!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content .service-info,
   html body main#main-content .service-info.section{
     margin-top:28px!important;
@@ -2639,7 +2648,7 @@ html body main#main-content .service-info .price-card:hover .info-page-link > b{
   }
 }
 
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content .service-info,
   html body main#main-content .service-info.section{
     grid-template-columns:1fr!important;
@@ -2841,7 +2850,7 @@ html body main#main-content .studio-story .story-link:hover > b{
   transform:translateX(2px)!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content #about.studio-story,
   html body main#main-content .studio-story{
     margin-top:32px!important;
@@ -2854,7 +2863,7 @@ html body main#main-content .studio-story .story-link:hover > b{
   }
 }
 
-@media (max-width:900px){
+@media (max-width:1020px){
   html body main#main-content #about.studio-story,
   html body main#main-content .studio-story{
     grid-template-columns:1fr!important;
@@ -3013,7 +3022,7 @@ html body main#main-content .faq-list details > p{
   background:transparent!important;
 }
 
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content .faq-section,
   html body main#main-content .faq-section.section{
     margin-top:32px!important;
@@ -3022,7 +3031,7 @@ html body main#main-content .faq-list details > p{
   }
 }
 
-@media (max-width:900px){
+@media (max-width:1020px){
   html body main#main-content .faq-section,
   html body main#main-content .faq-section.section{
     grid-template-columns:1fr!important;
@@ -3815,8 +3824,8 @@ html body.delivery-page main#main-content .info-hero h1 span{
   -webkit-background-clip:unset!important;
 }
 html body.delivery-page main#main-content .info-hero{
-  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
   box-shadow:0 10px 28px rgba(40,36,60,.06)!important;
 }
 html body.delivery-page main#main-content .info-hero-emoji{
@@ -3914,8 +3923,8 @@ html body.delivery-page main#main-content .info-steps a{
   text-underline-offset:3px!important;
 }
 html body.delivery-page main#main-content .info-cta{
-  background:linear-gradient(105deg,#fff8ec 0%,#f0f4fc 55%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
 }
 html body.delivery-page main#main-content .delivery-grid{
   display:grid!important;
@@ -4551,7 +4560,7 @@ html body main#main-content .faq-section{
   /* Must clear marshmallow blur (≈ offset 10 + blur 30) */
   padding-bottom:40px!important;
 }
-@media (max-width:1100px){
+@media (max-width:1020px){
   html body main#main-content #catalog.section,
   html body main#main-content #delivery.steps-section,
   html body main#main-content .service-info,
@@ -4608,7 +4617,7 @@ html body .header .nav .mobile-contact-options > a span{
   line-height:1.15!important;
   font-weight:700!important;
 }
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content #products .live-products{
     display:flex!important;
     flex-wrap:nowrap!important;
@@ -4784,7 +4793,7 @@ html body main#main-content .hero .hero-trust{
   font-weight:600!important;
   max-width:34em;
 }
-@media (max-width:720px){
+@media (max-width:767px){
   html body main#main-content .hero .hero-actions{
     flex-direction:column!important;
     gap:4px!important;
@@ -5204,8 +5213,8 @@ html body.privacy-page .info-page{
   padding-bottom:56px;
 }
 html body.privacy-page main#main-content .info-hero{
-  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
   border-radius:22px!important;
   box-shadow:0 10px 28px rgba(40,36,60,.06)!important;
   min-height:0!important;
@@ -5366,8 +5375,8 @@ html body.privacy-page main#main-content .privacy-updated{
   font-weight:600!important;
 }
 html body.privacy-page main#main-content .info-cta{
-  background:linear-gradient(105deg,#fff8ec 0%,#f0f4fc 55%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
 }
 html body.privacy-page main#main-content .info-contact-options>a.max img{
   width:28px!important;

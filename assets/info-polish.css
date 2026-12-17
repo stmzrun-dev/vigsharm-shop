@@ -19,9 +19,9 @@
 .price-page .info-hero,
 .delivery-page .info-hero,
 .privacy-page .info-hero{
-  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
-  background-image:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  background-image:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
   border-radius:22px!important;
   box-shadow:0 10px 28px rgba(40,36,60,.06)!important;
   transform:none!important;
@@ -282,7 +282,7 @@
 
 .price-page .price-explanation{
   background:linear-gradient(105deg,#fff8ec 0%,#f3f8fc 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  border:1.5px solid #f0e6e0!important;
   border-radius:22px!important;
   box-shadow:0 10px 26px rgba(40,36,60,.06)!important;
 }
@@ -453,8 +453,8 @@
 .price-page .info-cta,
 .delivery-page .info-cta,
 .privacy-page .info-cta{
-  background:linear-gradient(105deg,#fff8ec 0%,#f0f4fc 55%,#f5f0fb 100%)!important;
-  border:1.5px solid #ece8f0!important;
+  background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 55%,#fff1ea 100%)!important;
+  border:1.5px solid #f0e6e0!important;
   border-radius:22px!important;
   box-shadow:0 10px 26px rgba(40,36,60,.06)!important;
 }

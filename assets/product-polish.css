@@ -2616,7 +2616,7 @@ html body .bauble-page .sheet .site-phone input:focus{
 }
 
 /* Sticky bar — floating rail like product mobile-order-bar */
-@media (width<=759px){
+@media (width<=767px){
   html body .bn-bar{
     left:16px!important;
     right:16px!important;
@@ -2652,7 +2652,7 @@ html body .bauble-page .sheet .site-phone input:focus{
   }
 }
 
-@media (width>=760px) and (width<=1020px){
+@media (width>=768px) and (width<=1020px){
   html body .bauble-page .wrap{
     width:calc(100% - 40px)!important;
   }

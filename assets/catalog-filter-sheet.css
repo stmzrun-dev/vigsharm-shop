@@ -94,3 +94,38 @@ html body .catalog-filter-sheet-reset{
   border:1.5px solid #ead8d2!important;
   background:#fff!important;
 }
+
+
+/* full2 filter sheet breakpoints */
+@media (min-width:768px){
+  html body .catalog-filter-sheet{
+    align-items:center!important;
+    justify-items:center!important;
+    padding:24px 20px!important;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  html body .catalog-filter-sheet-panel{
+    width:min(520px,100%)!important;
+    max-width:520px!important;
+    margin:0 auto!important;
+    border-radius:22px!important;
+    padding:14px 16px 16px!important;
+    max-height:min(80vh,640px)!important;
+  }
+  html body .catalog-filter-sheet-handle{display:none!important}
+}
+@media (min-width:1021px){
+  html body .catalog-filter-sheet{
+    padding:32px!important;
+  }
+  html body .catalog-filter-sheet-panel{
+    width:min(560px,100%)!important;
+    max-width:560px!important;
+    margin:0 auto!important;
+    border-radius:24px!important;
+    padding:16px 18px 18px!important;
+    max-height:min(78vh,680px)!important;
+  }
+  html body .catalog-filter-sheet-handle{display:none!important}
+}

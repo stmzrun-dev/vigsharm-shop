@@ -992,12 +992,12 @@
   ];
   var ROSE_KINDS = ['Мишки из роз', 'Мыльные розы'];
   var BOUQUET_ICONS = {
-    'Букет из шаров': 'icons/comp-bouquet.webp?v=19',
-    'Цветы из шаров': 'icons/comp-tulip.webp?v=19',
-    'Букет с мишками': 'icons/comp-teddy.webp?v=2',
-    'Букет с бабочками': 'icons/comp-butterfly.webp?v=2',
-    'Букет из мыльных роз': 'icons/comp-rose.webp?v=2',
-    'Крафтовый букет': 'icons/comp-bouquet.webp?v=19'
+    'Букет из шаров': 'icons/comp-bouquet.webp?v=20261217-bqt-p',
+    'Цветы из шаров': 'icons/comp-tulip.webp?v=20261217-tulip3p',
+    'Букет с мишками': 'icons/comp-teddy.webp?v=20261217-teddy-p',
+    'Букет с бабочками': 'icons/comp-butterfly.webp?v=20261217-btf-p',
+    'Букет из мыльных роз': 'icons/comp-rose.webp?v=20261217-rose2p',
+    'Крафтовый букет': 'icons/comp-bouquet.webp?v=20261217-bqt-p'
   };
   function categoryMark(name) {
     var src = BOUQUET_ICONS[name] || '';

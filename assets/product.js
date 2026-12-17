@@ -34,13 +34,11 @@
     if (/гендерн/.test(t) && /шар/.test(t)) return 'gender';
     if (/кристалл/.test(t)) return 'crystal';
     if (/мишк/.test(t) && /роз/.test(t)) return 'rosebear';
-    if (/бабоч/.test(t)) return 'butterfly';
     if ((/плюшев/.test(t) || /мягк/.test(t)) && /мишк|игруш/.test(t)) return 'teddy';
     if (/мишк/.test(t) && !/фольг/.test(t) && !/фигур/.test(t)) return 'teddy';
     if (/шляпн|упаковк/.test(t)) return 'hatbox';
     // «шары с бантиками» — это шары, не отдельный бант
     if (/лент|бант|атлас/.test(t) && !/шар|бабл|bubble|стеклянн|латекс|гелиев/.test(t)) return 'ribbon';
-    if (/роз/.test(t)) return 'rose';
     if (/дабл|double[\s-]?stuff/.test(t)) return 'double';
     if (/хром|chrome|зеркал/.test(t)) return 'chrome';
     // Баблс = стеклянный шар: внутренний шар + прозрачная оболочка
@@ -59,7 +57,9 @@
     if (/тассел|tassel/.test(t) && !/бабл|bubble|стеклян/.test(t)) return 'tassel';
     if (/арк/.test(t)) return 'arch';
     if (/фотозон|мольберт|каркас/.test(t)) return 'photozone';
-    if (/фигур|персонаж|мишк|зайц|единорог/.test(t)) return 'figure';
+    // Скрутка / «фигура из шаров» ≠ фольгированная фигура
+    if (/скрутк|фигур\w*\s+из\s+шар/.test(t)) return 'twist';
+    if (/фигур|персонаж|зайц|единорог|бабоч/.test(t)) return 'figure';
     if (/напольн|стойк/.test(t)) return 'floor';
     if (/ромаш|лили|тюльпан|цветк|цветы|цветов/.test(t)) return 'tulip';
     if (/букет/.test(t)) return 'bouquet';
@@ -91,8 +91,18 @@
     if (isFlowerBouquet() && (!key || key === 'latex')) key = 'tulip';
     if (isTeddyBouquet() && (key === 'figure' || !key) && !/фольг/.test(String(label || ''))) key = 'teddy';
     if (!key) key = 'latex';
-    var v = (key === 'figure') ? '20261217f' : ((key === 'gender' || key === 'crystal') ? '1' : (key === 'float' ? '1' : ((key === 'butterfly' || key === 'teddy') ? '2' : ((key === 'rose' || key === 'bouquet' || key === 'tulip') ? '19' : ((key === 'rosebear' || key === 'hatbox' || key === 'ribbon') ? '1' : (key === 'arch' ? '1' : (key === 'walker' ? '19' : '18')))))));
-    return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32" onerror="this.onerror=null;this.src=\'icons/comp-' + key + '.svg\'"/>';
+    var v = (key === 'digit')
+      ? '20261217-digit-p'
+      : ((key === 'chrome')
+      ? '20261217-chrome-p'
+      : ((key === 'latex')
+      ? '20261217-latex-p'
+      : ((key === 'twist')
+      ? '20261217-twist-p'
+      : ((key === 'figure')
+      ? '20261217-foilfig16p'
+      : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p' : (key === 'heart' ? '20261217-heart2p' : '18')))))))))))))))))))))))))))))))));
+    return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32"/>';
   }
   /* Hide «Состав» when one generic shelf label adds nothing beyond the photo/title. */
   function isGenericCompositionLabel(label) {
@@ -1716,6 +1726,7 @@
     var leadText = p.short_description || (desc ? desc.split(/\n+/)[0] : '');
     var compositionHtml = compositionWorthShowing(compItems)
       ? ('<section class="product-page-description product-page-description--solo product-composition-inline" aria-label="Состав композиции"><article class="product-composition-card">' +
+        '<p class="eyebrow">Что входит</p>' +
         '<h2>Состав</h2>' +
         '<div class="composition-list">' + compItems.map(function (t, i) {
           var label = String(t).replace(/[;.\s]+$/, '');

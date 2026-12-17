@@ -1,13 +1,15 @@
 /* Studio language for price / delivery — match homepage white tiles (DESIGN.md) */
 
 .price-page,
-.delivery-page{
+.delivery-page,
+.privacy-page{
   background:#fff!important;
   color:#2a2a32!important;
 }
 
 .price-page .info-page,
-.delivery-page .info-page{
+.delivery-page .info-page,
+.privacy-page .info-page{
   background:#fff!important;
   padding-top:12px;
   padding-bottom:56px;
@@ -15,7 +17,8 @@
 
 /* —— Info hero —— soft wash, not flat white —— */
 .price-page .info-hero,
-.delivery-page .info-hero{
+.delivery-page .info-hero,
+.privacy-page .info-hero{
   background:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
   background-image:linear-gradient(105deg,#fff8ec 0%,#fff4f0 42%,#f5f0fb 100%)!important;
   border:1.5px solid #ece8f0!important;
@@ -30,14 +33,16 @@
 }
 
 .price-page .info-hero .eyebrow,
-.delivery-page .info-hero .eyebrow{
+.delivery-page .info-hero .eyebrow,
+.privacy-page .info-hero .eyebrow{
   color:#8b8b93!important;
   letter-spacing:.06em!important;
   font-weight:700!important;
 }
 
 .price-page .info-hero h1,
-.delivery-page .info-hero h1{
+.delivery-page .info-hero h1,
+.privacy-page .info-hero h1{
   color:#2a2a32!important;
   letter-spacing:-.03em!important;
   font-weight:800!important;
@@ -45,7 +50,8 @@
 }
 
 .price-page .info-hero h1 span,
-.delivery-page .info-hero h1 span{
+.delivery-page .info-hero h1 span,
+.privacy-page .info-hero h1 span{
   color:#ff6b5a!important;
   background:none!important;
   -webkit-text-fill-color:#ff6b5a!important;
@@ -54,7 +60,8 @@
 }
 
 .price-page .info-hero>div:first-child>p:last-child,
-.delivery-page .info-hero>div:first-child>p:last-child{
+.delivery-page .info-hero>div:first-child>p:last-child,
+.privacy-page .info-hero>div:first-child>p:last-child{
   color:#6f6f78!important;
   font-weight:600!important;
   line-height:1.45!important;
@@ -62,7 +69,7 @@
 }
 
 .price-page .info-hero-emoji,
-.delivery-page .info-hero-emoji{
+.privacy-page .info-hero-emoji{
   display:grid!important;
   place-items:center!important;
   width:52px!important;
@@ -79,27 +86,27 @@
   gap:0!important;
 }
 
-.delivery-page .info-hero-emoji,
-.price-page .info-hero-emoji{
+.price-page .info-hero-emoji,
+.privacy-page .info-hero-emoji{
   width:56px!important;
   height:56px!important;
   overflow:hidden!important;
   background:#fff!important;
 }
 
-.delivery-page .info-hero-emoji{
-  border-color:#b5d6f3!important;
+.privacy-page .info-hero-emoji{
+  border-color:#f5c0cd!important;
 }
 
-.delivery-page .info-hero-emoji img,
-.price-page .info-hero-emoji img{
+.price-page .info-hero-emoji img,
+.privacy-page .info-hero-emoji img{
   width:44px!important;
   height:44px!important;
   object-fit:contain!important;
 }
 
 .price-page .info-hero-emoji>span,
-.delivery-page .info-hero-emoji>span{
+.privacy-page .info-hero-emoji>span{
   display:none!important;
 }
 
@@ -444,7 +451,8 @@
 
 /* —— Shared CTA / ask —— */
 .price-page .info-cta,
-.delivery-page .info-cta{
+.delivery-page .info-cta,
+.privacy-page .info-cta{
   background:linear-gradient(105deg,#fff8ec 0%,#f0f4fc 55%,#f5f0fb 100%)!important;
   border:1.5px solid #ece8f0!important;
   border-radius:22px!important;
@@ -452,18 +460,21 @@
 }
 
 .price-page .info-cta .eyebrow,
-.delivery-page .info-cta .eyebrow{
+.delivery-page .info-cta .eyebrow,
+.privacy-page .info-cta .eyebrow{
   color:#8b8b93!important;
 }
 
 .price-page .info-cta h2,
-.delivery-page .info-cta h2{
+.delivery-page .info-cta h2,
+.privacy-page .info-cta h2{
   color:#2a2a32!important;
   letter-spacing:-.02em!important;
 }
 
 .price-page .info-contact-options,
-.delivery-page .info-contact-options{
+.delivery-page .info-contact-options,
+.privacy-page .info-contact-options{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   gap:10px!important;
@@ -471,7 +482,8 @@
 }
 
 .price-page .info-contact-options>a,
-.delivery-page .info-contact-options>a{
+.delivery-page .info-contact-options>a,
+.privacy-page .info-contact-options>a{
   width:auto!important;
   min-width:0!important;
   flex:none!important;
@@ -483,7 +495,8 @@
 }
 
 .price-page .info-contact-options>a>span,
-.delivery-page .info-contact-options>a>span{
+.delivery-page .info-contact-options>a>span,
+.privacy-page .info-contact-options>a>span{
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
@@ -497,7 +510,8 @@
 }
 
 .price-page .info-contact-options>a.max>span,
-.delivery-page .info-contact-options>a.max>span{
+.delivery-page .info-contact-options>a.max>span,
+.privacy-page .info-contact-options>a.max>span{
   letter-spacing:.02em!important;
   background:transparent!important;
   border:0!important;
@@ -505,7 +519,8 @@
 }
 
 .price-page .info-contact-options>a.max img,
-.delivery-page .info-contact-options>a.max img{
+.delivery-page .info-contact-options>a.max img,
+.privacy-page .info-contact-options>a.max img{
   width:28px!important;
   height:28px!important;
   object-fit:contain!important;
@@ -569,18 +584,7 @@
     border-radius:14px!important;
   }
 
-  .delivery-page .info-hero-emoji{
-    width:48px!important;
-    height:48px!important;
-    border-radius:14px!important;
-  }
-
   .price-page .info-hero-emoji img{
-    width:38px!important;
-    height:38px!important;
-  }
-
-  .delivery-page .info-hero-emoji img{
     width:38px!important;
     height:38px!important;
   }
@@ -1255,20 +1259,9 @@ html body.delivery-page main#main-content footer{
 
   html body.delivery-page .info-hero,
   html body.delivery-page .delivery-info-hero{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    align-items:start!important;
-    gap:12px!important;
+    display:block!important;
     padding:18px 16px 16px!important;
     margin-top:8px!important;
-  }
-
-  html body.delivery-page .info-hero-emoji{
-    grid-column:2!important;
-    grid-row:1!important;
-    margin:0!important;
-    display:grid!important;
-    place-items:center!important;
   }
 
   html body.delivery-page .delivery-grid{
@@ -1326,6 +1319,292 @@ html body.delivery-page main#main-content footer{
   }
 
   html body.delivery-page main#main-content footer{
+    margin-top:28px!important;
+  }
+}
+
+/* ========== Privacy shell — same catalog breakpoints ========== */
+
+html body.privacy-page .info-page{
+  padding-top:12px!important;
+  padding-bottom:56px!important;
+}
+
+html body.privacy-page .info-hero,
+html body.privacy-page .privacy-info-hero,
+html body.privacy-page .privacy-grid,
+html body.privacy-page .privacy-updated,
+html body.privacy-page .info-cta,
+html body.privacy-page main#main-content > footer,
+html body.privacy-page main#main-content footer{
+  width:min(1280px,100% - 64px)!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+html body.privacy-page .info-hero,
+html body.privacy-page .privacy-info-hero{
+  margin-top:12px!important;
+  padding:32px 36px 30px!important;
+}
+
+html body.privacy-page .privacy-grid{
+  margin-top:24px!important;
+  gap:20px!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+
+html body.privacy-page .privacy-grid > .info-card.card-pink{
+  grid-column:1 / -1!important;
+}
+
+html body.privacy-page .info-card{
+  padding:28px 24px!important;
+  transition:box-shadow .18s ease!important;
+  border-radius:22px!important;
+  min-height:0!important;
+}
+
+html body.privacy-page .info-card h2{
+  font-size:24px!important;
+  line-height:1.15!important;
+  margin:0 0 10px!important;
+  max-width:none!important;
+}
+
+html body.privacy-page .info-card .eyebrow{
+  margin:0 0 6px!important;
+}
+
+html body.privacy-page .info-card-icon{
+  position:static!important;
+  width:56px!important;
+  height:56px!important;
+  margin:0 0 14px!important;
+  top:auto!important;
+  right:auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+
+html body.privacy-page .info-card-icon img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+
+html body.privacy-page .info-card .eyebrow{
+  letter-spacing:.06em!important;
+  font-weight:700!important;
+  color:#8b8b93!important;
+}
+
+html body.privacy-page .info-card p{
+  margin:0!important;
+  font-size:15px!important;
+  line-height:1.5!important;
+  color:#3d3d46!important;
+}
+
+html body.privacy-page .privacy-updated{
+  margin-top:14px!important;
+  margin-bottom:0!important;
+  text-align:left!important;
+  color:#8b8b93!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+
+html body.privacy-page .info-hero-emoji{
+  width:64px!important;
+  height:64px!important;
+}
+
+html body.privacy-page .info-cta{
+  margin-top:20px!important;
+  padding:32px 36px!important;
+  gap:24px!important;
+  align-items:center!important;
+}
+
+html body.privacy-page .info-cta h2{
+  font-size:28px!important;
+  line-height:1.15!important;
+}
+
+html body.privacy-page main#main-content footer{
+  margin-top:36px!important;
+}
+
+@media (width>=1021px){
+  html body.privacy-page .info-card:hover:hover{
+    transform:none!important;
+    box-shadow:0 16px 36px rgba(40,36,60,.1)!important;
+  }
+
+  html body.privacy-page .info-contact-options>a:hover:hover{
+    border-color:#c8c4d0!important;
+    box-shadow:0 8px 18px rgba(40,36,60,.08)!important;
+  }
+}
+
+@media (width>=768px) and (width<=1020px){
+  html body.privacy-page .info-hero,
+  html body.privacy-page .privacy-info-hero,
+  html body.privacy-page .privacy-grid,
+  html body.privacy-page .privacy-updated,
+  html body.privacy-page .info-cta,
+  html body.privacy-page main#main-content > footer,
+  html body.privacy-page main#main-content footer{
+    width:calc(100% - 40px)!important;
+  }
+
+  html body.privacy-page .info-hero,
+  html body.privacy-page .privacy-info-hero{
+    padding:24px 24px 22px!important;
+    gap:14px!important;
+  }
+
+  html body.privacy-page .info-hero h1,
+  html body.privacy-page .privacy-info-hero h1{
+    font-size:clamp(32px,4.4vw,42px)!important;
+    line-height:1.1!important;
+  }
+
+  html body.privacy-page .info-hero>div:first-child>p:last-child{
+    font-size:15px!important;
+    margin-top:12px!important;
+  }
+
+  html body.privacy-page .privacy-grid{
+    margin-top:20px!important;
+    gap:16px!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  html body.privacy-page .info-card{
+    padding:20px 18px!important;
+  }
+
+  html body.privacy-page .info-card h2{
+    font-size:20px!important;
+  }
+
+  html body.privacy-page .info-card-icon{
+    width:48px!important;
+    height:48px!important;
+  }
+
+  html body.privacy-page .info-cta{
+    margin-top:18px!important;
+    padding:24px 24px!important;
+    gap:18px!important;
+    grid-template-columns:1fr!important;
+  }
+
+  html body.privacy-page .info-cta h2{
+    font-size:22px!important;
+  }
+
+  html body.privacy-page .info-contact-options{
+    max-width:420px!important;
+  }
+}
+
+@media (width<=767px){
+  html body.privacy-page .info-page{
+    padding-top:8px!important;
+    padding-bottom:40px!important;
+  }
+
+  html body.privacy-page .info-hero,
+  html body.privacy-page .privacy-info-hero,
+  html body.privacy-page .privacy-grid,
+  html body.privacy-page .privacy-updated,
+  html body.privacy-page .info-cta,
+  html body.privacy-page main#main-content > footer,
+  html body.privacy-page main#main-content footer{
+    width:calc(100% - 32px)!important;
+  }
+
+  html body.privacy-page .info-hero,
+  html body.privacy-page .privacy-info-hero{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:start!important;
+    gap:12px!important;
+    padding:18px 16px 16px!important;
+    margin-top:8px!important;
+  }
+
+  html body.privacy-page .info-hero-emoji{
+    grid-column:2!important;
+    grid-row:1!important;
+    margin:0!important;
+    display:grid!important;
+    place-items:center!important;
+    width:56px!important;
+    height:56px!important;
+  }
+
+  html body.privacy-page .privacy-grid{
+    margin-top:14px!important;
+    gap:12px!important;
+    grid-template-columns:1fr!important;
+  }
+
+  html body.privacy-page .info-card{
+    padding:18px 16px!important;
+  }
+
+  html body.privacy-page .info-card-icon{
+    width:52px!important;
+    height:52px!important;
+    margin:0 0 12px!important;
+  }
+
+  html body.privacy-page .info-card h2{
+    font-size:20px!important;
+    margin-bottom:8px!important;
+  }
+
+  html body.privacy-page .info-card p{
+    font-size:14px!important;
+  }
+
+  html body.privacy-page main#main-content footer .footer-cta{
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:14px 12px!important;
+  }
+  html body.privacy-page main#main-content footer .footer-cta-icon{
+    grid-column:1!important;
+    grid-row:1!important;
+  }
+  html body.privacy-page main#main-content footer .footer-cta > div{
+    grid-column:2!important;
+    grid-row:1!important;
+  }
+  html body.privacy-page main#main-content footer .footer-cta > button{
+    grid-column:1 / -1!important;
+    width:100%!important;
+  }
+
+  html body.privacy-page .info-cta{
+    margin-top:16px!important;
+    padding:20px 16px!important;
+    gap:14px!important;
+    grid-template-columns:1fr!important;
+  }
+
+  html body.privacy-page .info-cta h2{
+    font-size:20px!important;
+  }
+
+  html body.privacy-page main#main-content footer{
     margin-top:28px!important;
   }
 }

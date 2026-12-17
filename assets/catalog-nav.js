@@ -50,6 +50,104 @@
       else img.addEventListener('load', ready, { once: true });
     });
   }
+
+  var catalogPhotoLbOpenedAt = 0;
+  function closeCatalogPhotoZoom() {
+    var lb = document.getElementById('catalog-photo-lightbox');
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    lb.classList.remove('is-ready');
+    document.body.classList.remove('has-catalog-photo-lightbox');
+  }
+  function openCatalogPhotoZoom(src, alt, title) {
+    if (!src) return;
+    var lb = document.getElementById('catalog-photo-lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'catalog-photo-lightbox';
+      lb.className = 'catalog-photo-lightbox';
+      lb.hidden = true;
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-label', 'Увеличенное фото');
+      lb.innerHTML =
+        '<button type="button" class="catalog-photo-lightbox-close" data-lb-close aria-label="Закрыть">×</button>' +
+        '<figure class="catalog-photo-lightbox-frame">' +
+        '<img alt="" decoding="async"/>' +
+        '<figcaption class="catalog-photo-lightbox-cap" hidden></figcaption>' +
+        '</figure>';
+      document.body.appendChild(lb);
+      var skipClick = false;
+      var sx = 0, sy = 0;
+      lb.addEventListener('click', function () {
+        if (skipClick) { skipClick = false; return; }
+        if ((Date.now() - catalogPhotoLbOpenedAt) < 400) return;
+        closeCatalogPhotoZoom();
+      });
+      lb.addEventListener('touchstart', function (e) {
+        var t = e.touches[0];
+        sx = t.clientX;
+        sy = t.clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        if ((Date.now() - catalogPhotoLbOpenedAt) < 400) return;
+        var t = e.changedTouches[0];
+        if (Math.abs(t.clientX - sx) >= 12 || Math.abs(t.clientY - sy) >= 12) return;
+        skipClick = true;
+        e.preventDefault();
+        closeCatalogPhotoZoom();
+      }, { passive: false });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb && !lb.hidden) {
+          e.preventDefault();
+          closeCatalogPhotoZoom();
+        }
+      });
+    }
+    var img = lb.querySelector('img');
+    var cap = lb.querySelector('.catalog-photo-lightbox-cap');
+    if (img) {
+      img.classList.remove('is-ready');
+      img.onload = function () { img.classList.add('is-ready'); };
+      img.src = src;
+      img.alt = alt || title || '';
+      if (img.complete && img.naturalWidth) img.classList.add('is-ready');
+    }
+    if (cap) {
+      if (title) {
+        cap.hidden = false;
+        cap.textContent = title;
+      } else {
+        cap.hidden = true;
+        cap.textContent = '';
+      }
+    }
+    catalogPhotoLbOpenedAt = Date.now();
+    lb.hidden = false;
+    lb.classList.add('is-ready');
+    document.body.classList.add('has-catalog-photo-lightbox');
+    var closeBtn = lb.querySelector('[data-lb-close]');
+    if (closeBtn) closeBtn.focus();
+  }
+  function bindCatalogPhotoZoom() {
+    if (!resultsSection || resultsSection._vigPhotoZoom) return;
+    resultsSection._vigPhotoZoom = true;
+    resultsSection.addEventListener('click', function (e) {
+      var img = e.target && e.target.closest ? e.target.closest('.catalog-card-image img') : null;
+      if (!img || !resultsSection.contains(img)) return;
+      if (img.closest('.catalog-card-skeleton')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var key = img.getAttribute('data-key');
+      var zoom = img.getAttribute('data-zoom');
+      var wide = window.matchMedia && window.matchMedia('(min-width:1021px)').matches;
+      var src = zoom || (key && window.vigImage ? window.vigImage(key, wide ? 1600 : 1200) : (img.currentSrc || img.src));
+      var card = img.closest('.catalog-card, .catalog-card-wrap');
+      var titleEl = card && card.querySelector('.catalog-card-copy > strong');
+      var title = (titleEl && titleEl.textContent) || img.getAttribute('alt') || '';
+      openCatalogPhotoZoom(src, img.getAttribute('alt') || '', title.trim());
+    }, true);
+  }
   function tagsOf(p) { return [p.category].concat(p.tags || []).filter(Boolean); }
   function displayCategory(cat) {
     var s = String(cat || '').trim();
@@ -664,8 +762,9 @@
     }
     var mosaic = picks.map(function (p, n) {
       var src = productPhoto(p, 400);
+      var zoom = productPhoto(p, 1200);
       return src
-        ? '<img src="' + src + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" width="400" height="400" onload="this.classList.add(\'is-ready\')"/>'
+        ? '<img src="' + src + '" data-zoom="' + esc(zoom) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" width="400" height="400" onload="this.classList.add(\'is-ready\')"/>'
         : '';
     }).join('');
     var cat = 'Круги, звёзды и сердца';
@@ -1138,6 +1237,7 @@
         paintPickSheet();
       });
     });
+    scheduleCenterActiveRails(body);
   }
 
   function applyPick() {
@@ -1226,6 +1326,7 @@
         closePickSheet();
       });
     });
+    scheduleCenterActiveRails(groupNav);
   }
 
   function renderSubNav() {
@@ -1383,6 +1484,7 @@
         paintReadySheet();
       });
     });
+    scheduleCenterActiveRails(body);
   }
 
   function openReadySheet() {
@@ -1587,6 +1689,39 @@
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
+  function centerRailItem(rail, item) {
+    if (!rail || !item || rail.scrollWidth <= rail.clientWidth + 2) return;
+    var railRect = rail.getBoundingClientRect();
+    var itemRect = item.getBoundingClientRect();
+    var delta = (itemRect.left + itemRect.width / 2) - (railRect.left + railRect.width / 2);
+    var max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    rail.scrollLeft = Math.max(0, Math.min(max, rail.scrollLeft + delta));
+  }
+
+  /* Any horizontal chip/circle strip: put the active button in the middle. */
+  function centerActiveRails(root) {
+    if (!root) return;
+    var rails = [];
+    if (root.matches && root.matches('.pick-heroes, .pick-more, .catalog-rail, .catalog-group-nav')) {
+      rails.push(root);
+    }
+    root.querySelectorAll('.pick-heroes, .pick-more, .catalog-rail, .catalog-group-nav').forEach(function (rail) {
+      rails.push(rail);
+    });
+    rails.forEach(function (rail) {
+      var on = rail.querySelector('.is-on');
+      if (on) centerRailItem(rail, on);
+    });
+  }
+
+  function scheduleCenterActiveRails(root) {
+    if (!root) return;
+    requestAnimationFrame(function () {
+      centerActiveRails(root);
+      requestAnimationFrame(function () { centerActiveRails(root); });
+    });
+  }
+
   function renderBoard() {
     var old = document.getElementById('catalog-idea-board');
     if (group === 'all' || q.trim()) {
@@ -1599,16 +1734,19 @@
       old.className = 'catalog-idea-board';
       if (groupNav) groupNav.after(old);
     }
-    /* Keep horizontal pick rails where the user left them (phone). */
+    /* Keep horizontal pick rails where the user left them (phone).
+       Active chip overrides — centered after layout. */
     var railScroll = [];
-    old.querySelectorAll('.pick-heroes, .pick-more').forEach(function (rail, idx) {
+    old.querySelectorAll('.pick-heroes, .pick-more, .catalog-rail').forEach(function (rail, idx) {
       railScroll.push({ idx: idx, left: rail.scrollLeft || 0 });
     });
     old.innerHTML = boardHtml();
-    old.querySelectorAll('.pick-heroes, .pick-more').forEach(function (rail, idx) {
+    old.querySelectorAll('.pick-heroes, .pick-more, .catalog-rail').forEach(function (rail, idx) {
+      if (rail.querySelector('.is-on')) return;
       var saved = railScroll.filter(function (row) { return row.idx === idx; })[0];
       if (saved && saved.left) rail.scrollLeft = saved.left;
     });
+    scheduleCenterActiveRails(old);
     old.querySelectorAll('[data-open-ready]').forEach(function (b) {
       b.addEventListener('click', openReadySheet);
     });
@@ -1727,7 +1865,8 @@
       age,
       shape,
       ages.length,
-      subcatList().join(',')
+      subcatList().join(','),
+      showAllHeroes ? 1 : 0
     ].join('|');
   }
 
@@ -1794,7 +1933,7 @@
       '</div>';
     var budget = '';
     if (priceIdx !== 0) {
-      budget = '<div class="catalog-active-budget" role="status"><span><img class="catalog-budget-ico" src="icons/budget-ruble.webp?v=1" alt="" width="36" height="36" decoding="async"/> Бюджет: <strong>' + esc(PRICES[priceIdx].label) + '</strong></span><button type="button" data-clearprice>Сбросить бюджет</button></div>';
+      budget = '<div class="catalog-active-budget" role="status"><span><img class="catalog-budget-ico" src="icons/budget-ruble.webp?v=20261217" alt="" width="48" height="48" decoding="async"/><span>Бюджет: <strong>' + esc(PRICES[priceIdx].label) + '</strong></span></span><button type="button" data-clearprice>Сбросить бюджет</button></div>';
     }
     var collections = '';
     var showCollections = false;
@@ -1873,6 +2012,7 @@
     }
     resultsSection.innerHTML = head + nyBanner + budget + collections + body;
     if (window.vigUnitList) window.vigUnitList.mount();
+    bindCatalogPhotoZoom();
 
     var sa = resultsSection.querySelector('[data-showall]');
     if (sa) sa.addEventListener('click', function () { group = 'all'; category = 'Все товары'; character = ''; filter = ''; age = ''; render(); });

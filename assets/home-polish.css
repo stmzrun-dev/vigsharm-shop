@@ -1103,9 +1103,9 @@ a.category:hover{
   transform:none!important;
   object-fit:contain!important;
   object-position:center!important;
-  background:#f6f7f9!important;
+  background:#f6f7fa!important;
   border-radius:16px!important;
-  padding:10px!important;
+  padding:7px!important;
   box-sizing:border-box!important;
 }
 .category:hover .category-image,
@@ -1172,7 +1172,7 @@ a.category:hover{
   .category img.category-image,
   .category > img{
     border-radius:14px!important;
-    padding:8px!important;
+    padding:6px!important;
   }
   .category-arrow,
   .character-go{

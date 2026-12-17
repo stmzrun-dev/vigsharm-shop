@@ -896,12 +896,7 @@ footer::before{
 }
 .footer-bottom span:nth-child(2){color:var(--ink)!important}
 .footer-bottom a{color:#b7791f!important}
-/* на каталоге sticky уже ведёт в связь — дубль «Написать в мессенджер» прячем */
-.catalog-footer .footer-contacts>button{display:none!important}
-.catalog-footer .footer-contacts>p,
-.catalog-footer .footer-contacts small{
-  display:none!important;
-}
+/* Footer contacts: phone + «Написать в мессенджер» on all pages */
 
 /* catalog «Не нашли…» — quieter, compact CTA */
 .catalog-page .catalog-custom-order.related-custom-card,
@@ -2361,7 +2356,6 @@ body:has(.product-page) footer .footer-cta{
   font-weight:750;
 }
 .delivery-page .footer-cta{display:none!important}
-.delivery-page .footer-contacts>button{display:none!important}
 .delivery-page .info-card:hover{
   transform:none!important;
 }
@@ -2456,7 +2450,6 @@ body:has(.product-page) footer .footer-cta{
 
 /* ========== price page polish ========== */
 .price-page .footer-cta{display:none!important}
-.price-page .footer-contacts>button{display:none!important}
 .price-page .info-page{padding-top:12px;padding-bottom:48px}
 .price-page .price-info-hero{margin-top:12px!important}
 .price-page .price-group:hover{transform:none!important}

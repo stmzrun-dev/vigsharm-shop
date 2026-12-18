@@ -1005,16 +1005,16 @@
     return '<img class="cat-ico" src="' + src + '" alt="" width="20" height="20"/>';
   }
   var READY_PHOTOS = {
-    'Фигуры из шаров': 'images/ready/what-figures.webp?v=20260924',
-    'Букеты': 'images/ready/what-bouquet.webp?v=20260924hearts',
-    'Коробка-сюрприз': 'images/ready/what-box.webp?v=20260926box',
-    'Фотозона': 'images/ready/what-photozone.webp?v=20260926pz',
+    'Фигуры из шаров': 'images/ready/what-figures.webp?v=20261218-ready5d',
+    'Букеты': 'images/ready/what-bouquet.webp?v=20261218-ready5d',
+    'Коробка-сюрприз': 'images/ready/what-box.webp?v=20261218-ready5d',
+    'Фотозона': 'images/ready/what-photozone.webp?v=20261218-ready5d',
     'Гендер-пати': 'images/idea-gender.webp?v=20260924',
     'Арки': 'images/ready/what-arch.webp?v=20260924clay2',
-    'Шар-сюрприз': 'images/ready/what-surprise.webp?v=20260924',
-    'Из роз': 'images/ready/what-roses.webp?v=20261001',
+    'Шар-сюрприз': 'images/ready/what-surprise.webp?v=20261218-ready5d',
+    'Из роз': 'images/ready/what-roses.webp?v=20261218-ready5d',
     'На выписку': 'images/idea-discharge.webp?v=20260926c',
-    'Юбилей': 'images/idea-jubilee.webp?v=20260926',
+    'Юбилей': 'images/idea-jubilee.webp?v=20261218-jubilee-v3',
     '1 годик': 'images/idea-1year.webp?v=20260926b'
   };
   var WHO_PICKS = [
@@ -1194,7 +1194,7 @@
     return '<div class="pick-heroes">' + list.map(function (row) {
       var on = sheetDraft === row[0];
       return '<button type="button" class="pick-hero' + (on ? ' is-on' : '') + '" data-pick="' + esc(row[0]) + '">' +
-        '<span class="pick-hero-ring">' + (row[1] ? '<img src="' + row[1] + '" alt=""/>' : '') + '</span><b>' + esc(row[2] || row[0]) + '</b></button>';
+        '<span class="pick-hero-ring">' + (row[1] ? '<img class="is-contain" src="' + row[1] + '" alt=""/>' : '') + '</span><b>' + esc(row[2] || row[0]) + '</b></button>';
     }).join('') + '</div>';
   }
 
@@ -1488,7 +1488,7 @@
       var roseOn = name === 'Из роз' && (category === 'Из роз' || ROSE_KINDS.indexOf(category) >= 0);
       var on = (bouquetOn || roseOn || category === name) ? ' is-on' : '';
       return '<button type="button" class="pick-hero' + on + '" data-idea="' + esc(name) + '">' +
-        '<span class="pick-hero-ring">' + (src ? '<img src="' + src + '" alt=""/>' : '') + '</span><b>' + esc(label) + '</b></button>';
+        '<span class="pick-hero-ring">' + (src ? '<img class="is-contain" src="' + src + '" alt=""/>' : '') + '</span><b>' + esc(label) + '</b></button>';
     }
     var bouquetOpen = category === 'Букеты' || BOUQUET_KINDS.indexOf(category) >= 0 || category === 'Крафтовый букет';
     var bouquetChips = bouquetOpen

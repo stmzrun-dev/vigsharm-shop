@@ -104,25 +104,35 @@
       : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p' : (key === 'heart' ? '20261217-heart2p' : '18')))))))))))))))))))))))))))))))));
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32"/>';
   }
-  /* Hide «Состав» when one generic shelf label adds nothing beyond the photo/title. */
-  function isGenericCompositionLabel(label) {
-    var t = String(label || '').toLowerCase()
-      .replace(/[;.,!?]+/g, ' ')
+  /* Hide «Состав» when one line adds nothing beyond the photo/title. */
+  function normCompText(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[;.,!?«»""„"']+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+  function isGenericCompositionLabel(label) {
+    var t = normCompText(label);
     if (!t) return true;
     if (/\d/.test(t)) return false;
     if (/цифр|хром|конфетт|надпис|лент|бант|грузик|\bсм\b|бабл|bubble|агат|браш|ходяч|парящ|двойн|дабл|мини|маленьк|больш|стеклян|гелиев|латекс|фольг/.test(t)) return false;
     if (p && p.category) {
-      var cat = String(p.category).toLowerCase().replace(/\s+/g, ' ').trim();
+      var cat = normCompText(p.category);
       if (cat && (t === cat || t.indexOf(cat) === 0 || cat.indexOf(t) === 0)) return true;
     }
     return /^(фигур[аы](\s+из\s+шаров)?|букет(ы)?(\s+из\s+шаров)?|цвет(ы|ок|ов)(\s+из\s+шаров)?|(плюшев(ый|ая)\s+)?мишк[аи](\s+из\s+шаров)?|букет\s+с\s+мишк\w*|арк[аи]|коробк[аи]?([\s-]*сюрприз)?|сюрприз|шар[\s-]*сюрприз|фотозон[аы]?|гендер[\s-]?пати|композици[яи]|оформлени[ея])$/i.test(t);
   }
+  function compositionDuplicatesTitle(label) {
+    var t = normCompText(label);
+    var title = normCompText(p && p.title);
+    return !!(t && title && t === title);
+  }
   function compositionWorthShowing(items) {
     if (!items || !items.length) return false;
     if (items.length >= 2) return true;
-    return !isGenericCompositionLabel(items[0]);
+    if (isGenericCompositionLabel(items[0])) return false;
+    if (compositionDuplicatesTitle(items[0])) return false;
+    return true;
   }
 
   var root = document.getElementById('product-root');
@@ -997,6 +1007,44 @@
       render();
     }, 0);
   }
+  function isOrderTextField(el) {
+    if (!el || !root || !root.contains(el)) return false;
+    var tag = el.tagName;
+    if (tag === 'TEXTAREA') return true;
+    if (tag !== 'INPUT') return false;
+    var type = String(el.type || 'text').toLowerCase();
+    return !({ checkbox: 1, radio: 1, button: 1, submit: 1, file: 1, hidden: 1, range: 1, color: 1, image: 1 }[type]);
+  }
+  /**
+   * Android often hides the keyboard without blurring the field, so edit pads
+   * stay open until the user taps elsewhere. When the visual viewport grows
+   * (keyboard closed) while a text field is still focused — force blur so the
+   * existing handlers can collapse inscription / contact / etc.
+   */
+  var kbCollapseBound = false;
+  function ensureKeyboardCollapseWatch() {
+    if (kbCollapseBound) return;
+    kbCollapseBound = true;
+    var vv = window.visualViewport;
+    var prevH = vv ? vv.height : window.innerHeight;
+    var timer = 0;
+    function onMaybeKeyboardClosed() {
+      var h = vv ? vv.height : window.innerHeight;
+      var grew = h - prevH;
+      prevH = h;
+      if (grew < 100) return;
+      if (!useMobileFlow() || !root) return;
+      var active = document.activeElement;
+      if (!isOrderTextField(active)) return;
+      try { active.blur(); } catch (e) {}
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(onMaybeKeyboardClosed, 70);
+    }
+    if (vv && vv.addEventListener) vv.addEventListener('resize', schedule);
+    window.addEventListener('resize', schedule);
+  }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dateLabel() {
     if (!orderDate) return 'уточнить';
@@ -1089,6 +1137,13 @@
     if (fulfillment === 'nearby') return { icon: 'icons/ful-far.webp?v=4', title: 'За город', hint: 'Рассчитаем' };
     return null;
   }
+  function studioMapsHref() {
+    return 'https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193';
+  }
+  function studioMapsLinkHtml(mod) {
+    if (!allowsPickup()) return '';
+    return '<a class="pickup-studio' + (mod ? ' ' + mod : '') + '" href="' + studioMapsHref() + '" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>';
+  }
   function showFulPad() {
     return !fulfillment || fulEditOpen;
   }
@@ -1109,9 +1164,7 @@
       '<div class="ful-picked-meta"><strong>' + esc(m.title) + '</strong><span>' + esc(m.hint) + '</span></div>' +
       '<button type="button" class="digit-picked-edit" data-act="ful-edit">Изменить</button>' +
       '</div>' +
-      (fulfillment === 'pickup'
-        ? '<a class="pickup-studio" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>'
-        : '');
+      (fulfillment === 'pickup' ? studioMapsLinkHtml() : '');
   }
 
   function storyProgressHtml(activeStep) {
@@ -1408,6 +1461,7 @@
         '<h3 class="client-block-title">Как получить</h3>';
       if (showFulPad()) {
         html += '<p class="client-digit-picked">' + (fulfillment ? 'Можно поменять' : 'Выберите, как получить') + '</p>' +
+          studioMapsLinkHtml('pickup-studio--hint') +
           fulPadHtml();
       } else {
         html += fulCompactHtml();
@@ -1850,15 +1904,15 @@
       '<div class="order-date-row" role="group" aria-label="Дата и время">' +
       '<div class="order-date-field">' + calendarHtml() + '</div>' +
       '<div class="order-time-field">' + timeHtml() + '</div></div>' +
-      '<fieldset class="fulfillment-field' + (!fulfilled ? ' needs-pick' : '') + '"><legend>Как получить</legend><div class="fulfillment-options' + (allowsPickup() ? '' : ' is-delivery-only') + '">' +
+      '<fieldset class="fulfillment-field' + (!fulfilled ? ' needs-pick' : '') + '"><legend>Как получить</legend>' +
+      studioMapsLinkHtml('pickup-studio--hint') +
+      '<div class="fulfillment-options' + (allowsPickup() ? '' : ' is-delivery-only') + '">' +
       (allowsPickup()
         ? '<button type="button" class="' + (fulfilled === 'pickup' ? 'selected' : '') + '" data-act="ful" data-v="pickup" aria-label="Выбрать самовывоз, бесплатно" aria-pressed="' + (fulfilled === 'pickup') + '"><span class="ful-icon ful-pickup" aria-hidden="true"><img src="icons/ful-pickup.webp?v=4" alt="" width="40" height="40"/></span><strong>Самовывоз</strong><small>Бесплатно</small></button>'
         : '') +
       '<button type="button" class="' + (fulfilled === 'armavir' ? 'selected' : '') + '" data-act="ful" data-v="armavir" aria-label="Выбрать доставку по Армавиру, ' + cityRub() + '" aria-pressed="' + (fulfilled === 'armavir') + '"><span class="ful-icon ful-city" aria-hidden="true"><img src="icons/ful-city.webp?v=4" alt="" width="40" height="40"/></span><strong>По городу</strong><small>+' + cityRub() + '</small></button>' +
       '<button type="button" class="' + (fulfilled === 'nearby' ? 'selected' : '') + '" data-act="ful" data-v="nearby" aria-label="Выбрать доставку за город, стоимость рассчитывается отдельно" aria-pressed="' + (fulfilled === 'nearby') + '"><span class="ful-icon ful-far" aria-hidden="true"><img src="icons/ful-far.webp?v=4" alt="" width="40" height="40"/></span><strong>За город</strong><small>Рассчитаем</small></button>' +
-      '</div>' +
-      (fulfilled === 'pickup' ? '<a class="pickup-studio" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>' : '') +
-      '</fieldset>' +
+      '</div></fieldset>' +
       (fulfilled && fulfilled !== 'pickup'
         ? '<label class="config-input' + (!addressOk() ? ' needs-pick' : '') + '"><span>Адрес доставки</span><input value="' + esc(address) + '" maxlength="140" data-act="address" placeholder="' + (fulfilled === 'armavir' ? 'Улица, дом, квартира' : 'Населённый пункт и адрес') + '"/></label>'
         : '') +
@@ -3234,6 +3288,7 @@
         if (isPrintedDigit() || isBubbleUnit() || isNamedUnit()) qty = 1;
         if (isFlowerBouquet()) qty = flowerBaseQty();
         pushRecent();
+        ensureKeyboardCollapseWatch();
         render();
       }
       var pack = findIn(raw);

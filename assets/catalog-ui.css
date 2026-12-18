@@ -439,7 +439,7 @@ body.has-catalog-photo-lightbox{overflow:hidden}
 .catalog-group-title-mobile{display:inline!important}
 .catalog-group-all{display:flex!important}
 
-.catalog-controls~.catalog-group-nav+.catalog-subcategories:not([hidden]){display:flex!important}
+.catalog-sticky-chrome~.catalog-subcategories:not([hidden]){display:flex!important}
 .catalog-subcategories{
   display:flex!important;
   flex-wrap:wrap;

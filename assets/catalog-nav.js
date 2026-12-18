@@ -1367,7 +1367,11 @@
       old.id = 'catalog-pick-capsule';
       old.type = 'button';
       old.className = 'pick-capsule';
-      if (groupNav) groupNav.after(old);
+      var chrome = groupNav && groupNav.closest
+        ? groupNav.closest('.catalog-sticky-chrome')
+        : null;
+      if (chrome) chrome.after(old);
+      else if (groupNav) groupNav.after(old);
       old.addEventListener('click', openPickSheet);
     }
     old.innerHTML = '<span><strong>' + esc(label) + '</strong><small>Изменить</small></span>';
@@ -1703,15 +1707,18 @@
     var root = document.documentElement;
     if (!(window.matchMedia && window.matchMedia('(max-width:1020px)').matches)) {
       root.style.removeProperty('--catalog-sticky-top');
+      root.style.removeProperty('--catalog-sticky-chrome-h');
       root.style.removeProperty('--catalog-controls-h');
       return;
     }
     var header = document.querySelector('.site-header');
-    var controls = document.querySelector('.catalog-controls');
-    var headerH = header ? Math.round(header.getBoundingClientRect().height) : 76;
-    var controlsH = controls ? Math.round(controls.getBoundingClientRect().height) : 56;
-    root.style.setProperty('--catalog-sticky-top', headerH + 'px');
-    root.style.setProperty('--catalog-controls-h', controlsH + 'px');
+    var chrome = document.querySelector('.catalog-sticky-chrome');
+    /* Live bottom keeps search flush if the header height changes on scroll. */
+    var stickyTop = header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) : 76;
+    var chromeH = chrome ? Math.round(chrome.getBoundingClientRect().height) : 120;
+    root.style.setProperty('--catalog-sticky-top', stickyTop + 'px');
+    root.style.setProperty('--catalog-sticky-chrome-h', chromeH + 'px');
+    root.style.removeProperty('--catalog-controls-h');
   }
 
   function catalogScrollGap() {
@@ -1720,10 +1727,8 @@
     if (header) gap += header.getBoundingClientRect().height;
     if (window.matchMedia && window.matchMedia('(max-width:1020px)').matches) {
       syncCatalogStickyPad();
-      var controls = document.querySelector('.catalog-controls');
-      var nav = document.querySelector('.catalog-group-nav');
-      if (controls) gap += controls.getBoundingClientRect().height;
-      if (nav) gap += nav.getBoundingClientRect().height;
+      var chrome = document.querySelector('.catalog-sticky-chrome');
+      if (chrome) gap += chrome.getBoundingClientRect().height;
     }
     return gap;
   }
@@ -1815,7 +1820,11 @@
       old = document.createElement('div');
       old.id = 'catalog-idea-board';
       old.className = 'catalog-idea-board';
-      if (groupNav) groupNav.after(old);
+      var chrome = groupNav && groupNav.closest
+        ? groupNav.closest('.catalog-sticky-chrome')
+        : null;
+      if (chrome) chrome.after(old);
+      else if (groupNav) groupNav.after(old);
     }
     /* Keep horizontal pick rails where the user left them (phone).
        Active chip overrides — centered after layout. */
@@ -2367,5 +2376,13 @@
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncCatalogStickyPad);
   }
+  var stickyPadRaf = 0;
+  window.addEventListener('scroll', function () {
+    if (stickyPadRaf) return;
+    stickyPadRaf = window.requestAnimationFrame(function () {
+      stickyPadRaf = 0;
+      syncCatalogStickyPad();
+    });
+  }, { passive: true });
   load();
 })();

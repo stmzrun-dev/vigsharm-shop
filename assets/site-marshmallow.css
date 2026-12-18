@@ -558,7 +558,7 @@ html body main#main-content.catalog-page{
   background-image:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,180,150,.16) 0%,transparent 70%)!important;
 }
 /* Search + filters — standalone marshmallow pillows, no tray */
-html body main#main-content.catalog-page > .catalog-controls{
+html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls{
   padding:0!important;
   border:0!important;
   border-radius:0!important;
@@ -649,7 +649,7 @@ html body main#main-content.catalog-page .catalog-controls select.has-value{
 }
 
 @media (max-width:1020px){
-  html body main#main-content.catalog-page > .catalog-controls{
+  html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls{
     display:grid!important;
     grid-template-columns:minmax(0,1fr) 48px!important;
     align-items:center!important;
@@ -691,7 +691,7 @@ html body main#main-content.catalog-page .catalog-controls select.has-value{
 }
 
 @media (min-width:1021px){
-  html body main#main-content.catalog-page > .catalog-controls{
+  html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls{
     display:grid!important;
     grid-template-columns:minmax(0,1fr) minmax(160px,220px) minmax(150px,200px)!important;
     grid-template-rows:auto!important;
@@ -699,7 +699,7 @@ html body main#main-content.catalog-page .catalog-controls select.has-value{
     column-gap:10px!important;
     row-gap:0!important;
   }
-  html body main#main-content.catalog-page > .catalog-controls.no-age-filter{
+  html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls.no-age-filter{
     grid-template-columns:minmax(0,1fr) minmax(180px,240px)!important;
   }
   html body main#main-content.catalog-page .catalog-search{
@@ -730,10 +730,10 @@ html body main#main-content.catalog-page .catalog-controls select.has-value{
     min-width:0!important;
     min-height:52px!important;
   }
-  html body main#main-content.catalog-page > .catalog-controls.no-age-filter select[aria-label="Стоимость"]{
+  html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls.no-age-filter select[aria-label="Стоимость"]{
     grid-column:2!important;
   }
-  html body main#main-content.catalog-page > .catalog-controls.no-age-filter select[aria-label="Возраст"],
+  html body main#main-content.catalog-page .catalog-sticky-chrome > .catalog-controls.no-age-filter select[aria-label="Возраст"],
   html body main#main-content.catalog-page .catalog-controls select[hidden]{
     display:none!important;
   }

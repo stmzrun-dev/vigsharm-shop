@@ -463,11 +463,11 @@
 .catalog-page{
   background:#fff!important;
 }
-.catalog-page > .catalog-controls{
+.catalog-page > .catalog-sticky-chrome > .catalog-controls{
   margin-top:10px!important;
 }
 @media (width>1020px){
-  .catalog-page > .catalog-controls{
+  .catalog-page > .catalog-sticky-chrome > .catalog-controls{
     margin-top:12px!important;
   }
 }

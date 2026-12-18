@@ -1398,11 +1398,14 @@ Object.assign(app, {
       this.currentProduct.title = data.title || this.currentProduct.title;
       this.currentProduct.short_description = data.short_description || this.currentProduct.short_description;
       this.currentProduct.full_description = data.full_description || this.currentProduct.full_description;
-      // Состав: ИИ только оформляет ваш текст
-      if (data.composition) {
-        data.composition = this.sanitizeAiDigitLines?.(data.composition, rawComposition, digitMarker) || data.composition;
+      // Состав: только текст оператора. Ответ ИИ по composition отбрасываем.
+      {
+        const fromRaw = this.formatCompositionFromRaw?.(userComposition) || [];
+        data.composition = this.sanitizeAiDigitLines?.(fromRaw, userComposition, digitMarker) || fromRaw;
       }
-      this.currentProduct.composition = data.composition || this.currentProduct.composition;
+      this.currentProduct.composition = data.composition.length
+        ? data.composition
+        : (this.currentProduct.composition || []);
       if (sceneHint === 'handheld_bouquet') {
         const btype = this.getBouquetType?.() || 'foil';
         const meta = (typeof BOUQUET_TYPES !== 'undefined' && BOUQUET_TYPES[btype]) || null;

@@ -1229,18 +1229,74 @@ Object.assign(app, {
     return this.compositionDigitCountFromText(text);
   },
 
-  /** ИИ не повышает 1→2, если в сыром составе не было «2/две цифры». */
+  /**
+   * Состав только из текста оператора. Ответ ИИ по composition не используем.
+   * «5 шаров и напольная композиция» → ["5 латексных шаров", "напольная композиция"].
+   */
+  formatCompositionFromRaw(rawComposition) {
+    const raw = String(rawComposition || '').trim();
+    if (!raw) return [];
+
+    const stripBullet = (s) => String(s || '')
+      .replace(/^[\s•\-\u2014\u2013\*]+/, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    const chunks = raw.split(/\n+|;\s*/).map(stripBullet).filter(Boolean);
+    const parts = [];
+    for (const chunk of chunks) {
+      const byComma = chunk.split(/,\s*/).map(stripBullet).filter(Boolean);
+      for (const piece of byComma) {
+        const byAnd = piece.split(/\s+(?:и|\+)\s+/i).map(stripBullet).filter(Boolean);
+        if (byAnd.length >= 2) parts.push(...byAnd);
+        else parts.push(piece);
+      }
+    }
+
+    return parts.map((line) => this.formatOneCompositionItem?.(line) || line).filter(Boolean);
+  },
+
+  formatOneCompositionItem(line) {
+    let s = String(line || '').trim();
+    if (!s) return '';
+
+    s = s.replace(/фольгированн[а-яё]*/gi, '').replace(/\s{2,}/g, ' ').trim();
+
+    if (/фигур/i.test(s) && !/из\s+шаров/i.test(s)) {
+      const countM = s.match(/^(\d+)\s+/);
+      const n = countM ? Number(countM[1]) : 0;
+      if (/ходяч/i.test(s)) {
+        if (n > 1) return `${n} ходячие фигуры`;
+        if (n === 1) return '1 ходячая фигура';
+        return 'ходячая фигура';
+      }
+      if (n > 1) return `${n} фигуры`;
+      if (n === 1) return '1 фигура';
+      return 'фигура';
+    }
+
+    if (!/латекс|фольг|хром|агат|кристалл/i.test(s)) {
+      s = s.replace(
+        /^(\d+)\s+шар(?:а|ов|ы)?(?=\s|$)/i,
+        (_, num) => `${num} латексных шаров`
+      );
+    }
+
+    return s.replace(/\s{2,}/g, ' ').trim();
+  },
+
+  /** В состав «цифру» только если оператор сам написал слово «цифра». С фото не подмешиваем. */
   sanitizeAiDigitLines(lines, rawComposition, forcedCount) {
     const raw = String(rawComposition || '').toLowerCase().replace(/ё/g, 'е');
-    const fromText = this.compositionDigitCountFromText?.(raw) || 0;
-    const n = fromText || (forcedCount === 1 || forcedCount === 2 ? forcedCount : 0);
     const userMentionedDigit = /цифр/.test(raw);
-    const userAskedTwo = n === 2;
+    const fromText = this.compositionDigitCountFromText?.(raw) || 0;
+    const n = fromText || (userMentionedDigit && (forcedCount === 1 || forcedCount === 2) ? forcedCount : 0);
+    const userAskedTwo = n === 2 || (userMentionedDigit && forcedCount === 2);
     const arr = Array.isArray(lines) ? lines : String(lines || '').split(/\n/);
     return arr.map((line) => String(line || '').trim()).filter(Boolean).flatMap((line) => {
       const t = line.toLowerCase().replace(/ё/g, 'е');
       if (!/цифр/.test(t)) return [line];
-      if (!userMentionedDigit && !n) return [];
+      if (!userMentionedDigit) return [];
       if (userAskedTwo) return ['2 цифры'];
       return ['цифра'];
     });

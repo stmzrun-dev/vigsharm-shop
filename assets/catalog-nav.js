@@ -1009,13 +1009,13 @@
     'Букеты': 'images/ready/what-bouquet.webp?v=20261218-ready5d',
     'Коробка-сюрприз': 'images/ready/what-box.webp?v=20261218-ready5d',
     'Фотозона': 'images/ready/what-photozone.webp?v=20261218-ready5d',
-    'Гендер-пати': 'images/idea-gender.webp?v=20260924',
-    'Арки': 'images/ready/what-arch.webp?v=20260924clay2',
+    'Гендер-пати': 'images/idea-gender.webp?v=20261218-gender-circle',
+    'Арки': 'images/ready/what-arch.webp?v=20261218-arch2',
     'Шар-сюрприз': 'images/ready/what-surprise.webp?v=20261218-ready5d',
     'Из роз': 'images/ready/what-roses.webp?v=20261218-ready5d',
-    'На выписку': 'images/idea-discharge.webp?v=20260926c',
+    'На выписку': 'images/idea-discharge.webp?v=20261218-discharge3',
     'Юбилей': 'images/idea-jubilee.webp?v=20261218-jubilee-v3',
-    '1 годик': 'images/idea-1year.webp?v=20260926b'
+    '1 годик': 'images/idea-1year.webp?v=20261218-1year2'
   };
   var WHO_PICKS = [
     ['Для неё', 'Для неё'],
@@ -1028,20 +1028,20 @@
     ['1 годик', '1 годик']
   ];
   var UNIT_TYPES = [
-    ['Латекс', 'images/balloons/balloon-latex.webp?v=20260924c', 'latex', 'Латексные шары'],
-    ['С рисунком', 'images/balloons/balloon-print.webp?v=20260926p5', 'who', 'Шары с рисунком'],
-    ['Фольга', 'images/balloons/balloon-foil.webp?v=20260924c', 'who', 'Фольгированные фигуры'],
-    ['Ходячие', 'images/balloons/balloon-walker.webp?v=20260924d', 'who', 'Ходячие фигуры'],
-    ['Круги и звёзды', 'images/balloons/balloon-shapes.webp?v=20260924c', 'who', 'Круги, звёзды и сердца'],
-    ['Конфетти', 'images/balloons/balloon-confetti.webp?v=20260924c', '', 'Шары с конфетти'],
-    ['Хром', 'images/balloons/balloon-chrome.webp?v=20260924e', '', 'Шары хром'],
-    ['Браш', 'images/balloons/balloon-brush.webp?v=20261216', '', 'Шары Brush'],
-    ['Дабл стафф', 'images/balloons/balloon-double.webp?v=20261216', '', 'Дабл стафф'],
-    ['Парящие', 'images/balloons/balloon-float.webp?v=20261216c', '', 'Парящие шары'],
-    ['Super Agate', 'images/balloons/balloon-agate.webp?v=20260924e', '', 'Шары Super Agate'],
-    ['Bubble', 'images/balloons/balloon-bubble.webp?v=20261216b', '', 'Шары Bubble'],
-    ['Цифры', 'images/balloons/balloon-digit.webp?v=20260924c', '', 'Фольгированные цифры'],
-    ['С надписью', 'images/balloons/balloon-name.webp?v=20260926n5', '', 'Именные шары']
+    ['Латекс', 'icons/unit-pick-latex.webp?v=20261218-unit22', 'latex', 'Латексные шары'],
+    ['С рисунком', 'icons/unit-pick-print.webp?v=20261218-unit22', 'who', 'Шары с рисунком'],
+    ['Фольга', 'icons/unit-pick-foil.webp?v=20261218-unit22', 'who', 'Фольгированные фигуры'],
+    ['Ходячие', 'icons/unit-pick-walker.webp?v=20261218-unit22', 'who', 'Ходячие фигуры'],
+    ['Круги/звёзды/сердца', 'icons/unit-pick-shapes.webp?v=20261218-unit22', 'who', 'Круги, звёзды и сердца'],
+    ['Конфетти', 'icons/unit-pick-confetti.webp?v=20261218-unit22', '', 'Шары с конфетти'],
+    ['Хром', 'icons/unit-pick-chrome.webp?v=20261218-unit22', '', 'Шары хром'],
+    ['Браш', 'icons/unit-pick-brush.webp?v=20261218-unit22', '', 'Шары Brush'],
+    ['Дабл стафф', 'icons/unit-pick-double.webp?v=20261218-unit22', '', 'Дабл стафф'],
+    ['Парящие', 'icons/unit-pick-float.webp?v=20261218-unit22', '', 'Парящие шары'],
+    ['Super Agate', 'icons/unit-pick-agate.webp?v=20261218-unit22', '', 'Шары Super Agate'],
+    ['Bubble', 'icons/unit-pick-bubble.webp?v=20261218-unit22', '', 'Шары Bubble'],
+    ['Цифры', 'icons/unit-pick-digit.webp?v=20261218-unit22', '', 'Фольгированные цифры'],
+    ['С надписью', 'icons/unit-pick-name.webp?v=20261218-unit22', '', 'Именные шары']
   ];
   var NAMED_SHAPES = [
     ['heart-77', 'Большое сердце', '77 см'],
@@ -1232,10 +1232,10 @@
       title = 'Кому и что';
       lead = '';
       var who = [
-        ['Для девочки', 'images/who/who-girl.webp?v=20260924'],
-        ['Для мальчика', 'images/who/who-boy.webp?v=20260924'],
-        ['Для неё', 'images/who/who-her.webp?v=20260924'],
-        ['Для него', 'images/who/who-him.webp?v=20260924']
+        ['Для девочки', 'images/who/who-girl.webp?v=20261218-foil4'],
+        ['Для мальчика', 'images/who/who-boy.webp?v=20261218-foil4'],
+        ['Для неё', 'images/who/who-her.webp?v=20261218-roses'],
+        ['Для него', 'images/who/who-him.webp?v=20261218-foil4']
       ];
       var occasions = READY_MORE.concat(['Гендер-пати']);
       var what = READY_WHAT.filter(function (name) { return name !== 'Гендер-пати'; }).map(function (name) {
@@ -1476,10 +1476,10 @@
 
   function readyBands() {
     var who = [
-      ['Для девочки', 'images/who/who-girl.webp?v=20260924'],
-      ['Для мальчика', 'images/who/who-boy.webp?v=20260924'],
-      ['Для неё', 'images/who/who-her.webp?v=20260924'],
-      ['Для него', 'images/who/who-him.webp?v=20260924']
+      ['Для девочки', 'images/who/who-girl.webp?v=20261218-foil4'],
+      ['Для мальчика', 'images/who/who-boy.webp?v=20261218-foil4'],
+      ['Для неё', 'images/who/who-her.webp?v=20261218-roses'],
+      ['Для него', 'images/who/who-him.webp?v=20261218-foil4']
     ];
     var occasions = READY_MORE.concat(['Гендер-пати']);
     var what = READY_WHAT.filter(function (name) { return name !== 'Гендер-пати'; });

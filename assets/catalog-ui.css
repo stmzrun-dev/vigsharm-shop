@@ -800,6 +800,26 @@ body.has-catalog-photo-lightbox{overflow:hidden}
 .pick-hero.is-on{color:#1e293b}
 .pick-hero-ring img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;background:#fff6f1}
 .pick-hero-ring img.is-contain{object-fit:contain;padding:4px;box-sizing:border-box}
+/* «Какие шары»: картинка на весь кружок, contain, центр — важнее размеров из sections-place */
+.pick-band-what .pick-hero-ring,
+html body main#main-content.catalog-page .catalog-idea-board .pick-band-what .pick-hero-ring{
+  overflow:hidden!important;
+  background:#fff!important;
+}
+.pick-band-what .pick-hero-ring img,
+html body main#main-content.catalog-page .catalog-idea-board .pick-band-what .pick-hero-ring img{
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  border-radius:50%!important;
+  background:#fff!important;
+}
 .pick-hero b{display:block;font-size:11px;font-weight:750;line-height:1.2}
 .pick-more{display:flex;flex-wrap:wrap;gap:6px}
 .pick-more button{min-height:36px;padding:0 12px;border:1.5px solid #ebe6e3;border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:750;color:#5c534f;cursor:pointer}

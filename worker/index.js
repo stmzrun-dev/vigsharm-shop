@@ -1048,7 +1048,7 @@ async function fillRoseTableCard(env, {
   "title_alts": ["запасной крючок"],
   "short_description": "одно предложение, макс 110 символов",
   "full_description": "1–2 предложения: что на фото",
-  "composition": ["пункт состава"],
+  "composition": [],
   "category": "${roseCategory}",
   "character": "",
   "character_alts": [],
@@ -1066,11 +1066,11 @@ async function fillRoseTableCard(env, {
   "tags": ["${roseCategory}"]
 }
 Название — не «мишка из роз», не цвет списком и не состав.
-Состав: только текст пользователя. Исправь орфографию, числа не меняй, с фото ничего не добавляй.${operatorCharacterRule(operator_character)}`;
+composition: всегда []. Состав подставит сервер из текста оператора, с фото не дополняй.${operatorCharacterRule(operator_character)}`;
   const userPrompt = `Полка: ${roseCategory}
 Подсказка названия: ${title_hint || 'нет'}
 Цена (₽): ${priceNum > 0 ? priceNum : 'не указана'}
-Сырой состав: ${rawComposition || 'не указан'}
+Сырой состав (только для понимания; composition = []): ${rawComposition || 'не указан'}
 ${takenBlock}`;
   const messages = [
     { role: 'system', content: systemPrompt },
@@ -1503,7 +1503,7 @@ async function handleGenerateCard(request, env) {
   "title_alts": ["запасной крючок 1", "запасной крючок 2"],
   "short_description": "Одно предложение по фото (макс 110)",
   "full_description": "1–2 предложения: что на фото. Без «заказать»",
-  "composition": ["оформленный пункт 1", "пункт 2"],
+  "composition": [],
   "category": "ОДНА аудитория/повод из списка AUDIENCE",
   "character": "имя героя с фото или пустая строка",
   "character_alts": ["запасной персонаж 1", "запасной персонаж 2"],
@@ -1625,19 +1625,7 @@ ${BUDGET_OPTIONS.join(' | ')}
   • «Универсальные» без цифры: детский стиль/звери/герои → «Для детей»; нейтральные шары → не ставь «Для детей» по умолчанию
   • «Для любого возраста» — только если цифры нет и сцена совсем неоднозначна
 - occasion и target_audience: ВСЕГДА оставляй пустыми (повод/аудитория — только category и tags; свободные поля в админке убраны)
-- composition: оформи ТОЛЬКО сырой состав пользователя.
-  • НЕ добавляй позиции, которых нет во входе
-  • НЕ добавляй цвет (жёлтых/синих…), если пользователь цвет не написал → «5 латексных шаров», не «5 жёлтых шаров»
-  • один предмет — одна строка. Если во входе несколько предметов через запятую, разбей на отдельные пункты
-  • фигуры: без имени персонажа и без «фольгированная». «фигура Пикачу» → «фигура», «2 фигуры бабочек» → «2 фигуры». «фигура из шаров» не превращай в голую «фигуру»
-  • «ходячая фигура» без имени персонажа
-  • сердце, звезда, круг, цифра: без слова «фольгированн…». «сердце с индивидуальной надписью» → «сердце с надписью»
-  • «индивидуальная надпись» всегда сокращай до «с надписью» — слово «индивидуальн…» не оставляй
-  • бабл, шар баблс → «баблс». «стеклянный бабл» / «стеклянный баблс» НЕ схлопывай: это отдельный шар, оставь «стеклянный баблс»
-  • КОРОБКА: размер и «декор» в состав не пиши. «коробка с надписью». Если надписи нет — просто «коробка»
-  • НЕ считай и НЕ дополняй с фото
-  • НЕ включай в composition текст из скобок/подсказок оператора (пол, повод, «цифра», тематика) — это не пункты состава
-  • ОРФОГРАФИЯ: исправь опечатки и ошибки в словах пользователя (падежи, «надписью», «звезда», «сердце», «баблс/бабл»), смысл и числа не меняй
+- composition: ВСЕГДА возвращай пустой массив []. Состав подставит сервер из текста оператора. НЕ пиши composition, НЕ дополняй с фото, НЕ пересказывай фото в состав
 - Во всех текстовых полях (title, descriptions, composition, seo): грамотный русский, без орфографических ошибок
 - budget: только из BUDGET по цене пользователя
 - НЕ возвращай article и price${holidayRule}${boxRule}${bouquetRule}${figuresRule}${photozoneRule}${operatorCharacterRule(operatorCharacter)}`;
@@ -1669,7 +1657,7 @@ foil_digits = "${trustedDigits}" (число ${trustedNum}).
   const userPrompt = `Сгенерируй карточку:${foilFact}
 Подсказка названия: ${title_hint || 'не указано'}
 Цена (₽): ${priceNum > 0 ? priceNum : 'не указана'}
-Сырой состав от пользователя (оформи красиво, исправь орфографию, числа сохрани; скобки-подсказки уже убраны): ${rawComposition || 'не указан'}
+Сырой состав от пользователя (только для понимания карточки; в JSON composition = [] — сервер подставит сам): ${rawComposition || 'не указан'}
 ${hintsBlock}
 Сцена Studio Pro: ${scene || 'floor'}
 Подсказка типа изделия для tags: ${['wall_only', 'unit_balloon', 'ceiling', 'table'].includes(scene) || ((scene || '') === 'floor' && !floorAdvance) ? 'НЕ ставь «Напольные композиции»' : (typeHint || 'по фото')}
@@ -1836,6 +1824,64 @@ function applyDischargeCategoryPriority(data, rawComposition = '') {
   return data;
 }
 
+/**
+ * Состав только из текста оператора. Ответ ИИ по composition не используем.
+ * «5 шаров и напольная композиция» → ["5 латексных шаров", "напольная композиция"].
+ */
+function formatCompositionFromRaw(rawComposition) {
+  const raw = String(rawComposition || '').trim();
+  if (!raw) return [];
+
+  const stripBullet = (s) => String(s || '')
+    .replace(/^[\s•\-\u2014\u2013\*]+/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  const chunks = raw.split(/\n+|;\s*/).map(stripBullet).filter(Boolean);
+  const parts = [];
+  for (const chunk of chunks) {
+    const byComma = chunk.split(/,\s*/).map(stripBullet).filter(Boolean);
+    for (const piece of byComma) {
+      const byAnd = piece.split(/\s+(?:и|\+)\s+/i).map(stripBullet).filter(Boolean);
+      if (byAnd.length >= 2) parts.push(...byAnd);
+      else parts.push(piece);
+    }
+  }
+
+  return parts.map(formatOneCompositionItem).filter(Boolean);
+}
+
+function formatOneCompositionItem(line) {
+  let s = String(line || '').trim();
+  if (!s) return '';
+
+  s = s.replace(/фольгированн[а-яё]*/gi, '').replace(/\s{2,}/g, ' ').trim();
+
+  // «фигура из шаров» не схлопываем; «фигура Пикачу» / «2 фигуры бабочек» → без имени
+  if (/фигур/i.test(s) && !/из\s+шаров/i.test(s)) {
+    const countM = s.match(/^(\d+)\s+/);
+    const n = countM ? Number(countM[1]) : 0;
+    if (/ходяч/i.test(s)) {
+      if (n > 1) return `${n} ходячие фигуры`;
+      if (n === 1) return '1 ходячая фигура';
+      return 'ходячая фигура';
+    }
+    if (n > 1) return `${n} фигуры`;
+    if (n === 1) return '1 фигура';
+    return 'фигура';
+  }
+
+  // «N шаров» без материала → «N латексных шаров»
+  if (!/латекс|фольг|хром|агат|кристалл/i.test(s)) {
+    s = s.replace(
+      /^(\d+)\s+шар(?:а|ов|ы)?(?=\s|$)/i,
+      (_, num) => `${num} латексных шаров`
+    );
+  }
+
+  return s.replace(/\s{2,}/g, ' ').trim();
+}
+
 function sanitizeCompositionColors(lines, rawComposition) {
   const raw = String(rawComposition || '').toLowerCase();
   const colorRe = /жёлт\w*|желт\w*|син\w*|голуб\w*|роз\w*|красн\w*|зелён\w*|зелен\w*|фиолет\w*|оранж\w*|бел\w*|чёрн\w*|черн\w*|золот\w*|серебр\w*|хром\w*/gi;
@@ -1898,14 +1944,15 @@ function digitCountFromText(text) {
 
 function sanitizeCompositionDigitLines(lines, rawComposition, forcedCount) {
   const raw = String(rawComposition || '').toLowerCase().replace(/ё/g, 'е');
-  const fromText = digitCountFromText(raw);
-  const n = fromText || (forcedCount === 1 || forcedCount === 2 ? forcedCount : 0);
   const userMentionedDigit = /цифр/.test(raw);
-  const userAskedTwo = n === 2;
+  // Цифра с фото / из скобок «(цифра)» — только для галочки клиенту, в состав не подмешиваем.
+  const fromText = digitCountFromText(raw);
+  const n = fromText || (userMentionedDigit && (forcedCount === 1 || forcedCount === 2) ? forcedCount : 0);
+  const userAskedTwo = n === 2 || (userMentionedDigit && forcedCount === 2);
   return (lines || []).map((line) => String(line || '').trim()).filter(Boolean).flatMap((line) => {
     const t = line.toLowerCase().replace(/ё/g, 'е');
     if (!/цифр/.test(t)) return [line];
-    if (!userMentionedDigit && !n) return [];
+    if (!userMentionedDigit) return [];
     if (userAskedTwo) return ['2 цифры'];
     return ['цифра'];
   });
@@ -2081,16 +2128,8 @@ function sanitizeCardMetadata(data, scene = 'floor', price = 0, rawComposition =
   data.ask_character = data.character_confidence === 'medium' || data.character_confidence === 'low'
     || data.series_confidence === 'medium' || data.series_confidence === 'low';
 
-  if (Array.isArray(data.composition)) {
-    data.composition = data.composition.map(stripEmoji).filter(Boolean);
-  } else if (typeof data.composition === 'string') {
-    data.composition = data.composition.split(/\n|•|;/).map(stripEmoji).filter(Boolean);
-  } else {
-    data.composition = [];
-  }
-  if (!data.composition.length && rawComposition) {
-    data.composition = rawComposition.split(/[\n,;]+/).map(stripEmoji).filter(Boolean);
-  }
+  // Состав — только текст оператора. Ответ ИИ по composition отбрасываем (не дописываем с фото).
+  data.composition = formatCompositionFromRaw(rawComposition).map(stripEmoji).filter(Boolean);
 
   delete data.article;
   delete data.price;

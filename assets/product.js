@@ -174,6 +174,7 @@
   var deltaAck = false;
   var digitEditOpen = false;
   var insEditOpen = false;
+  var fulEditOpen = false;
   var stepUnlockTimer = null;
   var softScrollTimer = null;
 
@@ -1018,6 +1019,36 @@
     if (fulfillment === 'nearby') return 'Доставка за город';
     return 'Уточнить';
   }
+  function fulMeta() {
+    if (fulfillment === 'pickup') return { icon: 'icons/ful-pickup.webp?v=4', title: 'Самовывоз', hint: 'Бесплатно' };
+    if (fulfillment === 'armavir') return { icon: 'icons/ful-city.webp?v=4', title: 'По городу', hint: '+' + cityRub() };
+    if (fulfillment === 'nearby') return { icon: 'icons/ful-far.webp?v=4', title: 'За город', hint: 'Рассчитаем' };
+    return null;
+  }
+  function showFulPad() {
+    return !fulfillment || fulEditOpen;
+  }
+  function fulPadHtml() {
+    return '<div class="client-ful fulfillment-options is-pick' + (allowsPickup() ? '' : ' is-delivery-only') + '">' +
+      (allowsPickup()
+        ? '<button type="button" class="' + (fulfillment === 'pickup' ? 'selected' : '') + '" data-act="ful" data-v="pickup" aria-label="Самовывоз" aria-pressed="' + (fulfillment === 'pickup') + '"><span class="ful-icon"><img src="icons/ful-pickup.webp?v=4" alt="" width="48" height="48"/></span><strong>Самовывоз</strong><small>Бесплатно</small></button>'
+        : '') +
+      '<button type="button" class="' + (fulfillment === 'armavir' ? 'selected' : '') + '" data-act="ful" data-v="armavir" aria-label="По городу" aria-pressed="' + (fulfillment === 'armavir') + '"><span class="ful-icon"><img src="icons/ful-city.webp?v=4" alt="" width="48" height="48"/></span><strong>По городу</strong><small>+' + cityRub() + '</small></button>' +
+      '<button type="button" class="' + (fulfillment === 'nearby' ? 'selected' : '') + '" data-act="ful" data-v="nearby" aria-label="За город" aria-pressed="' + (fulfillment === 'nearby') + '"><span class="ful-icon"><img src="icons/ful-far.webp?v=4" alt="" width="48" height="48"/></span><strong>За город</strong><small>Рассчитаем</small></button>' +
+      '</div>';
+  }
+  function fulCompactHtml() {
+    var m = fulMeta();
+    if (!m) return '';
+    return '<div class="ful-picked-card">' +
+      '<span class="ful-picked-icon" aria-hidden="true"><img src="' + m.icon + '" alt="" width="72" height="72"/></span>' +
+      '<div class="ful-picked-meta"><strong>' + esc(m.title) + '</strong><span>' + esc(m.hint) + '</span></div>' +
+      '<button type="button" class="digit-picked-edit" data-act="ful-edit">Изменить</button>' +
+      '</div>' +
+      (fulfillment === 'pickup'
+        ? '<a class="pickup-studio" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>'
+        : '');
+  }
 
   function storyProgressHtml(activeStep) {
     var steps = flowStepList();
@@ -1310,17 +1341,14 @@
 
     if (clientStepVisible('client-ful')) {
       html += '<section class="client-block' + (next === 'client-ful' ? ' is-next' : fulfillment ? ' is-done' : '') + '" id="client-ful">' +
-        '<h3 class="client-block-title">Как получить</h3>' +
-        '<p class="client-digit-picked">' + esc(fulStatusText()) + '</p>' +
-        '<div class="client-ful fulfillment-options' + (!fulfillment ? ' is-pick' : '') + (allowsPickup() ? '' : ' is-delivery-only') + '">' +
-        (allowsPickup()
-          ? '<button type="button" class="' + (fulfillment === 'pickup' ? 'selected' : '') + '" data-act="ful" data-v="pickup" aria-label="Самовывоз" aria-pressed="' + (fulfillment === 'pickup') + '"><span class="ful-icon"><img src="icons/ful-pickup.webp?v=4" alt="" width="48" height="48"/></span><strong>Самовывоз</strong><small>Бесплатно</small></button>'
-          : '') +
-        '<button type="button" class="' + (fulfillment === 'armavir' ? 'selected' : '') + '" data-act="ful" data-v="armavir" aria-label="По городу" aria-pressed="' + (fulfillment === 'armavir') + '"><span class="ful-icon"><img src="icons/ful-city.webp?v=4" alt="" width="48" height="48"/></span><strong>По городу</strong><small>+' + cityRub() + '</small></button>' +
-        '<button type="button" class="' + (fulfillment === 'nearby' ? 'selected' : '') + '" data-act="ful" data-v="nearby" aria-label="За город" aria-pressed="' + (fulfillment === 'nearby') + '"><span class="ful-icon"><img src="icons/ful-far.webp?v=4" alt="" width="48" height="48"/></span><strong>За город</strong><small>Рассчитаем</small></button>' +
-        '</div>' +
-        (fulfillment === 'pickup' ? '<a class="pickup-studio" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>' : '') +
-        '</section>';
+        '<h3 class="client-block-title">Как получить</h3>';
+      if (showFulPad()) {
+        html += '<p class="client-digit-picked">' + (fulfillment ? 'Можно поменять' : 'Выберите, как получить') + '</p>' +
+          fulPadHtml();
+      } else {
+        html += fulCompactHtml();
+      }
+      html += '</section>';
     }
 
     if (clientStepVisible('client-addr')) {
@@ -2073,6 +2101,12 @@
             try { focusIns.focus({ preventScroll: true }); } catch (e) { try { focusIns.focus(); } catch (_) {} }
           }
         });
+      } else if (act === 'ful-edit') {
+        el.addEventListener('click', function () {
+          fulEditOpen = true;
+          render();
+          softScrollTo('client-ful');
+        });
       } else if (act === 'digit2') {
         el.addEventListener('click', function () {
           digit2 = el.getAttribute('data-v');
@@ -2407,6 +2441,7 @@
         el.addEventListener('click', function () {
           fulfillment = el.getAttribute('data-v');
           if (fulfillment === 'pickup') address = '';
+          fulEditOpen = false;
           clearFlowEditIf('fulfill');
           render();
           softScrollTo(clientNextId());

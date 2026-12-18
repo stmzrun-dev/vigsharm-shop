@@ -1510,6 +1510,58 @@ a.pickup-studio{
     border-radius:50%;
     pointer-events:none;
   }
+  .ful-picked-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:4px;
+    padding:10px 12px 10px 10px;
+    border:1.5px solid #ffd9d0;
+    border-radius:18px;
+    background:#fff8f5;
+  }
+  .ful-picked-icon{
+    flex:0 0 auto;
+    width:56px;
+    height:56px;
+    display:grid;
+    place-items:center;
+  }
+  .ful-picked-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+  }
+  .ful-picked-meta{
+    flex:1 1 auto;
+    min-width:0;
+    display:grid;
+    gap:2px;
+  }
+  .ful-picked-meta strong{
+    font-size:16px;
+    font-weight:800;
+    color:#2a2a32;
+    line-height:1.15;
+  }
+  .ful-picked-meta span{
+    font-size:12px;
+    font-weight:600;
+    color:#9a9aa3;
+  }
+  @media (max-width:767px){
+    .ful-picked-icon{width:52px;height:52px}
+    .ful-picked-meta strong{font-size:15px}
+  }
+  @media (min-width:768px) and (max-width:1020px){
+    .ful-picked-icon{width:60px;height:60px}
+    .ful-picked-meta strong{font-size:17px}
+  }
+  @media (min-width:1021px){
+    .ful-picked-icon{width:64px;height:64px}
+    .ful-picked-meta strong{font-size:17px}
+  }
   .client-ins input,
   .client-ins textarea{
     width:100%;

@@ -12,7 +12,7 @@
       "catalog_category": "Арки",
       "catalog_query": "Классическая арка",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "arch-organic",
@@ -25,7 +25,7 @@
       "catalog_category": "Арки",
       "catalog_query": "Разнокалиберная арка",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "foil-round",
@@ -38,7 +38,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Круг, звезда или сердце",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "foil-text",
@@ -51,33 +51,33 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "С надписью",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "foil-figure",
       "group_id": "foil",
       "sort_order": 3,
       "title": "Фольгированная фигура",
-      "price": 500,
+      "price": 350,
       "price_from": 1,
       "unit": "",
       "catalog_category": "Шары поштучно",
       "catalog_query": "Фольгированная фигура",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "walker",
       "group_id": "foil",
       "sort_order": 4,
       "title": "Ходячая фигура",
-      "price": 300,
+      "price": 350,
       "price_from": 1,
       "unit": "",
       "catalog_category": "Шары поштучно",
       "catalog_query": "Ходячая фигура",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "digit",
@@ -90,7 +90,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Фольгированная цифра",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "latex",
@@ -103,7 +103,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Латексный шар",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "print",
@@ -116,7 +116,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Шар с рисунком",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "confetti",
@@ -129,7 +129,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Шар с конфетти",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "chrome",
@@ -142,7 +142,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Шар хром",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "agate",
@@ -155,7 +155,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Шар супер-агат",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "brush",
@@ -168,7 +168,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Шар браш",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "float",
@@ -181,7 +181,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Парящие шары",
       "subhead": "леска, грузик и мелкие шарики",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "double",
@@ -194,7 +194,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Дабл стафф",
       "subhead": "стекло или конфетти между слоями",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "figure",
@@ -207,7 +207,7 @@
       "catalog_category": "Фигуры из шаров",
       "catalog_query": "Фигура из шаров",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "flower",
@@ -220,7 +220,7 @@
       "catalog_category": "Цветы из шаров",
       "catalog_query": "Цветок из шаров",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "gender",
@@ -233,20 +233,20 @@
       "catalog_category": "Гендер-пати",
       "catalog_query": "Гендерный шар",
       "subhead": "Коробки, баблс и сюрпризы",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "surprise",
       "group_id": "special",
       "sort_order": 4,
       "title": "Шар-сюрприз",
-      "price": 1000,
+      "price": 1500,
       "price_from": 1,
       "unit": "",
       "catalog_category": "Шар-сюрприз",
       "catalog_query": "Шар-сюрприз",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "kraft",
@@ -259,7 +259,7 @@
       "catalog_category": "Крафтовый букет",
       "catalog_query": "Крафтовый букет",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "box",
@@ -272,20 +272,20 @@
       "catalog_category": "Коробка-сюрприз",
       "catalog_query": "Коробка-сюрприз",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "bubble",
       "group_id": "special",
       "sort_order": 7,
       "title": "Баблс с наполнением и надписью",
-      "price": 1200,
+      "price": 1500,
       "price_from": 1,
       "unit": "",
       "catalog_category": "Шары поштучно",
       "catalog_query": "Баблс с наполнением и надписью",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
       "id": "glass-bubble",
@@ -298,7 +298,7 @@
       "catalog_category": "Шары поштучно",
       "catalog_query": "Стеклянный баблс с надписью",
       "subhead": "",
-      "updated_at": "2026-12-17T08:33:35.966Z"
+      "updated_at": "2026-12-18T13:38:53.223Z"
     }
   ]
 }

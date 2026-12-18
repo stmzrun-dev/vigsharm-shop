@@ -57,8 +57,8 @@
     if (/тассел|tassel/.test(t) && !/бабл|bubble|стеклян/.test(t)) return 'tassel';
     if (/арк/.test(t)) return 'arch';
     if (/фотозон|мольберт|каркас/.test(t)) return 'photozone';
-    // Скрутка / «фигура из шаров» ≠ фольгированная фигура
-    if (/скрутк|фигур\w*\s+из\s+шар/.test(t)) return 'twist';
+    // Скрутка / «фигура из шаров» ≠ фольгированная фигура (\w не берёт кириллицу)
+    if (/скрутк|фигур.*из\s*шар/.test(t)) return 'twist';
     if (/фигур|персонаж|зайц|единорог|бабоч/.test(t)) return 'figure';
     if (/напольн|стойк/.test(t)) return 'floor';
     if (/ромаш|лили|тюльпан|цветк|цветы|цветов/.test(t)) return 'tulip';

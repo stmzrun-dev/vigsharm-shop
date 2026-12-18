@@ -883,3 +883,37 @@ html body button{
     transform:none!important;
   }
 }
+
+/* Tablet and PC: a whole number of showcase cards fills the row.
+   Phone keeps the peeking carousel in site-marshmallow.css. */
+@media (min-width:768px){
+  html body main#main-content .ny-showcase-scroll{
+    gap:12px;
+    padding:10px 10px 16px;
+    scroll-padding-inline:10px;
+    box-sizing:border-box;
+  }
+  html body main#main-content a.ny-showcase-card{
+    box-sizing:border-box;
+    max-width:none;
+    scroll-snap-align:start;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content a.ny-showcase-card{
+    flex:0 0 calc((100% - 36px) / 4);
+    width:calc((100% - 36px) / 4);
+  }
+}
+@media (min-width:1021px) and (max-width:1279px){
+  html body main#main-content a.ny-showcase-card{
+    flex:0 0 calc((100% - 48px) / 5);
+    width:calc((100% - 48px) / 5);
+  }
+}
+@media (min-width:1280px){
+  html body main#main-content a.ny-showcase-card{
+    flex:0 0 calc((100% - 60px) / 6);
+    width:calc((100% - 60px) / 6);
+  }
+}

@@ -2089,6 +2089,8 @@ html body main#main-content #characters .character-card{
   background-image:none!important;
   box-shadow:var(--mm-shadow)!important;
   overflow:hidden!important;
+  padding:0!important;
+  gap:0!important;
   transition:transform .15s ease, box-shadow .15s ease!important;
 }
 html body main#main-content #characters a.character-card:hover,
@@ -2098,47 +2100,37 @@ html body main#main-content #characters .character-card:hover{
   border:0!important;
   border-color:transparent!important;
 }
+/* Photo flush to card — no pastel well / double frame */
 html body main#main-content #characters .character-picture{
-  background:#fff5eb!important;
+  background:#fff!important;
   border:0!important;
+  border-radius:0!important;
   overflow:hidden!important;
-  padding:8px!important;
+  padding:0!important;
   box-sizing:border-box!important;
 }
-html body main#main-content #characters .character-card:nth-child(6n+1) .character-picture{
-  background:#fff1f0!important;
-}
-html body main#main-content #characters .character-card:nth-child(6n+2) .character-picture{
-  background:#fff5eb!important;
-}
-html body main#main-content #characters .character-card:nth-child(6n+3) .character-picture{
-  background:#fffbeb!important;
-}
-html body main#main-content #characters .character-card:nth-child(6n+4) .character-picture{
-  background:#eefbf2!important;
-}
-html body main#main-content #characters .character-card:nth-child(6n+5) .character-picture{
-  background:#eef6ff!important;
-}
-html body main#main-content #characters .character-card:nth-child(6n) .character-picture{
-  background:#f5f0ff!important;
+html body main#main-content #characters .character-card:nth-child(n) .character-picture{
+  background:#fff!important;
 }
 html body main#main-content #characters .character-picture img{
   width:100%!important;
   height:100%!important;
   object-fit:contain!important;
   object-position:center!important;
-  background:transparent!important;
-  border-radius:10px!important;
+  background:#fff!important;
+  border-radius:0!important;
   transform:none!important;
 }
 html body main#main-content #characters .character-card>strong{
   color:#1e293b!important;
   font-weight:800!important;
   letter-spacing:-.02em!important;
+  padding:12px 14px 16px!important;
+  box-sizing:border-box!important;
 }
 html body main#main-content #characters .all-characters{
-  border:1px solid rgba(30,30,40,.08)!important;
+  border:0!important;
+  border-width:0!important;
   background:#fff!important;
   background-image:none!important;
   box-shadow:var(--mm-shadow)!important;
@@ -2149,13 +2141,24 @@ html body main#main-content #characters .all-characters{
 html body main#main-content #characters .all-characters:hover{
   transform:translateY(-1px)!important;
   box-shadow:var(--mm-shadow-hover)!important;
-  border-color:rgba(30,30,40,.12)!important;
+  border:0!important;
+  border-color:transparent!important;
 }
 
 @media (max-width:1020px){
   html body main#main-content #characters a.character-card,
   html body main#main-content #characters .character-card{
     border-radius:18px!important;
+    padding:0!important;
+    gap:0!important;
+  }
+  html body main#main-content #characters .character-picture{
+    padding:0!important;
+    border-radius:0!important;
+    background:#fff!important;
+  }
+  html body main#main-content #characters .character-card>strong{
+    padding:10px 12px 14px!important;
   }
 }
 
@@ -2163,9 +2166,16 @@ html body main#main-content #characters .all-characters:hover{
   html body main#main-content #characters a.character-card,
   html body main#main-content #characters .character-card{
     border-radius:18px!important;
+    padding:0!important;
+    gap:0!important;
   }
   html body main#main-content #characters .character-picture{
-    padding:6px!important;
+    padding:0!important;
+    border-radius:0!important;
+    background:#fff!important;
+  }
+  html body main#main-content #characters .character-card>strong{
+    padding:8px 10px 12px!important;
   }
   /* Carousel: no mandatory snap (it ate side pad); width from track */
   html body main#main-content #characters .character-scroll:not(.characters-expanded){
@@ -6577,5 +6587,35 @@ html.js-mm-motion .mm-reveal-child.is-in{
     transform:none!important;
     transition:none!important;
     will-change:auto!important;
+  }
+}
+
+/* Side room so card frames/shadows are not clipped on the left and right.
+   Shadow blur is ~30px. Phone characters already sit 32px in; steps and
+   delivery cards were flush to the 16px gutter. Tablet inset was 20px. */
+@media (max-width:767px){
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+}
+@media (min-width:768px) and (max-width:1020px){
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+}
+@media (min-width:1021px){
+  html body main#main-content #characters.characters-section,
+  html body main#main-content #delivery.steps-section,
+  html body main#main-content .service-info,
+  html body main#main-content .service-info.section{
+    padding-left:12px!important;
+    padding-right:12px!important;
   }
 }

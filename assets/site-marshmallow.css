@@ -4367,6 +4367,13 @@ html body footer.catalog-footer .footer-cta button{
   html body footer.catalog-footer .footer-cta{
     flex-direction:column!important;
     align-items:stretch!important;
+    padding:18px 16px!important;
+    gap:12px!important;
+  }
+  /* Column flex: 16em basis was vertical empty space under the copy */
+  html body footer.catalog-footer .footer-cta > div{
+    flex:0 1 auto!important;
+    max-width:none!important;
   }
   html body footer.catalog-footer .footer-cta button{
     margin-left:0!important;

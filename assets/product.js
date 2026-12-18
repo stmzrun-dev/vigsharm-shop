@@ -175,6 +175,8 @@
   var digitEditOpen = false;
   var insEditOpen = false;
   var fulEditOpen = false;
+  var whenEditOpen = false;
+  var contactEditOpen = false;
   var stepUnlockTimer = null;
   var softScrollTimer = null;
 
@@ -927,11 +929,73 @@
     if (!parts.length) return 'Выберите дату и время';
     return 'Выбрано: ' + parts.join(', ');
   }
+  function whenCompactLabel() {
+    var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var parts = [];
+    if (orderDate) {
+      var a = String(orderDate).split('-');
+      if (a.length === 3) parts.push(Number(a[2]) + ' ' + months[Number(a[1]) - 1]);
+      else parts.push(dateLabel());
+    }
+    if (orderTime) parts.push(timeLabel());
+    return parts.join(', ');
+  }
+  function showWhenPad() {
+    return !whenOk() || whenEditOpen;
+  }
+  function whenPadHtml() {
+    return '<div class="order-date-row" role="group" aria-label="Дата и время">' +
+      '<div class="order-date-field">' + calendarHtml() + '</div>' +
+      '<div class="order-time-field">' + timeHtml() + '</div></div>';
+  }
+  function whenCompactHtml() {
+    var label = whenCompactLabel();
+    if (!label) return '';
+    return '<div class="when-picked-card">' +
+      '<span class="when-picked-icons" aria-hidden="true">' +
+      '<img src="icons/dt-date.webp?v=2" alt="" width="56" height="56"/>' +
+      '<img src="icons/dt-time.webp?v=2" alt="" width="56" height="56"/>' +
+      '</span>' +
+      '<div class="when-picked-meta"><strong>' + esc(label) + '</strong><span>к получению</span></div>' +
+      '<button type="button" class="digit-picked-edit" data-act="when-edit">Изменить</button>' +
+      '</div>';
+  }
   function contactStatusText() {
     if (!phoneOk()) return 'Укажите телефон';
     var name = String(customerName || '').trim();
     var phone = String(customerPhone || '').trim();
     return 'Выбрано: ' + (name ? name + ', ' + phone : phone);
+  }
+  function showContactPad() {
+    return !phoneOk() || contactEditOpen;
+  }
+  function contactPadHtml() {
+    return '<div class="contact-clay' + (phoneOk() ? ' is-on' : '') + '"><img src="icons/phone-smartphone.webp?v=1" alt="" width="72" height="72"/></div>' +
+      contactFieldsHtml();
+  }
+  function contactCompactHtml() {
+    var phone = String(customerPhone || '').trim();
+    var name = String(customerName || '').trim();
+    var note = String(orderNote || '').trim();
+    var sub = name || (note ? 'есть комментарий' : 'для заявки');
+    return '<div class="contact-picked-card">' +
+      '<span class="contact-picked-icon" aria-hidden="true"><img src="icons/phone-smartphone.webp?v=1" alt="" width="72" height="72"/></span>' +
+      '<div class="contact-picked-meta"><strong>' + esc(phone) + '</strong><span>' + esc(sub) + '</span></div>' +
+      '<button type="button" class="digit-picked-edit" data-act="contact-edit">Изменить</button>' +
+      '</div>';
+  }
+  function maybeCollapseContactPad() {
+    if (!useMobileFlow() || !phoneOk()) return;
+    setTimeout(function () {
+      if (!phoneOk()) return;
+      var block = root && root.querySelector('#client-contact');
+      var active = document.activeElement;
+      if (block && active && block.contains(active)) return;
+      // Already compact — nothing to close.
+      if (!root.querySelector('#client-contact [data-act="phone"]')) return;
+      contactEditOpen = false;
+      render();
+    }, 0);
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dateLabel() {
@@ -1361,20 +1425,26 @@
 
     if (clientStepVisible('client-when')) {
       html += '<section class="client-block client-when' + (next === 'client-when' ? ' is-next' : whenOk() ? ' is-done' : '') + '" id="client-when">' +
-        '<h3 class="client-block-title">Дата и время</h3>' +
-        '<p class="client-digit-picked">' + esc(whenStatusText()) + '</p>' +
-        '<div class="order-date-row" role="group" aria-label="Дата и время">' +
-        '<div class="order-date-field">' + calendarHtml() + '</div>' +
-        '<div class="order-time-field">' + timeHtml() + '</div></div></section>';
+        '<h3 class="client-block-title">Дата и время</h3>';
+      if (showWhenPad()) {
+        html += '<p class="client-digit-picked">' + (whenOk() ? 'Можно поменять' : 'Выберите дату и время') + '</p>' +
+          whenPadHtml();
+      } else {
+        html += whenCompactHtml();
+      }
+      html += '</section>';
     }
 
     if (clientStepVisible('client-contact')) {
       html += '<section class="client-block client-contact' + (next === 'client-contact' ? ' is-next' : phoneOk() ? ' is-done' : '') + '" id="client-contact">' +
-        '<h3 class="client-block-title">Контакт для заявки</h3>' +
-        '<p class="client-digit-picked">' + esc(contactStatusText()) + '</p>' +
-        '<div class="contact-clay' + (phoneOk() ? ' is-on' : '') + '"><img src="icons/phone-smartphone.webp?v=1" alt="" width="72" height="72"/></div>' +
-        contactFieldsHtml() +
-        '</section>';
+        '<h3 class="client-block-title">Контакт для заявки</h3>';
+      if (showContactPad()) {
+        html += '<p class="client-digit-picked">' + (phoneOk() ? 'Можно поменять' : 'Укажите телефон') + '</p>' +
+          contactPadHtml();
+      } else {
+        html += contactCompactHtml();
+      }
+      html += '</section>';
     }
 
     html += '</div>';
@@ -2107,6 +2177,24 @@
           render();
           softScrollTo('client-ful');
         });
+      } else if (act === 'when-edit') {
+        el.addEventListener('click', function () {
+          whenEditOpen = true;
+          datePickerOpen = false;
+          timePickerOpen = false;
+          render();
+          softScrollTo('client-when');
+        });
+      } else if (act === 'contact-edit') {
+        el.addEventListener('click', function () {
+          contactEditOpen = true;
+          render();
+          softScrollTo('client-contact');
+          var focusPhone = root.querySelector('#client-contact [data-act="phone"]');
+          if (focusPhone && focusPhone.focus) {
+            try { focusPhone.focus({ preventScroll: true }); } catch (e) { try { focusPhone.focus(); } catch (_) {} }
+          }
+        });
       } else if (act === 'digit2') {
         el.addEventListener('click', function () {
           digit2 = el.getAttribute('data-v');
@@ -2328,6 +2416,7 @@
           // Clear lonely "+7" prefix if no actual digits entered
           if (el.value === '+7') { el.value = ''; customerPhone = ''; }
           onPhoneEdit();
+          maybeCollapseContactPad();
         });
         el.addEventListener('focus', function () {
           stopPhonePoll();
@@ -2358,6 +2447,7 @@
         el.addEventListener('blur', function () {
           stopNamePoll();
           onNameEdit();
+          maybeCollapseContactPad();
         });
         el.addEventListener('focus', function () {
           stopNamePoll();
@@ -2367,6 +2457,9 @@
         el.addEventListener('input', function () {
           orderNote = el.value.slice(0, 200);
           saveDraft();
+        });
+        el.addEventListener('blur', function () {
+          maybeCollapseContactPad();
         });
       } else if (act === 'hp') {
         el.addEventListener('input', function () { honeypot = el.value; });
@@ -2411,6 +2504,7 @@
           calView.y = Number(parts[0]) || calView.y;
           calView.m = Number(parts[1]) || calView.m;
           datePickerOpen = false;
+          if (whenOk()) whenEditOpen = false;
           render();
           softScrollTo(clientNextId());
         });
@@ -2434,6 +2528,7 @@
           e.stopPropagation();
           orderTime = el.getAttribute('data-v') || '';
           timePickerOpen = false;
+          if (whenOk()) whenEditOpen = false;
           render();
           softScrollTo(clientNextId());
         });

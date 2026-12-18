@@ -566,7 +566,7 @@ body.has-photo-lightbox{
 }
 a.pickup-studio{
   display:inline-block;
-  margin:10px 0 0;
+  margin:12px 2px 2px;
   color:#ff6b5a;
   font-size:14px;
   font-weight:650;
@@ -1163,6 +1163,11 @@ a.pickup-studio{
   .product-page.is-client-order .client-order:has(#client-contact){
     padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));
   }
+  /* Order ready — related block follows; beat :has(#client-contact) specificity */
+  .product-page.is-client-order.is-order-ready .client-order,
+  .product-page.is-client-order.is-order-ready .client-order:has(#client-contact){
+    padding-bottom:4px;
+  }
   .product-page.is-client-order .product-lead{
     display:none!important;
   }
@@ -1510,7 +1515,12 @@ a.pickup-studio{
     border-radius:50%;
     pointer-events:none;
   }
-  .ful-picked-card{
+  /* Shared compact summary language for ful / when / contact */
+  .ful-picked-card,
+  .when-picked-card,
+  .contact-picked-card,
+  .ins-picked-card,
+  .digit-picked-card{
     display:flex;
     align-items:center;
     gap:12px;
@@ -1561,6 +1571,95 @@ a.pickup-studio{
   @media (min-width:1021px){
     .ful-picked-icon{width:64px;height:64px}
     .ful-picked-meta strong{font-size:17px}
+  }
+  .when-picked-icons{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:2px;
+  }
+  .when-picked-icons img{
+    width:44px;
+    height:44px;
+    object-fit:contain;
+    display:block;
+  }
+  .when-picked-meta{
+    flex:1 1 auto;
+    min-width:0;
+    display:grid;
+    gap:2px;
+  }
+  .when-picked-meta strong{
+    font-size:15px;
+    font-weight:800;
+    color:#2a2a32;
+    line-height:1.2;
+  }
+  .when-picked-meta span{
+    font-size:12px;
+    font-weight:600;
+    color:#9a9aa3;
+  }
+  @media (max-width:767px){
+    .when-picked-icons img{width:40px;height:40px}
+    .when-picked-meta strong{font-size:14px}
+  }
+  @media (min-width:768px) and (max-width:1020px){
+    .when-picked-icons img{width:48px;height:48px}
+    .when-picked-meta strong{font-size:16px}
+  }
+  @media (min-width:1021px){
+    .when-picked-icons img{width:52px;height:52px}
+    .when-picked-meta strong{font-size:16px}
+  }
+  .contact-picked-icon{
+    flex:0 0 auto;
+    width:56px;
+    height:56px;
+    display:grid;
+    place-items:center;
+  }
+  .contact-picked-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+  }
+  .contact-picked-meta{
+    flex:1 1 auto;
+    min-width:0;
+    display:grid;
+    gap:2px;
+  }
+  .contact-picked-meta strong{
+    font-size:15px;
+    font-weight:800;
+    color:#2a2a32;
+    line-height:1.2;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .contact-picked-meta span{
+    font-size:12px;
+    font-weight:600;
+    color:#9a9aa3;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  @media (max-width:767px){
+    .contact-picked-icon{width:52px;height:52px}
+    .contact-picked-meta strong{font-size:14px}
+  }
+  @media (min-width:768px) and (max-width:1020px){
+    .contact-picked-icon{width:60px;height:60px}
+    .contact-picked-meta strong{font-size:16px}
+  }
+  @media (min-width:1021px){
+    .contact-picked-icon{width:64px;height:64px}
+    .contact-picked-meta strong{font-size:16px}
   }
   .client-ins input,
   .client-ins textarea{

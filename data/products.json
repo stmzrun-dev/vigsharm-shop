@@ -2,6 +2,48 @@
   "ok": true,
   "products": [
     {
+      "id": "ad5f054b-ac43-4446-ac98-be87f12f5309",
+      "title": "Черновик",
+      "article": null,
+      "price": 0,
+      "short_description": "",
+      "full_description": "",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "",
+      "character": null,
+      "age_group": "Для любого возраста",
+      "budget": "5 000–8 000 ₽",
+      "series_name": null,
+      "occasion": null,
+      "target_audience": null,
+      "seo_title": "",
+      "seo_description": "",
+      "slug": "chernovik-4",
+      "scene": "floor",
+      "tags": [],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/1818e7cf-d7a4-49d5-9793-45493a6aff56.jpg",
+        "photo_dhash": "0f2feed4cccce8d4",
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/1818e7cf-d7a4-49d5-9793-45493a6aff56.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/1818e7cf-d7a4-49d5-9793-45493a6aff56.jpg",
+      "status": "draft",
+      "show_on_site": false,
+      "created_at": "2026-12-18T20:12:39.962Z",
+      "updated_at": "2026-12-18T20:12:39.962Z",
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f19450d5-dd02-4172-9f8b-437b93e72cad.webp"
+    },
+    {
       "id": "4eb7d96c-9943-4e54-b90b-76b68f474af2",
       "title": "Волшебница морей",
       "article": "GRL-217",

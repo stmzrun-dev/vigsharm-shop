@@ -118,7 +118,7 @@ const UNIT_BALLOON_TYPES = {
   foil: { value: 'foil', title: 'Фольга', tag: 'Фольгированные фигуры', hasSize: true, hasWho: true, hasHoliday: true },
   digit: { value: 'digit', title: 'Цифры', tag: 'Фольгированные цифры', hasDigit: true, hasHoliday: true },
   walker: { value: 'walker', title: 'Ходячие', tag: 'Ходячие фигуры', hasSize: true, hasWho: true, hasHoliday: true },
-  shapes: { value: 'shapes', title: 'Круги/звёзды/сердца', tag: 'Круги, звёзды и сердца', hasHoliday: true },
+  shapes: { value: 'shapes', title: 'Сердца/звёзды', tag: 'Круги, звёзды и сердца', hasHoliday: true },
   named: { value: 'named', title: 'С надписью', tag: 'Именные шары', hasSize: true, hasInk: true, plainShelf: true }
 };
 

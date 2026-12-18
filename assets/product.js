@@ -173,6 +173,7 @@
   var flowMedia = null;
   var deltaAck = false;
   var digitEditOpen = false;
+  var insEditOpen = false;
   var stepUnlockTimer = null;
   var softScrollTimer = null;
 
@@ -1052,6 +1053,40 @@
   function showDigitPad() {
     return !digitsOk() || digitEditOpen;
   }
+  function showInsPad() {
+    return !inscriptionOk() || insEditOpen;
+  }
+  function insLiveSizeClass(text) {
+    var n = String(text || '').trim().length;
+    if (n > 36) return ' is-xl';
+    if (n > 22) return ' is-long';
+    if (n > 12) return ' is-mid';
+    return '';
+  }
+  function insPadHtml() {
+    var raw = String(inscription || '').trim();
+    var shown = raw || 'Ваш текст';
+    return '<div class="ins-stage">' +
+      '<div class="ins-live' + (raw ? ' is-filled' : ' is-empty') + '" aria-hidden="true">' +
+      '<img class="ins-live-foil" src="icons/ins-foil-round.webp?v=5" alt="" width="560" height="560" decoding="async"/>' +
+      '<span class="ins-live-text' + insLiveSizeClass(raw) + '"><span class="ins-live-ink">' + esc(shown) + '</span></span>' +
+      '</div>' +
+      '<label class="client-ins' + (raw ? ' is-filled' : '') + '">' +
+      '<input value="' + esc(inscription) + '" maxlength="40" data-act="inscription" placeholder="Напишите здесь" inputmode="text" autocomplete="off"/>' +
+      '</label>' +
+      '</div>';
+  }
+  function insCompactHtml() {
+    var raw = String(inscription || '').trim();
+    if (!raw) return '';
+    return '<div class="ins-picked-card">' +
+      '<div class="ins-picked-foil" aria-hidden="true">' +
+      '<img class="ins-live-foil" src="icons/ins-foil-round.webp?v=5" alt="" width="560" height="560" decoding="async"/>' +
+      '</div>' +
+      '<div class="ins-picked-meta"><strong>' + esc(raw) + '</strong><span>на шаре</span></div>' +
+      '<button type="button" class="digit-picked-edit" data-act="ins-edit">Изменить</button>' +
+      '</div>';
+  }
   function digitsCompactHtml() {
     var list = pickedDigitList();
     if (!list.length) return '';
@@ -1257,13 +1292,14 @@
           '</label></section>';
       } else {
         html += '<section class="client-block' + (next === 'client-ins' ? ' is-next' : inscriptionOk() ? ' is-done' : '') + '" id="client-ins">' +
-          '<h3 class="client-block-title">Надпись на шаре</h3>' +
-          '<div class="ins-balloon' + (inscriptionOk() ? ' is-filled' : '') + '">' +
-          '<img src="icons/ins-balloon.webp?v=1" alt="" width="160" height="160"/>' +
-          '<span class="ins-balloon-text' + namedSizeClass(String(inscription || '').trim() || 'С Днём рождения!') + '">' + esc(String(inscription || '').trim() || 'С Днём рождения!') + '</span></div>' +
-          '<label class="client-ins' + (inscriptionOk() ? ' is-filled' : '') + '">' +
-          '<input value="' + esc(inscription) + '" maxlength="60" data-act="inscription" placeholder="С Днём рождения!" inputmode="text" autocomplete="off"/>' +
-          '</label></section>';
+          '<h3 class="client-block-title">Надпись на шаре</h3>';
+        if (showInsPad()) {
+          html += '<p class="client-digit-picked">' + (inscriptionOk() ? 'Можно поменять' : 'Напишите текст на шаре') + '</p>' +
+            insPadHtml();
+        } else {
+          html += insCompactHtml();
+        }
+        html += '</section>';
       }
     }
 
@@ -2027,6 +2063,16 @@
           render();
           softScrollTo('client-digits');
         });
+      } else if (act === 'ins-edit') {
+        el.addEventListener('click', function () {
+          insEditOpen = true;
+          render();
+          softScrollTo('client-ins');
+          var focusIns = root.querySelector('#client-ins [data-act="inscription"]');
+          if (focusIns && focusIns.focus) {
+            try { focusIns.focus({ preventScroll: true }); } catch (e) { try { focusIns.focus(); } catch (_) {} }
+          }
+        });
       } else if (act === 'digit2') {
         el.addEventListener('click', function () {
           digit2 = el.getAttribute('data-v');
@@ -2106,24 +2152,29 @@
         el.addEventListener('input', function () {
           inscription = el.value;
           var hasText = !!String(inscription || '').trim();
+          var shown = hasText ? inscription.trim() : '';
           saveDraft();
           refreshTotals();
           var wrap = el.closest('.client-ins');
           if (wrap) wrap.classList.toggle('is-filled', hasText);
           var insBlock = el.closest('.client-block');
           if (insBlock) insBlock.classList.toggle('is-done', hasText);
-          var preview = insBlock && insBlock.querySelector('.ins-balloon-text');
-          var balloon = insBlock && insBlock.querySelector('.ins-balloon');
+          var live = el.closest('.ins-stage') && el.closest('.ins-stage').querySelector('.ins-live');
+          if (live) {
+            live.classList.toggle('is-filled', hasText);
+            live.classList.toggle('is-empty', !hasText);
+            var liveText = live.querySelector('.ins-live-text');
+            if (liveText) {
+              liveText.className = 'ins-live-text' + insLiveSizeClass(shown);
+              var ink = liveText.querySelector('.ins-live-ink');
+              if (ink) ink.textContent = shown || 'Ваш текст';
+              else liveText.textContent = shown || 'Ваш текст';
+            }
+          }
           root.querySelectorAll('.bubble-ink-preview').forEach(function (inkPrev) {
             inkPrev.textContent = hasText ? inscription.trim() : 'С Днём рождения!';
             inkPrev.classList.toggle('is-empty', !hasText);
           });
-          if (preview) {
-            var shown = hasText ? inscription.trim() : 'С Днём рождения!';
-            preview.textContent = shown;
-            preview.className = 'ins-balloon-text' + namedSizeClass(shown);
-          }
-          if (balloon) balloon.classList.toggle('is-filled', hasText);
           var letter = root.querySelector('.product-page-main-image .named-letter');
           if (letter) {
             var gloss = bubbleInk ? inkFilm(bubbleInk) : '';
@@ -2147,7 +2198,10 @@
         });
         el.addEventListener('blur', function () {
           clearFlowEditIf('inscription');
-          if (useMobileFlow() && inscriptionOk()) softScrollTo(clientNextId());
+          if (!inscriptionOk()) return;
+          insEditOpen = false;
+          render();
+          if (useMobileFlow()) softScrollTo(clientNextId());
         });
       } else if (act === 'hen-main' || act === 'hen-heart') {
         el.addEventListener('input', function () {

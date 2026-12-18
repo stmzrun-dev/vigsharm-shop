@@ -261,6 +261,11 @@
         return p.category === name || tags.indexOf(name) >= 0;
       });
     }
+    /* Старое имя полки: крафт на витрине живёт в «Букет из шаров». */
+    if (label === 'Крафтовый букет') {
+      return p.category === 'Крафтовый букет' || tags.indexOf('Крафтовый букет') >= 0
+        || p.category === 'Букет из шаров' || tags.indexOf('Букет из шаров') >= 0;
+    }
     if (label === 'Из роз') {
       return ['Из роз', 'Мишки из роз', 'Мыльные розы'].some(function (name) {
         return p.category === name || tags.indexOf(name) >= 0;
@@ -332,10 +337,29 @@
       || (group !== 'ready' && group !== 'all');
   }
 
-  /* Girl/boy open the age band first; everything else lands on the grid. */
+  /* Deep links: age → age; unit second step → assort/who; bouquets → Какие; else grid. */
   function deepLinkScrollMode() {
     if (!urlHasDeepLink()) return null;
     if ((category === 'Для девочки' || category === 'Для мальчика') && !age) return 'age';
+    if (group === 'ready') {
+      if (category === 'Букеты' || BOUQUET_KINDS.indexOf(category) >= 0 || category === 'Крафтовый букет') {
+        return 'bouquet';
+      }
+      if (category === 'Из роз' || ROSE_KINDS.indexOf(category) >= 0) {
+        return 'bouquet';
+      }
+    }
+    if (group === 'unit') {
+      var type = activeUnitType();
+      if (type && type[2] === 'latex') {
+        var onAssort = LATEX_TYPES.some(function (row) { return row[2] === category; });
+        if (!onAssort) return 'unitExtra';
+      } else if (type && type[2] === 'who') {
+        if (!filter) return 'unitExtra';
+      } else if (type && type[3] === 'Именные шары') {
+        if (!shape) return 'unitExtra';
+      }
+    }
     return true;
   }
 
@@ -348,6 +372,8 @@
     if (g === 'ideas') group = 'ready';
     else if (g === 'all' || GROUPS.some(function (x) { return x.id === g; })) group = g;
     if (c) {
+      /* Прайс/старые ссылки: «Крафтовый букет» на витрине = полка «Из шаров». */
+      if (c === 'Крафтовый букет') c = 'Букет из шаров';
       category = (c === 'Шары поштучно') ? 'Все товары' : c;
       if (c === 'Шары поштучно' || UNIT_SUBCATS.indexOf(c) >= 0) group = 'unit';
       else if (HOLIDAYS.indexOf(c) >= 0) group = 'holidays';
@@ -697,12 +723,20 @@
     return n >= pr.min && n < pr.max;
   }
 
+  function isArchProduct(p) {
+    return productHasLabel(p, 'Арки');
+  }
+
   function filtered() {
     var terms = norm(q).split(' ').filter(Boolean);
     var searched = terms.length > 0;
     var list = products.filter(function (p) {
-      var audienceOnly = group === 'ready' && category === 'Все товары' && !searched;
+      /* Без бюджета «Готовые» — только полки «для кого». С бюджетом открываем и букеты/цветы,
+         но не арки и не поштучные (поштучные и так вне inGroup ready). */
+      var readyHub = group === 'ready' && category === 'Все товары' && !searched;
+      var audienceOnly = readyHub && priceIdx === 0;
       var hideIdea = audienceOnly && !!p.category && AUDIENCE.indexOf(p.category) < 0;
+      var hideArchOnBudget = readyHub && priceIdx !== 0 && isArchProduct(p);
       /* Герой не прячет карточку из выбранного кружка. В общей ленте «Готовые» она остаётся только у персонажа. */
       var inChosenCircle = group === 'ready' && category !== 'Все товары'
         && productHasLabel(p, category)
@@ -717,7 +751,7 @@
       var matchCh = searched || !character || characterMatches(p, character);
       var matchA = searched || !age || p.age_group === age;
       var matchShape = searched || !shape || namedShapeKey(p) === shape;
-      return !hideIdea && inG && matchQ && matchC && matchP && matchF && matchCh && matchA && matchShape;
+      return !hideIdea && !hideArchOnBudget && inG && matchQ && matchC && matchP && matchF && matchCh && matchA && matchShape;
     });
     if (sortMode === 'price-asc' || sortMode === 'price-desc') {
       var dir = sortMode === 'price-asc' ? 1 : -1;
@@ -1761,6 +1795,17 @@
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
+  /* Букеты / из роз: к полоске «Какие», не к сетке. */
+  function scrollToBouquetBand() {
+    var board = document.getElementById('catalog-idea-board');
+    var pill = board && (board.querySelector('.pick-kind') || board.querySelector('.pick-band-why .pick-more [data-idea]'));
+    var target = pill && pill.closest('.pick-band');
+    if (!target) return scrollToResults();
+    var gap = catalogScrollGap();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
   function scrollToUnitExtra() {
     var board = document.getElementById('catalog-idea-board');
     if (!board) return scrollToResults();
@@ -1981,6 +2026,8 @@
     syncCatalogStickyPad();
     if (opts.scroll === 'age') {
       requestAnimationFrame(function () { scrollToAgeBand(); });
+    } else if (opts.scroll === 'bouquet') {
+      requestAnimationFrame(function () { scrollToBouquetBand(); });
     } else if (opts.scroll === 'unitExtra') {
       requestAnimationFrame(function () { scrollToUnitExtra(); });
     } else if (opts.scroll) {
@@ -2007,7 +2054,7 @@
       return '<button type="button" class="' + (on ? 'selected' : '') + '" data-sort="' + value + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
     }
     var title = groupTitle();
-    var browseHub = (group === 'ready' || group === 'characters' || group === 'unit') && category === 'Все товары' && !searching && !character && !filter && !showAllReady;
+    var browseHub = (group === 'ready' || group === 'characters' || group === 'unit') && category === 'Все товары' && !searching && !character && !filter && !showAllReady && priceIdx === 0;
     var headTitle = browseHub ? 'Популярное' : title;
     var head =
       '<div class="catalog-results-heading"><div>' +
@@ -2062,8 +2109,12 @@
       }
     } else {
       var emptyUnitType = group === 'unit' && category !== 'Все товары';
-      var sugg = emptyUnitType ? [] : products.filter(function (p) { return group === 'all' || inGroup(p, group); })
-        .filter(function (p) { return priceInBucket(p.price, priceIdx); }).slice(0, 4);
+      var sugg = emptyUnitType ? [] : products.filter(function (p) {
+          if (!(group === 'all' || inGroup(p, group))) return false;
+          /* В подсказках «Готовые» не предлагаем арки — их полка отдельно. */
+          if (group === 'ready' && isArchProduct(p)) return false;
+          return priceInBucket(p.price, priceIdx);
+        }).slice(0, 4);
       var emptyLead = emptyUnitType
         ? 'Таких шаров в каталоге пока нет. Сбросьте фильтр или напишите нам — подскажем, что можно заказать.'
         : 'Попробуйте изменить запрос или напишите нам — подберём композицию под ваш праздник и бюджет.';
@@ -2371,18 +2422,78 @@
   fromUrl = true;
   pendingScrollFromUrl = deepLinkScrollMode();
   if (searchInput) searchWasActive = !!q.trim();
-  syncCatalogStickyPad();
-  window.addEventListener('resize', syncCatalogStickyPad);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncCatalogStickyPad);
-  }
+  /* Phone/tablet: hide search row on scroll down, show on scroll up; tabs stay. */
+  var stickyChrome = document.querySelector('.catalog-sticky-chrome');
+  var searchAway = false;
+  var searchAwayY = window.pageYOffset || 0;
   var stickyPadRaf = 0;
+
+  function searchRowPinned() {
+    if (!controlsEl) return false;
+    var active = document.activeElement;
+    return !!(active && controlsEl.contains(active));
+  }
+
+  function syncSearchAway() {
+    if (!stickyChrome) return;
+    if (!(window.matchMedia && window.matchMedia('(max-width:1020px)').matches)) {
+      if (searchAway) {
+        searchAway = false;
+        stickyChrome.classList.remove('is-search-away');
+      }
+      return;
+    }
+    var y = window.pageYOffset || 0;
+    var delta = y - searchAwayY;
+    searchAwayY = y;
+    var next = searchAway;
+    if (y < 48 || searchRowPinned()) next = false;
+    else if (delta > 10) next = true;
+    else if (delta < -10) next = false;
+    if (next === searchAway) return;
+    searchAway = next;
+    stickyChrome.classList.toggle('is-search-away', searchAway);
+  }
+
+  function onCatalogChromeLayout() {
+    searchAwayY = window.pageYOffset || 0;
+    syncSearchAway();
+    syncCatalogStickyPad();
+  }
+
+  syncCatalogStickyPad();
+  window.addEventListener('resize', onCatalogChromeLayout);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', onCatalogChromeLayout);
+  }
+
   window.addEventListener('scroll', function () {
     if (stickyPadRaf) return;
     stickyPadRaf = window.requestAnimationFrame(function () {
       stickyPadRaf = 0;
+      syncSearchAway();
       syncCatalogStickyPad();
     });
   }, { passive: true });
+
+  if (searchInput) {
+    searchInput.addEventListener('focus', function () {
+      if (searchAway && stickyChrome) {
+        searchAway = false;
+        stickyChrome.classList.remove('is-search-away');
+        syncCatalogStickyPad();
+      }
+    });
+  }
+  if (controlsEl) {
+    controlsEl.addEventListener('focusin', function () {
+      if (searchAway && stickyChrome) {
+        searchAway = false;
+        stickyChrome.classList.remove('is-search-away');
+        syncCatalogStickyPad();
+      }
+    });
+  }
+
   load();
 })();

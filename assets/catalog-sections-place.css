@@ -1143,6 +1143,19 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     background:transparent!important;
     background-image:none!important;
     box-shadow:none!important;
+    max-height:88px;
+    opacity:1;
+    overflow:hidden;
+    pointer-events:auto;
+    transition:max-height .22s ease, opacity .18s ease, padding .22s ease;
+  }
+  /* Scroll down: tuck search+filter; shelf tabs stay sticky */
+  html body main#main-content.catalog-page > .catalog-sticky-chrome.is-search-away > .catalog-controls{
+    max-height:0!important;
+    opacity:0!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+    pointer-events:none;
   }
   html body main#main-content.catalog-page > .catalog-sticky-chrome > .catalog-group-nav,
   html body main#main-content.catalog-page > .catalog-sticky-chrome > nav.catalog-group-nav,

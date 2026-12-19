@@ -278,33 +278,63 @@
     'леди баг и супер-кот': ['леди баг'],
     'единороги': ['единорог'],
     'свинка пеппа': ['пеппа', 'свинка пеппа'],
+    'уэнсдей': ['уэнсдей', 'уэнздей', 'уэнздей аддамс'],
     'уэнздей': ['уэнсдей', 'уэнздей'],
+    'хагги вагги': ['хагги вагги', 'хаги ваги', 'хагги'],
     'хаги ваги': ['хагги вагги', 'хаги ваги', 'хагги'],
     'миньоны': ['миньон', 'миньоны'],
     'куклы lol': ['куклы lol', 'кукла lol', 'lol'],
     'микки маус и минни маус': ['минни маус', 'микки маус', 'микки', 'минни'],
     'холодное сердце': ['холодное сердце', 'эльза'],
     'герои в масках': ['герои в масках', 'герои в пижамах'],
-    'спанч боб': ['спанч боб', 'спанч', 'sponge'],
+    /* «Губка Боб» — официальное имя персонажа в D1, «Спанч Боб» — подпись на кружке витрины. */
+    'спанч боб': ['спанч боб', 'спанч', 'sponge', 'губка боб'],
     'my little pony': ['my little pony', 'пинки пай', 'радуга дэш'],
-    'мстители': ['мстители', 'капитан америка', 'тор', 'халк'],
+    'мстители': ['мстители', 'капитан америка', 'тор', 'халк', 'железный человек'],
     'hello kitty': ['hello kitty', 'хелло китти', 'китти'],
-    'лабубу': ['лабубу', 'labubu', 'ла бу']
+    'лабубу': ['лабубу', 'labubu', 'ла бу'],
+    /* Кружок латиницей, в D1 одна карточка записана кириллицей. */
+    'roblox': ['roblox', 'роблокс'],
+    /* «Вспыш» (кружок) не ловит «Вспышка» по короткому гласному окончанию — явный алиас. */
+    'вспыш': ['вспыш', 'вспышка']
   };
   function foldChar(s) {
     return String(s || '').toLowerCase().replace(/ё/g, 'е');
+  }
+  /* Word-boundary aware matching — plain indexOf() let short aliases like
+     «тор» (Тор) match anywhere inside unrelated words («трактор», «торт»,
+     «восторг»), pulling random cards into a character shelf. A match now
+     needs a real left word boundary, and on the right allows only a short
+     vowel-led tail so Russian case endings still work («Тора», «Тору»)
+     while consonant continuations («торт», «торжественность») are rejected. */
+  var CHAR_TERM_VOWELS = 'аеиоуыэюя';
+  function escRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function hasCharTerm(haystack, term) {
+    if (!haystack || !term) return false;
+    var left = '(^|[^a-zа-я0-9])';
+    var right = '(?:[' + CHAR_TERM_VOWELS + '][a-zа-я]{0,2})?($|[^a-zа-я0-9])';
+    var re = new RegExp(left + escRe(term) + right, 'i');
+    return re.test(' ' + haystack + ' ');
   }
   function characterMatches(p, character) {
     if (!character) return true;
     var ch = foldChar(character);
     var blobs = [foldChar(p.character_name), foldChar(p.title), foldChar(p.series_name)];
+    /* Только имя/серия товара (не заголовок) — title может случайно содержать
+       обычное слово-омоним алиаса (напр. «Вспышка» и в названии «Вспышка чувств»,
+       юбилейное оформление без отношения к мультику). Основной термин кружка
+       title всё ещё проверяет — так уже работало и ломать не хочется. */
+    var ownBlobs = [blobs[0], blobs[2]];
     var terms = CHAR_ALIASES[ch] || [ch];
     if (terms.indexOf(ch) < 0) terms = [ch].concat(terms);
     for (var i = 0; i < terms.length; i++) {
       var t = terms[i];
       if (!t) continue;
-      for (var j = 0; j < blobs.length; j++) {
-        if (blobs[j] && blobs[j].indexOf(t) >= 0) return true;
+      var scan = (t === ch) ? blobs : ownBlobs;
+      for (var j = 0; j < scan.length; j++) {
+        if (hasCharTerm(scan[j], t)) return true;
       }
     }
     return false;
@@ -1114,7 +1144,7 @@
     ['День учителя', 'images/holidays/holiday-teacher.webp?v=20260926'],
     ['Хэллоуин', 'images/holidays/holiday-halloween.webp?v=20260924c']
   ];
-  /* Same 33 as homepage character-scroll — keep names in sync with index.html links */
+  /* Same 38 as homepage character-scroll — keep names in sync with index.html links */
   var HERO_PHOTOS = [
     ['Hello Kitty', 'images/characters/hero-hello-kitty.webp?v=20261215-perf'],
     ['My Little Pony', 'images/characters/hero-my-little-pony.webp?v=20261215-perf'],
@@ -1148,7 +1178,12 @@
     ['Свинка Пеппа', 'images/characters/hero-peppa.webp?v=20261215-perf', 'Пеппа'],
     ['Фиксики', 'images/characters/hero-fixies.webp?v=20261215-perf'],
     ['Соник', 'images/characters/hero-sonic.webp?v=20261215-perf'],
-    ['Лабубу', 'images/characters/hero-labubu.webp?v=20261215-perf']
+    ['Лабубу', 'images/characters/hero-labubu.webp?v=20261215-perf'],
+    ['Русалочка', 'images/characters/hero-mermaid.webp?v=20261219-chars3'],
+    ['Тачки', 'images/characters/hero-cars.webp?v=20261219-chars3'],
+    ['Чебурашка', 'images/characters/hero-cheburashka.webp?v=20261219-chars3'],
+    ['Маша и Медведь', 'images/characters/hero-masha-bear.webp?v=20261219-chars5'],
+    ['Беззубик', 'images/characters/hero-toothless.webp?v=20261219-chars5']
   ];
   var sheetQuery = '';
 

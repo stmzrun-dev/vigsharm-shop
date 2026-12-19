@@ -23,7 +23,7 @@
   // Снимок с хоста сайта обычно быстрее. Если он не пришёл за несколько секунд,
   // один раз берём каталог с workers.dev. api.vigsharm.ru сюда не ставим:
   // ответ идёт слишком медленно, покупатель его не дождётся.
-  window.VIG_PRODUCTS_TIMEOUT_MS = 5000;
+  window.VIG_PRODUCTS_TIMEOUT_MS = 9000;
   window.VIG_PRODUCTS_WORKER = 'https://vigsharm-api.vigsharm.workers.dev/api/products';
 
   window.vigFetchProducts = function () {
@@ -45,7 +45,7 @@
       });
     }
     function loadWithTimeout(url) {
-      var ms = Number(window.VIG_PRODUCTS_TIMEOUT_MS) || 5000;
+      var ms = Number(window.VIG_PRODUCTS_TIMEOUT_MS) || 9000;
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = null;
       if (ctrl) {

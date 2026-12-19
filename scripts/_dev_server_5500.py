@@ -113,7 +113,7 @@ class Handler(BaseHTTPRequestHandler):
     def _resolve(self):
         parsed = urllib.parse.urlparse(self.path)
         rel = urllib.parse.unquote(parsed.path.lstrip("/")) or "index.html"
-        if rel in ("product", "catalog", "price", "delivery", "index"):
+        if rel in ("product", "catalog", "price", "delivery", "index", "newyear", "privacy"):
             cand = ROOT / (rel + ".html")
             if cand.is_file():
                 return cand

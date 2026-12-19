@@ -2559,10 +2559,10 @@
         "напольная композиция"
       ],
       "category": "Для мальчика",
-      "character": "Губка Боб",
+      "character": "Спанч Боб",
       "age_group": "Для детей",
       "budget": "5 000–8 000 ₽",
-      "series_name": "Губка Боб Квадратные Штаны",
+      "series_name": "Спанч Боб",
       "occasion": null,
       "target_audience": null,
       "seo_title": "Напольная композиция Губка Боб на день рождения — Армавир",
@@ -2593,7 +2593,7 @@
       "status": "published",
       "show_on_site": true,
       "created_at": "2026-11-14T11:47:36.097Z",
-      "updated_at": "2026-11-14T11:47:36.097Z",
+      "updated_at": "2026-12-19T07:50:44.349Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2e1861c5-fc10-46b0-8489-849884638448.webp"
     },
     {
@@ -54560,7 +54560,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54603,7 +54603,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54646,7 +54646,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54689,7 +54689,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54732,7 +54732,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54775,7 +54775,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54818,7 +54818,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54861,7 +54861,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54904,7 +54904,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54947,7 +54947,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54990,7 +54990,7 @@
       "scene": "unit_balloon",
       "tags": [
         "Шары поштучно",
-        "Шары Браш"
+        "Шары Brush"
       ],
       "client_options": {
         "available_on_request": false,
@@ -69498,57 +69498,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b69a10d7-f370-4063-8f01-833a48f052e9.webp"
     },
     {
-      "id": "ff023d04-c818-4bba-a643-1ccd44f51729",
-      "title": "Пиксельный левел",
-      "article": "BOX-007",
-      "price": 6500,
-      "short_description": "Красная коробка-сюрприз с геймерской тематикой и цифрой 10.",
-      "full_description": "Коробка украшена изображениями джойстиков и надписью с именем. Из неё выходят зелёные цифры 10, фольгированный геймпад, круг с поздравлением и шары с принтами Minecraft.",
-      "composition": [
-        "фольгированная фигура геймпад",
-        "2 цифры",
-        "фольгированный круг с рисунком",
-        "9 латексных шаров с рисунком",
-        "коробка 70x70x70 с индивидуальной надписью и декором"
-      ],
-      "category": "Коробка-сюрприз",
-      "character": null,
-      "age_group": "Для детей",
-      "budget": "5 000–8 000 ₽",
-      "series_name": "Minecraft",
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Коробка-сюрприз с шарами Minecraft на 10 лет — Армавир",
-      "seo_description": "Красная коробка-сюрприз с геймерской тематикой: цифры 10, фольгированный геймпад, шары с принтами Minecraft. Доставка в Армавире.",
-      "slug": "pikselnyy-level",
-      "scene": "floor",
-      "tags": [
-        "Коробка-сюрприз"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/bb24d68f-99d3-4fa9-8de4-29d8900fcc54.jpg",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 2
-        },
-        "photo_dhash": "fce4ecb4f0c4c5c7"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/e7dccc7e-352a-43dd-b75a-3be47f457df0.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e7dccc7e-352a-43dd-b75a-3be47f457df0.png",
-      "status": "published",
-      "show_on_site": true,
-      "created_at": "2026-09-22T07:31:55.716Z",
-      "updated_at": "2026-09-28T07:46:34.079Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/05785b74-4b28-449b-a0a2-6289346f05c4.webp"
-    },
-    {
       "id": "75c0caeb-b394-4409-9ac9-642657c06b47",
       "title": "Пастельный триумф",
       "article": "PHT-016",
@@ -70891,53 +70840,6 @@
       "created_at": "2026-09-21T12:21:35.350Z",
       "updated_at": "2026-09-28T07:45:42.803Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/be056f1f-8b9b-4f2f-b03c-036348825a29.webp"
-    },
-    {
-      "id": "acfd5023-3f5f-4691-88a0-7004621e63a5",
-      "title": "Паутинный квартет",
-      "article": "BOY-020",
-      "price": 4000,
-      "short_description": "Напольная композиция с Человеком-пауком и золотой звездой на четвёртый день рождения.",
-      "full_description": "Яркая композиция с фольгированной фигурой Человека-паука, цифрой 4 и золотой звездой. Красно-синяя гамма с чёрными акцентами.",
-      "composition": [
-        "напольная композиция"
-      ],
-      "category": "Для мальчика",
-      "character": "Человек-паук",
-      "age_group": "Для детей",
-      "budget": "3 500–5 000 ₽",
-      "series_name": "Человек-паук",
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Композиция с Человеком-пауком на 4 года в Армавире",
-      "seo_description": "Напольная композиция с фигурой Человека-паука, цифрой 4 и золотой звездой. Яркое оформление дня рождения мальчика в красно-синей гамме.",
-      "slug": "pautinnyj-kvartet",
-      "scene": "floor",
-      "tags": [
-        "Для мальчика"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/5ba18d51-7b9d-4d2a-9d4c-ce53871cabaa.jpg",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        },
-        "photo_dhash": "79f8c090f4f0f8e4"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/c6e66877-533b-4db4-97d7-d67747beb047.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c6e66877-533b-4db4-97d7-d67747beb047.jpg",
-      "status": "published",
-      "show_on_site": true,
-      "created_at": "2026-09-21T10:07:09.659Z",
-      "updated_at": "2026-09-28T07:45:41.100Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/80f7b87d-bd4a-4251-8942-a0acd0df60d9.webp"
     },
     {
       "id": "20eb1186-f93d-4f75-b1c2-135794b6ffe0",
@@ -72602,58 +72504,6 @@
       "created_at": "2026-09-19T15:41:13.981Z",
       "updated_at": "2026-09-28T18:31:29.558Z",
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/4e2fd2b8-704a-402d-a147-3365f79d7941.webp"
-    },
-    {
-      "id": "5a462900-3585-4fdc-a3b2-39539239f49f",
-      "title": "Королевский сюрприз",
-      "article": "BOX-003",
-      "price": 5900,
-      "short_description": "Розовая коробка с золотой короной, цифрой 4, щенком и фонтаном из шаров с конфетти.",
-      "full_description": "Нарядная композиция в розовой коробке с именной надписью, золотой короной, цифрой 4, фигурой щенка и букетом из хромированных шаров с конфетти.",
-      "composition": [
-        "цифра",
-        "2 фигуры",
-        "коробка 70x70x70 с индивидуальной надписью и декором",
-        "2 шара с конфетти",
-        "3 шара хром",
-        "5 шаров"
-      ],
-      "category": "Коробка-сюрприз",
-      "character": "Скай",
-      "age_group": "Для детей",
-      "budget": "5 000–8 000 ₽",
-      "series_name": "Щенячий патруль",
-      "occasion": null,
-      "target_audience": null,
-      "seo_title": "Коробка-сюрприз с короной и щенком — Армавир",
-      "seo_description": "Розовая коробка-сюрприз с золотой короной, цифрой, фигурой щенка и букетом из хромированных шаров с конфетти. Доставка в Армавире.",
-      "slug": "korolevskiy-syurpriz",
-      "scene": "floor",
-      "tags": [
-        "Коробка-сюрприз"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "studio_original_url": "https://storage.yandexcloud.net/vigsharm-photos/products/c32d297f-3674-448c-a4b9-33892829c87d.jpg",
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        },
-        "photo_dhash": "e3f1c7b3d3de9e96"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/ead9ac45-dbf6-45dd-8b2c-55eb7e449ce0.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/ead9ac45-dbf6-45dd-8b2c-55eb7e449ce0.png",
-      "status": "published",
-      "show_on_site": true,
-      "created_at": "2026-09-19T15:32:27.536Z",
-      "updated_at": "2026-09-28T07:44:31.445Z",
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/01c5501a-4869-4f88-93ad-90ba29e59a96.webp"
     },
     {
       "id": "f1f1956a-95ad-4139-ba0b-945176d1b371",

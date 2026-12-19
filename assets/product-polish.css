@@ -2134,10 +2134,18 @@ a.pickup-studio.pickup-studio--hint{
   gap:8px;
 }
 .bubble-color-row button{
+  box-sizing:border-box;
+  -webkit-appearance:none;
+  appearance:none;
   display:grid;
   place-items:center;
   width:40px;
   height:40px;
+  min-width:40px;
+  min-height:40px;
+  max-width:40px;
+  max-height:40px;
+  aspect-ratio:1 / 1;
   padding:0;
   border:2px solid transparent;
   background:transparent;

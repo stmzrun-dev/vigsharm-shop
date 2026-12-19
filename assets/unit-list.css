@@ -89,8 +89,18 @@
 .unit-list-row small{display:block;color:#9a9aa3;font-weight:650}
 .unit-list-qty{display:flex;align-items:center;gap:4px;flex:none}
 .unit-list-qty button{
+  box-sizing:border-box;
+  -webkit-appearance:none;
+  appearance:none;
   width:36px;
   height:36px;
+  min-width:36px;
+  min-height:36px;
+  max-width:36px;
+  max-height:36px;
+  aspect-ratio:1 / 1;
+  padding:0;
+  line-height:1;
   border-radius:999px;
   border:1.5px solid #ebe6e3;
   background:#fff;
@@ -101,7 +111,130 @@
 }
 .unit-list-qty button:hover{border-color:#ff6b5a;color:#ff6b5a}
 
-.unit-list-form{display:flex;flex-direction:column;gap:10px}
+.unit-list-form{display:flex;flex-direction:column;gap:12px}
+
+/* Step sections — same «карточка-секция» language as product order */
+.unit-list-section{
+  border:1.5px solid #ebe6e3;
+  border-radius:16px;
+  background:#fff;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.unit-list-section.is-next{
+  border-color:#ff6b5a;
+  background:#fff8f5;
+  box-shadow:0 0 0 1px #ff6b5a33;
+}
+.unit-list-section.is-done{
+  border-color:#ebe6e3;
+  background:#fff;
+}
+.unit-list-section.is-hidden{
+  display:none;
+}
+.unit-list-section-title{
+  margin:0;
+  font-size:14px;
+  font-weight:800;
+  color:#2a2a32;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.unit-list-section.is-done .unit-list-section-title::after{
+  content:'✓';
+  width:18px;
+  height:18px;
+  margin-left:auto;
+  border-radius:50%;
+  background:#2f9e6c;
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  line-height:1;
+  flex:0 0 auto;
+}
+.unit-list-picked{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 10px 8px 8px;
+  border:1.5px solid #ffd9d0;
+  border-radius:14px;
+  background:#fff8f5;
+}
+.unit-list-picked-icon{
+  flex:0 0 auto;
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+}
+.unit-list-picked-icon img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.unit-list-picked-icons{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+}
+.unit-list-picked-icons img{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  display:block;
+}
+.unit-list-picked-meta{
+  flex:1 1 auto;
+  min-width:0;
+  display:grid;
+  gap:2px;
+}
+.unit-list-picked-meta strong{
+  font-size:14px;
+  font-weight:800;
+  color:#2a2a32;
+  line-height:1.2;
+}
+.unit-list-picked-meta span{
+  font-size:11px;
+  font-weight:600;
+  color:#9a9aa3;
+}
+.unit-list-edit{
+  flex:0 0 auto;
+  margin:0;
+  min-height:0;
+  padding:8px 12px;
+  border:1.5px solid #e8e8ec;
+  border-radius:999px;
+  background:#fff;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  color:#2a2a32;
+  cursor:pointer;
+  width:auto;
+}
+.unit-list-edit:active{transform:scale(.97)}
+.unit-list-edit:hover{border-color:#ff6b5a;color:#ff6b5a}
+.unit-list-section .pickup-studio.pickup-studio--hint,
+.unit-list-section > .pickup-studio{margin:0}
+@media (min-width:768px){
+  .unit-list-picked-icon{width:56px;height:56px}
+  .unit-list-picked-icons img{width:46px;height:46px}
+  .unit-list-picked-meta strong{font-size:15px}
+}
+
 .unit-list-form input,
 .unit-list-form select,
 .unit-list-form textarea{
@@ -157,6 +290,10 @@
 a.pickup-studio{
   display:inline-block;
   margin:10px 0 0;
+}
+a.pickup-studio.pickup-studio--hint{
+  display:block;
+  margin:16px 0 10px;
   color:#ff6b5a;
   font-size:14px;
   font-weight:650;
@@ -355,8 +492,18 @@ a.pickup-studio{
   gap:4px;
 }
 .catalog-unit-step button{
+  box-sizing:border-box;
+  -webkit-appearance:none;
+  appearance:none;
   width:36px;
   height:36px;
+  min-width:36px;
+  min-height:36px;
+  max-width:36px;
+  max-height:36px;
+  aspect-ratio:1 / 1;
+  padding:0;
+  line-height:1;
   border:0;
   border-radius:999px;
   background:#fff;
@@ -447,10 +594,18 @@ a.pickup-studio{
 .unit-bubble-sheet .bubble-colors legend{font-weight:800;margin-bottom:8px;color:#2a2a32}
 .unit-bubble-sheet .bubble-color-row{display:flex;flex-wrap:wrap;gap:8px}
 .unit-bubble-sheet .bubble-color-row button{
+  box-sizing:border-box;
+  -webkit-appearance:none;
+  appearance:none;
   display:grid;
   place-items:center;
   width:40px;
   height:40px;
+  min-width:40px;
+  min-height:40px;
+  max-width:40px;
+  max-height:40px;
+  aspect-ratio:1 / 1;
   padding:0;
   border:2px solid transparent;
   background:transparent;
@@ -764,6 +919,13 @@ input.is-pale::placeholder{color:inherit;opacity:.65}
 .product-page .product-unit-add:hover{
   border-color:#ff6b5a;
   color:#ff6b5a;
+}
+
+/* Mobile: compact qty buttons so product title has room */
+@media (max-width:767px){
+  .unit-list-qty{gap:2px}
+  .unit-list-qty button{width:30px;height:30px;min-width:30px;min-height:30px;max-width:30px;max-height:30px;padding:0;font-size:14px}
+  .unit-list-row>div:nth-child(2){font-size:14px}
 }
 
 /* Tablet / desktop sheet gutters */

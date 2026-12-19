@@ -361,6 +361,113 @@
       '<div class="unit-cal-pop"><div class="unit-time-grid">' + slots + '</div></div></div>';
   }
 
+  var fulEditOpen = false;
+  var whenEditOpen = false;
+  var contactEditOpen = false;
+  function addressOk() { return draft.fulfillment === 'pickup' || !!String(draft.address || '').trim(); }
+  function whenOk() { return !!draft.date && !!draft.time; }
+  function phoneOk() { var d = phoneDigits(draft.phone); return d.length === 11 && d.charAt(0) === '7'; }
+  function showFulPad() { return !draft.fulfillment || fulEditOpen; }
+  function showWhenPad() { return !whenOk() || whenEditOpen; }
+  function showContactPad() { return !phoneOk() || contactEditOpen; }
+  function fulMeta() {
+    if (draft.fulfillment === 'pickup') return { icon: 'icons/ful-pickup.webp?v=4', title: 'Самовывоз', hint: 'Бесплатно' };
+    if (draft.fulfillment === 'armavir') return { icon: 'icons/ful-city.webp?v=4', title: 'По городу', hint: '+' + money(cityDelivery) };
+    if (draft.fulfillment === 'nearby') return { icon: 'icons/ful-far.webp?v=4', title: 'За город', hint: 'Рассчитаем' };
+    return null;
+  }
+  function pickupLinkHtml(mod) {
+    return '<a class="pickup-studio' + (mod ? ' ' + mod : '') + '" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>';
+  }
+  function fulPickedHtml() {
+    var m = fulMeta();
+    if (!m) return '';
+    return '<div class="unit-list-picked">' +
+      '<span class="unit-list-picked-icon" aria-hidden="true"><img src="' + m.icon + '" alt="" width="48" height="48"/></span>' +
+      '<div class="unit-list-picked-meta"><strong>' + esc(m.title) + '</strong><span>' + esc(m.hint) + '</span></div>' +
+      '<button type="button" class="unit-list-edit" data-u="ful-edit">Изменить</button></div>' +
+      (draft.fulfillment === 'pickup' ? pickupLinkHtml() : '');
+  }
+  function fulSectionParts() {
+    var done = !!draft.fulfillment && !fulEditOpen;
+    var cls = 'unit-list-section' + (done ? ' is-done' : !draft.fulfillment ? ' is-next' : '');
+    var inner = '<h3 class="unit-list-section-title">Как получить</h3>' +
+      (showFulPad()
+        ? (pickupLinkHtml('pickup-studio--hint') +
+          '<div class="unit-list-ful fulfillment-options" role="group" aria-label="Получение">' +
+          fulBtnHtml('pickup', 'Самовывоз', 'Бесплатно', 'icons/ful-pickup.webp?v=4') +
+          fulBtnHtml('armavir', 'По городу', '+' + money(cityDelivery), 'icons/ful-city.webp?v=4') +
+          fulBtnHtml('nearby', 'За город', 'Рассчитаем', 'icons/ful-far.webp?v=4') +
+          '</div>')
+        : fulPickedHtml());
+    return { cls: cls, inner: inner };
+  }
+  function fulSectionHtml() {
+    var p = fulSectionParts();
+    return '<section class="' + p.cls + '" data-sec="ful">' + p.inner + '</section>';
+  }
+  function fulBtnHtml(id, label, note, icon) {
+    return '<button type="button" data-u="ful" data-v="' + id + '"' + (draft.fulfillment === id ? ' class="is-on"' : '') + '><img src="' + icon + '" alt="" width="40" height="40"/><strong>' + label + '</strong><small>' + note + '</small></button>';
+  }
+  function addressSectionParts() {
+    var need = !!draft.fulfillment && draft.fulfillment !== 'pickup';
+    var ok = addressOk();
+    var cls = 'unit-list-section' + (need ? (ok ? ' is-done' : ' is-next') : ' is-hidden');
+    var inner = '<h3 class="unit-list-section-title">Адрес</h3>' +
+      '<input data-u="address" maxlength="140" placeholder="' + (draft.fulfillment === 'armavir' ? 'Улица, дом, квартира' : 'Населённый пункт и адрес') + '" value="' + esc(draft.address) + '"/>';
+    return { cls: cls, inner: inner };
+  }
+  function addressSectionHtml() {
+    var p = addressSectionParts();
+    return '<section class="' + p.cls + '" data-sec="address">' + p.inner + '</section>';
+  }
+  function whenPickedHtml() {
+    var label = dateLabel(draft.date) + ', ' + draft.time;
+    return '<div class="unit-list-picked">' +
+      '<span class="unit-list-picked-icons" aria-hidden="true"><img src="icons/dt-date.webp?v=2" alt="" width="38" height="38"/><img src="icons/dt-time.webp?v=2" alt="" width="38" height="38"/></span>' +
+      '<div class="unit-list-picked-meta"><strong>' + esc(label) + '</strong><span>к получению</span></div>' +
+      '<button type="button" class="unit-list-edit" data-u="when-edit">Изменить</button></div>';
+  }
+  function whenSectionParts() {
+    var done = whenOk() && !whenEditOpen;
+    var cls = 'unit-list-section' + (done ? ' is-done' : !whenOk() ? ' is-next' : '');
+    var inner = '<h3 class="unit-list-section-title">Дата и время</h3>' +
+      (showWhenPad()
+        ? ('<div class="unit-list-when">' + calendarHtml() + timeHtml() + '</div>')
+        : whenPickedHtml());
+    return { cls: cls, inner: inner };
+  }
+  function whenSectionHtml() {
+    var p = whenSectionParts();
+    return '<section class="' + p.cls + '" data-sec="when">' + p.inner + '</section>';
+  }
+  function contactPickedHtml() {
+    var phone = String(draft.phone || '').trim();
+    var name = String(draft.name || '').trim();
+    var note = String(draft.note || '').trim();
+    var sub = name || (note ? 'есть комментарий' : 'для заявки');
+    return '<div class="unit-list-picked">' +
+      '<span class="unit-list-picked-icon" aria-hidden="true"><img src="icons/phone-smartphone.webp?v=1" alt="" width="48" height="48"/></span>' +
+      '<div class="unit-list-picked-meta"><strong>' + esc(phone) + '</strong><span>' + esc(sub) + '</span></div>' +
+      '<button type="button" class="unit-list-edit" data-u="contact-edit">Изменить</button></div>';
+  }
+  function contactSectionParts() {
+    var done = phoneOk() && !contactEditOpen;
+    var cls = 'unit-list-section' + (done ? ' is-done' : !phoneOk() ? ' is-next' : '');
+    var inner = '<h3 class="unit-list-section-title">Контакт для заявки</h3>' +
+      (showContactPad()
+        ? ('<input data-u="phone" type="tel" inputmode="tel" maxlength="17" placeholder="+7 928 000-00-00" value="' + esc(draft.phone) + '" aria-label="Телефон"/>' +
+          '<p class="modal-note order-privacy">Имя и телефон — только чтобы подтвердить заказ. <a href="privacy.html">Как храним</a></p>' +
+          '<input data-u="name" type="text" maxlength="80" placeholder="Имя, если удобно" value="' + esc(draft.name) + '" aria-label="Имя"/>' +
+          '<textarea data-u="note" maxlength="200" rows="2" placeholder="Комментарий: домофон, этаж, сюрприз" aria-label="Комментарий к заказу">' + esc(draft.note) + '</textarea>')
+        : contactPickedHtml());
+    return { cls: cls, inner: inner };
+  }
+  function contactSectionHtml() {
+    var p = contactSectionParts();
+    return '<section class="' + p.cls + '" data-sec="contact">' + p.inner + '</section>';
+  }
+
   function rowsHtml(items) {
     return items.map(function (it, i) {
       var unit = it.perMeter ? 'м' : 'шт.';
@@ -411,51 +518,78 @@
       else if (r.bottom > m.bottom - pad) modal.scrollTop += r.bottom - m.bottom + pad;
       else if (r.top < m.top + pad) modal.scrollTop -= m.top + pad - r.top;
     }
-    function paintFulfillment() {
+    function patchRow(i, list) {
+      var modal = modalEl();
+      if (!modal) return false;
+      var ctrl = modal.querySelector('.unit-list-row [data-i="' + i + '"]');
+      var row = ctrl && ctrl.closest('.unit-list-row');
+      var it = list[i];
+      if (!row || !it) return false;
+      var unit = it.perMeter ? 'м' : 'шт.';
+      var qtySpan = row.querySelector('.unit-list-qty span');
+      if (qtySpan) qtySpan.textContent = it.qty;
+      var smalls = row.querySelectorAll('small');
+      var totalSmall = smalls[smalls.length - 1];
+      if (totalSmall) totalSmall.textContent = money(it.price) + ' × ' + it.qty + ' ' + unit + ' = ' + money(lineTotal(it));
+      var sum = modal.querySelector('.unit-list-sum strong');
+      if (sum) sum.textContent = money(goodsSum(list));
+      return true;
+    }
+    function updateSection(name, partsFn) {
+      var modal = modalEl();
+      if (!modal) return false;
+      var el = modal.querySelector('[data-sec="' + name + '"]');
+      if (!el) return false;
+      var p = partsFn();
+      el.className = p.cls;
+      el.innerHTML = p.inner;
+      bind(el);
+      return true;
+    }
+    function refreshFooter() {
       var modal = modalEl();
       if (!modal) return;
-      modal.querySelectorAll('[data-u="ful"]').forEach(function (btn) {
-        btn.classList.toggle('is-on', btn.getAttribute('data-v') === draft.fulfillment);
-      });
-      var form = modal.querySelector('.unit-list-form');
-      var when = modal.querySelector('.unit-list-when');
-      var addr = modal.querySelector('[data-u="address"]');
-      var needAddr = draft.fulfillment && draft.fulfillment !== 'pickup';
-      if (needAddr) {
-        if (!addr && form && when) {
-          addr = document.createElement('input');
-          addr.setAttribute('data-u', 'address');
-          addr.maxLength = 140;
-          addr.value = draft.address;
-          form.insertBefore(addr, when);
-          wireAddress(addr);
-        }
-        if (addr) {
-          addr.placeholder = draft.fulfillment === 'armavir' ? 'Улица, дом, квартира' : 'Населённый пункт и адрес';
-        }
-      } else if (addr) {
-        addr.remove();
-      }
+      var items = load();
+      if (!items.length) { close(); return; }
       var sums = modal.querySelectorAll('.unit-list-sum');
       var sum = sums[sums.length - 1];
-      if (sum && step === 'order') {
-        var itemsNow = load();
+      if (sum) {
         var nearby = draft.fulfillment === 'nearby';
         sum.innerHTML = '<span>' + (nearby ? 'Шары' : 'Итого') + '</span><strong>' +
-          money(nearby ? goodsSum(itemsNow) : grand(itemsNow)) +
+          money(nearby ? goodsSum(items) : grand(items)) +
           (draft.fulfillment === 'armavir' ? ' <small>с доставкой</small>' : '') + '</strong>';
       }
-      syncGo(wrap);
-      revealIn(needAddr ? 'address' : 'date');
+      syncGo(modal);
     }
     function wireAddress(el) {
       el.addEventListener('input', function () {
         draft.address = el.value;
         syncGo(wrap);
+        var sec = el.closest('.unit-list-section');
+        if (sec) {
+          sec.classList.toggle('is-done', addressOk());
+          sec.classList.toggle('is-next', !addressOk());
+        }
       });
       el.addEventListener('blur', function () {
         if (String(draft.address || '').trim()) revealIn('date');
       });
+    }
+    function maybeCollapseContact() {
+      if (!phoneOk()) return;
+      setTimeout(function () {
+        if (!phoneOk()) return;
+        var modal = modalEl();
+        if (!modal) return;
+        var active = document.activeElement;
+        var phoneEl = modal.querySelector('[data-u="phone"]');
+        var nameEl = modal.querySelector('[data-u="name"]');
+        var noteEl = modal.querySelector('[data-u="note"]');
+        if (!phoneEl) return;
+        if (active && (active === phoneEl || active === nameEl || active === noteEl)) return;
+        contactEditOpen = false;
+        updateSection('contact', contactSectionParts);
+      }, 0);
     }
     function draw(reveal) {
       var prev = modalEl();
@@ -465,7 +599,7 @@
       var err = ready();
       var body = step === 'items'
         ? '<div class="unit-list-rows">' + rowsHtml(items) + '</div>' +
-          '<p class="unit-list-sum"><span>Шары</span><strong>' + money(goodsSum(items)) + '</strong></p>' +
+          '<p class="unit-list-sum"><span>Итого за шары</span><strong>' + money(goodsSum(items)) + '</strong></p>' +
           '<button type="button" class="button button-primary unit-list-go" data-u="next">Дальше к заявке</button>' +
           '<p class="modal-note">Количество можно поменять. Убрать шар — крестиком.</p>'
         : '<button type="button" class="unit-list-back" data-u="back">← К набору</button>' +
@@ -476,20 +610,10 @@
             return '<span class="unit-list-line">' + thumb + '<b>' + it.qty + ' ' + (it.perMeter ? 'м' : 'шт.') + ' × ' + esc(it.title) + '</b></span>';
           }).join('') + '</div>' +
           '<div class="unit-list-form">' +
-          '<div class="unit-list-ful fulfillment-options" role="group" aria-label="Получение">' +
-          fulBtn('pickup', 'Самовывоз', 'Бесплатно', 'icons/ful-pickup.webp?v=4') +
-          fulBtn('armavir', 'По городу', '+' + money(cityDelivery), 'icons/ful-city.webp?v=4') +
-          fulBtn('nearby', 'За город', 'Рассчитаем', 'icons/ful-far.webp?v=4') +
-          '</div>' +
-          (draft.fulfillment === 'pickup' ? '<a class="pickup-studio" href="https://yandex.ru/maps/?text=%D0%90%D1%80%D0%BC%D0%B0%D0%B2%D0%B8%D1%80%20%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F%20%D1%81%D1%82%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%97%D0%B0%D1%80%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20193" target="_blank" rel="noreferrer">Студия, Заречная, 193 · Старая станица</a>' : '') +
-          (draft.fulfillment && draft.fulfillment !== 'pickup'
-            ? '<input data-u="address" maxlength="140" placeholder="' + (draft.fulfillment === 'armavir' ? 'Улица, дом, квартира' : 'Населённый пункт и адрес') + '" value="' + esc(draft.address) + '"/>'
-            : '') +
-          '<div class="unit-list-when">' + calendarHtml() + timeHtml() + '</div>' +
-          '<input data-u="phone" type="tel" inputmode="tel" maxlength="17" placeholder="+7 928 000-00-00" value="' + esc(draft.phone) + '" aria-label="Телефон"/>' +
-          '<p class="modal-note order-privacy">Имя и телефон — только чтобы подтвердить заказ. <a href="privacy.html">Как храним</a></p>' +
-          '<input data-u="name" type="text" maxlength="80" placeholder="Имя, если удобно" value="' + esc(draft.name) + '" aria-label="Имя"/>' +
-          '<textarea data-u="note" maxlength="200" rows="2" placeholder="Комментарий: домофон, этаж, сюрприз" aria-label="Комментарий к заказу">' + esc(draft.note) + '</textarea>' +
+          fulSectionHtml() +
+          addressSectionHtml() +
+          whenSectionHtml() +
+          contactSectionHtml() +
           '<input class="order-hp" data-u="hp" tabindex="-1" autocomplete="off" value="' + esc(draft.hp) + '" aria-hidden="true"/>' +
           '</div>' +
           '<p class="unit-list-sum"><span>' + (draft.fulfillment === 'nearby' ? 'Шары' : 'Итого') + '</span><strong>' +
@@ -512,9 +636,6 @@
         if (next) next.scrollTop = keep;
       }
     }
-    function fulBtn(id, label, note, icon) {
-      return '<button type="button" data-u="ful" data-v="' + id + '"' + (draft.fulfillment === id ? ' class="is-on"' : '') + '><img src="' + icon + '" alt="" width="40" height="40"/><strong>' + label + '</strong><small>' + note + '</small></button>';
-    }
     function syncGo(root) {
       var hint = root.querySelector('.unit-list-hint');
       var go = root.querySelector('[data-u="go"]');
@@ -522,7 +643,42 @@
       if (hint) hint.textContent = err;
       if (go) go.disabled = !!err;
     }
-    function close() { wrap.remove(); document.body.style.overflow = ''; }
+    function close() {
+      wrap.remove();
+      document.body.style.overflow = '';
+      if (kbVv && kbVv.removeEventListener) kbVv.removeEventListener('resize', kbSchedule);
+      window.removeEventListener('resize', kbSchedule);
+    }
+    // Android often hides the keyboard without blurring the field, so edit pads
+    // stay open until the user taps elsewhere. When the visual viewport grows
+    // (keyboard closed) while a text field is still focused — force blur so the
+    // existing handlers can collapse address / contact / etc.
+    function isOrderTextField(el) {
+      if (!el || !wrap.contains(el)) return false;
+      var tag = el.tagName;
+      if (tag === 'TEXTAREA') return true;
+      if (tag !== 'INPUT') return false;
+      var type = String(el.type || 'text').toLowerCase();
+      return !({ checkbox: 1, radio: 1, button: 1, submit: 1, file: 1, hidden: 1, range: 1, color: 1, image: 1 }[type]);
+    }
+    var kbVv = window.visualViewport;
+    var kbPrevH = kbVv ? kbVv.height : window.innerHeight;
+    var kbTimer = 0;
+    function onMaybeKeyboardClosed() {
+      var h = kbVv ? kbVv.height : window.innerHeight;
+      var grew = h - kbPrevH;
+      kbPrevH = h;
+      if (grew < 100) return;
+      var active = document.activeElement;
+      if (!isOrderTextField(active)) return;
+      try { active.blur(); } catch (e) {}
+    }
+    function kbSchedule() {
+      clearTimeout(kbTimer);
+      kbTimer = setTimeout(onMaybeKeyboardClosed, 70);
+    }
+    if (kbVv && kbVv.addEventListener) kbVv.addEventListener('resize', kbSchedule);
+    window.addEventListener('resize', kbSchedule);
     function bind(root) {
       root.querySelectorAll('[data-u]').forEach(function (el) {
         var act = el.getAttribute('data-u');
@@ -532,24 +688,28 @@
             var list = load();
             if (!list[i]) return;
             if (list[i].digit) {
-              if (act !== 'inc') list.splice(i, 1);
-            } else if (act === 'del') list.splice(i, 1);
-            else if (act === 'dec') list[i].qty = Math.max(1, list[i].qty - 1);
+              if (act !== 'inc') { list.splice(i, 1); save(list); draw(); }
+              return;
+            }
+            if (act === 'del') { list.splice(i, 1); save(list); draw(); return; }
+            if (act === 'dec') list[i].qty = Math.max(1, list[i].qty - 1);
             else list[i].qty = Math.min(100, list[i].qty + 1);
             save(list);
-            draw();
+            if (!patchRow(i, list)) draw();
           });
         } else if (act === 'date-toggle') {
           el.addEventListener('click', function () {
             calOpen = !calOpen;
             timeOpen = false;
-            draw(calOpen ? 'cal' : '');
+            updateSection('when', whenSectionParts);
+            if (calOpen) revealIn('cal');
           });
         } else if (act === 'time-toggle') {
           el.addEventListener('click', function () {
             timeOpen = !timeOpen;
             calOpen = false;
-            draw(timeOpen ? 'slots' : '');
+            updateSection('when', whenSectionParts);
+            if (timeOpen) revealIn('slots');
           });
         } else if (act === 'cal-prev' || act === 'cal-next') {
           el.addEventListener('click', function () {
@@ -557,26 +717,57 @@
             if (calView.m < 1) { calView.m = 12; calView.y -= 1; }
             if (calView.m > 12) { calView.m = 1; calView.y += 1; }
             calOpen = true;
-            draw('cal');
+            updateSection('when', whenSectionParts);
+            revealIn('cal');
           });
         } else if (act === 'day') {
           el.addEventListener('click', function () {
             if (el.disabled) return;
             draft.date = el.getAttribute('data-v') || '';
             calOpen = false;
-            draw('time');
+            if (whenOk()) whenEditOpen = false;
+            updateSection('when', whenSectionParts);
+            syncGo(wrap);
+            revealIn('time');
           });
         } else if (act === 'slot') {
           el.addEventListener('click', function () {
             draft.time = el.getAttribute('data-v') || '';
             timeOpen = false;
-            draw('phone');
+            if (whenOk()) whenEditOpen = false;
+            updateSection('when', whenSectionParts);
+            syncGo(wrap);
+            revealIn('phone');
           });
         } else if (act === 'ful') {
           el.addEventListener('click', function () {
             draft.fulfillment = el.getAttribute('data-v') || '';
             if (draft.fulfillment === 'pickup') draft.address = '';
-            paintFulfillment();
+            fulEditOpen = false;
+            updateSection('ful', fulSectionParts);
+            updateSection('address', addressSectionParts);
+            refreshFooter();
+            revealIn(draft.fulfillment !== 'pickup' ? 'address' : 'date');
+          });
+        } else if (act === 'ful-edit') {
+          el.addEventListener('click', function () {
+            fulEditOpen = true;
+            updateSection('ful', fulSectionParts);
+          });
+        } else if (act === 'when-edit') {
+          el.addEventListener('click', function () {
+            whenEditOpen = true;
+            calOpen = false;
+            timeOpen = false;
+            updateSection('when', whenSectionParts);
+            revealIn('date');
+          });
+        } else if (act === 'contact-edit') {
+          el.addEventListener('click', function () {
+            contactEditOpen = true;
+            updateSection('contact', contactSectionParts);
+            var p = wrap.querySelector('[data-u="phone"]');
+            if (p && p.focus) { try { p.focus({ preventScroll: true }); } catch (e) { try { p.focus(); } catch (_) {} } }
           });
         } else if (act === 'next') {
           el.addEventListener('click', function () { step = 'order'; draw(); });
@@ -599,7 +790,7 @@
               try { el.setSelectionRange(formatted.length, formatted.length); } catch (e) {}
             }
             draft.phone = el.value;
-            syncGo(root);
+            syncGo(wrap);
             if (phoneDigits(draft.phone).length >= 11) revealIn('go');
           });
           el.addEventListener('blur', function () {
@@ -607,15 +798,22 @@
               el.value = '';
               draft.phone = '';
             }
-            syncGo(root);
+            syncGo(wrap);
             if (phoneDigits(draft.phone).length >= 11) revealIn('go');
+            maybeCollapseContact();
           });
         } else if (act === 'address') {
           wireAddress(el);
+        } else if (act === 'name' || act === 'note') {
+          el.addEventListener('input', function () {
+            draft[act] = act === 'note' ? el.value.slice(0, 200) : el.value;
+            if (act === 'name') syncGo(wrap);
+          });
+          el.addEventListener('blur', function () { maybeCollapseContact(); });
         } else {
           el.addEventListener('input', function () {
             draft[act] = act === 'note' ? el.value.slice(0, 200) : el.value;
-            if (act === 'name') syncGo(root);
+            if (act === 'name') syncGo(wrap);
           });
         }
       });

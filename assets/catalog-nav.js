@@ -5,8 +5,8 @@
   /* «Универсальные» — внутренняя полка (данные/ИИ), на витрине не показываем */
   var BOUQUET_KINDS = ['Букет из шаров', 'Цветы из шаров', 'Букет с мишками', 'Букет с бабочками', 'Букет из мыльных роз'];
   var READY_SUBCATS = ['Для девочки', 'Для мальчика', 'Для неё', 'Для мамы', 'Для него', 'На выписку', 'Фигуры из шаров', 'Букеты'].concat(BOUQUET_KINDS, ['Арки', 'Шар-сюрприз', 'Коробка-сюрприз', 'Гендер-пати', 'Из роз', 'Мишки из роз', 'Мыльные розы', 'Крафтовый букет']);
-  var UNIT_SUBCATS = ['Латексные шары', 'Кристалл Ассорти', 'Металлик Ассорти', 'Пастель MACARON Ассорти', 'Пастель Ассорти', 'Сердце Ассорти', 'Шары с рисунком', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Шары с конфетти', 'Шары хром', 'Шары Brush', 'Дабл стафф', 'Шары Super Agate', 'Шары Bubble', 'Парящие шары', 'Фольгированные цифры', 'Именные шары'];
-  var UNIT_COLLECTIONS = ['Шары с рисунком', 'Латексные шары', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Шары с конфетти', 'Шары хром', 'Шары Brush', 'Дабл стафф', 'Шары Super Agate', 'Шары Bubble', 'Парящие шары', 'Фольгированные цифры'];
+  var UNIT_SUBCATS = ['Латексные шары', 'Кристалл Ассорти', 'Металлик Ассорти', 'Пастель MACARON Ассорти', 'Пастель Ассорти', 'Сердце Ассорти', 'Шары с рисунком', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Шары с конфетти', 'Шары хром', 'Шары Браш', 'Дабл стафф', 'Шары Super Agate', 'Шары Bubble', 'Парящие шары', 'Фольгированные цифры', 'Именные шары'];
+  var UNIT_COLLECTIONS = ['Шары с рисунком', 'Латексные шары', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Шары с конфетти', 'Шары хром', 'Шары Браш', 'Дабл стафф', 'Шары Super Agate', 'Шары Bubble', 'Парящие шары', 'Фольгированные цифры'];
   var DETAIL_FILTERS = ['Для мальчика', 'Для девочки', 'Детские', 'Для него', 'Для неё', 'На выписку', 'Праздники', 'Персонажи'];
   var HOLIDAYS = ['Новый год', '14 февраля', '23 февраля', '8 марта', '9 мая', 'Выпускной', '1 сентября', 'День учителя', 'Хэллоуин'];
   var SINGLE_GIFTS = ['Фигуры из шаров', 'Букеты'].concat(BOUQUET_KINDS, ['Арки', 'Арка из шаров', 'Шар-сюрприз', 'Крафтовый букет', 'Коробка-сюрприз', 'Гендер-пати', 'Из роз', 'Мишки из роз', 'Мыльные розы']);
@@ -374,6 +374,7 @@
     if (c) {
       /* Прайс/старые ссылки: «Крафтовый букет» на витрине = полка «Из шаров». */
       if (c === 'Крафтовый букет') c = 'Букет из шаров';
+      if (c === 'Шары Brush') c = 'Шары Браш';
       category = (c === 'Шары поштучно') ? 'Все товары' : c;
       if (c === 'Шары поштучно' || UNIT_SUBCATS.indexOf(c) >= 0) group = 'unit';
       else if (HOLIDAYS.indexOf(c) >= 0) group = 'holidays';
@@ -744,6 +745,7 @@
       /* Search looks across the whole shop (ready + unit), chips don't narrow it. */
       var inG = searched || inChosenCircle || (group === 'all' ? !inGroup(p, 'unit') : inGroup(p, group));
       var hay = norm([p.title, p.sku, p.short_description, p.description, p.composition, p.category, p.character_name, p.age_group].concat(p.tags || []).filter(Boolean).join(' '));
+      if ((p.client_options && p.client_options.unit_type === 'brush') || hay.indexOf('браш') >= 0) hay += ' brush';
       var matchQ = !searched || terms.every(function (t) { return termInHay(t, hay); });
       var matchC = searched || category === 'Все товары' || productHasLabel(p, category);
       var matchP = priceInBucket(p.price, priceIdx);
@@ -896,7 +898,7 @@
     var optsEarly = p.client_options || {};
     var from = (p.tags || []).indexOf('Цена от') >= 0 ? 'от ' : '';
     var catLabel = String(p.category || '').trim();
-    var unitShelf = ['Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Brush', 'Дабл стафф', 'Шары Bubble', 'Парящие шары', 'Латексные шары', 'Шары с рисунком', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные цифры', 'Именные шары']
+    var unitShelf = ['Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Браш', 'Дабл стафф', 'Шары Bubble', 'Парящие шары', 'Латексные шары', 'Шары с рисунком', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные цифры', 'Именные шары']
       .filter(function (name) { return catLabel === name || (p.tags || []).indexOf(name) >= 0; })[0];
     var isArchCard = catLabel === 'Арка из шаров' || (p.tags || []).indexOf('Арка из шаров') >= 0 || (p.tags || []).indexOf('Цена за метр') >= 0;
     var priceNote = isArchCard
@@ -1069,7 +1071,7 @@
     ['Сердца/звёзды', 'icons/unit-pick-shapes.webp?v=20261218-unit22', 'who', 'Круги, звёзды и сердца'],
     ['Конфетти', 'icons/unit-pick-confetti.webp?v=20261218-unit22', '', 'Шары с конфетти'],
     ['Хром', 'icons/unit-pick-chrome.webp?v=20261218-unit22', '', 'Шары хром'],
-    ['Браш', 'icons/unit-pick-brush.webp?v=20261218-unit22', '', 'Шары Brush'],
+    ['Браш', 'icons/unit-pick-brush.webp?v=20261218-unit22', '', 'Шары Браш'],
     ['Дабл стафф', 'icons/unit-pick-double.webp?v=20261218-unit22', '', 'Дабл стафф'],
     ['Парящие', 'icons/unit-pick-float.webp?v=20261218-unit22', '', 'Парящие шары'],
     ['Super Agate', 'icons/unit-pick-agate.webp?v=20261218-unit22', '', 'Шары Super Agate'],
@@ -1778,11 +1780,18 @@
     root.style.scrollBehavior = prev;
   }
 
+  function catalogEaseScroll(top, box) {
+    top = Math.max(0, top);
+    if (window.vigScrollTo) window.vigScrollTo(top, box ? { el: box } : null);
+    else if (box) box.scrollTop = top;
+    else window.scrollTo(0, top);
+  }
+
   function scrollToResults() {
     if (!resultsSection) return;
     var gap = catalogScrollGap();
     var top = resultsSection.getBoundingClientRect().top + window.pageYOffset - gap;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    catalogEaseScroll(top);
   }
 
   function scrollToAgeBand() {
@@ -1792,7 +1801,7 @@
     if (!target) return scrollToResults();
     var gap = catalogScrollGap();
     var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    catalogEaseScroll(top);
   }
 
   /* Букеты / из роз: к полоске «Какие», не к сетке. */
@@ -1803,7 +1812,7 @@
     if (!target) return scrollToResults();
     var gap = catalogScrollGap();
     var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    catalogEaseScroll(top);
   }
 
   function scrollToUnitExtra() {
@@ -1814,12 +1823,12 @@
     if (!target) return scrollToResults();
     if (board.scrollHeight > board.clientHeight + 8) {
       var topIn = target.getBoundingClientRect().top - board.getBoundingClientRect().top + board.scrollTop;
-      board.scrollTo({ top: Math.max(0, topIn - 8), behavior: 'smooth' });
+      catalogEaseScroll(Math.max(0, topIn - 8), board);
       return;
     }
     var gap = catalogScrollGap();
     var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    catalogEaseScroll(top);
   }
 
   function centerRailItem(rail, item) {
@@ -2023,6 +2032,9 @@
     }
     if (!opts.resultsOnly) renderRecent();
     renderResults();
+    /* Shelf switch reflows the page. Keep the scroll and the hidden search
+       row, otherwise that reflow looks like a swipe and the tabs jump. */
+    if (!opts.scroll) holdCatalogScroll();
     syncCatalogStickyPad();
     if (opts.scroll === 'age') {
       requestAnimationFrame(function () { scrollToAgeBand(); });
@@ -2427,11 +2439,59 @@
   var searchAway = false;
   var searchAwayY = window.pageYOffset || 0;
   var stickyPadRaf = 0;
+  var searchAwayLock = false;
+  var searchAwayLockToken = 0;
+  var heldScrollY = null;
 
   function searchRowPinned() {
     if (!controlsEl) return false;
     var active = document.activeElement;
     return !!(active && controlsEl.contains(active));
+  }
+
+  function lockSearchAwayScroll() {
+    searchAwayLock = true;
+    var token = ++searchAwayLockToken;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (token !== searchAwayLockToken) return;
+        searchAwayY = window.pageYOffset || 0;
+        searchAwayLock = false;
+      });
+    });
+  }
+
+  function applySearchAway(next) {
+    if (!stickyChrome || next === searchAway) return;
+    var y = window.pageYOffset || 0;
+    var before = stickyChrome.getBoundingClientRect().height;
+    searchAway = next;
+    stickyChrome.classList.toggle('is-search-away', searchAway);
+    var after = stickyChrome.getBoundingClientRect().height;
+    /* Chrome got shorter: content rose. Scroll up by the same amount so the
+       catalog under the tabs stays put. Showing the search does the reverse. */
+    var shift = Math.round(before - after);
+    lockSearchAwayScroll();
+    if (shift) window.scrollTo(0, Math.max(0, y - shift));
+    searchAwayY = window.pageYOffset || 0;
+    syncCatalogStickyPad();
+  }
+
+  function holdCatalogScroll() {
+    if (!(window.matchMedia && window.matchMedia('(max-width:1020px)').matches)) return;
+    heldScrollY = window.pageYOffset || 0;
+    lockSearchAwayScroll();
+    if (Math.abs((window.pageYOffset || 0) - heldScrollY) > 1) {
+      window.scrollTo(0, heldScrollY);
+    }
+    searchAwayY = window.pageYOffset || 0;
+    var keep = heldScrollY;
+    window.requestAnimationFrame(function () {
+      if (heldScrollY !== keep) return;
+      if (Math.abs((window.pageYOffset || 0) - keep) > 1) window.scrollTo(0, keep);
+      searchAwayY = window.pageYOffset || 0;
+      heldScrollY = null;
+    });
   }
 
   function syncSearchAway() {
@@ -2444,15 +2504,20 @@
       return;
     }
     var y = window.pageYOffset || 0;
+    if (searchAwayLock) {
+      searchAwayY = y;
+      return;
+    }
     var delta = y - searchAwayY;
     searchAwayY = y;
     var next = searchAway;
-    if (y < 48 || searchRowPinned()) next = false;
+    /* After the search row hides, scroll is shifted up by that row's height.
+       A small leftover offset must not count as "back at the top". */
+    if (y <= 0 || searchRowPinned() || (y < 48 && !searchAway)) next = false;
     else if (delta > 10) next = true;
     else if (delta < -10) next = false;
     if (next === searchAway) return;
-    searchAway = next;
-    stickyChrome.classList.toggle('is-search-away', searchAway);
+    applySearchAway(next);
   }
 
   function onCatalogChromeLayout() {
@@ -2478,20 +2543,12 @@
 
   if (searchInput) {
     searchInput.addEventListener('focus', function () {
-      if (searchAway && stickyChrome) {
-        searchAway = false;
-        stickyChrome.classList.remove('is-search-away');
-        syncCatalogStickyPad();
-      }
+      if (searchAway && stickyChrome) applySearchAway(false);
     });
   }
   if (controlsEl) {
     controlsEl.addEventListener('focusin', function () {
-      if (searchAway && stickyChrome) {
-        searchAway = false;
-        stickyChrome.classList.remove('is-search-away');
-        syncCatalogStickyPad();
-      }
+      if (searchAway && stickyChrome) applySearchAway(false);
     });
   }
 

@@ -255,6 +255,11 @@
     p.sku = p.sku || p.article || '';
     p.description = p.description || p.full_description || '';
     p.character_name = p.character_name || p.character || '';
+    /* Старое имя полки в карточках: на витрине везде «Шары Браш». */
+    if (p.category === 'Шары Brush') p.category = 'Шары Браш';
+    if (Array.isArray(p.tags)) {
+      p.tags = p.tags.map(function (t) { return t === 'Шары Brush' ? 'Шары Браш' : t; });
+    }
     var photos = Array.isArray(p.photos) ? p.photos.filter(Boolean) : [];
     if (p.main_photo && photos.indexOf(p.main_photo) < 0) photos.unshift(p.main_photo);
     if (Array.isArray(p.image_keys) && p.image_keys.length) {
@@ -595,6 +600,69 @@
     }, 2600);
   };
 
+  /* Fast in-page scroll. Native smooth takes ~1s on the home page. */
+  var vigScrollAnim = 0;
+  var vigScrollToken = 0;
+
+  function vigMotionReduced() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    catch (e) { return false; }
+  }
+  function vigReadScroll(box) {
+    if (!box || box === window) return window.pageYOffset || document.documentElement.scrollTop || 0;
+    return box.scrollTop || 0;
+  }
+  function vigWriteScroll(box, y) {
+    if (!box || box === window) window.scrollTo(0, y);
+    else box.scrollTop = y;
+  }
+  function vigCancelScroll() {
+    vigScrollToken += 1;
+    if (vigScrollAnim) {
+      cancelAnimationFrame(vigScrollAnim);
+      vigScrollAnim = 0;
+    }
+  }
+  function vigEaseOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+  window.vigScrollTo = function (top, opt) {
+    opt = opt || {};
+    var box = opt.el || window;
+    var dest = Math.max(0, Math.round(Number(top) || 0));
+    if (box === window) {
+      var page = document.scrollingElement || document.documentElement;
+      dest = Math.min(Math.max(0, page.scrollHeight - window.innerHeight), dest);
+    } else {
+      dest = Math.min(Math.max(0, box.scrollHeight - box.clientHeight), dest);
+    }
+    var start = vigReadScroll(box);
+    var dist = dest - start;
+    if (Math.abs(dist) < 2 || vigMotionReduced()) {
+      vigCancelScroll();
+      vigWriteScroll(box, dest);
+      return;
+    }
+    vigCancelScroll();
+    var token = vigScrollToken;
+    var duration = Math.round(Math.max(240, Math.min(320, 200 + Math.abs(dist) * 0.02)));
+    var t0 = 0;
+    function frame(now) {
+      if (token !== vigScrollToken) return;
+      if (!t0) t0 = now;
+      var t = Math.min(1, (now - t0) / duration);
+      vigWriteScroll(box, start + dist * vigEaseOutCubic(t));
+      if (t < 1) vigScrollAnim = requestAnimationFrame(frame);
+      else {
+        vigWriteScroll(box, dest);
+        vigScrollAnim = 0;
+      }
+    }
+    vigScrollAnim = requestAnimationFrame(frame);
+  };
+  window.addEventListener('wheel', vigCancelScroll, { passive: true });
+  window.addEventListener('touchstart', vigCancelScroll, { passive: true });
+
   /* ---------- Mobile menu ---------- */
   var header = document.querySelector('.site-header');
   var nav = document.querySelector('.header .nav');
@@ -661,7 +729,7 @@
   function scrollBelowHeader(el) {
     var headerH = header ? header.getBoundingClientRect().height : 0;
     var top = el.getBoundingClientRect().top + window.scrollY - headerH - 12;
-    window.scrollTo(0, Math.max(0, top));
+    window.vigScrollTo(Math.max(0, top));
   }
   function samePageHash(a) {
     var href = a.getAttribute('href') || '';
@@ -693,6 +761,29 @@
       return;
     }
     setMenu(false);
+  });
+
+  /* Same-page hashes: hero, price jumps, footer, «Наверх». */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.target && a.target !== '_self') return;
+    var hash = samePageHash(a);
+    if (!hash) return;
+    var el = document.getElementById(hash);
+    if (!el) return;
+    e.preventDefault();
+    var margin = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - margin;
+    window.vigScrollTo(Math.max(0, top));
+    if (location.hash !== '#' + hash) {
+      try { history.pushState(null, '', '#' + hash); }
+      catch (err) { location.hash = hash; }
+    }
+    try { el.focus({ preventScroll: true }); }
+    catch (err2) {}
   });
 
   /* Swipe right to close the drawer. Vertical scroll stays free until

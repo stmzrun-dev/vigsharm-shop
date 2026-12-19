@@ -2044,7 +2044,7 @@ Object.assign(app, {
     if (hay.includes('Фольгированные фигуры')) return 'foil';
     if (hay.includes('Шары с конфетти')) return 'confetti';
     if (hay.includes('Шары хром')) return 'chrome';
-    if (hay.includes('Шары Brush')) return 'brush';
+    if (hay.includes('Шары Браш') || hay.includes('Шары Brush')) return 'brush';
     if (hay.includes('Дабл стафф')) return 'double';
     if (hay.includes('Шары Super Agate')) return 'agate';
     if (hay.includes('Шары Bubble')) return 'bubble';
@@ -2828,7 +2828,7 @@ Object.assign(app, {
       const shelfTags = (typeof UNIT_BALLOON_TYPES !== 'undefined')
         ? Object.values(UNIT_BALLOON_TYPES).map((t) => t.tag).filter(Boolean)
         : [];
-      finalTags = finalTags.filter((t) => !shelfTags.includes(t));
+      finalTags = finalTags.filter((t) => !shelfTags.includes(t) && t !== 'Шары Brush');
       if (!finalTags.includes('Шары поштучно')) finalTags.push('Шары поштучно');
       if (unitMeta?.tag) finalTags.push(unitMeta.tag);
       finalTags = finalTags.filter((t) => !(typeof LATEX_ASSORT_TAGS !== 'undefined' && LATEX_ASSORT_TAGS.includes(t)));
@@ -3203,6 +3203,7 @@ app.editProduct = async function(id) {
     if (!data.ok || !data.product) throw new Error('Товар не найден');
 
     this.resetForm();
+    this.renameBrushShelf?.([data.product]);
     this.loadProductToForm(data.product);
     this.switchTab('create');
 

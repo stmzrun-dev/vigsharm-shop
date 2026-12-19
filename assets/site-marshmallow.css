@@ -22,6 +22,11 @@ html,body{
   position:relative!important;
   isolation:isolate!important;
 }
+/* Native smooth hash scroll takes about a second on long pages.
+   site.js runs a short ease instead; keep CSS from animating too. */
+html{
+  scroll-behavior:auto!important;
+}
 main#main-content,
 .catalog-page,
 .product-page,

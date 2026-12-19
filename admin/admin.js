@@ -109,7 +109,7 @@ const UNIT_BALLOON_TYPES = {
   latex: { value: 'latex', title: 'Латекс', tag: 'Латексные шары' },
   confetti: { value: 'confetti', title: 'Конфетти', tag: 'Шары с конфетти', plainShelf: true },
   chrome: { value: 'chrome', title: 'Хром', tag: 'Шары хром', plainShelf: true },
-  brush: { value: 'brush', title: 'Браш', tag: 'Шары Brush', plainShelf: true },
+  brush: { value: 'brush', title: 'Браш', tag: 'Шары Браш', plainShelf: true },
   double: { value: 'double', title: 'Дабл стафф', tag: 'Дабл стафф', plainShelf: true },
   agate: { value: 'agate', title: 'Super Agate', tag: 'Шары Super Agate', plainShelf: true },
   bubble: { value: 'bubble', title: 'Bubble', tag: 'Шары Bubble', plainShelf: true },
@@ -982,7 +982,7 @@ const app = {
       return String(product.character || product.character_name || '').trim() || 'Без имени';
     }
     if (groupId === 'unit') {
-      const UNIT_SHELF_ORDER = ['Шары с рисунком', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные фигуры', 'Фольгированные цифры', 'Латексные шары', 'Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Brush', 'Дабл стафф', 'Шары Bubble', 'Парящие шары'];
+      const UNIT_SHELF_ORDER = ['Шары с рисунком', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные фигуры', 'Фольгированные цифры', 'Латексные шары', 'Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Браш', 'Дабл стафф', 'Шары Bubble', 'Парящие шары'];
       const allTags = [product.category].concat(product.tags || []).filter(Boolean);
       const found = UNIT_SHELF_ORDER.find((s) => allTags.includes(s));
       if (found) return found;
@@ -1036,7 +1036,7 @@ const app = {
       }).map(({ product }) => this.renderProductRow(product)).join('');
     }
 
-    const UNIT_SHELF_ORDER = ['Шары с рисунком', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные фигуры', 'Фольгированные цифры', 'Латексные шары', 'Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Brush', 'Дабл стафф', 'Шары Bubble', 'Парящие шары'];
+    const UNIT_SHELF_ORDER = ['Шары с рисунком', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Фольгированные фигуры', 'Фольгированные цифры', 'Латексные шары', 'Шары с конфетти', 'Шары хром', 'Шары Super Agate', 'Шары Браш', 'Дабл стафф', 'Шары Bubble', 'Парящие шары'];
     const who = ((typeof TAGS !== 'undefined' && TAGS.forWho) || []).filter((t) => t !== 'Универсальные');
     const occasions = (typeof TAGS !== 'undefined' && TAGS.occasion) || [];
     const types = ((typeof TAGS !== 'undefined' && TAGS.type) || [])
@@ -1567,6 +1567,16 @@ const app = {
     const data = await res.json();
     const list = Array.isArray(data) ? data : (data && data.products);
     if (!Array.isArray(list) || !list.length) throw new Error('пустой снимок');
+    return this.renameBrushShelf(list);
+  },
+
+  /** Старый тег полки: в списке и в форме показываем «Шары Браш». */
+  renameBrushShelf(list) {
+    (list || []).forEach((p) => {
+      if (!p) return;
+      if (p.category === 'Шары Brush') p.category = 'Шары Браш';
+      if (Array.isArray(p.tags)) p.tags = p.tags.map((t) => (t === 'Шары Brush' ? 'Шары Браш' : t));
+    });
     return list;
   },
 
@@ -1602,7 +1612,7 @@ const app = {
     const container = document.getElementById('products-list');
     const showSnapshot = async () => {
       const list = await this.loadProductsSnapshot();
-      this.products = list;
+      this.products = this.renameBrushShelf(list);
       this.catalogFromSnapshot = true;
       this.hydratePhotoDhashesFromCache?.();
       this.startPhotoDhashBackfill?.();
@@ -1627,7 +1637,7 @@ const app = {
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'Ответ API без ok');
       this.catalogFromSnapshot = false;
-      this.products = data.products || [];
+      this.products = this.renameBrushShelf(data.products || []);
       await this.mergeSnapshotOnlyProducts?.();
       this.hydratePhotoDhashesFromCache?.();
       this.startPhotoDhashBackfill?.();

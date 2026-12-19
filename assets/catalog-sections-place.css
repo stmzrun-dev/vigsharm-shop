@@ -1114,6 +1114,9 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
 
 /* One sticky chrome: search + shelf tabs under the site header */
 @media (max-width:1020px){
+  html body main#main-content.catalog-page{
+    overflow-anchor:none;
+  }
   html body main#main-content.catalog-page > .catalog-sticky-chrome{
     position:sticky;
     top:var(--catalog-sticky-top, 76px);
@@ -1123,6 +1126,7 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     margin:0;
     box-sizing:border-box;
     padding:0;
+    overflow-anchor:none;
     /* Beat main#main-content > * { background:transparent!important } */
     background:#fff!important;
     background-image:none!important;
@@ -1147,7 +1151,10 @@ html body main#main-content.catalog-page .catalog-results-heading:not(:has(h2)){
     opacity:1;
     overflow:hidden;
     pointer-events:auto;
-    transition:max-height .22s ease, opacity .18s ease, padding .22s ease;
+    /* Height must change in one step: an animated collapse shifts scroll
+       and the catalog reads that shift as a swipe the other way. */
+    transition:opacity .18s ease;
+    overflow-anchor:none;
   }
   /* Scroll down: tuck search+filter; shelf tabs stay sticky */
   html body main#main-content.catalog-page > .catalog-sticky-chrome.is-search-away > .catalog-controls{

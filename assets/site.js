@@ -1501,7 +1501,9 @@
     if (Date.now() - seasonStartedAt < 1500) return;
     loadSeason();
   }
-  window.addEventListener('pageshow', function () { loadSeason(); });
+  // persisted=true — возврат из bfcache (вкладка не перезагружалась, сезон мог устареть).
+  // На обычной загрузке pageshow тоже стреляет — без этой проверки сезон грузился дважды.
+  window.addEventListener('pageshow', function (e) { if (e && e.persisted) loadSeason(); });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadSeason);
   } else {

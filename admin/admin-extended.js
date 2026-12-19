@@ -2377,7 +2377,7 @@ Object.assign(app, {
    * @param {number} quality
    * @returns {Promise<Blob|null>}
    */
-  generateThumbBlob(file, maxWidth = 480, quality = 0.82) {
+  generateThumbBlob(file, maxWidth = 640, quality = 0.82) {
     return new Promise((resolve) => {
       if (!file || !file.type?.startsWith('image/')) { resolve(null); return; }
       const img = new Image();

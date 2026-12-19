@@ -1173,7 +1173,10 @@
     function photoOf(item) {
       var key = item.thumb || item.main_photo || (item.photos && item.photos[0]) || '';
       if (key && typeof key !== 'string') key = key.url || '';
-      if (window.vigGridPhoto) {
+      var thumb = window.vigCatalogThumb ? window.vigCatalogThumb(item) : '';
+      if (thumb) {
+        key = thumb;
+      } else if (window.vigGridPhoto) {
         var grid = window.vigGridPhoto(item);
         if (grid) key = grid;
       }

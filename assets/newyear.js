@@ -49,7 +49,8 @@
       var img = card && card.querySelector('img');
       var priceEl = card && card.querySelector('small');
       var item = products.filter(function (p) { return p && p.slug === slug; })[0];
-      var photo = item && (window.vigGridPhoto ? window.vigGridPhoto(item) : (item.main_photo || ''));
+      var photo = item && ((window.vigCatalogThumb ? window.vigCatalogThumb(item) : '') ||
+        (window.vigGridPhoto ? window.vigGridPhoto(item) : (item.main_photo || '')));
       if (img && photo) img.src = window.vigImage ? window.vigImage(photo, 640) : photo;
       if (priceEl && item && item.price != null && !isNaN(Number(item.price))) {
         priceEl.textContent = Number(item.price).toLocaleString('ru-RU') + ' ₽';

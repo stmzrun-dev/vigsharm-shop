@@ -1528,7 +1528,8 @@
     return '<div class="catalog-idea-grid catalog-rail">' + items.map(function (item) {
       var src = READY_PHOTOS[item.name] || '';
       if (!src && item.product) {
-        var key = window.vigGridPhoto ? window.vigGridPhoto(item.product) : (window.vigProductThumb ? window.vigProductThumb(item.product) : '');
+        var key = (window.vigCatalogThumb ? window.vigCatalogThumb(item.product) : '') ||
+          (window.vigGridPhoto ? window.vigGridPhoto(item.product) : (window.vigProductThumb ? window.vigProductThumb(item.product) : ''));
         src = key && window.vigImage ? window.vigImage(key, 200) : '';
       }
       var on = category === item.name;
@@ -2128,7 +2129,8 @@
         var items = products.filter(function (p) { return p.category === name; });
         if (!items.length) return '';
         var imgs = items.slice(0, 3).map(function (p) {
-          var k = (window.vigGridPhoto ? window.vigGridPhoto(p) : '') || p.thumb_photo || (p.image_keys && p.image_keys[0]) || '';
+          var k = (window.vigCatalogThumb ? window.vigCatalogThumb(p) : '') ||
+            (window.vigGridPhoto ? window.vigGridPhoto(p) : '') || p.thumb_photo || (p.image_keys && p.image_keys[0]) || '';
           return k ? '<img src="' + window.vigImage(k, 200) + '" data-key="' + esc(k) + '" alt="" loading="lazy" decoding="async"/>' : '';
         }).join('');
         return '<button type="button" class="catalog-collection-card" data-coll="' + esc(name) + '"><span class="catalog-collection-images" aria-hidden="true">' + imgs + '</span>' +
@@ -2176,7 +2178,8 @@
     if (!loading && !loadError && group === 'holidays' && category === 'Новый год' && list.length) {
       var mosaicSrc = [];
       for (var mi = 0; mi < list.length && mosaicSrc.length < 4; mi++) {
-        var mk = (window.vigGridPhoto ? window.vigGridPhoto(list[mi]) : '') ||
+        var mk = (window.vigCatalogThumb ? window.vigCatalogThumb(list[mi]) : '') ||
+          (window.vigGridPhoto ? window.vigGridPhoto(list[mi]) : '') ||
           list[mi].thumb_photo ||
           (list[mi].image_keys && list[mi].image_keys[0]) ||
           list[mi].main_photo || '';
@@ -2305,7 +2308,8 @@
     sec.setAttribute('aria-labelledby', 'recent-products-title');
     sec.innerHTML = '<div class="recent-products-heading"><div><p class="eyebrow">Можно вернуться</p><h2 id="recent-products-title">Недавно смотрели</h2></div><button type="button">Очистить</button></div>' +
       '<div class="recent-products-list">' + items.map(function (p) {
-        var key = (window.vigGridPhoto ? window.vigGridPhoto(p) : '') || p.thumb_photo || (p.image_keys && p.image_keys[0]) || '';
+        var key = (window.vigCatalogThumb ? window.vigCatalogThumb(p) : '') ||
+          (window.vigGridPhoto ? window.vigGridPhoto(p) : '') || p.thumb_photo || (p.image_keys && p.image_keys[0]) || '';
         var img = key ? '<img src="' + window.vigImage(key, 480) + '" data-key="' + esc(key) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="480" height="480"/>' : '';
         var recentPage = String((p.client_options || {}).order_page || '');
         if (!/^[a-z0-9-]+\.html$/.test(recentPage)) recentPage = '';

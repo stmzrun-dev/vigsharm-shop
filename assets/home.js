@@ -82,8 +82,14 @@
     }
     scroll.innerHTML = items.map(function (p) {
       var src = productPhoto(p, 320);
+      var href = productHref(p);
+      var heroAttr = '';
+      if (href.indexOf('product.html') === 0 && window.vigHeroSrc) {
+        var heroSrc = window.vigHeroSrc(p);
+        if (heroSrc) heroAttr = ' data-hero="' + escapeHtml(heroSrc) + '"';
+      }
       return (
-        '<a class="ny-showcase-card" href="' + productHref(p) + '">' +
+        '<a class="ny-showcase-card" href="' + href + '"' + heroAttr + '>' +
         '<img src="' + src + '" alt="" width="320" height="320" loading="lazy" decoding="async"/>' +
         '<span><strong>' + escapeHtml(p.title) + '</strong>' +
         '<small>' + Number(p.price).toLocaleString('ru-RU') + ' ₽</small></span></a>'
@@ -136,8 +142,10 @@
         ? '<em class="product-advance-badge">Заказ за 1–2 дня</em>'
         : '';
       var badge = requestBadge || advanceBadge;
+      var heroSrc = window.vigHeroSrc ? window.vigHeroSrc(p) : '';
+      var heroAttr = heroSrc ? ' data-hero="' + escapeHtml(heroSrc) + '"' : '';
       return (
-        '<a class="live-product-card" href="product.html?slug=' + encodeURIComponent(p.slug || p.id) + '" aria-label="Подробнее: ' + escapeHtml(p.title) + '">' +
+        '<a class="live-product-card" href="product.html?slug=' + encodeURIComponent(p.slug || p.id) + '"' + heroAttr + ' aria-label="Подробнее: ' + escapeHtml(p.title) + '">' +
         '<span class="live-product-image">' + img + '</span>' +
         '<span class="live-product-copy">' +
         '<span class="live-product-meta"><small>' + escapeHtml(cat || 'Композиция') + '</small>' + badge + '</span>' +

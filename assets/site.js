@@ -475,6 +475,349 @@
     return 'api/images/' + key;
   };
 
+  /** Полный кадр страницы товара — тот же URL, что ставит галерея. */
+  window.vigHeroSrc = function (p) {
+    if (!p) return '';
+    var key = window.vigProductPhoto ? window.vigProductPhoto(p) : '';
+    if (!key) {
+      var keys = p.image_keys || p.photos || [];
+      key = (keys && keys[0]) || p.main_photo || '';
+    }
+    if (!key) return '';
+    return window.vigImage ? window.vigImage(key, 1200) : String(key);
+  };
+  var vigHeroPrefetch = Object.create(null);
+  window.vigPrefetchHero = function (src) {
+    src = String(src || '');
+    if (!src || vigHeroPrefetch[src] || typeof Image === 'undefined') return;
+    var img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    vigHeroPrefetch[src] = img;
+  };
+  document.addEventListener('pointerdown', function (e) {
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    var node = e.target;
+    if (!node || !node.closest) return;
+    var link = node.closest('a[data-hero]');
+    if (!link) return;
+    window.vigPrefetchHero(link.getAttribute('data-hero'));
+  }, true);
+
+  /**
+   * Увеличение фото внутри лайтбокса: щипок и перетаскивание двигают кадр,
+   * страница при этом не масштабируется.
+   */
+  window.vigBindPhotoZoom = function (lb, opts) {
+    if (!lb || lb._vigPhotoZoom) return lb._vigPhotoZoom;
+    opts = opts || {};
+    var MIN = 1;
+    var MAX = 4;
+    var pointers = {};
+    var scale = 1;
+    var tx = 0;
+    var ty = 0;
+    var baseW = 0;
+    var baseH = 0;
+    var cx = 0;
+    var cy = 0;
+    var pinch = null;
+    var pan = null;
+    var moved = false;
+    var pinched = false;
+    var skipClick = false;
+    var startX = 0;
+    var startY = 0;
+    var startT = 0;
+    var raf = 0;
+
+    function imgEl() {
+      return typeof opts.img === 'function' ? opts.img() : (opts.img || lb.querySelector('img'));
+    }
+    function openedRecently() {
+      return typeof opts.justOpened === 'function' ? !!opts.justOpened() : false;
+    }
+    function pointerCount() {
+      var n = 0;
+      for (var id in pointers) if (Object.prototype.hasOwnProperty.call(pointers, id)) n++;
+      return n;
+    }
+    function pointerList() {
+      var list = [];
+      for (var id in pointers) if (Object.prototype.hasOwnProperty.call(pointers, id)) list.push(pointers[id]);
+      return list;
+    }
+    function dist(a, b) {
+      var dx = a.x - b.x;
+      var dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy) || 1;
+    }
+    function mid(a, b) {
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+    function clamp(n, a, b) {
+      return Math.min(b, Math.max(a, n));
+    }
+    function measure() {
+      var img = imgEl();
+      if (!img) return;
+      var prev = img.style.transform;
+      img.style.transform = 'none';
+      var r = img.getBoundingClientRect();
+      baseW = r.width || img.clientWidth || 0;
+      baseH = r.height || img.clientHeight || 0;
+      cx = r.left + baseW / 2;
+      cy = r.top + baseH / 2;
+      img.style.transform = prev;
+    }
+    function clampPan() {
+      if (scale <= 1.01) {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        return;
+      }
+      var vw = window.innerWidth || 0;
+      var vh = window.innerHeight || 0;
+      var halfW = (baseW * scale) / 2;
+      var halfH = (baseH * scale) / 2;
+      if (baseW * scale <= vw + 1) tx = 0;
+      else tx = clamp(tx, vw - halfW - cx, halfW - cx);
+      if (baseH * scale <= vh + 1) ty = 0;
+      else ty = clamp(ty, vh - halfH - cy, halfH - cy);
+    }
+    function paint() {
+      raf = 0;
+      var img = imgEl();
+      if (!img) return;
+      img.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + scale + ')';
+      lb.classList.toggle('is-photo-zoomed', scale > 1.02);
+    }
+    function apply() {
+      if (raf) return;
+      raf = requestAnimationFrame(paint);
+    }
+    function applyNow() {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      paint();
+    }
+    function zoomAt(next, px, py) {
+      if (!baseW || !baseH) measure();
+      next = clamp(next, MIN, MAX);
+      var ix = (px - cx - tx) / scale;
+      var iy = (py - cy - ty) / scale;
+      scale = next;
+      tx = px - cx - ix * scale;
+      ty = py - cy - iy * scale;
+      clampPan();
+      apply();
+    }
+    function reset() {
+      pointers = {};
+      pinch = null;
+      pan = null;
+      moved = false;
+      pinched = false;
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      lb.classList.remove('is-photo-gesturing', 'is-photo-panning', 'is-photo-zoomed');
+      applyNow();
+    }
+    function isControl(node) {
+      return !!(node && node.closest && node.closest('button'));
+    }
+    function beginGesture() {
+      lb.classList.add('is-photo-gesturing');
+    }
+    function endGesture() {
+      if (!pointerCount()) lb.classList.remove('is-photo-gesturing', 'is-photo-panning');
+    }
+
+    lb.addEventListener('pointerdown', function (e) {
+      if (lb.hidden) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY, control: isControl(e.target), target: e.target };
+      try { lb.setPointerCapture(e.pointerId); } catch (err) {}
+      if (pointers[e.pointerId].control) return;
+      beginGesture();
+      measure();
+      var n = pointerCount();
+      if (n === 1) {
+        pan = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+        startX = e.clientX;
+        startY = e.clientY;
+        startT = Date.now();
+        moved = false;
+      } else if (n >= 2) {
+        var pts = pointerList();
+        pinch = {
+          dist: dist(pts[0], pts[1]),
+          scale: scale,
+          mid: mid(pts[0], pts[1])
+        };
+        pan = null;
+        pinched = true;
+        moved = true;
+      }
+    });
+
+    lb.addEventListener('pointermove', function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = {
+        x: e.clientX,
+        y: e.clientY,
+        control: pointers[e.pointerId].control,
+        target: pointers[e.pointerId].target
+      };
+      var n = pointerCount();
+      if (n >= 2 && pinch) {
+        var pts = pointerList();
+        var nowMid = mid(pts[0], pts[1]);
+        var next = pinch.scale * (dist(pts[0], pts[1]) / pinch.dist);
+        zoomAt(next, nowMid.x, nowMid.y);
+        e.preventDefault();
+        return;
+      }
+      if (n === 1 && pan && pan.id === e.pointerId) {
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+        if (scale > 1.02) {
+          tx = pan.tx + (e.clientX - pan.x);
+          ty = pan.ty + (e.clientY - pan.y);
+          clampPan();
+          lb.classList.add('is-photo-panning');
+          apply();
+          e.preventDefault();
+        }
+      }
+    }, { passive: false });
+
+    function tapEvent(e, target) {
+      return {
+        target: target || e.target,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        preventDefault: function () { if (e.cancelable) e.preventDefault(); }
+      };
+    }
+    function finishPointer(e) {
+      if (!pointers[e.pointerId]) return;
+      var wasPinch = pinched;
+      var wasMoved = moved;
+      var wasControl = !!pointers[e.pointerId].control;
+      var tapTarget = pointers[e.pointerId].target || e.target;
+      var x = e.clientX;
+      var y = e.clientY;
+      delete pointers[e.pointerId];
+      if (wasControl) {
+        if (e.pointerType !== 'mouse' && !openedRecently() && typeof opts.onTap === 'function') {
+          skipClick = true;
+          if (e.cancelable) e.preventDefault();
+          opts.onTap(tapEvent(e, tapTarget));
+        }
+        return;
+      }
+      var n = pointerCount();
+      if (n >= 2) return;
+      if (n === 1) {
+        pinch = null;
+        var left = pointerList()[0];
+        var leftId = null;
+        for (var id in pointers) if (Object.prototype.hasOwnProperty.call(pointers, id)) leftId = id;
+        pan = { id: Number(leftId), x: left.x, y: left.y, tx: tx, ty: ty };
+        return;
+      }
+      pinch = null;
+      pan = null;
+      endGesture();
+      clampPan();
+      applyNow();
+      if (e.pointerType === 'mouse') {
+        if (wasMoved || wasPinch) skipClick = true;
+        pinched = false;
+        moved = false;
+        return;
+      }
+      if (openedRecently()) {
+        pinched = false;
+        moved = false;
+        return;
+      }
+      if (wasPinch || scale > 1.02) {
+        skipClick = true;
+        if (e.cancelable) e.preventDefault();
+        pinched = false;
+        moved = false;
+        return;
+      }
+      var dx = x - startX;
+      var dy = y - startY;
+      if (typeof opts.onSwipe === 'function' && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+        skipClick = true;
+        if (e.cancelable) e.preventDefault();
+        opts.onSwipe(dx < 0 ? 1 : -1, e);
+        pinched = false;
+        moved = false;
+        return;
+      }
+      if (Math.abs(dx) >= 12 || Math.abs(dy) >= 12 || Date.now() - startT > 500) {
+        skipClick = true;
+        pinched = false;
+        moved = false;
+        return;
+      }
+      skipClick = true;
+      if (e.cancelable) e.preventDefault();
+      if (typeof opts.onTap === 'function') opts.onTap(tapEvent(e, tapTarget));
+      pinched = false;
+      moved = false;
+    }
+
+    lb.addEventListener('pointerup', finishPointer);
+    lb.addEventListener('pointercancel', finishPointer);
+
+    lb.addEventListener('click', function (e) {
+      if (skipClick) {
+        skipClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      if (openedRecently()) return;
+      if (isControl(e.target)) {
+        if (typeof opts.onTap === 'function') opts.onTap(e);
+        return;
+      }
+      if (scale > 1.02) return;
+      if (typeof opts.onTap === 'function') opts.onTap(e);
+    });
+
+    lb.addEventListener('wheel', function (e) {
+      if (lb.hidden) return;
+      e.preventDefault();
+      measure();
+      var factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      zoomAt(scale * factor, e.clientX, e.clientY);
+      applyNow();
+    }, { passive: false });
+
+    var img = imgEl();
+    if (img) img.addEventListener('load', function () { measure(); });
+
+    var api = {
+      reset: reset,
+      isZoomed: function () { return scale > 1.02; },
+      skipNextClick: function () { skipClick = true; }
+    };
+    lb._vigPhotoZoom = api;
+    return api;
+  };
+
   /* Line icons for chrome / UI accents. Откат на unicode: VIG_LINE_EMOJI = false */
   window.VIG_LINE_EMOJI = true;
   var VIG_EMOJI_FALLBACK = {

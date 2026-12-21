@@ -390,8 +390,9 @@
   background:rgba(10,10,14,.94);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
-  touch-action:manipulation;
+  touch-action:none;
   overflow:hidden;
+  overscroll-behavior:none;
   cursor:pointer;
 }
 .product-photo-lightbox[hidden]{
@@ -412,6 +413,18 @@
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-drag:none;
+  transform-origin:center center;
+  touch-action:none;
+}
+.product-photo-lightbox.is-photo-gesturing{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.product-photo-lightbox.is-photo-zoomed img{
+  cursor:grab;
+}
+.product-photo-lightbox.is-photo-panning img{
+  cursor:grabbing;
 }
 .product-photo-lightbox-close{
   position:absolute;
@@ -473,6 +486,7 @@
 }
 body.has-photo-lightbox{
   overflow:hidden!important;
+  touch-action:none;
 }
 
 /* Phone: edge-to-edge photo, controls over the dimmed frame */

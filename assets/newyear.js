@@ -79,8 +79,14 @@
     }
     if (empty) empty.hidden = true;
     grid.innerHTML = items.map(function (p) {
+      var href = productHref(p);
+      var heroAttr = '';
+      if (href.indexOf('product.html') === 0 && window.vigHeroSrc) {
+        var heroSrc = window.vigHeroSrc(p);
+        if (heroSrc) heroAttr = ' data-hero="' + escapeHtml(heroSrc) + '"';
+      }
       return (
-        '<a class="ny-page-card" href="' + productHref(p) + '">' +
+        '<a class="ny-page-card" href="' + href + '"' + heroAttr + '>' +
         '<img src="' + productPhoto(p, 400) + '" alt="" width="400" height="400" loading="lazy" decoding="async"/>' +
         '<span><strong>' + escapeHtml(p.title) + '</strong>' +
         '<small>' + Number(p.price).toLocaleString('ru-RU') + ' ₽</small></span></a>'

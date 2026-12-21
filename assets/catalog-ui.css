@@ -41,8 +41,9 @@
   background:rgba(10,10,14,.94);
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
-  touch-action:manipulation;
+  touch-action:none;
   overflow:hidden;
+  overscroll-behavior:none;
   cursor:zoom-out;
   opacity:0;
   transition:opacity .18s ease;
@@ -57,6 +58,11 @@
   gap:12px;
   max-width:100%;
   min-width:0;
+  pointer-events:none;
+}
+.catalog-photo-lightbox-frame img,
+.catalog-photo-lightbox-close{
+  pointer-events:auto;
 }
 .catalog-photo-lightbox img{
   display:block;
@@ -69,16 +75,30 @@
   border-radius:14px;
   cursor:zoom-out;
   opacity:0;
-  transform:scale(.98);
-  transition:opacity .2s ease, transform .2s ease;
+  transition:opacity .2s ease;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-drag:none;
   background:#111;
+  transform-origin:center center;
+  touch-action:none;
 }
 .catalog-photo-lightbox img.is-ready{
   opacity:1;
-  transform:scale(1);
+}
+.catalog-photo-lightbox.is-photo-gesturing{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.catalog-photo-lightbox.is-photo-zoomed{
+  cursor:grab;
+}
+.catalog-photo-lightbox.is-photo-zoomed img{
+  cursor:grab;
+}
+.catalog-photo-lightbox.is-photo-panning,
+.catalog-photo-lightbox.is-photo-panning img{
+  cursor:grabbing;
 }
 .catalog-photo-lightbox-cap{
   margin:0;
@@ -116,7 +136,7 @@
   background:rgba(255,255,255,.28);
   outline:none;
 }
-body.has-catalog-photo-lightbox{overflow:hidden}
+body.has-catalog-photo-lightbox{overflow:hidden;touch-action:none}
 @media (max-width:767px){
   .catalog-photo-lightbox{
     padding:

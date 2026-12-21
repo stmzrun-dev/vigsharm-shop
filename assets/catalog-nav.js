@@ -768,6 +768,7 @@
   function closeCatalogPhotoZoom() {
     var lb = document.getElementById('catalog-photo-lightbox');
     if (!lb || lb.hidden) return;
+    if (lb._vigPhotoZoom) lb._vigPhotoZoom.reset();
     lb.hidden = true;
     lb.classList.remove('is-ready');
     document.body.classList.remove('has-catalog-photo-lightbox');
@@ -790,26 +791,18 @@
         '<figcaption class="catalog-photo-lightbox-cap" hidden></figcaption>' +
         '</figure>';
       document.body.appendChild(lb);
-      var skipClick = false;
-      var sx = 0, sy = 0;
-      lb.addEventListener('click', function () {
-        if (skipClick) { skipClick = false; return; }
-        if ((Date.now() - catalogPhotoLbOpenedAt) < 400) return;
-        closeCatalogPhotoZoom();
-      });
-      lb.addEventListener('touchstart', function (e) {
-        var t = e.touches[0];
-        sx = t.clientX;
-        sy = t.clientY;
-      }, { passive: true });
-      lb.addEventListener('touchend', function (e) {
-        if ((Date.now() - catalogPhotoLbOpenedAt) < 400) return;
-        var t = e.changedTouches[0];
-        if (Math.abs(t.clientX - sx) >= 12 || Math.abs(t.clientY - sy) >= 12) return;
-        skipClick = true;
-        e.preventDefault();
-        closeCatalogPhotoZoom();
-      }, { passive: false });
+      if (window.vigBindPhotoZoom) {
+        window.vigBindPhotoZoom(lb, {
+          img: function () { return lb.querySelector('img'); },
+          justOpened: function () { return (Date.now() - catalogPhotoLbOpenedAt) < 400; },
+          onTap: function () { closeCatalogPhotoZoom(); }
+        });
+      } else {
+        lb.addEventListener('click', function () {
+          if ((Date.now() - catalogPhotoLbOpenedAt) < 400) return;
+          closeCatalogPhotoZoom();
+        });
+      }
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && lb && !lb.hidden) {
           e.preventDefault();
@@ -819,6 +812,7 @@
     }
     var img = lb.querySelector('img');
     var cap = lb.querySelector('.catalog-photo-lightbox-cap');
+    if (lb._vigPhotoZoom) lb._vigPhotoZoom.reset();
     if (img) {
       img.classList.remove('is-ready');
       img.onload = function () { img.classList.add('is-ready'); };
@@ -858,7 +852,7 @@
       var key = img.getAttribute('data-key');
       var zoom = img.getAttribute('data-zoom');
       var wide = window.matchMedia && window.matchMedia('(min-width:1021px)').matches;
-      var src = zoom || (key && window.vigImage ? window.vigImage(key, wide ? 1600 : 1200) : (img.currentSrc || img.src));
+      var src = zoom || catalogFullPhoto(wrap, key, wide) || (img.currentSrc || img.src);
       var card = img.closest('.catalog-card, .catalog-card-wrap');
       var titleEl = card && card.querySelector('.catalog-card-copy > strong');
       var title = (titleEl && titleEl.textContent) || img.getAttribute('alt') || '';
@@ -1549,6 +1543,32 @@
     if (w < 400) w = 400;
     return key && window.vigImage ? window.vigImage(key, w) : '';
   }
+  function productZoomPhoto(p, size) {
+    var key = (window.vigProductPhoto ? window.vigProductPhoto(p) : '') ||
+      (p && p.main_photo) ||
+      (p && p.image_keys && p.image_keys[0]) ||
+      (p && p.photos && p.photos[0]) ||
+      '';
+    if (key && typeof key !== 'string') key = key.url || '';
+    var w = Number(size) || 1400;
+    return key && window.vigImage ? window.vigImage(key, w) : '';
+  }
+  function catalogFullPhoto(wrap, key, wide) {
+    var size = wide ? 1600 : 1400;
+    var step = wrap && wrap.querySelector('[data-unit-step]');
+    var id = step && (step.getAttribute('data-id') || step.getAttribute('data-slug'));
+    if (id) {
+      for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        if (String(p.id) === String(id) || String(p.slug || '') === String(id)) {
+          var full = productZoomPhoto(p, size);
+          if (full) return full;
+          break;
+        }
+      }
+    }
+    return key && window.vigImage ? window.vigImage(key, size) : '';
+  }
   var shapeAssort = { heart: [], star: [] };
   function foldShapeAssort(list) {
     shapeAssort.heart = [];
@@ -1599,7 +1619,7 @@
     }
     var mosaic = picks.map(function (p, n) {
       var src = productPhoto(p, 400);
-      var zoom = productPhoto(p, 1200);
+      var zoom = productZoomPhoto(p, 1400);
       return src
         ? '<img src="' + src + '" data-zoom="' + esc(zoom) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" width="400" height="400" onload="this.classList.add(\'is-ready\')"/>'
         : '';
@@ -1633,7 +1653,7 @@
       p.main_photo ||
       '';
     var img = key
-      ? '<img src="' + window.vigImage(key, 640) + '" data-key="' + esc(key) + '" alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : '') + ' width="640" height="640" onload="this.classList.add(\'is-ready\')"/>'
+      ? '<img src="' + window.vigImage(key, 640) + '" data-key="' + esc(key) + '"' + (isUnitProduct(p) ? ' data-zoom="' + esc(productZoomPhoto(p, 1400)) + '"' : '') + ' alt="' + esc(p.title) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : '') + ' width="640" height="640" onload="this.classList.add(\'is-ready\')"/>'
       : '';
     var optsEarly = p.client_options || {};
     var from = (p.tags || []).indexOf('Цена от') >= 0 ? 'от ' : '';
@@ -1704,9 +1724,14 @@
     var orderPage = String((p.client_options || {}).order_page || '');
     if (!/^[a-z0-9-]+\.html$/.test(orderPage)) orderPage = '';
     var cardHref = orderPage || ('product.html?slug=' + encodeURIComponent(p.slug || p.id));
+    var heroAttr = '';
+    if (!isPiece && cardHref.indexOf('product.html') === 0 && window.vigHeroSrc) {
+      var heroSrc = window.vigHeroSrc(p);
+      if (heroSrc) heroAttr = ' data-hero="' + esc(heroSrc) + '"';
+    }
     var card = isPiece
       ? '<div class="catalog-card color-' + (i % 5) + '">' + cardInner + '</div>'
-      : '<a class="catalog-card color-' + (i % 5) + '" href="' + esc(cardHref) + '" aria-label="Подробнее: ' + esc(p.title) + '">' + cardInner + '</a>';
+      : '<a class="catalog-card color-' + (i % 5) + '" href="' + esc(cardHref) + '"' + heroAttr + ' aria-label="Подробнее: ' + esc(p.title) + '">' + cardInner + '</a>';
     if (!isPiece) return card;
     return '<div class="catalog-card-wrap">' + card +
       '<div class="catalog-unit-step" data-unit-step data-id="' + esc(p.id) + '" data-slug="' + esc(p.slug || p.id) + '" data-title="' + esc(p.title) + '" data-sku="' + esc(p.sku || p.article || '') + '" data-price="' + (Number(p.price) || 0) + '" data-meter="' + (perMeter ? '1' : '0') + '" data-digit="' + (digitPick ? '1' : '0') + '" data-bubble="' + (bubbleCard ? '1' : '0') + '" data-named="' + (namedCard ? '1' : '0') + '" data-ink="' + esc(namedCard ? letterInk : '') + '" data-photo="' + esc(photo) + '" data-fill="' + esc(bubbleCard ? unitFillKind(p) : '') + '" data-thumb="' + esc(thumb) + '"></div></div>';
@@ -3027,7 +3052,12 @@
         var recentPage = String((p.client_options || {}).order_page || '');
         if (!/^[a-z0-9-]+\.html$/.test(recentPage)) recentPage = '';
         var recentHref = recentPage || ('product.html?slug=' + encodeURIComponent(p.slug || p.id));
-        return '<a href="' + esc(recentHref) + '"><span>' + img + '</span><span><strong>' + esc(p.title) + '</strong><small>' + Number(p.price).toLocaleString('ru-RU') + ' ₽</small></span></a>';
+        var heroAttr = '';
+        if (recentHref.indexOf('product.html') === 0 && window.vigHeroSrc) {
+          var heroSrc = window.vigHeroSrc(p);
+          if (heroSrc) heroAttr = ' data-hero="' + esc(heroSrc) + '"';
+        }
+        return '<a href="' + esc(recentHref) + '"' + heroAttr + '><span>' + img + '</span><span><strong>' + esc(p.title) + '</strong><small>' + Number(p.price).toLocaleString('ru-RU') + ' ₽</small></span></a>';
       }).join('') + '</div>';
     sec.querySelector('button').addEventListener('click', function () {
       try { localStorage.removeItem('vigsharm_recent_products'); } catch (e) {}

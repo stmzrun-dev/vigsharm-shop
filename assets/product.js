@@ -858,45 +858,16 @@
     if (imgIdx < 0 || imgIdx >= keys.length) imgIdx = 0;
     return keys[imgIdx] || main;
   }
-  /** Превью главного кадра. Варианты цифр и остальные слайды идут своим файлом. */
-  function heroPreviewKey(key) {
-    var main = mainImageKey();
-    var thumb = p && String(p.thumb_photo || '');
-    if (!thumb || !main || String(key || '') !== String(main)) return '';
-    if (thumb === main) return '';
-    if (!/^https?:\/\//i.test(thumb)) return '';
-    return thumb;
-  }
   function galleryImgHtml(key, alt, attrs, width) {
     var main = mainImageKey();
     var show = key || main;
     if (!show) return '';
     var extra = attrs || '';
     var w = width || 1200;
-    var preview = w >= 800 ? heroPreviewKey(show) : '';
-    var srcKey = preview || show;
-    var fullSrc = window.vigImage(show, w);
-    var src = preview ? window.vigImage(preview, 480) : fullSrc;
-    var fullAttr = preview ? ' data-full-src="' + esc(fullSrc) + '"' : '';
+    var src = window.vigImage(show, w);
     // Inline onerror: digit/variant failure → main composition photo (never empty block).
-    var onerr = 'var m=this.getAttribute(\'data-main-key\');var k=this.getAttribute(\'data-key\');if(m&&k!==m){this.onerror=null;this.setAttribute(\'data-key\',m);this.removeAttribute(\'data-full-src\');this.setAttribute(\'data-fb\',\'0\');this.src=(window.vigImage?window.vigImage(m,' + w + '):m);}';
-    return '<img src="' + src + '" data-key="' + esc(srcKey) + '" data-main-key="' + esc(main) + '"' + fullAttr + ' alt="' + esc(alt || '') + '" decoding="async" onload="this.classList.add(\'is-ready\')" onerror="' + onerr + '" ' + extra + '/>';
-  }
-  /** Сначала превью, затем полный кадр — без пустого блока, пока качается оригинал. */
-  function promoteHeroPhoto() {
-    var img = root.querySelector('.product-page-main-image img[data-full-src]');
-    if (!img) return;
-    var full = img.getAttribute('data-full-src');
-    if (!full || typeof Image === 'undefined') return;
-    var pre = new Image();
-    pre.decoding = 'async';
-    pre.onload = function () {
-      if (!img.isConnected || img.getAttribute('data-full-src') !== full) return;
-      img.src = full;
-      img.setAttribute('data-key', mainImageKey());
-      img.removeAttribute('data-full-src');
-    };
-    pre.src = full;
+    var onerr = 'var m=this.getAttribute(\'data-main-key\');var k=this.getAttribute(\'data-key\');if(m&&k!==m){this.onerror=null;this.setAttribute(\'data-key\',m);this.setAttribute(\'data-fb\',\'0\');this.src=(window.vigImage?window.vigImage(m,' + w + '):m);}';
+    return '<img src="' + src + '" data-key="' + esc(show) + '" data-main-key="' + esc(main) + '" alt="' + esc(alt || '') + '" decoding="async" onload="this.classList.add(\'is-ready\')" onerror="' + onerr + '" ' + extra + '/>';
   }
 
   function paramsSummary() {
@@ -2038,7 +2009,9 @@
           var k = (window.vigCatalogThumb ? window.vigCatalogThumb(o) : '') ||
             (window.vigGridPhoto ? window.vigGridPhoto(o) : '') || o.thumb_photo || (o.image_keys && o.image_keys[0]) || '';
           var img = k ? '<img src="' + window.vigImage(k, 480) + '" data-key="' + esc(k) + '" alt="' + esc(o.title) + '" loading="lazy" decoding="async" width="480" height="480"/>' : '';
-          return '<a class="catalog-card color-' + ((i + 1) % 5) + '" href="product.html?slug=' + encodeURIComponent(o.slug || o.id) + '" aria-label="Подробнее: ' + esc(o.title) + '">' +
+          var heroSrc = window.vigHeroSrc ? window.vigHeroSrc(o) : '';
+          var heroAttr = heroSrc ? ' data-hero="' + esc(heroSrc) + '"' : '';
+          return '<a class="catalog-card color-' + ((i + 1) % 5) + '" href="product.html?slug=' + encodeURIComponent(o.slug || o.id) + '"' + heroAttr + ' aria-label="Подробнее: ' + esc(o.title) + '">' +
             '<span class="catalog-card-image">' + img + '</span>' +
             '<span class="catalog-card-copy"><small>' + esc((!o.category || o.category === 'Универсальные') ? 'Композиция' : o.category) + '</small><strong>' + esc(o.title) + '</strong>' +
             '<b><em>' + Number(o.price).toLocaleString('ru-RU') + ' ₽</em><span class="related-cta">Подробнее</span></b></span></a>';
@@ -2056,7 +2029,6 @@
     root.querySelectorAll('.product-page-main-image img, .product-thumbnails img').forEach(function (img) {
       if (img.complete && img.naturalWidth) img.classList.add('is-ready');
     });
-    promoteHeroPhoto();
     wire();
   }
 
@@ -2886,51 +2858,22 @@
     function lightboxJustOpened() {
       return photoLightbox && (Date.now() - photoLightboxOpenedAt) < 400;
     }
-    var skipLbClick = false;
-    lb.addEventListener('click', function (e) {
-      if (skipLbClick) { skipLbClick = false; return; }
-      if (e.target.getAttribute('data-lb-prev') != null) { step(-1); return; }
-      if (e.target.getAttribute('data-lb-next') != null) { step(1); return; }
-      /* Desktop / fallback: close on any click except gallery arrows. */
-      if (!lightboxJustOpened()) closePhotoLightbox();
-    });
-    var sx = 0, sy = 0;
-    lb.addEventListener('touchstart', function (e) {
-      var t = e.touches[0];
-      sx = t.clientX;
-      sy = t.clientY;
-    }, { passive: true });
-    /* Phones often skip click on non-buttons; close on touchend and
-       preventDefault so the ghost click cannot reopen the gallery. */
-    lb.addEventListener('touchend', function (e) {
-      if (lightboxJustOpened()) return;
-      var t = e.changedTouches[0];
-      var dx = t.clientX - sx;
-      var dy = t.clientY - sy;
-      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
-        skipLbClick = true;
-        e.preventDefault();
-        step(dx < 0 ? 1 : -1);
-        return;
-      }
-      if (Math.abs(dx) >= 12 || Math.abs(dy) >= 12) return;
+    function onLightboxTap(e) {
       var btn = e.target && e.target.closest ? e.target.closest('button') : null;
-      if (btn && btn.getAttribute('data-lb-prev') != null) {
-        skipLbClick = true;
-        e.preventDefault();
-        step(-1);
-        return;
-      }
-      if (btn && btn.getAttribute('data-lb-next') != null) {
-        skipLbClick = true;
-        e.preventDefault();
-        step(1);
-        return;
-      }
-      skipLbClick = true;
-      e.preventDefault();
-      closePhotoLightbox();
-    }, { passive: false });
+      if (btn && btn.getAttribute('data-lb-prev') != null) { step(-1); return; }
+      if (btn && btn.getAttribute('data-lb-next') != null) { step(1); return; }
+      if (!lightboxJustOpened()) closePhotoLightbox();
+    }
+    if (window.vigBindPhotoZoom) {
+      window.vigBindPhotoZoom(lb, {
+        img: function () { return lb.querySelector('img'); },
+        justOpened: lightboxJustOpened,
+        onSwipe: function (dir) { step(dir); },
+        onTap: onLightboxTap
+      });
+    } else {
+      lb.addEventListener('click', onLightboxTap);
+    }
     if (!document.documentElement._vigPhotoLbEsc) {
       document.documentElement._vigPhotoLbEsc = true;
       document.addEventListener('keydown', function (e) {
@@ -2950,7 +2893,11 @@
     var key = resolveGalleryKey() || mainImageKey();
     var img = lb.querySelector('img');
     if (img && key && window.vigImage) {
-      img.src = window.vigImage(key, 1800);
+      var nextSrc = window.vigImage(key, 1800);
+      if (img.getAttribute('src') !== nextSrc) {
+        img.src = nextSrc;
+        if (lb._vigPhotoZoom) lb._vigPhotoZoom.reset();
+      }
       img.alt = p.title || '';
     }
     var count = lb.querySelector('.product-photo-lightbox-count');
@@ -2980,7 +2927,10 @@
     photoLightbox = false;
     suppressGalleryOpenUntil = Date.now() + 500;
     var lb = document.getElementById('product-photo-lightbox');
-    if (lb) lb.hidden = true;
+    if (lb) {
+      if (lb._vigPhotoZoom) lb._vigPhotoZoom.reset();
+      lb.hidden = true;
+    }
     document.body.classList.remove('has-photo-lightbox');
   }
 
@@ -3286,6 +3236,7 @@
           : pack.normalized);
         if (allProducts.indexOf(pack.found) < 0) allProducts.push(pack.found);
         p = pack.found;
+        if (window.vigPrefetchHero && window.vigHeroSrc) window.vigPrefetchHero(window.vigHeroSrc(p));
         loadDraft();
         if (isPrintedDigit() || isBubbleUnit() || isNamedUnit()) qty = 1;
         if (isFlowerBouquet()) qty = flowerBaseQty();

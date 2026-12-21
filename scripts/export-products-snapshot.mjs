@@ -10,6 +10,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { slimStorefrontProducts } from './slim-storefront-products.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -86,9 +87,13 @@ async function main() {
     });
     if (added) written.push(`catalog-extra +${added}`);
   }
+  const storefrontProducts = slimStorefrontProducts(productsData.products);
+  if (!storefrontProducts.length) {
+    throw new Error('После отбора витрины каталог пуст — снимок не записан.');
+  }
   const productsFile = join(DATA, 'products.json');
-  writeJson(productsFile, { ok: true, products: productsData.products });
-  written.push(`products.json (${productsData.products.length})`);
+  writeJson(productsFile, { ok: true, products: storefrontProducts });
+  written.push(`products.json (${storefrontProducts.length})`);
 
   const deliveryData = await getJson(`${url}/api/delivery`);
   const city = Math.max(0, Math.round(Number(deliveryData.city)));

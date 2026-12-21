@@ -1711,6 +1711,38 @@ const app = {
     }
   },
 
+  /** Тот же отбор, что scripts/slim-storefront-products.mjs: витрине не нужны черновики и поля студии. */
+  slimStorefrontProducts(list) {
+    const drop = { created_at: 1, updated_at: 1, budget: 1, occasion: 1, target_audience: 1 };
+    const dropOpt = { studio_original_url: 1, photo_dhash: 1 };
+    return (Array.isArray(list) ? list : []).filter((p) => {
+      if (!p) return false;
+      if (p.status && p.status !== 'published') return false;
+      const show = p.show_on_site;
+      return !(show === false || show === 0 || show === '0');
+    }).map((p) => {
+      const out = {};
+      Object.keys(p).forEach((key) => {
+        if (drop[key]) return;
+        const value = p[key];
+        if (key === 'client_options' && value && typeof value === 'object' && !Array.isArray(value)) {
+          const opts = {};
+          Object.keys(value).forEach((optKey) => {
+            if (dropOpt[optKey]) return;
+            const optVal = value[optKey];
+            if (optVal === null || optVal === '') return;
+            opts[optKey] = optVal;
+          });
+          out.client_options = opts;
+          return;
+        }
+        if (value === null || value === '') return;
+        out[key] = value;
+      });
+      return out;
+    });
+  },
+
   /**
    * Снимок каталога для витрины (data/products.json) — ручной запасной путь.
    * Браузер не пишет в репозиторий — скачивает файл; дальше положить в data/ или:
@@ -1732,8 +1764,9 @@ const app = {
       if (!data || data.ok !== true || !Array.isArray(data.products) || !data.products.length) {
         throw new Error('Пустой или неверный ответ API');
       }
+      const products = this.slimStorefrontProducts(data.products);
       const blob = new Blob(
-        [JSON.stringify({ ok: true, products: data.products }, null, 2) + '\n'],
+        [JSON.stringify({ ok: true, products }, null, 2) + '\n'],
         { type: 'application/json;charset=utf-8' }
       );
       const a = document.createElement('a');
@@ -1742,10 +1775,10 @@ const app = {
       a.click();
       URL.revokeObjectURL(a.href);
       if (quiet) {
-        this.toast(`Скачан products.json (${data.products.length} товаров) → data/`, 'success');
+        this.toast(`Скачан products.json (${products.length} товаров) → data/`, 'success');
       } else {
         alert(
-          `Скачан products.json (${data.products.length} товаров).\n\n` +
+          `Скачан products.json (${products.length} товаров).\n\n` +
             'Положите файл в data/products.json в репозитории и задеплойте сайт.\n' +
             'Или нажмите «Выложить на сайт» — деплой через GitHub Actions.\n' +
             'Или из корня проекта: node scripts/export-products-snapshot.mjs'

@@ -236,6 +236,19 @@
       "updated_at": "2026-12-18T13:38:53.223Z"
     },
     {
+      "id": "devichnik",
+      "group_id": "special",
+      "sort_order": 4,
+      "title": "Шар на девичник",
+      "price": 2500,
+      "price_from": 0,
+      "unit": "",
+      "catalog_category": "",
+      "catalog_query": "devichnik-s-familiej",
+      "subhead": "",
+      "updated_at": "2026-12-21T14:20:41.133Z"
+    },
+    {
       "id": "surprise",
       "group_id": "special",
       "sort_order": 4,

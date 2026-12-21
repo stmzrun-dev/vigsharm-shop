@@ -2,6 +2,154 @@
   "ok": true,
   "products": [
     {
+      "id": "ab6be458-0d7f-4f74-a03d-707674e21cae",
+      "title": "Снежный часовой",
+      "article": "NY-012",
+      "price": 3500,
+      "short_description": "Белый снеговик из шаров в красной шапке и с морковкой-носом.",
+      "full_description": "Фигура из шаров в виде снеговика: белое туловище с красными пуговицами, шарф-бант, руки-дуги с красными варежками и чёрные сапожки. На голове — красная шапка с белой опушкой и помпоном, лицо с глазками и улыбкой.",
+      "composition": [
+        "Фигура из шаров"
+      ],
+      "category": "Новый год",
+      "character": "Снеговик",
+      "age_group": "Для любого возраста",
+      "seo_title": "Снеговик из шаров — фигура на праздник, Армавир",
+      "seo_description": "Снеговик из воздушных шаров: белый корпус, красная шапка и варежки, морковка-нос, чёрные сапожки. Фигура на зимний праздник и Новый год. Армавир.",
+      "slug": "snezhnyy-chasovoy",
+      "scene": "balloon_figures",
+      "tags": [
+        "Новый год"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9f01d21a-01d1-4cf5-8ef4-f5cc5c499646.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9f01d21a-01d1-4cf5-8ef4-f5cc5c499646.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e3093159-d0a9-45a5-8467-c66f04a1270b.webp"
+    },
+    {
+      "id": "e4bc263a-776e-40f4-9fe3-a60f6c88d5cb",
+      "title": "Сладкий сугроб",
+      "article": "NY-011",
+      "price": 1500,
+      "short_description": "Снеговик из шаров с прозрачным животом, полным конфет, в красной шапке и шарфе со снежинками.",
+      "full_description": "Фигура снеговика из воздушных шаров: белые руки и ноги, красная шапка-помпон, шарф со снежинками и прозрачный шар-живот, внутри которого конфеты.",
+      "composition": [
+        "Фигура из шаров с конфетами"
+      ],
+      "category": "Новый год",
+      "character": "Снеговик",
+      "age_group": "Для любого возраста",
+      "seo_title": "Снеговик из шаров с конфетами — фигура, Армавир",
+      "seo_description": "Фигура из воздушных шаров «Снеговик» с прозрачным шаром и конфетами внутри — зимний декор для дома и праздника. Армавир, повод на выбор.",
+      "slug": "sladkiy-sugrob",
+      "scene": "balloon_figures",
+      "tags": [
+        "Новый год"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/26f2f4b3-56f9-4f91-aeec-82586db1b457.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/26f2f4b3-56f9-4f91-aeec-82586db1b457.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/72c1e473-9ff3-4f3a-97d3-3bd64a2a64be.webp"
+    },
+    {
+      "id": "cd4aa4c8-da2b-42a3-8a05-84e3ec2840ab",
+      "title": "Красный чародей",
+      "article": "NY-009",
+      "price": 5000,
+      "short_description": "Ростовая фигура Деда Мороза из воздушных шаров: красная шуба, белая борода и шапка с помпоном.",
+      "full_description": "Фигура в рост человека собрана из красных и белых шаров: шуба с золотой пряжкой, плетёная борода, полосатые ноги и белые валенки. Стоит на зеркальной подставке.",
+      "composition": [
+        "Фигура из шаров"
+      ],
+      "category": "Новый год",
+      "character": "Дед Мороз",
+      "age_group": "Для любого возраста",
+      "seo_title": "Фигура Деда Мороза из воздушных шаров — Армавир",
+      "seo_description": "Ростовая фигура Деда Мороза из воздушных шаров: красная шуба, белая борода, шапка с помпоном. Новогодний декор в Армавире.",
+      "slug": "figura-deda-moroza-iz-sharov",
+      "scene": "balloon_figures",
+      "tags": [
+        "Новый год"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d928fba5-9e1e-4c61-900a-fd765e3c1fdb.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d928fba5-9e1e-4c61-900a-fd765e3c1fdb.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8447b8fd-15b2-4b21-bfc1-d6a61259bb50.webp"
+    },
+    {
+      "id": "9b669c16-8d93-4408-a1e8-7c1ad9096070",
+      "title": "Блочный герой",
+      "article": "BOY-020",
+      "price": 3450,
+      "short_description": "Красный фольгированный шар с цифрой, звезда с надписью и шары с принтами в стиле Роблокс.",
+      "full_description": "На фото — композиция из красных и чёрных шаров с принтами Роблокс, фольгированной фигуры персонажа, крупной цифры и звезды с надписью. Всё собрано на стене в красно-чёрной гамме.",
+      "composition": [
+        "фигура",
+        "цифра",
+        "звезда с надписью",
+        "8 латексных шаров с рисунком"
+      ],
+      "category": "Для мальчика",
+      "character": "Роблокс",
+      "age_group": "Для детей",
+      "series_name": "Roblox",
+      "seo_title": "Шары Роблокс с цифрой на день рождения — Армавир",
+      "seo_description": "Композиция на стене: фигура Роблокс, красная фольгированная цифра, звезда с надписью и шары с рисунками. Подберём цифру под возраст, доставка по Армавиру.",
+      "slug": "blochnyy-geroy",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c24416d3-6594-4b64-8e3d-97eb1dd14b19.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c24416d3-6594-4b64-8e3d-97eb1dd14b19.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/974bca19-cd44-4191-9f7d-8f7bacd4f9b3.webp"
+    },
+    {
       "id": "4eb7d96c-9943-4e54-b90b-76b68f474af2",
       "title": "Волшебница морей",
       "article": "GRL-217",
@@ -385,17 +533,17 @@
         }
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/70260d33-bbda-41cd-996d-509b69847d5c.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d787675b-6aa8-4f71-8916-18889af014cb.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/70260d33-bbda-41cd-996d-509b69847d5c.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d787675b-6aa8-4f71-8916-18889af014cb.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/69d91b25-edc9-47d7-a846-c91c35f49440.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/cf074023-b331-4978-a0f1-314221fd497c.webp"
     },
     {
       "id": "ded2612e-444c-4376-8cfa-93a071dd65b3",
       "title": "Маршал леденцов",
-      "article": "NY-009",
+      "article": "NY-010",
       "price": 5500,
       "short_description": "Высокая фигура гвардейца из шаров в розово-золотой форме с леденцом в руке.",
       "full_description": "Скрутка в полный рост изображает усатого гвардейца в высоком колпаке, розовом мундире, белых штанах и чёрных сапогах; в руке — леденец на золотой трости.",
@@ -426,7 +574,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b15c133e-00ab-4a6e-bcb9-8cad00071e7a.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/28bd3af9-fa35-4b60-a64c-1bddc1bcf75f.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5574ac1a-b080-4479-b9ea-b64bde42903f.webp"
     },
     {
       "id": "2ae0e350-48b8-41e0-ab8f-cbe9e4992f1c",
@@ -2064,12 +2212,12 @@
         "photozone_rental": false
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/f3f90a46-129f-43f2-94ca-b69f2fa35a8d.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/10bf7fca-af2c-4215-aa3f-53422951ee88.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/f3f90a46-129f-43f2-94ca-b69f2fa35a8d.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/10bf7fca-af2c-4215-aa3f-53422951ee88.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/44d11f98-d117-46dc-aa85-0486fb8d465f.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a457c403-f401-4019-9685-9f8917cf74b0.webp"
     },
     {
       "id": "182921ae-29cc-48f4-bc9b-f1c2e4239466",

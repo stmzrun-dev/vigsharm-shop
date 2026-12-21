@@ -86,9 +86,10 @@
     return catalog.then(mergeExtra);
   };
 
-  /** Карточка по slug: API, затем снимок каталога. Один запрос на страницу. */
+  /** Карточка по slug: снимок сайта и API наперегонки. API ждём не дольше 2 с. */
   var cardProductCache = {};
   var cardProductWait = {};
+  var CARD_API_TIMEOUT_MS = 2000;
   window.vigLoadCardProduct = function (slug, apply) {
     function done(p) {
       if (p && typeof apply === 'function') apply(p);
@@ -107,38 +108,86 @@
       cardProductCache[slug] = p;
       return true;
     }
-    function fromList(list) {
-      return remember((list || []).filter(function (item) {
+    function findIn(list) {
+      return (list || []).filter(function (item) {
         return item && (String(item.slug) === String(slug) || String(item.id) === String(slug));
-      })[0]);
+      })[0] || null;
     }
-    var hosts = [
-      (window.VIG_API || 'https://api.vigsharm.ru') + '/api/products/' + encodeURIComponent(slug),
-      'https://vigsharm-api.vigsharm.workers.dev/api/products/' + encodeURIComponent(slug)
-    ];
-    function pull(i) {
-      if (i >= hosts.length) {
-        return fetch(window.vigSameOrigin('data/catalog-extra.json'), { cache: 'no-store' }).then(function (r) {
-          if (!r.ok) throw new Error('x');
-          return r.json();
-        }).then(function (data) {
-          var extra = Array.isArray(data) ? data : ((data && data.products) || []);
-          if (fromList(extra)) return;
-          if (!window.vigFetchProducts) return;
-          return window.vigFetchProducts().then(fromList);
-        }).catch(function () {
-          if (!window.vigFetchProducts) return;
-          return window.vigFetchProducts().then(fromList);
-        });
+    function listFrom(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.products)) return data.products;
+      return [];
+    }
+    function fetchJson(url, ms, cacheMode) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = null;
+      if (ctrl && ms) {
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) { /* ignore */ }
+        }, ms);
       }
-      return fetch(hosts[i], { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) throw new Error('x');
+      var opts = { cache: cacheMode || 'default' };
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      }).then(function (data) {
-        if (!remember(asProduct(data))) throw new Error('empty');
-      }).catch(function () { return pull(i + 1); });
+      }).finally(function () {
+        if (timer) clearTimeout(timer);
+      });
     }
-    cardProductWait[slug] = pull(0).then(function () { return cardProductCache[slug] || null; });
+    function fromSnapshot() {
+      var extraUrl = window.vigSameOrigin('data/catalog-extra.json');
+      var snapUrl = window.VIG_PRODUCTS_FALLBACK || window.vigSameOrigin('data/products.json');
+      return new Promise(function (resolve) {
+        var left = 2;
+        var found = null;
+        function take(list) {
+          if (found) return;
+          var p = findIn(list);
+          if (p) {
+            found = p;
+            resolve(p);
+            return;
+          }
+          left -= 1;
+          if (left <= 0) resolve(null);
+        }
+        fetchJson(extraUrl, 4000, 'default').then(listFrom).then(take, function () { take([]); });
+        fetchJson(snapUrl, 4000, 'default').then(listFrom).then(take, function () { take([]); });
+      });
+    }
+    function fromApi() {
+      var hosts = [
+        (window.VIG_API || 'https://api.vigsharm.ru') + '/api/products/' + encodeURIComponent(slug),
+        'https://vigsharm-api.vigsharm.workers.dev/api/products/' + encodeURIComponent(slug)
+      ];
+      function pull(i) {
+        if (i >= hosts.length) return Promise.resolve(null);
+        return fetchJson(hosts[i], CARD_API_TIMEOUT_MS, 'no-store').then(function (data) {
+          var p = asProduct(data);
+          if (!p) throw new Error('empty');
+          return p;
+        }).catch(function () { return pull(i + 1); });
+      }
+      return pull(0);
+    }
+    cardProductWait[slug] = new Promise(function (resolve) {
+      var left = 2;
+      var settled = false;
+      function offer(p) {
+        if (settled) return;
+        if (remember(p)) {
+          settled = true;
+          resolve(p);
+          return;
+        }
+        left -= 1;
+        if (left <= 0) resolve(null);
+      }
+      fromSnapshot().then(offer, function () { offer(null); });
+      fromApi().then(offer, function () { offer(null); });
+    });
     return cardProductWait[slug].then(done);
   };
 

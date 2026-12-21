@@ -2,6 +2,131 @@
   "ok": true,
   "products": [
     {
+      "id": "c1188f5a-c649-4517-b13d-5c2683cc9631",
+      "title": "Ледяная владычица",
+      "article": "GRL-219",
+      "price": 6000,
+      "short_description": "Напольная композиция с розовой цифрой, фигурой Эльзы и шарами в розово-голубой гамме",
+      "full_description": "На фото напольная композиция из 12 шаров, включая два хромовых: крупная розовая фольгированная цифра, фигура Эльзы и шары розового, голубого и серебристого цвета.",
+      "composition": [
+        "12 латексных шаров",
+        "2 шара хром",
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Эльза",
+      "age_group": "Для детей",
+      "series_name": "Холодное сердце",
+      "seo_title": "Ледяная владычица — напольная композиция с Эльзой, Армавир",
+      "seo_description": "Напольная композиция из 12 шаров с розовой фольгированной цифрой и фигурой Эльзы. Розово-голубая палитра, два хромовых шара. Армавир.",
+      "slug": "ledyanaya-vladytsa",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d39225e4-6f6c-46b6-a0b5-9769b598514f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d39225e4-6f6c-46b6-a0b5-9769b598514f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/580015a9-cf18-48d7-82e0-f84edfcffe3d.webp"
+    },
+    {
+      "id": "b2c7ef76-4d60-4bac-8cb3-30e5d62f8328",
+      "title": "Лапка с бантиком",
+      "article": "GRL-218",
+      "price": 4000,
+      "short_description": "Фольгированная Китти, цифра 7 в бантах, жёлтое сердце с именем и шары-ромашки на полу.",
+      "full_description": "Напольная связка: большая и маленькая фигура Хелло Китти, малиновая цифра 7 с жёлтым бантом, жёлтое сердце с именем и белые шары-ромашки на сиреневой основе.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Хелло Китти",
+      "age_group": "Для детей",
+      "series_name": "Hello Kitty",
+      "seo_title": "Хелло Китти и цифра 7 на пол — Армавир",
+      "seo_description": "Напольная композиция из шаров: фигура Хелло Китти, фольгированная цифра 7, сердце с именем и ромашки. Доставка по Армавиру.",
+      "slug": "hello-kitty-7-floor",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/30e4e32c-d1dc-48a5-9e77-462f87a34be8.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/30e4e32c-d1dc-48a5-9e77-462f87a34be8.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/95d13627-9b1f-47df-aad0-21cbee886988.webp"
+    },
+    {
+      "id": "1aee0ad7-ffdf-47bf-b33a-e3bce53586f8",
+      "title": "Парадный расчёт",
+      "article": "F23-005",
+      "price": 5000,
+      "short_description": "Зелёно-золотая напольная композиция с камуфляжной ракетой, звездой и крупными цифрами в центре.",
+      "full_description": "На фото напольная связка из зелёных и золотых шаров: большая изумрудная звезда с надписью, камуфляжная ракета и мелкие золотые звёзды. В центре — крупные фольгированные цифры.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "23 февраля",
+      "age_group": "Для взрослых",
+      "seo_title": "Зелёно-золотая композиция с ракетой на юбилей, Армавир",
+      "seo_description": "Напольная композиция из зелёных и золотых шаров: изумрудная звезда, камуфляжная ракета и крупные цифры. Юбилей мужчине, Армавир.",
+      "slug": "paradnyy-raschyot-yubiley",
+      "scene": "floor",
+      "tags": [
+        "Для него",
+        "Юбилей",
+        "23 февраля"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/ce58e088-fc29-4731-a357-621db5a828cb.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/ce58e088-fc29-4731-a357-621db5a828cb.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/704f42b9-a643-4c83-8f8a-c1a362e23c45.webp"
+    },
+    {
       "id": "ab6be458-0d7f-4f74-a03d-707674e21cae",
       "title": "Снежный часовой",
       "article": "NY-012",

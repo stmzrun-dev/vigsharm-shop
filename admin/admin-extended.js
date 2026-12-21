@@ -2934,6 +2934,8 @@ Object.assign(app, {
     this.studioMasterBaseUrl = null;
     this.studioMasterBackupUrl = null;
     if (typeof this.hideCropEditor === 'function') this.hideCropEditor();
+    if (typeof this.closeSourceCrop === 'function') this.closeSourceCrop();
+    if (typeof this.closeSocialCrop === 'function') this.closeSocialCrop();
     if (typeof this.hidePlacementEditor === 'function') this.hidePlacementEditor(true);
     if (typeof this.renderStudioCompare === 'function') this.renderStudioCompare();
     this.hideSourceWorkPreview?.();

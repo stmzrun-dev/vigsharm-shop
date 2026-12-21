@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261215-attention-btns"/>
+<link rel="stylesheet" href="styles.css?v=20261221-crops"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -595,8 +595,9 @@
               <p id="studio-story-status" class="studio-story-status">В карточку не попадает — только скачать.</p>
               <div class="studio-social-actions">
                 <button type="button" class="btn outline btn-sm" id="studio-story-download" onclick="app.downloadStudioStory()" hidden>Скачать сторис</button>
+                <button type="button" class="btn outline btn-sm" id="studio-social-crop" onclick="app.openSocialCrop()">Кроп</button>
               </div>
-              <p class="studio-story-status">Пост, кроп и подписи — на вкладке «Соцсети».</p>
+              <div id="studio-social-crops" class="studio-social-crops"></div>
             </div>
           </div>
           <p class="step-1-hint hidden" id="step-1-hint" hidden>Шаг 1</p>
@@ -1028,6 +1029,29 @@
   </section>
 </main>
 
+<div class="studio-social-overlay hidden" id="studio-social-overlay" hidden>
+  <div class="studio-social-dialog" role="dialog" aria-labelledby="studio-social-crop-title">
+    <h3 id="studio-social-crop-title">Кроп для публикации</h3>
+    <p>Рамка держит выбранный размер. Фото карточки не меняется — кадр только скачивается.</p>
+    <div class="studio-social-chips" id="studio-social-sources" role="radiogroup" aria-label="Откуда кроп">
+      <button type="button" class="studio-social-chip is-on" data-social-source="card" onclick="app.setSocialCropSource('card')">Фото карточки</button>
+      <button type="button" class="studio-social-chip" data-social-source="story" onclick="app.setSocialCropSource('story')">Сторис</button>
+    </div>
+    <div class="studio-social-chips" id="studio-social-slots" role="radiogroup" aria-label="Размер кадра"></div>
+    <label class="studio-social-scale">Крупность
+      <input type="range" id="studio-social-scale" min="28" max="100" value="100" oninput="app.setSocialCropScale(this.value)"/>
+    </label>
+    <div class="studio-social-stage" id="studio-social-stage">
+      <img id="studio-social-crop-img" alt="Кадр для кропа"/>
+      <div class="studio-social-box" id="studio-social-box"></div>
+    </div>
+    <div class="studio-social-actions studio-social-dialog-actions">
+      <button type="button" class="btn outline btn-sm" onclick="app.closeSocialCrop()">Закрыть</button>
+      <button type="button" class="btn primary btn-sm" onclick="app.downloadSocialCrop()">Скачать</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <!-- Lightbox просмотр фото -->
@@ -1154,12 +1178,12 @@
 </div>
 
 <script src="admin.js?v=20261221-slim1"></script>
-<script src="admin-extended.js?v=20261219-brash1"></script>
+<script src="admin-extended.js?v=20261221-crops"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
-<script src="admin-studio-pro.js?v=20261215-admin-simplify"></script>
-<script src="admin-social.js?v=20261215-admin-simplify"></script>
+<script src="admin-studio-pro.js?v=20261221-crops"></script>
+<script src="admin-social.js?v=20261221-crops"></script>
 <script src="admin-ai.js?v=20261215-admin-simplify"></script>
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>

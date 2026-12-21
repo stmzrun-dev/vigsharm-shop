@@ -2257,7 +2257,28 @@ Object.assign(app, {
   /** Цвет стены студии — им закрывается всё замазанное. */
   SOURCE_PAINT_FILL: '#E9DFD4',
 
-  openSourceCrop() {
+  /** Сохранённое фото с Яндекса браузер не отдаёт холсту. Берём его через прокси Worker. */
+  async sourceCropReadableUrl(url) {
+    const raw = String(url || '');
+    if (!raw) throw new Error('нет фото');
+    if (/^(data:|blob:)/i.test(raw)) return raw;
+    if (!/^https?:/i.test(raw)) throw new Error('фото не открывается');
+    if (this._sourceCropBlobFor === raw && this._sourceCropBlobUrl) return this._sourceCropBlobUrl;
+    const res = await fetch(`${this.workerUrl}/api/admin/proxy-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+      body: JSON.stringify({ url: raw })
+    });
+    if (!res.ok) throw new Error('фото не открылось для обрезки');
+    const blob = await res.blob();
+    if (!blob || !blob.size) throw new Error('фото не открылось для обрезки');
+    if (this._sourceCropBlobUrl) URL.revokeObjectURL(this._sourceCropBlobUrl);
+    this._sourceCropBlobUrl = URL.createObjectURL(blob);
+    this._sourceCropBlobFor = raw;
+    return this._sourceCropBlobUrl;
+  },
+
+  async openSourceCrop() {
     const photo = this.currentProduct?.photos?.[0];
     if (!photo?.url) {
       this.toast('Сначала загрузите фото', 'info');
@@ -2269,18 +2290,40 @@ Object.assign(app, {
     // Выносим из формы: внутри модалки position:fixed ломается трансформом родителя.
     if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
 
-    img.onload = () => {
+    const token = (this._sourceCropLoad || 0) + 1;
+    this._sourceCropLoad = token;
+    overlay.classList.remove('hidden');
+
+    const ready = () => {
+      if (token !== this._sourceCropLoad) return;
       this.resetSourceCropBox();
       this.clearSourcePaint();
       this.setSourceCropTool('brush');
       this.bindSourceCropDrag();
+      this.renderSourcePaint();
     };
-    img.crossOrigin = 'anonymous';
-    img.src = photo.url;
-    overlay.classList.remove('hidden');
+    img.onload = ready;
+    img.onerror = () => {
+      if (token !== this._sourceCropLoad) return;
+      this.toast('Фото не открылось для обрезки', 'error');
+    };
+    img.removeAttribute('crossorigin');
+
+    try {
+      const src = await this.sourceCropReadableUrl(photo.url);
+      if (token !== this._sourceCropLoad) return;
+      if (img.getAttribute('src') === src && img.complete && img.naturalWidth) ready();
+      else img.src = src;
+    } catch (error) {
+      if (token !== this._sourceCropLoad) return;
+      console.error('[SourceCrop]', error);
+      this.closeSourceCrop();
+      this.toast(error.message || 'Фото не открылось для обрезки', 'error');
+    }
   },
 
   closeSourceCrop() {
+    this._sourceCropLoad = (this._sourceCropLoad || 0) + 1;
     document.getElementById('source-crop-overlay')?.classList.add('hidden');
   },
 
@@ -2433,7 +2476,7 @@ Object.assign(app, {
     if (!photo?.url || !c) return;
 
     try {
-      const img = await this.loadImageForCrop(photo.url);
+      const img = await this.loadImageForCrop(this._sourceCropBlobUrl || photo.url);
       const sx = Math.round(c.x * img.naturalWidth);
       const sy = Math.round(c.y * img.naturalHeight);
       const sw = Math.round(c.w * img.naturalWidth);
@@ -2498,11 +2541,12 @@ Object.assign(app, {
 
   loadImageForCrop(url) {
     return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('фото не читается для обрезки'));
-      img.src = url;
+      this.sourceCropReadableUrl(url).then((src) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('фото не читается для обрезки'));
+        img.src = src;
+      }).catch(reject);
     });
   },
 

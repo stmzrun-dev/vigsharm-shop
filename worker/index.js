@@ -191,28 +191,6 @@ function json(data, status = 200) {
   });
 }
 
-/**
- * Как json(), но сжимает gzip тело, если клиент это поддерживает и ответ большой
- * (каталог товаров — несколько МБ без сжатия). Для мелких ответов — обычный json().
- */
-async function jsonMaybeGzip(request, data, status = 200) {
-  const body = JSON.stringify(data);
-  const acceptsGzip = /gzip/i.test(request.headers.get('Accept-Encoding') || '');
-  if (!acceptsGzip || body.length < 4096 || typeof CompressionStream === 'undefined') {
-    return json(data, status);
-  }
-  try {
-    const stream = new Blob([body]).stream().pipeThrough(new CompressionStream('gzip'));
-    const compressed = await new Response(stream).arrayBuffer();
-    return new Response(compressed, {
-      status,
-      headers: { 'Content-Type': 'application/json', 'Content-Encoding': 'gzip' }
-    });
-  } catch (e) {
-    return json(data, status);
-  }
-}
-
 /** Chunked base64 — avoids O(n²) string concat that kills Worker CPU on 2K images */
 function bytesToBase64(bytes) {
   const chunk = 0x8000;
@@ -4088,7 +4066,8 @@ async function handleGetProducts(request, env, url) {
     "SELECT * FROM products ORDER BY created_at DESC"
   ).all();
   const products = results.map(parseProduct);
-  return jsonMaybeGzip(request, { ok: true, products: wantFull ? products : products.map(slimProductForList) });
+  // Обычный JSON: Cloudflare сам сжимает ответ. Свой gzip здесь сжимал каталог второй раз.
+  return json({ ok: true, products: wantFull ? products : products.map(slimProductForList) });
 }
 
 async function handleGetProduct(path, env) {

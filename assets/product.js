@@ -1612,6 +1612,44 @@
     } catch (e) {}
   }
 
+  function relatedSectionHtml() {
+    if (!p) return '';
+    if (useMobileFlow() && !isOrderReady() && !isUnit()) return '';
+    var rel = related();
+    return '<section class="related-products"><div class="related-products-heading"><div>' +
+      '<h2>' + (rel.length ? 'Похожие композиции' : 'Нужен другой вариант?') + '</h2>' +
+      '</div>' +
+      '<div class="related-products-actions"><a href="catalog.html?max=' + p.price + '">Не дороже ' + Number(p.price).toLocaleString('ru-RU') + ' ₽</a><a href="catalog.html">Весь каталог</a></div></div>' +
+      (rel.length
+        ? '<div class="related-products-grid">' + rel.map(function (o, i) {
+          var k = (window.vigCatalogThumb ? window.vigCatalogThumb(o) : '') ||
+            (window.vigGridPhoto ? window.vigGridPhoto(o) : '') || o.thumb_photo || (o.image_keys && o.image_keys[0]) || '';
+          var img = k ? '<img src="' + window.vigImage(k, 480) + '" data-key="' + esc(k) + '" alt="' + esc(o.title) + '" loading="lazy" decoding="async" width="480" height="480"/>' : '';
+          var heroSrc = window.vigHeroSrc ? window.vigHeroSrc(o) : '';
+          var heroAttr = heroSrc ? ' data-hero="' + esc(heroSrc) + '"' : '';
+          return '<a class="catalog-card color-' + ((i + 1) % 5) + '" href="product.html?slug=' + encodeURIComponent(o.slug || o.id) + '"' + heroAttr + ' aria-label="Подробнее: ' + esc(o.title) + '">' +
+            '<span class="catalog-card-image">' + img + '</span>' +
+            '<span class="catalog-card-copy"><small>' + esc((!o.category || o.category === 'Универсальные') ? 'Композиция' : o.category) + '</small><strong>' + esc(o.title) + '</strong>' +
+            '<b><em>' + Number(o.price).toLocaleString('ru-RU') + ' ₽</em><span class="related-cta">Подробнее</span></b></span></a>';
+        }).join('') + '</div>'
+        : '<div class="related-custom-card"><div><strong>Сделаем под ваш праздник</strong><p>Напишите повод и бюджет — предложим идеи.</p></div><button type="button" data-act="order">Обсудить идею</button></div>') +
+      '</section>';
+  }
+  function paintRelated() {
+    if (!p || !root) return;
+    var html = relatedSectionHtml();
+    if (!html) return;
+    var current = root.querySelector('.related-products');
+    if (current) {
+      current.outerHTML = html;
+      return;
+    }
+    var bar = root.querySelector('.mobile-order-bar');
+    var main = root.querySelector('.product-page');
+    if (bar) bar.insertAdjacentHTML('beforebegin', html);
+    else if (main) main.insertAdjacentHTML('beforeend', html);
+  }
+
   function related() {
     if (!p || !allProducts.length) return [];
     var mine = {};
@@ -1908,7 +1946,6 @@
 
     var desc = String(p.description || '').trim();
     var compItems = String(p.composition || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    var rel = related();
     var leadText = p.short_description || (desc ? desc.split(/\n+/)[0] : '');
     var compositionHtml = compositionWorthShowing(compItems)
       ? ('<section class="product-page-description product-page-description--solo product-composition-inline" aria-label="Состав композиции"><article class="product-composition-card">' +
@@ -1998,26 +2035,7 @@
         : '') +
       '</div>' +
       '</div></section>' +
-      ((mobileFlowOn && !ready && !isUnit())
-        ? ''
-        : ('<section class="related-products"><div class="related-products-heading"><div>' +
-      '<h2>' + (rel.length ? 'Похожие композиции' : 'Нужен другой вариант?') + '</h2>' +
-      '</div>' +
-      '<div class="related-products-actions"><a href="catalog.html?max=' + p.price + '">Не дороже ' + Number(p.price).toLocaleString('ru-RU') + ' ₽</a><a href="catalog.html">Весь каталог</a></div></div>' +
-      (rel.length
-        ? '<div class="related-products-grid">' + rel.map(function (o, i) {
-          var k = (window.vigCatalogThumb ? window.vigCatalogThumb(o) : '') ||
-            (window.vigGridPhoto ? window.vigGridPhoto(o) : '') || o.thumb_photo || (o.image_keys && o.image_keys[0]) || '';
-          var img = k ? '<img src="' + window.vigImage(k, 480) + '" data-key="' + esc(k) + '" alt="' + esc(o.title) + '" loading="lazy" decoding="async" width="480" height="480"/>' : '';
-          var heroSrc = window.vigHeroSrc ? window.vigHeroSrc(o) : '';
-          var heroAttr = heroSrc ? ' data-hero="' + esc(heroSrc) + '"' : '';
-          return '<a class="catalog-card color-' + ((i + 1) % 5) + '" href="product.html?slug=' + encodeURIComponent(o.slug || o.id) + '"' + heroAttr + ' aria-label="Подробнее: ' + esc(o.title) + '">' +
-            '<span class="catalog-card-image">' + img + '</span>' +
-            '<span class="catalog-card-copy"><small>' + esc((!o.category || o.category === 'Универсальные') ? 'Композиция' : o.category) + '</small><strong>' + esc(o.title) + '</strong>' +
-            '<b><em>' + Number(o.price).toLocaleString('ru-RU') + ' ₽</em><span class="related-cta">Подробнее</span></b></span></a>';
-        }).join('') + '</div>'
-        : '<div class="related-custom-card"><div><strong>Сделаем под ваш праздник</strong><p>Напишите повод и бюджет — предложим идеи.</p></div><button type="button" data-act="order">Обсудить идею</button></div>') +
-      '</section>')) +
+      relatedSectionHtml() +
       '<aside class="mobile-order-bar' + (isSubmitReady() ? ' is-ready' : '') + (datePickerOpen || timePickerOpen ? ' is-away' : '') + '" aria-label="Отправить заявку"><div class="mobile-order-price"><small>' + (isSubmitReady() ? 'Можно отправить' : (fulfilled === 'nearby' ? 'От' : fulfilled ? 'Итого' : 'Цена')) + '</small><strong>' + (priceFrom() ? 'от ' : '') + T.toLocaleString('ru-RU') + ' ₽</strong></div>' +
       '<div class="mobile-order-actions">' + mobileBarActions + '</div></aside>' +
       '</main>';
@@ -3217,49 +3235,69 @@
           .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
           .then(function (data) { return (data.ok && Array.isArray(data.products)) ? data.products : []; }));
   }
-  Promise.all([loadProductList(), loadDeliverySettings()])
-    .then(function (pair) {
-      var raw = pair[0];
-      function findIn(list) {
-        var normalized = window.vigNormalizeProducts(list || []);
-        var found = null;
-        for (var i = 0; i < normalized.length; i++) {
-          var o = normalized[i];
-          if (String(o.slug) === slug || String(o.id) === slug) { found = o; break; }
-        }
-        return { normalized: normalized, found: found };
-      }
-      function openFound(pack) {
-        if (!pack.found) { renderNotFound('Композиция не найдена'); return; }
-        allProducts = (window.vigIsStorefrontVisible
-          ? pack.normalized.filter(window.vigIsStorefrontVisible)
-          : pack.normalized);
-        if (allProducts.indexOf(pack.found) < 0) allProducts.push(pack.found);
-        p = pack.found;
-        if (window.vigPrefetchHero && window.vigHeroSrc) window.vigPrefetchHero(window.vigHeroSrc(p));
-        loadDraft();
-        if (isPrintedDigit() || isBubbleUnit() || isNamedUnit()) qty = 1;
-        if (isFlowerBouquet()) qty = flowerBaseQty();
-        pushRecent();
-        ensureKeyboardCollapseWatch();
-        render();
-      }
-      var pack = findIn(raw);
-      if (pack.found || !slug || !window.VIG_API) {
-        openFound(pack);
-        return;
-      }
-      return fetch(window.VIG_API + '/api/products', { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) {
-          var list = Array.isArray(data) ? data : (data && data.products);
-          var again = findIn(list && list.length ? list : raw);
-          openFound(again.found ? again : pack);
-        })
-        .catch(function () { openFound(pack); });
-    })
-    .catch(function (err) {
-      console.error(err);
+  function adoptProduct(raw) {
+    if (!raw) return null;
+    return window.vigNormalizeProduct ? window.vigNormalizeProduct(raw) : raw;
+  }
+  function findInList(list) {
+    var normalized = window.vigNormalizeProducts ? window.vigNormalizeProducts(list || []) : (list || []);
+    for (var i = 0; i < normalized.length; i++) {
+      var o = normalized[i];
+      if (String(o.slug) === slug || String(o.id) === slug) return o;
+    }
+    return null;
+  }
+  function showOpened(item) {
+    p = item;
+    if (!allProducts.length) allProducts = [p];
+    if (window.vigPrefetchHero && window.vigHeroSrc) window.vigPrefetchHero(window.vigHeroSrc(p));
+    loadDraft();
+    if (isPrintedDigit() || isBubbleUnit() || isNamedUnit()) qty = 1;
+    if (isFlowerBouquet()) qty = flowerBaseQty();
+    pushRecent();
+    ensureKeyboardCollapseWatch();
+    render();
+  }
+  function fillRelated(list) {
+    var normalized = window.vigNormalizeProducts ? window.vigNormalizeProducts(list || []) : (list || []);
+    allProducts = window.vigIsStorefrontVisible
+      ? normalized.filter(window.vigIsStorefrontVisible)
+      : normalized;
+    if (p && !allProducts.some(function (o) { return o && p && (o.id === p.id || String(o.slug) === String(p.slug)); })) {
+      allProducts.push(p);
+    }
+    paintRelated();
+  }
+  var cardReady = false;
+  loadDeliverySettings().then(function () {
+    if (cardReady && p) refreshTotals();
+  });
+  function openFromCatalog() {
+    return loadProductList().then(function (list) {
+      var found = findInList(list);
+      if (!found) { renderNotFound('Композиция не найдена'); return; }
+      fillRelated(list);
+      showOpened(found);
+      cardReady = true;
+    });
+  }
+  var cardLoad = (window.vigLoadCardProduct && slug)
+    ? window.vigLoadCardProduct(slug).then(adoptProduct)
+    : Promise.resolve(null);
+  cardLoad.then(function (item) {
+    if (item) {
+      showOpened(item);
+      cardReady = true;
+      loadProductList().then(fillRelated).catch(function () {});
+      return;
+    }
+    if (!slug) { renderNotFound('Композиция не найдена'); return; }
+    return openFromCatalog();
+  }).catch(function (err) {
+    console.error(err);
+    openFromCatalog().catch(function (err2) {
+      console.error(err2);
       renderNotFound('Не удалось открыть композицию');
     });
+  });
 })();

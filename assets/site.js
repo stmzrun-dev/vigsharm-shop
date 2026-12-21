@@ -108,7 +108,9 @@
       return true;
     }
     function fromList(list) {
-      return remember((list || []).filter(function (item) { return item && item.slug === slug; })[0]);
+      return remember((list || []).filter(function (item) {
+        return item && (String(item.slug) === String(slug) || String(item.id) === String(slug));
+      })[0]);
     }
     var hosts = [
       (window.VIG_API || 'https://api.vigsharm.ru') + '/api/products/' + encodeURIComponent(slug),

@@ -2605,6 +2605,39 @@ ym(113074033,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
     if (e.target === this) closeSheet();
   });
 
+  /* Android often hides the keyboard without blurring the field.
+     When the visual viewport grows (keyboard closed) while a text field
+     is still focused, force blur so address can scroll to the next step. */
+  function isLiteTextField(el) {
+    if (!el) return false;
+    var tag = el.tagName;
+    if (tag === 'TEXTAREA') return true;
+    if (tag !== 'INPUT') return false;
+    var type = String(el.type || 'text').toLowerCase();
+    return !({ checkbox: 1, radio: 1, button: 1, submit: 1, file: 1, hidden: 1, range: 1, color: 1, image: 1 }[type]);
+  }
+  (function () {
+    var vv = window.visualViewport;
+    var prevH = vv ? vv.height : window.innerHeight;
+    var timer = 0;
+    function onMaybeKeyboardClosed() {
+      var h = vv ? vv.height : window.innerHeight;
+      var grew = h - prevH;
+      prevH = h;
+      if (grew < 100) return;
+      if (typeof window.matchMedia === 'function' && !window.matchMedia('(max-width:1020px)').matches) return;
+      var active = document.activeElement;
+      if (!isLiteTextField(active)) return;
+      try { active.blur(); } catch (e) {}
+    }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(onMaybeKeyboardClosed, 70);
+    }
+    if (vv && vv.addEventListener) vv.addEventListener('resize', schedule);
+    window.addEventListener('resize', schedule);
+  })();
+
   restore();
   loadCardGallery();
   paintColors();

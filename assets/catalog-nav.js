@@ -54,19 +54,703 @@
     }
     return true;
   }
+  function stemHit(term, w) {
+    if (term.length < 4 || w.length < 4) return false;
+    /* Падеж только у окончаний: папа/папы. «парк» больше не рифмуется с «парн». */
+    var ends = 'аяиыуюеойь';
+    if (ends.indexOf(term.charAt(term.length - 1)) < 0) return false;
+    if (ends.indexOf(w.charAt(w.length - 1)) < 0) return false;
+    return term.slice(0, -1) === w.slice(0, -1);
+  }
   function termInHay(term, hay) {
     if (!term) return true;
-    if (hay.indexOf(term) >= 0) return true;
-    var words = hay.split(' ');
+    var words = String(hay || '').split(' ');
     var i, w;
     for (i = 0; i < words.length; i++) {
       w = words[i];
       if (!w) continue;
-      if (w.indexOf(term) === 0 && term.length >= 3) return true;
-      if (term.indexOf(w) === 0 && w.length >= 3) return true;
-      if (term.length >= 4 && w.length >= 3 && nearTypo(term, w)) return true;
+      if (w === term) return true;
+      if (term.length >= 3 && w.indexOf(term) === 0) return true;
+      if (stemHit(term, w)) return true;
+      /* Опечатка от 5 букв и с тем же началом: «браш» больше не цепляет «бравл». */
+      if (term.length >= 5 && w.length >= 4 && term.charAt(0) === w.charAt(0) && term.charAt(1) === w.charAt(1) && nearTypo(term, w)) return true;
+    }
+    /* Длинное слово может стоять внутри «superпапа». Короткие — только целое слово. */
+    if (term.length >= 5 && String(hay || '').indexOf(term) >= 0) return true;
+    return false;
+  }
+  function termInHayStrict(term, hay) {
+    if (!term) return true;
+    var words = String(hay || '').split(' ');
+    var i, w;
+    for (i = 0; i < words.length; i++) {
+      w = words[i];
+      if (!w) continue;
+      if (w === term) return true;
+      if (term.length >= 3 && w.indexOf(term) === 0) return true;
+      if (stemHit(term, w)) return true;
     }
     return false;
+  }
+  var SEARCH_STOP = {
+    'для': 1, 'на': 1, 'с': 1, 'со': 1, 'из': 1, 'по': 1, 'в': 1, 'во': 1,
+    'к': 1, 'ко': 1, 'от': 1, 'и': 1, 'или': 1, 'а': 1,
+    'шар': 1, 'шары': 1, 'шаров': 1, 'шарик': 1, 'шарики': 1, 'шариков': 1,
+    'подарок': 1, 'подарки': 1, 'подарка': 1, 'подарков': 1,
+    'композиция': 1, 'композиции': 1, 'набор': 1, 'наборы': 1
+  };
+  var SEARCH_INTENTS = [
+    {
+      id: 'dad',
+      keys: ['папа', 'папе', 'папы', 'папу', 'папой', 'папочка', 'папочке', 'папочки', 'папуле', 'папуля', 'отец', 'отцу', 'отца', 'отцом'],
+      phrases: ['день отца'],
+      labels: ['Для него'],
+      extraLabels: ['23 февраля'],
+      needles: ['пап', 'отец', 'отц'],
+      hint: 'Подарки папе'
+    },
+    {
+      id: 'mom',
+      keys: ['мама', 'маме', 'мамы', 'маму', 'мамой', 'мамочка', 'мамочке', 'мамочки', 'мамуля', 'мамуле', 'мамули'],
+      phrases: ['день мамы', 'день матери'],
+      labels: ['Для мамы'],
+      extraLabels: [],
+      needles: ['мам'],
+      hint: 'Подарки маме'
+    },
+    {
+      id: 'grandma',
+      keys: ['бабушка', 'бабушке', 'бабушки', 'бабушку', 'бабушкой'],
+      phrases: [],
+      labels: ['Для мамы'],
+      extraLabels: [],
+      needles: ['бабушк'],
+      hint: 'Подарки бабушке'
+    },
+    {
+      id: 'grandpa',
+      keys: ['дедушка', 'дедушке', 'дедушки', 'дедушку', 'дедушкой', 'деду', 'деда', 'дедом'],
+      phrases: [],
+      labels: ['Для него'],
+      extraLabels: ['23 февраля'],
+      needles: ['дедушк'],
+      hint: 'Подарки дедушке'
+    },
+    {
+      id: 'him',
+      keys: ['муж', 'мужу', 'мужа', 'мужем', 'парень', 'парню', 'парня', 'парнем', 'мужчина', 'мужчине', 'мужчины', 'мужчиной', 'другу', 'друга', 'другом'],
+      phrases: [],
+      labels: ['Для него'],
+      extraLabels: [],
+      needles: ['муж', 'парн', 'мужчин'],
+      hint: 'Подарки для него'
+    },
+    {
+      id: 'her',
+      keys: ['жена', 'жене', 'жены', 'жену', 'женой', 'девушка', 'девушке', 'девушки', 'девушку', 'девушкой', 'женщина', 'женщине', 'женщины', 'женщиной', 'подруга', 'подруге', 'подруги', 'подругой'],
+      phrases: [],
+      labels: ['Для неё'],
+      extraLabels: [],
+      needles: ['жен', 'девушк', 'женщин', 'подруг'],
+      hint: 'Подарки для неё'
+    },
+    {
+      id: 'boy',
+      keys: ['сыну', 'сына', 'сыном', 'сынок', 'сыночек', 'сыночку', 'мальчику', 'мальчиком'],
+      phrases: [],
+      labels: ['Для мальчика'],
+      extraLabels: [],
+      needles: ['сын', 'мальчик'],
+      hint: 'Подарки мальчику'
+    },
+    {
+      id: 'girl',
+      keys: ['дочке', 'дочки', 'дочку', 'дочкой', 'дочери', 'доченьке', 'девочке', 'девочкой'],
+      phrases: [],
+      labels: ['Для девочки'],
+      extraLabels: [],
+      needles: ['дочк', 'дочер', 'девочк'],
+      hint: 'Подарки девочке'
+    },
+    {
+      id: 'teacher',
+      keys: ['учитель', 'учителю', 'учителя', 'учителем', 'воспитатель', 'воспитателю', 'воспитателя', 'воспитателем'],
+      phrases: ['день учителя'],
+      labels: ['День учителя'],
+      extraLabels: [],
+      needles: ['учител', 'воспитател'],
+      hint: 'Подарки учителю'
+    },
+    {
+      id: 'defender',
+      keys: ['защитник', 'защитнику', 'защитника', 'защитником'],
+      phrases: [],
+      labels: ['23 февраля'],
+      extraLabels: [],
+      needles: ['защитник'],
+      hint: 'К 23 февраля'
+    },
+    {
+      id: 'colleague',
+      keys: ['коллега', 'коллеге', 'коллеги', 'коллегу', 'коллегой', 'сотрудник', 'сотруднику', 'сотрудника', 'сотрудником', 'сотрудница', 'сотруднице', 'сотрудницу', 'начальник', 'начальнику', 'начальника', 'начальником', 'начальница', 'начальнице'],
+      phrases: [],
+      labels: ['Для него', 'Для неё'],
+      extraLabels: [],
+      needles: ['коллег', 'сотрудник', 'начальник'],
+      hint: 'Подарки коллеге'
+    },
+    {
+      id: 'brother',
+      keys: ['брат', 'брату', 'брата', 'братом', 'братик', 'братику', 'братика', 'братишка', 'братишке'],
+      phrases: [],
+      labels: ['Для него', 'Для мальчика'],
+      extraLabels: [],
+      needles: [],
+      hint: 'Подарки брату'
+    },
+    {
+      id: 'sister',
+      keys: ['сестра', 'сестре', 'сестры', 'сестру', 'сестрой', 'сестренка', 'сестренке', 'сестрёнка', 'сестрёнке'],
+      phrases: [],
+      labels: ['Для неё', 'Для девочки'],
+      extraLabels: [],
+      needles: ['сестр'],
+      hint: 'Подарки сестре'
+    },
+    {
+      id: 'godchild',
+      keys: ['крестник', 'крестнику', 'крестника', 'крестником', 'крестница', 'крестнице', 'крестницу'],
+      phrases: [],
+      labels: ['Крещение'],
+      extraLabels: [],
+      needles: ['крещен', 'крестник', 'крестниц'],
+      hint: 'К крещению'
+    }
+  ];
+  var SEARCH_WORD_ALIAS = {
+    'ходячка': 'ходячие',
+    'ходячку': 'ходячие',
+    'ходячки': 'ходячие',
+    'ходячек': 'ходячие',
+    'ходячая': 'ходячие',
+    'ходячий': 'ходячие'
+  };
+  var SEARCH_BIRTHDAY_FILL = {
+    'день': 1, 'дня': 1, 'днем': 1, 'рождения': 1, 'рождение': 1, 'рожденья': 1, 'др': 1
+  };
+  function searchIntentByKey() {
+    if (searchIntentByKey.map) return searchIntentByKey.map;
+    var map = {};
+    SEARCH_INTENTS.forEach(function (intent) {
+      intent.keys.forEach(function (key) { map[key] = intent; });
+    });
+    searchIntentByKey.map = map;
+    return map;
+  }
+  function parseSearch(query) {
+    var raw = norm(query);
+    var tokens = raw ? raw.split(' ') : [];
+    var used = tokens.map(function () { return false; });
+    var intents = [];
+    var seen = {};
+    var keyMap = searchIntentByKey();
+    function addIntent(intent) {
+      if (!intent || seen[intent.id]) return;
+      seen[intent.id] = 1;
+      intents.push(intent);
+    }
+    SEARCH_INTENTS.forEach(function (intent) {
+      (intent.phrases || []).forEach(function (phrase) {
+        var parts = phrase.split(' ');
+        var i, j, ok;
+        for (i = 0; i <= tokens.length - parts.length; i++) {
+          ok = true;
+          for (j = 0; j < parts.length; j++) {
+            if (used[i + j] || tokens[i + j] !== parts[j]) { ok = false; break; }
+          }
+          if (!ok) continue;
+          for (j = 0; j < parts.length; j++) used[i + j] = true;
+          addIntent(intent);
+        }
+      });
+    });
+    var rest = [];
+    var intentTokens = [];
+    tokens.forEach(function (token, i) {
+      if (used[i] || SEARCH_STOP[token]) return;
+      if (keyMap[token]) {
+        addIntent(keyMap[token]);
+        intentTokens.push(token);
+        return;
+      }
+      rest.push(SEARCH_WORD_ALIAS[token] || token);
+    });
+    var birthday = searchHasBirthday(tokens);
+    if (birthday) {
+      rest = rest.filter(function (token) { return !SEARCH_BIRTHDAY_FILL[token]; });
+    }
+    var pulledAge = pullSearchAge(rest);
+    rest = pulledAge.tokens;
+    var pulledChar = pullSearchCharacter(rest);
+    rest = pulledChar.tokens;
+    if (!rest.length && !intents.length && !birthday && pulledAge.age == null && !pulledChar.character) rest = tokens.slice();
+    return {
+      raw: raw,
+      tokens: tokens,
+      rest: rest,
+      intents: intents,
+      intentTokens: intentTokens,
+      age: pulledAge.age,
+      ageDigit: pulledAge.digitWord,
+      character: pulledChar.character,
+      characterLabel: pulledChar.label,
+      characterTokens: pulledChar.charTokens,
+      birthday: birthday
+    };
+  }
+  function searchHasBirthday(tokens) {
+    var i, joined = tokens.join(' ');
+    if (tokens.indexOf('др') >= 0) return true;
+    if (joined.indexOf('день рождения') >= 0 || joined.indexOf('дня рождения') >= 0) return true;
+    if (joined.indexOf('днем рождения') >= 0) return true;
+    for (i = 0; i < tokens.length - 1; i++) {
+      if ((tokens[i] === 'день' || tokens[i] === 'дня' || tokens[i] === 'днем') && tokens[i + 1].indexOf('рожден') === 0) return true;
+    }
+    return false;
+  }
+  var SEARCH_AGE_UNITS = { 'лет': 1, 'год': 1, 'года': 1, 'годик': 1, 'годика': 1, 'годиков': 1 };
+  var SEARCH_AGE_WORDS = {
+    'один': 1, 'одна': 1, 'одного': 1,
+    'два': 2, 'две': 2, 'двух': 2,
+    'три': 3, 'трех': 3,
+    'четыре': 4, 'четырех': 4,
+    'пять': 5, 'пяти': 5,
+    'шесть': 6, 'шести': 6,
+    'семь': 7, 'семи': 7,
+    'восемь': 8, 'восьми': 8,
+    'девять': 9, 'девяти': 9,
+    'десять': 10, 'десяти': 10,
+    'одиннадцать': 11, 'двенадцать': 12, 'тринадцать': 13, 'четырнадцать': 14,
+    'пятнадцать': 15, 'шестнадцать': 16, 'семнадцать': 17, 'восемнадцать': 18, 'девятнадцать': 19,
+    'двадцать': 20, 'тридцать': 30, 'сорок': 40, 'пятьдесят': 50,
+    'шестьдесят': 60, 'семьдесят': 70, 'восемьдесят': 80, 'девяносто': 90
+  };
+  /* Только поиск. Кружки персонажей по-прежнему смотрят CHAR_ALIASES. */
+  var SEARCH_CHAR_NICK = {
+    'спайдермен': 'человек паук',
+    'спайдер мен': 'человек паук',
+    'spider man': 'человек паук',
+    'spiderman': 'человек паук',
+    'spider': 'человек паук',
+    'человек паук': 'человек паук',
+    'хелоу кити': 'hello kitty',
+    'хеллоу китти': 'hello kitty',
+    'хелло кити': 'hello kitty',
+    'хелоу китти': 'hello kitty',
+    'хелло китти': 'hello kitty',
+    'hello kitty': 'hello kitty',
+    'batman': 'бэтмен',
+    'бэтмэн': 'бэтмен',
+    'бэтмен': 'бэтмен',
+    'майнкрафт': 'minecraft',
+    'майн крафт': 'minecraft',
+    'minecraft': 'minecraft',
+    'ледибаг': 'леди баг',
+    'lady bug': 'леди баг',
+    'губка боб': 'губка боб',
+    'sponge bob': 'губка боб',
+    'spongebob': 'губка боб',
+    'щенячий патруль': 'щенячий патруль',
+    'paw patrol': 'щенячий патруль',
+    'холодное сердце': 'холодное сердце',
+    'frozen': 'холодное сердце',
+    'бравл старс': 'brawl stars',
+    'бравл': 'brawl stars',
+    'brawl stars': 'brawl stars',
+    'амонг ас': 'among us',
+    'among us': 'among us',
+    'уэнздэй': 'уэнсдей',
+    'wednesday': 'уэнсдей',
+    'sonic': 'соник',
+    'тачки': 'тачки',
+    'маккуин': 'молния маккуин',
+    'маквин': 'молния маккуин',
+    'маквейн': 'молния маккуин'
+  };
+  function searchAgeNumber(token) {
+    if (/^\d{1,2}$/.test(token)) {
+      var n = Number(token);
+      return n >= 1 && n <= 99 ? n : null;
+    }
+    return SEARCH_AGE_WORDS[token] || null;
+  }
+  function pullSearchAge(tokens) {
+    var out = [];
+    var age = null;
+    var digitWord = false;
+    var i = 0;
+    while (i < tokens.length) {
+      var n = searchAgeNumber(tokens[i]);
+      var next = tokens[i + 1] || '';
+      if (n != null && SEARCH_AGE_UNITS[next]) {
+        age = n;
+        i += 2;
+        continue;
+      }
+      if ((tokens[i] === 'цифра' || tokens[i] === 'цифру' || tokens[i] === 'цифры') && searchAgeNumber(next) != null) {
+        age = searchAgeNumber(next);
+        digitWord = true;
+        i += 2;
+        continue;
+      }
+      if (n != null && (next === 'цифра' || next === 'цифру')) {
+        age = n;
+        digitWord = true;
+        i += 2;
+        continue;
+      }
+      out.push(tokens[i]);
+      i++;
+    }
+    return { tokens: out, age: age, digitWord: digitWord };
+  }
+  function searchCharCanIndex(phrase) {
+    if (!phrase || SEARCH_STOP[phrase]) return false;
+    if (phrase === 'lol') return true;
+    if (phrase.indexOf(' ') >= 0) return phrase.length >= 5;
+    return phrase.length >= 4;
+  }
+  function searchCharIndex() {
+    if (searchCharIndex.list === products && searchCharIndex.map) return searchCharIndex.map;
+    var map = {};
+    function put(phrase, key, label) {
+      phrase = norm(phrase);
+      key = norm(key);
+      if (!searchCharCanIndex(phrase) || !key) return;
+      var prev = map[phrase];
+      if (!prev) map[phrase] = { key: key, label: label || key };
+      else if (label && prev.label === prev.key) prev.label = label;
+    }
+    var i, p, name, series;
+    for (i = 0; i < products.length; i++) {
+      p = products[i];
+      name = String(p.character_name || '').trim();
+      series = String(p.series_name || '').trim();
+      if (name) put(name, name, name);
+      if (series) put(series, series, series);
+    }
+    if (typeof CHAR_ALIASES !== 'undefined') {
+      var aliasKey, aliases, a;
+      for (aliasKey in CHAR_ALIASES) {
+        if (!Object.prototype.hasOwnProperty.call(CHAR_ALIASES, aliasKey)) continue;
+        put(aliasKey, aliasKey, map[norm(aliasKey)] && map[norm(aliasKey)].label);
+        aliases = CHAR_ALIASES[aliasKey] || [];
+        for (a = 0; a < aliases.length; a++) put(aliases[a], aliasKey, map[norm(aliasKey)] && map[norm(aliasKey)].label);
+      }
+    }
+    var nick;
+    for (nick in SEARCH_CHAR_NICK) {
+      if (!Object.prototype.hasOwnProperty.call(SEARCH_CHAR_NICK, nick)) continue;
+      put(nick, SEARCH_CHAR_NICK[nick], map[norm(SEARCH_CHAR_NICK[nick])] && map[norm(SEARCH_CHAR_NICK[nick])].label);
+      put(SEARCH_CHAR_NICK[nick], SEARCH_CHAR_NICK[nick], map[norm(SEARCH_CHAR_NICK[nick])] && map[norm(SEARCH_CHAR_NICK[nick])].label);
+    }
+    searchCharIndex.map = map;
+    searchCharIndex.list = products;
+    return map;
+  }
+  function resolveSearchCharacter(phrase) {
+    phrase = norm(phrase);
+    if (!phrase) return null;
+    var nick = SEARCH_CHAR_NICK[phrase];
+    var map = searchCharIndex();
+    if (nick) {
+      var nickKey = norm(nick);
+      return { key: nickKey, label: (map[nickKey] && map[nickKey].label) || nick };
+    }
+    return map[phrase] || null;
+  }
+  function pullSearchCharacter(tokens) {
+    var empty = { character: '', label: '', tokens: tokens, charTokens: [] };
+    if (!tokens.length) return empty;
+    var hit = resolveSearchCharacter(tokens.join(' '));
+    if (hit) return { character: hit.key, label: hit.label, tokens: [], charTokens: tokens.slice() };
+    var best = null;
+    var len, i, found;
+    for (len = tokens.length - 1; len >= 1; len--) {
+      for (i = 0; i <= tokens.length - len; i++) {
+        found = resolveSearchCharacter(tokens.slice(i, i + len).join(' '));
+        if (!found) continue;
+        if (!best || len > best.len) best = { found: found, i: i, len: len };
+      }
+      if (best) break;
+    }
+    if (!best) return empty;
+    return {
+      character: best.found.key,
+      label: best.found.label,
+      tokens: tokens.slice(0, best.i).concat(tokens.slice(best.i + best.len)),
+      charTokens: tokens.slice(best.i, best.i + best.len)
+    };
+  }
+  function searchCharTerms(canonical) {
+    var key = norm(canonical);
+    var terms = {};
+    function add(term) {
+      term = norm(term);
+      if (term) terms[term] = 1;
+    }
+    add(key);
+    var nick, aliasKey, aliases, i;
+    for (nick in SEARCH_CHAR_NICK) {
+      if (!Object.prototype.hasOwnProperty.call(SEARCH_CHAR_NICK, nick)) continue;
+      if (norm(SEARCH_CHAR_NICK[nick]) === key || nick === key) {
+        add(nick);
+        add(SEARCH_CHAR_NICK[nick]);
+      }
+    }
+    if (typeof CHAR_ALIASES !== 'undefined') {
+      for (aliasKey in CHAR_ALIASES) {
+        if (!Object.prototype.hasOwnProperty.call(CHAR_ALIASES, aliasKey)) continue;
+        aliases = CHAR_ALIASES[aliasKey] || [];
+        if (norm(aliasKey) === key || aliases.some(function (alias) { return norm(alias) === key; })) {
+          add(aliasKey);
+          for (i = 0; i < aliases.length; i++) add(aliases[i]);
+        }
+      }
+    }
+    return Object.keys(terms);
+  }
+  function searchCharacterMatches(p, canonical) {
+    if (!canonical) return false;
+    var terms = searchCharTerms(canonical);
+    var blobs = [norm(p.character_name), norm(p.series_name), norm(p.title)];
+    var i, j;
+    for (i = 0; i < terms.length; i++) {
+      for (j = 0; j < blobs.length; j++) {
+        if (hasCharTerm(blobs[j], terms[i])) return true;
+      }
+    }
+    return false;
+  }
+  function searchCharacterTextHit(p, parsed) {
+    var hay = productHay(p);
+    var tokens = parsed.characterTokens || [];
+    var i;
+    if (!tokens.length) return false;
+    for (i = 0; i < tokens.length; i++) {
+      if (!termInHay(tokens[i], hay)) return false;
+    }
+    return true;
+  }
+  function productAgeBlob(p) {
+    return norm([
+      p.title, p.short_description, p.description, p.seo_title, p.composition, p.category
+    ].concat(p.tags || []).filter(Boolean).join(' '));
+  }
+  function ageMentioned(p, age) {
+    if (age == null) return false;
+    if (age === 1 && productHasLabel(p, '1 годик')) return true;
+    var words = productAgeBlob(p).split(' ');
+    var n = String(age);
+    var word = '';
+    var key;
+    for (key in SEARCH_AGE_WORDS) {
+      if (SEARCH_AGE_WORDS[key] === age) { word = key; break; }
+    }
+    var i;
+    for (i = 0; i < words.length - 1; i++) {
+      if ((words[i] === n || (word && words[i] === word)) && SEARCH_AGE_UNITS[words[i + 1]]) return true;
+    }
+    return false;
+  }
+  function digitFitRank(p, age) {
+    if (!p || !p.has_digit_choice || age == null) return 0;
+    var count = Number(p.digit_count_on_photo) || 1;
+    var locked = !!(p.digit_count_locked || p.is_floor_composition);
+    if (age >= 1 && age <= 9) {
+      if (count === 1) return 2;
+      if (count === 2 && !locked) return 1;
+      return 0;
+    }
+    if (age >= 10 && age <= 99) {
+      if (count >= 2) return 2;
+      if (count === 1 && !locked) return 1;
+      return 0;
+    }
+    return 0;
+  }
+  function productLooksKids(p) {
+    if (String(p.character_name || '').trim()) return true;
+    return productHasLabel(p, 'Для мальчика') || productHasLabel(p, 'Для девочки')
+      || productHasLabel(p, 'Детские') || productHasLabel(p, '1 годик') || productHasLabel(p, 'Геймерам');
+  }
+  function productFitsAge(p, parsed) {
+    var age = parsed.age;
+    if (age == null) return true;
+    if (ageMentioned(p, age) || digitFitRank(p, age)) return true;
+    if (!parsed.ageDigit) return false;
+    var hay = productHay(p) + ' ' + norm(p.seo_title);
+    var words = hay.split(' ');
+    if (words.indexOf(String(age)) < 0) return false;
+    return hay.indexOf('цифр') >= 0 || productHasLabel(p, 'Фольгированные цифры');
+  }
+  function ageHint(age) {
+    if (age === 1) return 'На 1 годик';
+    var t = age % 100, d = age % 10;
+    var unit = 'лет';
+    if (t < 11 || t > 14) {
+      if (d === 1) unit = 'год';
+      else if (d >= 2 && d <= 4) unit = 'года';
+    }
+    return 'На ' + age + ' ' + unit;
+  }
+  function productHay(p) {
+    var hay = norm([
+      p.title, p.sku, p.short_description, p.description, p.composition,
+      p.category, p.character_name, p.series_name, p.age_group
+    ].concat(p.tags || []).filter(Boolean).join(' '));
+    if ((p.client_options && p.client_options.unit_type === 'brush') || hay.indexOf('браш') >= 0) hay += ' brush';
+    return hay;
+  }
+  function searchIntentLabelHit(p, parsed) {
+    var i, j, labels;
+    for (i = 0; i < parsed.intents.length; i++) {
+      labels = parsed.intents[i].labels || [];
+      for (j = 0; j < labels.length; j++) {
+        if (productHasLabel(p, labels[j])) return 1;
+      }
+    }
+    return 0;
+  }
+  function searchEmptySuggestions(parsed) {
+    var tokens = (parsed.tokens || []).filter(function (token) {
+      return token && !SEARCH_STOP[token] && !SEARCH_BIRTHDAY_FILL[token];
+    });
+    var pool = products.filter(function (p) {
+      if (isUnitProduct(p) || isArchProduct(p)) return false;
+      return priceInBucket(p.price, priceIdx);
+    });
+    function overlap(p) {
+      var hay = productHay(p) + ' ' + norm(p.seo_title) + ' ' + norm(p.seo_description);
+      var n = 0;
+      tokens.forEach(function (token) {
+        var word = SEARCH_WORD_ALIAS[token] || token;
+        if (termInHay(word, hay)) n++;
+      });
+      return n;
+    }
+    var hit = pool.filter(function (p) { return overlap(p) > 0; });
+    hit.sort(function (a, b) { return overlap(b) - overlap(a); });
+    if (hit.length) return hit.slice(0, 4);
+    return pool.slice(0, 4);
+  }
+  function productMatchesIntent(p, intent) {
+    var labels = (intent.labels || []).concat(intent.extraLabels || []);
+    var i, hay;
+    for (i = 0; i < labels.length; i++) {
+      if (productHasLabel(p, labels[i])) return true;
+    }
+    hay = productHay(p);
+    for (i = 0; i < (intent.needles || []).length; i++) {
+      if (termInHay(intent.needles[i], hay)) return true;
+    }
+    return false;
+  }
+  function productMatchesSearch(p, parsed) {
+    var hay = productHay(p);
+    var i, textOk = true;
+    for (i = 0; i < parsed.rest.length; i++) {
+      if (!termInHay(parsed.rest[i], hay)) { textOk = false; break; }
+    }
+    if (!textOk) return false;
+    if (parsed.character) {
+      if (!searchCharacterMatches(p, parsed.character) && !searchCharacterTextHit(p, parsed)) return false;
+    }
+    if (!productFitsAge(p, parsed)) return false;
+    if (parsed.birthday && !parsed.intents.length && !productFitsBirthday(p)) return false;
+    if (!parsed.intents.length) return true;
+    for (i = 0; i < parsed.intents.length; i++) {
+      if (productMatchesIntent(p, parsed.intents[i])) return true;
+    }
+    for (i = 0; i < parsed.intentTokens.length; i++) {
+      if (termInHayStrict(parsed.intentTokens[i], hay)) return true;
+    }
+    return false;
+  }
+  function productBirthdayBlob(p) {
+    return productHay(p) + ' ' + norm(p.seo_title) + ' ' + norm(p.seo_description);
+  }
+  function productMentionsBirthday(p) {
+    var blob = productBirthdayBlob(p);
+    if (blob.indexOf('день рождения') >= 0 || blob.indexOf('дня рождения') >= 0 || blob.indexOf('днем рождения') >= 0) return true;
+    return (' ' + blob + ' ').indexOf(' др ') >= 0;
+  }
+  function productFitsBirthday(p) {
+    return productMentionsBirthday(p);
+  }
+  function searchTitleHit(p, parsed) {
+    var title = norm(p.title);
+    var i;
+    if (parsed.age != null && ageMentioned(p, parsed.age)) return 1;
+    if (parsed.birthday && productMentionsBirthday(p)) return 1;
+    if (parsed.character && searchCharacterMatches(p, parsed.character) && termInHay(norm(parsed.character).split(' ')[0], title)) return 1;
+    for (i = 0; i < parsed.tokens.length; i++) {
+      if (!parsed.tokens[i] || SEARCH_STOP[parsed.tokens[i]]) continue;
+      if (parsed.age != null && (searchAgeNumber(parsed.tokens[i]) != null || SEARCH_AGE_UNITS[parsed.tokens[i]] || parsed.tokens[i] === 'цифра' || parsed.tokens[i] === 'цифру' || parsed.tokens[i] === 'цифры')) continue;
+      if (parsed.birthday && SEARCH_BIRTHDAY_FILL[parsed.tokens[i]]) continue;
+      if (parsed.intentTokens.indexOf(parsed.tokens[i]) >= 0) {
+        if (termInHayStrict(parsed.tokens[i], title)) return 1;
+        continue;
+      }
+      if (termInHay(parsed.tokens[i], title)) return 1;
+    }
+    return 0;
+  }
+  function searchScore(p, parsed) {
+    var title = norm(p.title);
+    var shortHay = norm(p.short_description);
+    var score = 0;
+    parsed.tokens.forEach(function (token) {
+      if (!token || SEARCH_STOP[token]) return;
+      if (parsed.age != null && (searchAgeNumber(token) != null || SEARCH_AGE_UNITS[token])) return;
+      if (parsed.birthday && SEARCH_BIRTHDAY_FILL[token]) return;
+      if (parsed.intentTokens.indexOf(token) >= 0) {
+        if (termInHayStrict(token, title)) score += 40;
+        else if (termInHayStrict(token, shortHay)) score += 16;
+        return;
+      }
+      if (termInHay(token, title)) score += 40;
+      else if (termInHay(token, shortHay)) score += 16;
+    });
+    parsed.intents.forEach(function (intent) {
+      var i, hitLabel = false, hitExtra = false;
+      for (i = 0; i < (intent.labels || []).length; i++) {
+        if (productHasLabel(p, intent.labels[i])) { hitLabel = true; break; }
+      }
+      if (hitLabel) score += 20;
+      for (i = 0; i < (intent.extraLabels || []).length; i++) {
+        if (productHasLabel(p, intent.extraLabels[i])) { hitExtra = true; break; }
+      }
+      if (hitExtra) score += 8;
+    });
+    if (parsed.character && searchCharacterMatches(p, parsed.character)) score += 24;
+    if (parsed.birthday && productMentionsBirthday(p)) score += 28;
+    if (parsed.age != null && ageMentioned(p, parsed.age)) score += 36;
+    if (parsed.age != null && productLooksKids(p)) score += 10;
+    if (parsed.age != null) score += digitFitRank(p, parsed.age) * 4;
+    if (!isUnitProduct(p)) score += 6;
+    return score;
+  }
+  function searchScopeText() {
+    var parsed = parseSearch(q);
+    var bits = [];
+    if (parsed.intents.length === 1) bits.push(parsed.intents[0].hint);
+    if (parsed.birthday && !parsed.intents.length) bits.push('На день рождения');
+    if (parsed.character) bits.push(parsed.characterLabel || parsed.character);
+    if (parsed.age != null) bits.push(parsed.ageDigit ? ('Цифра ' + parsed.age) : ageHint(parsed.age));
+    if (bits.length === 1 && parsed.intents.length === 1 && !parsed.character && parsed.age == null) return bits[0];
+    if (bits.length) return bits.join(' · ');
+    return 'Ищем по всему каталогу';
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -759,8 +1443,8 @@
   }
 
   function filtered() {
-    var terms = norm(q).split(' ').filter(Boolean);
-    var searched = terms.length > 0;
+    var parsed = parseSearch(q);
+    var searched = parsed.tokens.length > 0;
     var list = products.filter(function (p) {
       /* Без бюджета «Готовые» — только полки «для кого». С бюджетом открываем и букеты/цветы,
          но не арки и не поштучные (поштучные и так вне inGroup ready). */
@@ -774,9 +1458,7 @@
         && (!isUnitProduct(p) || category === 'Гендер-пати');
       /* Search looks across the whole shop (ready + unit), chips don't narrow it. */
       var inG = searched || inChosenCircle || (group === 'all' ? !inGroup(p, 'unit') : inGroup(p, group));
-      var hay = norm([p.title, p.sku, p.short_description, p.description, p.composition, p.category, p.character_name, p.age_group].concat(p.tags || []).filter(Boolean).join(' '));
-      if ((p.client_options && p.client_options.unit_type === 'brush') || hay.indexOf('браш') >= 0) hay += ' brush';
-      var matchQ = !searched || terms.every(function (t) { return termInHay(t, hay); });
+      var matchQ = !searched || productMatchesSearch(p, parsed);
       var matchC = searched || category === 'Все товары' || productHasLabel(p, category);
       var matchP = priceInBucket(p.price, priceIdx);
       var matchF = searched || !filter || p.category === filter || (p.tags || []).indexOf(filter) >= 0;
@@ -792,7 +1474,35 @@
         if (d) return d * dir;
         return String(a.id || a.slug || '').localeCompare(String(b.id || b.slug || ''), 'ru');
       });
-    } else if (searched || group === 'characters' || group === 'holidays') {
+    } else if (searched) {
+      list = list.slice().sort(function (a, b) {
+        var unit = (isUnitProduct(a) ? 1 : 0) - (isUnitProduct(b) ? 1 : 0);
+        if (unit) return unit;
+        if (parsed.age != null) {
+          var ageText = (ageMentioned(b, parsed.age) ? 1 : 0) - (ageMentioned(a, parsed.age) ? 1 : 0);
+          if (ageText) return ageText;
+          var kids = (productLooksKids(b) ? 1 : 0) - (productLooksKids(a) ? 1 : 0);
+          if (kids) return kids;
+          var fit = digitFitRank(b, parsed.age) - digitFitRank(a, parsed.age);
+          if (fit) return fit;
+        }
+        if (parsed.birthday) {
+          var birthHit = (productMentionsBirthday(b) ? 1 : 0) - (productMentionsBirthday(a) ? 1 : 0);
+          if (birthHit) return birthHit;
+        }
+        if (parsed.intents.length) {
+          var labelHit = (searchIntentLabelHit(b, parsed) ? 1 : 0) - (searchIntentLabelHit(a, parsed) ? 1 : 0);
+          if (labelHit) return labelHit;
+        }
+        if (parsed.character) {
+          var charHit = (searchCharacterMatches(b, parsed.character) ? 1 : 0) - (searchCharacterMatches(a, parsed.character) ? 1 : 0);
+          if (charHit) return charHit;
+        }
+        var titleHit = searchTitleHit(b, parsed) - searchTitleHit(a, parsed);
+        if (titleHit) return titleHit;
+        return searchScore(b, parsed) - searchScore(a, parsed);
+      });
+    } else if (group === 'characters' || group === 'holidays') {
       list = list.slice().sort(function (a, b) {
         return (isUnitProduct(a) ? 1 : 0) - (isUnitProduct(b) ? 1 : 0);
       });
@@ -2107,7 +2817,7 @@
     var head =
       '<div class="catalog-results-heading"><div>' +
       (headTitle ? '<h2>' + esc(headTitle) + '</h2>' : '') +
-      (searching ? '<p class="catalog-search-scope">Ищем по всему каталогу</p>' : '') +
+      (searching ? '<p class="catalog-search-scope">' + esc(searchScopeText()) + '</p>' : '') +
       '</div>' +
       (browseHub ? '' :
       '<div class="catalog-results-tools">' +
@@ -2158,7 +2868,8 @@
       }
     } else {
       var emptyUnitType = group === 'unit' && category !== 'Все товары';
-      var sugg = emptyUnitType ? [] : products.filter(function (p) {
+      var searchedEmpty = !!q.trim();
+      var sugg = emptyUnitType ? [] : searchedEmpty ? searchEmptySuggestions(parseSearch(q)) : products.filter(function (p) {
           if (!(group === 'all' || inGroup(p, group))) return false;
           /* В подсказках «Готовые» не предлагаем арки — их полка отдельно. */
           if (group === 'ready' && isArchProduct(p)) return false;
@@ -2166,7 +2877,9 @@
         }).slice(0, 4);
       var emptyLead = emptyUnitType
         ? 'Таких шаров в каталоге пока нет. Сбросьте фильтр или напишите нам — подскажем, что можно заказать.'
-        : 'Попробуйте изменить запрос или напишите нам — подберём композицию под ваш праздник и бюджет.';
+        : searchedEmpty
+          ? 'Попробуйте имя героя, возраст или повод. Если нужно, напишите нам — подберём композицию.'
+          : 'Попробуйте изменить запрос или напишите нам — подберём композицию под ваш праздник и бюджет.';
       body = '<div class="catalog-empty"><h3>Пока ничего не нашли</h3><p>' + emptyLead + '</p>' +
         '<div class="catalog-empty-actions"><button type="button" class="secondary" data-reset>Сбросить поиск и фильтры</button><button type="button" data-help>Помочь с выбором</button></div></div>';
       if (sugg.length) {

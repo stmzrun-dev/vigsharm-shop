@@ -2,12 +2,102 @@
   "ok": true,
   "products": [
     {
-      "id": "c1188f5a-c649-4517-b13d-5c2683cc9631",
-      "title": "Ледяная владычица",
+      "id": "41019fa3-81f7-4ac0-88fd-18482488d748",
+      "title": "Мурчащая особа",
+      "article": "HER-061",
+      "price": 5650,
+      "short_description": "Розово-медная композиция на стене: две цифры из фольги, кошка в короне, сердце, звезда и шары с конфетти.",
+      "full_description": "На фото композиция на стене из двух крупных фольгированных цифр, белой кошки в золотой короне, сердца, звезды и круга с надписью «Happy Birthday». Дополняют её розовые и медные шары, хром и прозрачные шары с конфетти.",
+      "composition": [
+        "2 цифры",
+        "фигура",
+        "круг с рисунком",
+        "сердце",
+        "звезда",
+        "4 латексных шаров с конфетти",
+        "4 шара хром",
+        "4 латексных шаров"
+      ],
+      "category": "Для неё",
+      "character": "Кошка",
+      "age_group": "Для взрослых",
+      "seo_title": "Шары на день рождения: кошка в короне — Армавир",
+      "seo_description": "Композиция на стене из фольгированных цифр, кошки в короне, сердца, звезды, шаров с конфетти и хромом в розово-медных тонах.",
+      "slug": "murchashaya-osoba",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9216a059-e232-499d-966a-f7e0017264ef.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9216a059-e232-499d-966a-f7e0017264ef.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8697c55d-89c4-436c-acf1-bebccf07f8f0.webp"
+    },
+    {
+      "id": "8fcbac6e-098a-45db-9525-6ec2ce45af76",
+      "title": "Лиловый метеор",
+      "article": "GRL-220",
+      "price": 4000,
+      "short_description": "Фиолетовые цифры, звезда и сердце в окружении хрома, браша и конфетти на светлой стене.",
+      "full_description": "Две фольгированные цифры цвета лаванды и связка из звезды, сердца, шара с конфетти, хромовых и браш-шаров. Композиция выложена на стене в фиолетово-белой гамме.",
+      "composition": [
+        "2 цифры",
+        "звезда",
+        "сердце",
+        "2 латексных шаров с конфетти",
+        "2 латексных шаров браш",
+        "2 шара хром",
+        "2 латексных шаров"
+      ],
+      "category": "Для девочки",
+      "age_group": "Для подростков",
+      "seo_title": "Фиолетовые шары с цифрами — Армавир, VigSharm",
+      "seo_description": "Фиолетовая композиция на стену: две фольгированные цифры, звезда, сердце, шары с конфетти, хром и браш. Доставка по Армавиру.",
+      "slug": "lilovyy-meteor",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d47258aa-69cf-47ed-b5ac-4d682c217793.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d47258aa-69cf-47ed-b5ac-4d682c217793.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0172f8ee-326c-4718-83b9-561e90465425.webp"
+    },
+    {
+      "id": "82c6315e-7923-4f77-a511-147b0aa48730",
+      "title": "Морозная принцесса",
       "article": "GRL-219",
       "price": 6000,
-      "short_description": "Напольная композиция с розовой цифрой, фигурой Эльзы и шарами в розово-голубой гамме",
-      "full_description": "На фото напольная композиция из 12 шаров, включая два хромовых: крупная розовая фольгированная цифра, фигура Эльзы и шары розового, голубого и серебристого цвета.",
+      "short_description": "Розовая фольгированная цифра, фигура Эльзы и связка розово-голубых шаров с хромом на полу.",
+      "full_description": "Напольная композиция: крупная розовая цифра из фольги, фигура Эльзы в голубом платье, латексные шары розовых, голубых и бирюзовых оттенков с серебристым хромом. Внизу фольгированные звёзды и бант.",
       "composition": [
         "12 латексных шаров",
         "2 шара хром",
@@ -17,9 +107,9 @@
       "character": "Эльза",
       "age_group": "Для детей",
       "series_name": "Холодное сердце",
-      "seo_title": "Ледяная владычица — напольная композиция с Эльзой, Армавир",
-      "seo_description": "Напольная композиция из 12 шаров с розовой фольгированной цифрой и фигурой Эльзы. Розово-голубая палитра, два хромовых шара. Армавир.",
-      "slug": "ledyanaya-vladytsa",
+      "seo_title": "Шары с Эльзой и цифрой 6 на день рождения — Армавир",
+      "seo_description": "Напольная композиция из шаров: розовая фольгированная цифра 6, фигура Эльзы, латекс и хром. Для девочки на день рождения. Армавир.",
+      "slug": "ledyanaya-koroleva-2",
       "scene": "floor",
       "tags": [
         "Для девочки"
@@ -37,12 +127,12 @@
         }
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/d39225e4-6f6c-46b6-a0b5-9769b598514f.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a6bf68d8-b5a2-41d5-834b-c03b8f929ddf.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d39225e4-6f6c-46b6-a0b5-9769b598514f.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a6bf68d8-b5a2-41d5-834b-c03b8f929ddf.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/580015a9-cf18-48d7-82e0-f84edfcffe3d.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c11b1b34-c383-41bd-b7ce-8668d55682c7.webp"
     },
     {
       "id": "b2c7ef76-4d60-4bac-8cb3-30e5d62f8328",

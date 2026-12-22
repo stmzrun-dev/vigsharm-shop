@@ -2,6 +2,205 @@
   "ok": true,
   "products": [
     {
+      "id": "21e2b96a-4e61-4690-ab13-824363279d00",
+      "title": "Алый перезвон",
+      "article": "HER-067",
+      "price": 7900,
+      "short_description": "Красные и кремовые стеклянные шары с фольгой, сердцем и матрёшкой на юбилейной надписи.",
+      "full_description": "Композиция из стеклянных шаров с фольгированными фигурами, сердцем и кремовым шаром с конём, в центре — большой шар с надписью «С юбилеем» и матрёшкой. Внизу ленты-тассель.",
+      "composition": [
+        "Стеклянный баблс с надписью",
+        "4 фигуры",
+        "6 стеклянный шаров",
+        "4 стеклянных шара с рисунком",
+        "лента тассел"
+      ],
+      "category": "Для неё",
+      "character": "Матрешка",
+      "age_group": "Для взрослых",
+      "series_name": "Русский сувенир",
+      "seo_title": "Красные стеклянные шары с юбилеем — Армавир",
+      "seo_description": "Красные и кремовые стеклянные шары с фольгой, сердцем и матрёшкой, надпись «С юбилеем». Доставка по Армавиру.",
+      "slug": "alyy-perezvon",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё",
+        "Юбилей"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9005ae37-673a-4254-b917-b7236ab80d8f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9005ae37-673a-4254-b917-b7236ab80d8f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b1406e64-57b0-44d5-9144-dc2d5d2f013d.webp"
+    },
+    {
+      "id": "8e4c7256-89fa-48bc-94fb-4932c05d8f84",
+      "title": "Золотой тост",
+      "article": "BQT-039",
+      "price": 1600,
+      "short_description": "Золотой букет: большое сердце с надписью «С Днём Рождения, красотка!» и четыре звезды с пожеланиями.",
+      "full_description": "Композиция из фольгированных шаров в золоте: сердце с изображением мужчины с бокалом и четыре звезды с тёплыми надписями. Упакован в кремовую бумагу и перевязан атласной лентой.",
+      "composition": [
+        "Букет из шаров"
+      ],
+      "category": "Букет из шаров",
+      "age_group": "Для взрослых",
+      "seo_title": "Букет из шаров Золотой тост с сердцем и звёздами, Армавир",
+      "seo_description": "Букет из золотых фольгированных шаров: сердце с надписью и четыре звезды с пожеланиями. Поздравление с днём рождения, доставка по Армавиру.",
+      "slug": "zolotoy-tost-buket-iz-sharov",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Букет из шаров"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "bouquet_type": "foil"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/1ece9c45-39b9-4244-846e-0d16443b72eb.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/1ece9c45-39b9-4244-846e-0d16443b72eb.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/55104029-2610-4a0d-803f-c479688594c5.webp"
+    },
+    {
+      "id": "9f4ce9c3-27ee-460e-8960-fde7faa1d055",
+      "title": "Радужная грива",
+      "article": "GRL-222",
+      "price": 4000,
+      "short_description": "Фольгированный единорог с радужной гривой и серебристая цифра на цветочной напольной основе.",
+      "full_description": "Напольная композиция: большой фольгированный единорог, серебристая цифра и связки шаров-цветов у основания.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Единорог",
+      "age_group": "Для детей",
+      "series_name": "Единорог",
+      "seo_title": "Напольная композиция с единорогом и цифрой, Армавир",
+      "seo_description": "Напольная композиция из шаров: фольгированный единорог, серебристая цифра и цветы из шаров. Сборка в Армавире, цифру меняем под заказ.",
+      "slug": "raduzhnaya-griva",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9b0236ee-8d34-4b1c-b84d-d4ee37b100e2.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9b0236ee-8d34-4b1c-b84d-d4ee37b100e2.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/60e118f1-769e-4ac7-aa14-641b1c1ebaf8.webp"
+    },
+    {
+      "id": "2c1a116a-a5f3-4ae6-bbd9-f786d145c023",
+      "title": "Мышка-модница",
+      "article": "Y1-068",
+      "price": 4000,
+      "short_description": "Напольная композиция с Минни Маус и цифрой 1 в красно-чёрный горошек с букетом из шаров.",
+      "full_description": "Две напольные композиции: фигура Минни Маус с бантом и букетом цветов из шаров рядом с крупной цифрой «1» в фирменной красно-чёрной гамме с горошком.",
+      "composition": [
+        "2 напольные композиции"
+      ],
+      "category": "1 годик",
+      "character": "Минни Маус",
+      "age_group": "Для малышей",
+      "series_name": "Минни Маус",
+      "seo_title": "Минни Маус на 1 годик — напольная композиция Армавир",
+      "seo_description": "Напольная композиция с Минни Маус и цифрой 1 в красно-чёрной гамме с горошком. Доставка шаров по Армавиру.",
+      "slug": "minni-maus-1-godik-napolnaya-kompozitsiya",
+      "scene": "floor",
+      "tags": [
+        "1 годик"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/dcb8770c-582b-4b4c-a1ee-cde5d3736063.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/dcb8770c-582b-4b4c-a1ee-cde5d3736063.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a971f5b0-e94c-45f5-9a71-f870dccbf5d3.webp"
+    },
+    {
+      "id": "ab714eff-3b60-4e73-a2a4-26d9cab582db",
+      "title": "Зубастые объятия",
+      "article": "GRL-221",
+      "price": 4000,
+      "short_description": "Серебряная цифра с двумя зубастыми монстриками на сине-розовой связке шаров.",
+      "full_description": "Напольная композиция: фольгированная единица, синий и розовый монстрики с улыбкой в ряд зубов, круглый шар с принтом и связка латексных шаров. Палитра — синий, розовый и серебро.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Хагги Вагги",
+      "age_group": "Для детей",
+      "series_name": "Poppy Playtime",
+      "seo_title": "Хагги Вагги на 1 годик: напольная композиция, Армавир",
+      "seo_description": "Напольная композиция на 1 годик: серебряная цифра, фольгированные Хагги Вагги, шар с принтом и латексные шары. Сборка в Армавире, возможна персонализация.",
+      "slug": "zubastye-obyatiya",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5a8b866a-12d1-4cc2-9d59-0d56a06621f7.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5a8b866a-12d1-4cc2-9d59-0d56a06621f7.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/98078c89-6f67-4972-a51b-b6665f898084.webp"
+    },
+    {
       "id": "1aa03f6a-de30-450b-93b3-9e94bec259fa",
       "title": "Совиная почта",
       "article": "BOY-136",
@@ -305,7 +504,7 @@
       "id": "ab6be458-0d7f-4f74-a03d-707674e21cae",
       "title": "Снежный часовой",
       "article": "NY-012",
-      "price": 3500,
+      "price": 2500,
       "short_description": "Белый снеговик из шаров в красной шапке и с морковкой-носом.",
       "full_description": "Фигура из шаров в виде снеговика: белое туловище с красными пуговицами, шарф-бант, руки-дуги с красными варежками и чёрные сапожки. На голове — красная шапка с белой опушкой и помпоном, лицо с глазками и улыбкой.",
       "composition": [
@@ -340,7 +539,7 @@
       "id": "e4bc263a-776e-40f4-9fe3-a60f6c88d5cb",
       "title": "Сладкий сугроб",
       "article": "NY-011",
-      "price": 1500,
+      "price": 2000,
       "short_description": "Снеговик из шаров с прозрачным животом, полным конфет, в красной шапке и шарфе со снежинками.",
       "full_description": "Фигура снеговика из воздушных шаров: белые руки и ноги, красная шапка-помпон, шарф со снежинками и прозрачный шар-живот, внутри которого конфеты.",
       "composition": [

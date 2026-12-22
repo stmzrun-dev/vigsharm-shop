@@ -369,7 +369,7 @@
   function phoneOk() { var d = phoneDigits(draft.phone); return d.length === 11 && d.charAt(0) === '7'; }
   function showFulPad() { return !draft.fulfillment || fulEditOpen; }
   function showWhenPad() { return !whenOk() || whenEditOpen; }
-  function showContactPad() { return !phoneOk() || contactEditOpen; }
+  function showContactPad() { return true; }
   function fulMeta() {
     if (draft.fulfillment === 'pickup') return { icon: 'icons/ful-pickup.webp?v=4', title: 'Самовывоз', hint: 'Бесплатно' };
     if (draft.fulfillment === 'armavir') return { icon: 'icons/ful-city.webp?v=4', title: 'По городу', hint: '+' + money(cityDelivery) };
@@ -452,7 +452,7 @@
       '<button type="button" class="unit-list-edit" data-u="contact-edit">Изменить</button></div>';
   }
   function contactSectionParts() {
-    var done = phoneOk() && !contactEditOpen;
+    var done = phoneOk();
     var cls = 'unit-list-section' + (done ? ' is-done' : !phoneOk() ? ' is-next' : '');
     var inner = '<h3 class="unit-list-section-title">Контакт для заявки</h3>' +
       (showContactPad()
@@ -576,20 +576,7 @@
       });
     }
     function maybeCollapseContact() {
-      if (!phoneOk()) return;
-      setTimeout(function () {
-        if (!phoneOk()) return;
-        var modal = modalEl();
-        if (!modal) return;
-        var active = document.activeElement;
-        var phoneEl = modal.querySelector('[data-u="phone"]');
-        var nameEl = modal.querySelector('[data-u="name"]');
-        var noteEl = modal.querySelector('[data-u="note"]');
-        if (!phoneEl) return;
-        if (active && (active === phoneEl || active === nameEl || active === noteEl)) return;
-        contactEditOpen = false;
-        updateSection('contact', contactSectionParts);
-      }, 0);
+      // Контакт не сворачиваем: после телефона ещё имя и комментарий.
     }
     function draw(reveal) {
       var prev = modalEl();
@@ -652,7 +639,8 @@
     // Android often hides the keyboard without blurring the field, so edit pads
     // stay open until the user taps elsewhere. When the visual viewport grows
     // (keyboard closed) while a text field is still focused — force blur so the
-    // existing handlers can collapse address / contact / etc.
+    // existing handlers can collapse address / etc.
+    // Contact stays open after blur, so the phone field can lose focus.
     function isOrderTextField(el) {
       if (!el || !wrap.contains(el)) return false;
       var tag = el.tagName;

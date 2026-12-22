@@ -2336,6 +2336,7 @@ html body .product-page .product-page-info h1{
     position:fixed!important;
     left:20px!important;
     right:20px!important;
+    bottom:max(12px, env(safe-area-inset-bottom,0px))!important;
     width:auto!important;
     max-width:none!important;
   }

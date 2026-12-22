@@ -948,7 +948,9 @@
     return 'Выбрано: ' + (name ? name + ', ' + phone : phone);
   }
   function showContactPad() {
-    return !phoneOk() || contactEditOpen;
+    // Телефон, имя и комментарий остаются на экране: закрытие клавиатуры
+    // больше не прячет необязательные поля сразу после номера.
+    return true;
   }
   function contactPadHtml() {
     return '<div class="contact-clay' + (phoneOk() ? ' is-on' : '') + '"><img src="icons/phone-smartphone.webp?v=1" alt="" width="72" height="72"/></div>' +
@@ -966,17 +968,7 @@
       '</div>';
   }
   function maybeCollapseContactPad() {
-    if (!useMobileFlow() || !phoneOk()) return;
-    setTimeout(function () {
-      if (!phoneOk()) return;
-      var block = root && root.querySelector('#client-contact');
-      var active = document.activeElement;
-      if (block && active && block.contains(active)) return;
-      // Already compact — nothing to close.
-      if (!root.querySelector('#client-contact [data-act="phone"]')) return;
-      contactEditOpen = false;
-      render();
-    }, 0);
+    // Контакт не сворачиваем: после телефона ещё имя и комментарий.
   }
   function isOrderTextField(el) {
     if (!el || !root || !root.contains(el)) return false;
@@ -990,7 +982,8 @@
    * Android often hides the keyboard without blurring the field, so edit pads
    * stay open until the user taps elsewhere. When the visual viewport grows
    * (keyboard closed) while a text field is still focused — force blur so the
-   * existing handlers can collapse inscription / contact / etc.
+   * existing handlers can collapse inscription / address / etc.
+   * Contact stays open after blur, so the phone field can lose focus and the sticky bar returns.
    */
   var kbCollapseBound = false;
   function ensureKeyboardCollapseWatch() {

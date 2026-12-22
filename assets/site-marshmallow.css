@@ -3706,6 +3706,7 @@ html body .contact-request-summary{
     border-radius:20px!important;
     background:#fffffff8!important;
     box-shadow:0 10px 30px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.03)!important;
+    z-index:80!important;
   }
   html body .mobile-order-bar.is-away,
   html body .product-page:has(.order-date-picker.is-open) .mobile-order-bar{
@@ -3720,15 +3721,18 @@ html body .contact-request-summary{
     box-shadow:0 0 0 4px rgba(255,107,107,.16),0 12px 28px rgba(255,107,90,.18)!important;
   }
   html body .mobile-order-price{
+    display:grid!important;
+    gap:1px;
     flex:0 0 auto;
     min-width:68px;
-    max-width:92px;
+    max-width:none;
+    width:auto;
   }
   html body .mobile-order-bar.is-ready .mobile-order-price{
     display:grid!important;
     gap:1px;
     min-width:0;
-    max-width:118px;
+    max-width:none;
     width:auto;
   }
   html body .mobile-order-price small{
@@ -3746,10 +3750,21 @@ html body .contact-request-summary{
     font-size:15px!important;
     font-weight:800!important;
     letter-spacing:-.03em;
+    white-space:nowrap!important;
   }
   html body .mobile-order-actions{
+    display:flex!important;
     flex:1 1 auto;
     min-width:0;
+  }
+  html body .mobile-order-bar .mobile-order-cta{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    padding:0 18px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
   }
   html body .mobile-order-bar.is-ready .mobile-order-cta,
   html body .mobile-order-bar.is-ready .mobile-order-cta.mobile-order-cta{
@@ -3821,7 +3836,7 @@ html body .contact-request-summary{
     display:block!important;
   }
   html body .product-page{
-    padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important;
+    padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))!important;
   }
   html body .product-page .client-block{
     border:0!important;
@@ -4972,6 +4987,7 @@ html body main#main-content #products .popular-footer{
     font-weight:800!important;
     letter-spacing:-.03em!important;
     color:var(--mm-ink)!important;
+    white-space:nowrap!important;
   }
   html body .mobile-order-bar.is-ready .mobile-order-price small{
     font-size:12px!important;
@@ -5036,6 +5052,10 @@ html body .product-page .product-step{
   html body .mobile-order-bar.is-ready .mobile-order-price{
     flex:1 1 100%!important;
     max-width:none!important;
+  }
+  html body .mobile-order-bar.is-ready .mobile-order-actions{
+    flex:1 1 100%!important;
+    width:100%!important;
   }
   html body .mobile-order-contacts{
     width:100%!important;

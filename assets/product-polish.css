@@ -950,6 +950,7 @@ a.pickup-studio.pickup-studio--hint{
     font:inherit!important;
     font-weight:800!important;
     cursor:pointer;
+    padding:0 18px;
   }
   .mobile-order-bar:not(.is-ready) .mobile-order-cta{
     opacity:1;
@@ -2500,6 +2501,7 @@ html body .mobile-order-bar .mobile-order-price strong{
   font-weight:800!important;
   letter-spacing:-.02em!important;
   font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;
 }
 
 @media (width>=1021px){
@@ -2548,6 +2550,11 @@ html body .mobile-order-bar .mobile-order-price strong{
 
   html body .mobile-order-bar{
     padding:10px 12px!important;
+  }
+
+  html body .product-page .related-products{
+    margin-bottom:24px!important;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;
   }
 }
 

@@ -2,6 +2,91 @@
   "ok": true,
   "products": [
     {
+      "id": "1aa03f6a-de30-450b-93b3-9e94bec259fa",
+      "title": "Совиная почта",
+      "article": "BOY-136",
+      "price": 8960,
+      "short_description": "Голубые, золотые и хромовые шары с конфетти, цифры из фольги, сова и фигура юного волшебника.",
+      "full_description": "На фото три колонны из голубых, золотых и хромовых шаров с конфетти, сверху фигуры совы, герба школы магии и юного волшебника с палочкой. Слева крупные фольгированные цифры.",
+      "composition": [
+        "2 цифры",
+        "3 фигуры",
+        "9 латексных шаров с конфетти",
+        "18 шаров хром"
+      ],
+      "category": "Для мальчика",
+      "character": "Гарри Поттер",
+      "age_group": "Для детей",
+      "series_name": "Гарри Поттер",
+      "seo_title": "Шары с Гарри Поттером на 10 лет — Армавир",
+      "seo_description": "Композиция из голубых, золотых и хромовых шаров с конфетти, фольгированные цифры 10, сова, герб Хогвартса и фигура Гарри Поттера. Армавир.",
+      "slug": "shkola-volshebstva-10",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика",
+        "Юбилей"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/514e9092-f469-485d-913d-47ff49b9122a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/514e9092-f469-485d-913d-47ff49b9122a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/72d9ab6e-ccd0-4710-9b5f-d0aa22cfc7e9.webp"
+    },
+    {
+      "id": "670a580c-d1f0-4ed9-a98d-2afc64750248",
+      "title": "Ушастый сосед",
+      "article": "BOY-135",
+      "price": 1800,
+      "short_description": "Оранжевая фольгированная двойка и Чебурашка на зелёно-оранжевой связке шаров у стены.",
+      "full_description": "Напольная композиция: крупная оранжевая цифра из фольги и фигура Чебурашки на связке зелёных и оранжевых шаров. Устойчиво стоит у стены на полу.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Для мальчика",
+      "character": "Чебурашка",
+      "age_group": "Для малышей",
+      "series_name": "Чебурашка",
+      "seo_title": "Цифра 2 из фольги и Чебурашка — Армавир",
+      "seo_description": "Напольная композиция: фольгированная цифра 2 и фигура Чебурашки на зелёных и оранжевых шарах. Доставка по Армавиру.",
+      "slug": "cifra-2-cheburashka-napolnaya",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/01944bc9-a15f-40a5-b350-19b79f4005f1.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/01944bc9-a15f-40a5-b350-19b79f4005f1.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f158ef30-615a-48b4-a358-5418af5befcb.webp"
+    },
+    {
       "id": "41019fa3-81f7-4ac0-88fd-18482488d748",
       "title": "Мурчащая особа",
       "article": "HER-061",

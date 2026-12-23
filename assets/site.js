@@ -564,6 +564,8 @@
     opts = opts || {};
     var MIN = 1;
     var MAX = 4;
+    var TAP_SLOP = 28;
+    var TAP_MS = 700;
     var pointers = {};
     var scale = 1;
     var tx = 0;
@@ -577,6 +579,8 @@
     var moved = false;
     var pinched = false;
     var skipClick = false;
+    var touchActive = false;
+    var startTarget = null;
     var startX = 0;
     var startY = 0;
     var startT = 0;
@@ -672,6 +676,9 @@
       pan = null;
       moved = false;
       pinched = false;
+      skipClick = false;
+      touchActive = false;
+      startTarget = null;
       scale = 1;
       tx = 0;
       ty = 0;
@@ -688,8 +695,173 @@
       if (!pointerCount()) lb.classList.remove('is-photo-gesturing', 'is-photo-panning');
     }
 
+    function tapEvent(e, target) {
+      return {
+        target: target || e.target,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        preventDefault: function () { if (e.cancelable) e.preventDefault(); }
+      };
+    }
+    function readTouches(list) {
+      var out = [];
+      if (!list) return out;
+      for (var i = 0; i < list.length; i++) {
+        out.push({ id: list[i].identifier, x: list[i].clientX, y: list[i].clientY });
+      }
+      return out;
+    }
+    function startPinch(pts) {
+      if (!pts || pts.length < 2) return;
+      pinch = {
+        dist: dist(pts[0], pts[1]),
+        scale: scale,
+        mid: mid(pts[0], pts[1])
+      };
+      pan = null;
+      pinched = true;
+      moved = true;
+    }
+    function movePinch(pts) {
+      if (!pts || pts.length < 2) return;
+      if (!pinch) startPinch(pts);
+      var nowMid = mid(pts[0], pts[1]);
+      var next = pinch.scale * (dist(pts[0], pts[1]) / pinch.dist);
+      zoomAt(next, nowMid.x, nowMid.y);
+    }
+    function finishTap(x, y, tapTarget, nativeEvent, allowClose) {
+      pinch = null;
+      pan = null;
+      touchActive = false;
+      endGesture();
+      clampPan();
+      applyNow();
+      if (!allowClose) {
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      if (openedRecently()) {
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      if (pinched || scale > 1.02) {
+        skipClick = true;
+        if (nativeEvent && nativeEvent.cancelable) nativeEvent.preventDefault();
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      var dx = x - startX;
+      var dy = y - startY;
+      if (typeof opts.onSwipe === 'function' && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+        skipClick = true;
+        if (nativeEvent && nativeEvent.cancelable) nativeEvent.preventDefault();
+        opts.onSwipe(dx < 0 ? 1 : -1, nativeEvent);
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      if (Math.abs(dx) > TAP_SLOP || Math.abs(dy) > TAP_SLOP || Date.now() - startT > TAP_MS) {
+        skipClick = true;
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      skipClick = true;
+      if (nativeEvent && nativeEvent.cancelable) nativeEvent.preventDefault();
+      if (typeof opts.onTap === 'function') opts.onTap(tapEvent(nativeEvent || { clientX: x, clientY: y, cancelable: false, preventDefault: function () {} }, tapTarget));
+      pinched = false;
+      moved = false;
+      startTarget = null;
+    }
+
+    lb.addEventListener('touchstart', function (e) {
+      if (lb.hidden) return;
+      touchActive = true;
+      if (e.cancelable) e.preventDefault();
+      beginGesture();
+      measure();
+      startTarget = e.target;
+      var pts = readTouches(e.touches);
+      if (pts.length === 1) {
+        pan = { id: pts[0].id, x: pts[0].x, y: pts[0].y, tx: tx, ty: ty };
+        startX = pts[0].x;
+        startY = pts[0].y;
+        startT = Date.now();
+        moved = false;
+        pinched = false;
+      } else if (pts.length >= 2) {
+        startPinch(pts);
+      }
+    }, { passive: false });
+
+    lb.addEventListener('touchmove', function (e) {
+      if (lb.hidden || !touchActive) return;
+      if (e.cancelable) e.preventDefault();
+      var pts = readTouches(e.touches);
+      if (pts.length >= 2) {
+        movePinch(pts);
+        return;
+      }
+      if (pts.length === 1 && pan) {
+        var dx = pts[0].x - startX;
+        var dy = pts[0].y - startY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+        if (scale > 1.02) {
+          tx = pan.tx + (pts[0].x - pan.x);
+          ty = pan.ty + (pts[0].y - pan.y);
+          clampPan();
+          lb.classList.add('is-photo-panning');
+          apply();
+        }
+      }
+    }, { passive: false });
+
+    function finishTouch(e, allowClose) {
+      if (!touchActive && !pinched && !pan) return;
+      var left = readTouches(e.touches);
+      if (left.length >= 2) {
+        startPinch(left);
+        return;
+      }
+      if (left.length === 1) {
+        pinch = null;
+        pan = { id: left[0].id, x: left[0].x, y: left[0].y, tx: tx, ty: ty };
+        return;
+      }
+      var changed = e.changedTouches && e.changedTouches[0];
+      var x = changed ? changed.clientX : startX;
+      var y = changed ? changed.clientY : startY;
+      var tapTarget = startTarget || e.target;
+      if (isControl(tapTarget)) {
+        touchActive = false;
+        endGesture();
+        if (allowClose && !openedRecently() && typeof opts.onTap === 'function') {
+          skipClick = true;
+          if (e.cancelable) e.preventDefault();
+          opts.onTap(tapEvent(e, tapTarget));
+        }
+        pinched = false;
+        moved = false;
+        startTarget = null;
+        return;
+      }
+      finishTap(x, y, tapTarget, e, allowClose);
+    }
+
+    lb.addEventListener('touchend', function (e) { finishTouch(e, true); }, { passive: false });
+    lb.addEventListener('touchcancel', function (e) { finishTouch(e, false); }, { passive: false });
+
     lb.addEventListener('pointerdown', function (e) {
       if (lb.hidden) return;
+      if (e.pointerType === 'touch' || touchActive) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY, control: isControl(e.target), target: e.target };
       try { lb.setPointerCapture(e.pointerId); } catch (err) {}
@@ -704,19 +876,12 @@
         startT = Date.now();
         moved = false;
       } else if (n >= 2) {
-        var pts = pointerList();
-        pinch = {
-          dist: dist(pts[0], pts[1]),
-          scale: scale,
-          mid: mid(pts[0], pts[1])
-        };
-        pan = null;
-        pinched = true;
-        moved = true;
+        startPinch(pointerList());
       }
     });
 
     lb.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || touchActive) return;
       if (!pointers[e.pointerId]) return;
       pointers[e.pointerId] = {
         x: e.clientX,
@@ -726,10 +891,7 @@
       };
       var n = pointerCount();
       if (n >= 2 && pinch) {
-        var pts = pointerList();
-        var nowMid = mid(pts[0], pts[1]);
-        var next = pinch.scale * (dist(pts[0], pts[1]) / pinch.dist);
-        zoomAt(next, nowMid.x, nowMid.y);
+        movePinch(pointerList());
         e.preventDefault();
         return;
       }
@@ -748,31 +910,15 @@
       }
     }, { passive: false });
 
-    function tapEvent(e, target) {
-      return {
-        target: target || e.target,
-        clientX: e.clientX,
-        clientY: e.clientY,
-        preventDefault: function () { if (e.cancelable) e.preventDefault(); }
-      };
-    }
     function finishPointer(e) {
+      if (e.pointerType === 'touch' || touchActive) return;
       if (!pointers[e.pointerId]) return;
       var wasPinch = pinched;
       var wasMoved = moved;
       var wasControl = !!pointers[e.pointerId].control;
       var tapTarget = pointers[e.pointerId].target || e.target;
-      var x = e.clientX;
-      var y = e.clientY;
       delete pointers[e.pointerId];
-      if (wasControl) {
-        if (e.pointerType !== 'mouse' && !openedRecently() && typeof opts.onTap === 'function') {
-          skipClick = true;
-          if (e.cancelable) e.preventDefault();
-          opts.onTap(tapEvent(e, tapTarget));
-        }
-        return;
-      }
+      if (wasControl) return;
       var n = pointerCount();
       if (n >= 2) return;
       if (n === 1) {
@@ -788,43 +934,7 @@
       endGesture();
       clampPan();
       applyNow();
-      if (e.pointerType === 'mouse') {
-        if (wasMoved || wasPinch) skipClick = true;
-        pinched = false;
-        moved = false;
-        return;
-      }
-      if (openedRecently()) {
-        pinched = false;
-        moved = false;
-        return;
-      }
-      if (wasPinch || scale > 1.02) {
-        skipClick = true;
-        if (e.cancelable) e.preventDefault();
-        pinched = false;
-        moved = false;
-        return;
-      }
-      var dx = x - startX;
-      var dy = y - startY;
-      if (typeof opts.onSwipe === 'function' && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
-        skipClick = true;
-        if (e.cancelable) e.preventDefault();
-        opts.onSwipe(dx < 0 ? 1 : -1, e);
-        pinched = false;
-        moved = false;
-        return;
-      }
-      if (Math.abs(dx) >= 12 || Math.abs(dy) >= 12 || Date.now() - startT > 500) {
-        skipClick = true;
-        pinched = false;
-        moved = false;
-        return;
-      }
-      skipClick = true;
-      if (e.cancelable) e.preventDefault();
-      if (typeof opts.onTap === 'function') opts.onTap(tapEvent(e, tapTarget));
+      if (wasMoved || wasPinch) skipClick = true;
       pinched = false;
       moved = false;
     }

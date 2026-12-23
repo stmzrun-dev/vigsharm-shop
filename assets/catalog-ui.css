@@ -58,7 +58,8 @@
   gap:12px;
   max-width:100%;
   min-width:0;
-  pointer-events:none;
+  pointer-events:auto;
+  touch-action:none;
 }
 .catalog-photo-lightbox-frame img,
 .catalog-photo-lightbox-close{

@@ -2,6 +2,84 @@
   "ok": true,
   "products": [
     {
+      "id": "7b063d68-5ac1-48b1-9890-ccae3343aec5",
+      "title": "Метла напрокат",
+      "article": "BOY-138",
+      "price": 4500,
+      "short_description": "Золотая цифра и фигура Гарри Поттера с совой и шаром 9¾ на полу.",
+      "full_description": "Напольная композиция из шаров: золотая фольгированная цифра, персонаж в очках и полосатом шарфе, белая сова и шар с надписью 9¾. В основании — бордовые, кремовые и золотые шары.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Для мальчика",
+      "character": "Гарри Поттер",
+      "age_group": "Для детей",
+      "series_name": "Гарри Поттер",
+      "seo_title": "Композиция из шаров с Гарри Поттером и цифрой 7, Армавир",
+      "seo_description": "Напольная композиция из шаров: Гарри Поттер, белая сова и золотая цифра 7. Собираем на день рождения в Армавире.",
+      "slug": "metla-naprokat",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/e7063f84-f26e-4516-9aae-e5f07ec712d5.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e7063f84-f26e-4516-9aae-e5f07ec712d5.jpg",
+      "status": "published",
+      "show_on_site": true
+    },
+    {
+      "id": "fee71d6f-975d-4037-9a64-4f74a9b0a505",
+      "title": "Стальной заступник",
+      "article": "BOY-137",
+      "price": 3980,
+      "short_description": "Красное сердце из фольги, связка сине-серебряных хром-шаров и фигура Супермена на лентах.",
+      "full_description": "На фото композиция на полу: большое фольгированное сердце, связка синих, серебряных и чёрных хром-шаров и фольгированная фигура Супермена.",
+      "composition": [
+        "Большое сердце",
+        "фигура",
+        "3 латексных шаров",
+        "7 шаров хром"
+      ],
+      "category": "Для мальчика",
+      "character": "Супермен",
+      "age_group": "Для детей",
+      "series_name": "Супермен",
+      "seo_title": "Стальной заступник — шары с Суперменом, Армавир",
+      "seo_description": "Композиция с фольгированным Суперменом, красным сердцем и связкой сине-серебряных хром-шаров. Доставка в Армавире.",
+      "slug": "stalnoy-zastupnik-supermen",
+      "scene": "floor",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/b4a75ba6-55d6-4b72-bbc9-8755419e09bd.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b4a75ba6-55d6-4b72-bbc9-8755419e09bd.jpg",
+      "status": "published",
+      "show_on_site": true
+    },
+    {
       "id": "fc7a071b-cd96-436a-abeb-6b65cdcff783",
       "title": "Лапа к лапе",
       "article": "TDY-005",

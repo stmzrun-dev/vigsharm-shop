@@ -2,6 +2,137 @@
   "ok": true,
   "products": [
     {
+      "id": "063383d8-a80a-4632-bece-33b739a62a68",
+      "title": "Крылатый комплимент",
+      "article": "PHT-019",
+      "price": 6500,
+      "short_description": "Фотозона на мольберте: персиково-розовая арка из шаров, белый круг и большая фольгированная бабочка.",
+      "full_description": "Фотозона на мольберте: персиково-розовая арка из шаров, белый круг и большая фольгированная бабочка. Рядом золотые шары и мелкие бабочки-декор.",
+      "composition": [
+        "Фотозона на мольберте",
+        "фигура"
+      ],
+      "category": "Фотозона",
+      "age_group": "Для взрослых",
+      "seo_title": "Фотозона на мольберте с бабочкой — Армавир",
+      "seo_description": "Фотозона на мольберте: персиково-розовая арка из шаров, белый круг и крупная фольгированная бабочка. Армавир, оформление под ключ.",
+      "slug": "krylatyy-kompliment-fotozona",
+      "scene": "photozone",
+      "tags": [
+        "Фотозона"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": true,
+        "photozone_type": "easel",
+        "rental": {
+          "enabled": true,
+          "item": "Мольберт с кругом из полистирола",
+          "days": 3,
+          "keep_price_delta": 500
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/0476fad2-b13b-4b98-bed4-42ac4ddb1c1e.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0476fad2-b13b-4b98-bed4-42ac4ddb1c1e.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0707925b-c346-4677-bbfa-fe5513e26a22.webp"
+    },
+    {
+      "id": "52a13145-4aa9-4883-b143-f8181ec808fd",
+      "title": "Белая благодать",
+      "article": "CHR-002",
+      "price": 8000,
+      "short_description": "Белый круг с перьевыми крыльями и гирляндой из белых и золотых шаров у основания.",
+      "full_description": "Фотозона на каркасе: белый полукруг с золотой надписью и резными перьевыми крыльями, низ обрамлён бело-золотой гирляндой из шаров.",
+      "composition": [
+        "Фотозона на каркасе"
+      ],
+      "category": "Крещение",
+      "character": "Ангел",
+      "age_group": "Для малышей",
+      "seo_title": "Фотозона с крыльями ангела и шарами в Армавире",
+      "seo_description": "Фотозона на каркасе: белый круг с перьевыми крыльями и золотой надписью, гирлянда из белых и золотых шаров. Армавир.",
+      "slug": "fotozona-shepot-krylyev",
+      "scene": "photozone",
+      "tags": [
+        "Крещение"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": true,
+        "photozone_type": "frame",
+        "rental": {
+          "enabled": true,
+          "item": "Каркас фотозоны",
+          "days": 3,
+          "keep_price_delta": 500
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a10ef9e0-2aab-4260-b086-1990d8e55943.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a10ef9e0-2aab-4260-b086-1990d8e55943.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b62a3b98-62dc-498f-894a-cb0c5c2394d0.webp"
+    },
+    {
+      "id": "164685a5-1abf-48aa-b413-ec0a720c18c0",
+      "title": "Красный горошек",
+      "article": "PHT-015",
+      "price": 8000,
+      "short_description": "Фотозона на мольберте: цифра 2, фигура Минни Маус с цветами и шары в красно-чёрной гамме.",
+      "full_description": "На мольберте круг с надписью, рядом колонна из красных, чёрных и белых шаров, фольгированная цифра 2 и фигура Минни Маус с букетом цветов.",
+      "composition": [
+        "Фотозона на мольберте, цифра, фигура"
+      ],
+      "category": "Фотозона",
+      "character": "Минни Маус",
+      "age_group": "Для малышей",
+      "series_name": "Disney",
+      "seo_title": "Фотозона с Минни Маус и цифрой 2 на мольберте, Армавир",
+      "seo_description": "Фотозона на мольберте: фольгированная цифра 2, фигура Минни Маус с цветами, красно-чёрно-белые шары. Армавир, доставка и монтаж.",
+      "slug": "fotozona-minni-maus-cifra-2",
+      "scene": "photozone",
+      "tags": [
+        "Фотозона"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": true,
+        "photozone_type": "easel",
+        "rental": {
+          "enabled": true,
+          "item": "Мольберт с кругом из полистирола",
+          "days": 3,
+          "keep_price_delta": 500
+        },
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8d997bbf-015e-4c70-a297-bf65793a62a2.webp"
+    },
+    {
       "id": "7b063d68-5ac1-48b1-9890-ccae3343aec5",
       "title": "Метла напрокат",
       "article": "BOY-138",
@@ -59230,7 +59361,7 @@
       "short_description": "Фотозона с Минни Маус, аркой из шаров в горошек и цифрой.",
       "full_description": "Фотозона на каркасе с фольгированной фигурой Минни Маус, держащей букет из шаров. Арка из красных, чёрных и белых шаров в горошек, цифра и персонализированная табличка.",
       "composition": [
-        "фотозона на каркасе",
+        "фотозона на мольберте",
         "фигура",
         "цифра"
       ],
@@ -59252,7 +59383,7 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
-        "photozone_type": "frame",
+        "photozone_type": "easel",
         "rental": {
           "enabled": true,
           "item": "Каркас фотозоны",

@@ -2,6 +2,44 @@
   "ok": true,
   "products": [
     {
+      "id": "fc7a071b-cd96-436a-abeb-6b65cdcff783",
+      "title": "Лапа к лапе",
+      "article": "TDY-005",
+      "price": 1700,
+      "short_description": "Букет с двумя плюшевыми мишками в свадебных образах, белыми розами и розовой сеткой.",
+      "full_description": "На фото букет в розовой гофрированной сетке: два плюшевых мишки — невеста с цветами и жених в цилиндре с розой, вокруг белые розы, ленты и белая роза-бант на ручке.",
+      "composition": [
+        "Букет с мишками"
+      ],
+      "category": "Букет с мишками",
+      "character": "Мишка",
+      "age_group": "Для взрослых",
+      "seo_title": "Букет с мишками жених и невеста — Армавир",
+      "seo_description": "Букет с двумя плюшевыми мишками в свадебных образах, белыми розами и розовой сеткой. Готовый подарок к свадьбе, помолвке или годовщине в Армавире.",
+      "slug": "buket-s-mishkami-zhenih-i-nevesta",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Свадьба и девичник",
+        "Букет с мишками"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "bouquet_type": "teddy"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c0c201a7-3cd2-49bf-b4ce-1933a3893aa5.jpg",
+        "https://storage.yandexcloud.net/vigsharm-photos/products/73ecabf8-a5d1-41aa-baf5-46fead554920.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c0c201a7-3cd2-49bf-b4ce-1933a3893aa5.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/d32be13b-afec-43d8-8067-72085e0972eb.webp"
+    },
+    {
       "id": "21e2b96a-4e61-4690-ab13-824363279d00",
       "title": "Алый перезвон",
       "article": "HER-067",
@@ -3056,8 +3094,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b34fe44d-2dcd-493f-9832-02d3b6e1d5c3.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b88fe0e3-2b94-4396-b4fe-4e675a28e14e.webp"
+      "show_on_site": true
     },
     {
       "id": "3a85a359-096d-4024-af93-083a8c860408",
@@ -4527,7 +4564,7 @@
     {
       "id": "92d7d010-9c66-4e12-add5-8a35330b7ba0",
       "title": "Маленькая модница",
-      "article": "GRL-186",
+      "article": "Y1-069",
       "price": 3500,
       "short_description": "Напольная композиция с крупной цифрой 1 в розово-серебряной гамме.",
       "full_description": "Напольная композиция с фольгированной цифрой 1 в горошек, фигурой бутылочки с соской и фонтаном из розовых и серебряных шаров. Нежное оформление для первого дня рождения девочки.",
@@ -4535,14 +4572,13 @@
         "10 шаров",
         "напольная композиция"
       ],
-      "category": "Для девочки",
+      "category": "1 годик",
       "age_group": "Для малышей",
       "seo_title": "Напольная композиция на 1 годик девочке — Армавир",
       "seo_description": "Напольная композиция с цифрой 1, бутылочкой и фонтаном из розовых и серебряных шаров. Оформление первого дня рождения для девочки в Армавире.",
       "slug": "pervyy-kapriz",
       "scene": "floor",
       "tags": [
-        "Для девочки",
         "1 годик"
       ],
       "client_options": {
@@ -10053,21 +10089,21 @@
     {
       "id": "1391cc53-ac97-43a6-835e-c9d43772c202",
       "title": "Нежный букет",
-      "article": "BQT-035",
+      "article": "FLW-007",
       "price": 1440,
       "short_description": "Букет из розовых тюльпанов и белых ромашек с зелёными стеблями и бантом.",
       "full_description": "Букет из шаров в виде розовых тюльпанов и белых ромашек с жёлтой серединкой. Зелёные стебли перевязаны розовым бантом.",
       "composition": [
         "Букет из шаров"
       ],
-      "category": "Букет из шаров",
+      "category": "Цветы из шаров",
       "age_group": "Для любого возраста",
       "seo_title": "Букет из шаров с тюльпанами и ромашками в Армавире",
       "seo_description": "Весенний букет из воздушных шаров: розовые тюльпаны и белые ромашки с зелёными стеблями и нежным розовым бантом.",
       "slug": "vesenniy-sad",
       "scene": "handheld_bouquet",
       "tags": [
-        "Букет из шаров"
+        "Цветы из шаров"
       ],
       "client_options": {
         "available_on_request": false,
@@ -10075,7 +10111,7 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "flowers"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f14cf7bd-0475-41b1-8ba1-f944a76dcfb7.jpg"
@@ -41398,7 +41434,7 @@
       "id": "e0b978a1-89ed-44f6-a0fb-02887bbf5346",
       "title": "Классическая арка",
       "article": "ARK-001",
-      "price": 650,
+      "price": 750,
       "short_description": "Классическая радужная арка из ярких латексных шаров для оформления входа или фотозоны.",
       "full_description": "Арка из латексных шаров в радужной гамме: красные, синие, жёлтые и зелёные шары создают яркое праздничное настроение.",
       "composition": [

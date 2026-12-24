@@ -1524,6 +1524,40 @@ a.pickup-studio.pickup-studio--hint{
     border-color:#ffd0c6;
     background:#fff;
   }
+  /* Белый круг фотозоны: плоская табличка, текст без блика фольги */
+  .ins-stage.is-circle .ins-live-foil{
+    filter:drop-shadow(0 8px 16px rgba(90,70,60,.14));
+  }
+  .ins-stage.is-circle .ins-live-text{
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:62%;
+    max-width:62%;
+  }
+  .ins-stage.is-circle .ins-live-text::before{
+    display:none;
+  }
+  .ins-stage.is-circle .ins-live-ink{
+    color:#2a2a32;
+    text-shadow:none;
+  }
+  .ins-stage.is-circle .ins-live.is-empty .ins-live-ink{
+    color:#8a8680;
+    opacity:.78;
+  }
+  .ins-stage.is-circle .ins-live-text.is-mid{width:66%;max-width:66%}
+  .ins-stage.is-circle .ins-live-text.is-long{width:70%;max-width:70%}
+  .ins-stage.is-circle .ins-live-text.is-xl{width:72%;max-width:72%}
+  .ins-picked-card.is-circle .ins-picked-foil{
+    border:1.5px solid #cfc8c2;
+    background:#fff;
+    box-shadow:0 1px 3px rgba(90,70,60,.1);
+  }
+  .ins-picked-card.is-circle .ins-picked-foil .ins-live-foil{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
   .client-ful > button .ful-icon,
   .client-when .order-dt-card .dt-icon{
     position:relative;

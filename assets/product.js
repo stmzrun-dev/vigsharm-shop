@@ -691,6 +691,37 @@
     if (!p || isFlowerBouquet() || isHenParty()) return false;
     return !!(p.has_inscription || isBubbleUnit() || isNamedUnit());
   }
+  /** Фотозона на мольберте: надпись на белом круге, не на шаре. */
+  function isEaselCircleInscription() {
+    if (!p || !wantsInscription()) return false;
+    var opts = p.client_options || {};
+    if (p.photozone_type === 'easel' || opts.photozone_type === 'easel') return true;
+    var item = String(p.rental_item || (opts.rental && opts.rental.item) || '');
+    return /мольбер/i.test(item);
+  }
+  function insPreviewSrc() {
+    return isEaselCircleInscription()
+      ? 'icons/ins-circle-white.webp?v=3'
+      : 'icons/ins-foil-round.webp?v=5';
+  }
+  function insCopy() {
+    if (isEaselCircleInscription()) {
+      return {
+        title: 'Надпись на кругу',
+        hint: 'Напишите текст на круге',
+        place: 'на кругу',
+        need: 'Напишите надпись на круге',
+        field: 'Надпись на круге'
+      };
+    }
+    return {
+      title: 'Надпись на шаре',
+      hint: 'Напишите текст на шаре',
+      place: 'на шаре',
+      need: 'Напишите надпись на шаре',
+      field: 'Надпись на шаре'
+    };
+  }
   function inscriptionOk() { return !wantsInscription() || !!String(inscription || '').trim(); }
   function whenOk() { return !!(orderDate && orderTime); }
   /** Formats phone as +7 XXX XXX-XX-XX, auto-inserts +7, caps at 10 digits after 7. */
@@ -789,7 +820,7 @@
     if (surpriseMoney() && !surpriseBill) return kind === 'short' ? 'Выберите купюры' : 'Выберите купюры';
     if (isHenParty() && !henMainText()) return kind === 'short' ? 'Фамилия на шаре' : 'Напишите фамилию на большом шаре';
     if (isHenParty() && !henHeartText()) return kind === 'short' ? 'Фамилия на сердце' : 'Напишите фамилию на сердце';
-    if (!inscriptionOk()) return kind === 'short' ? 'Нужна надпись' : 'Напишите надпись на шаре';
+    if (!inscriptionOk()) return kind === 'short' ? 'Нужна надпись' : insCopy().need;
     if (!fulfillment) return kind === 'short' ? 'Выберите получение' : 'Выберите способ получения';
     if (!fulfillmentOk()) return kind === 'short' ? 'Укажите адрес' : 'Укажите адрес доставки';
     if (!orderDate) return kind === 'short' ? 'Укажите дату' : 'Выберите дату';
@@ -1178,9 +1209,10 @@
   function insPadHtml() {
     var raw = String(inscription || '').trim();
     var shown = raw || 'Ваш текст';
-    return '<div class="ins-stage">' +
+    var circle = isEaselCircleInscription();
+    return '<div class="ins-stage' + (circle ? ' is-circle' : '') + '">' +
       '<div class="ins-live' + (raw ? ' is-filled' : ' is-empty') + '" aria-hidden="true">' +
-      '<img class="ins-live-foil" src="icons/ins-foil-round.webp?v=5" alt="" width="560" height="560" decoding="async"/>' +
+      '<img class="ins-live-foil" src="' + insPreviewSrc() + '" alt="" width="560" height="560" decoding="async"/>' +
       '<span class="ins-live-text' + insLiveSizeClass(raw) + '"><span class="ins-live-ink">' + esc(shown) + '</span></span>' +
       '</div>' +
       '<label class="client-ins' + (raw ? ' is-filled' : '') + '">' +
@@ -1191,11 +1223,12 @@
   function insCompactHtml() {
     var raw = String(inscription || '').trim();
     if (!raw) return '';
-    return '<div class="ins-picked-card">' +
+    var circle = isEaselCircleInscription();
+    return '<div class="ins-picked-card' + (circle ? ' is-circle' : '') + '">' +
       '<div class="ins-picked-foil" aria-hidden="true">' +
-      '<img class="ins-live-foil" src="icons/ins-foil-round.webp?v=5" alt="" width="560" height="560" decoding="async"/>' +
+      '<img class="ins-live-foil" src="' + insPreviewSrc() + '" alt="" width="560" height="560" decoding="async"/>' +
       '</div>' +
-      '<div class="ins-picked-meta"><strong>' + esc(raw) + '</strong><span>на шаре</span></div>' +
+      '<div class="ins-picked-meta"><strong>' + esc(raw) + '</strong><span>' + insCopy().place + '</span></div>' +
       '<button type="button" class="digit-picked-edit" data-act="ins-edit">Изменить</button>' +
       '</div>';
   }
@@ -1404,9 +1437,9 @@
           '</label></section>';
       } else {
         html += '<section class="client-block' + (next === 'client-ins' ? ' is-next' : inscriptionOk() ? ' is-done' : '') + '" id="client-ins">' +
-          '<h3 class="client-block-title">Надпись на шаре</h3>';
+          '<h3 class="client-block-title">' + insCopy().title + '</h3>';
         if (showInsPad()) {
-          html += '<p class="client-digit-picked">' + (inscriptionOk() ? 'Можно поменять' : 'Напишите текст на шаре') + '</p>' +
+          html += '<p class="client-digit-picked">' + (inscriptionOk() ? 'Можно поменять' : insCopy().hint) + '</p>' +
             insPadHtml();
         } else {
           html += insCompactHtml();
@@ -1895,7 +1928,7 @@
     } else if (isHenParty()) {
       extraOrderFields += henSurnameBlock('main', false) + henSurnameBlock('heart', false);
     } else if (wantsInscription()) {
-      extraOrderFields += '<label class="config-input inscription-field"><span>Надпись на шаре</span>' +
+      extraOrderFields += '<label class="config-input inscription-field"><span>' + insCopy().field + '</span>' +
         '<input value="' + esc(inscription) + '" maxlength="60" required aria-required="true" data-act="inscription" placeholder="Например: С Днём рождения!"/></label>';
     }
     if (p.has_rental) {

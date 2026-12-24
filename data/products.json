@@ -88,7 +88,7 @@
     {
       "id": "164685a5-1abf-48aa-b413-ec0a720c18c0",
       "title": "Красный горошек",
-      "article": "PHT-021",
+      "article": "PHT-015",
       "price": 8000,
       "short_description": "Фотозона на мольберте: красная цифра, шары в горошек и фигура Минни Маус с цветами.",
       "full_description": "Фотозона на мольберте с круглой подложкой: крупная красная цифра из фольги, гирлянда из красно-чёрно-белых шаров в горошек и фигура Минни Маус с букетом цветов.",
@@ -132,7 +132,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/58faf93f-306e-4c0b-ac2d-546244865f91.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/09f66f21-2280-480c-be30-79308d7203b4.webp"
     },
     {
       "id": "7b063d68-5ac1-48b1-9890-ccae3343aec5",
@@ -59388,7 +59388,7 @@
         "photozone_type": "easel",
         "rental": {
           "enabled": true,
-          "item": "Каркас фотозоны",
+          "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
         },

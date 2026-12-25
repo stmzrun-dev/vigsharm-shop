@@ -55310,7 +55310,7 @@
     {
       "id": "828bf927-4d39-4cae-837a-f9bde44fd692",
       "title": "Нежная арка",
-      "article": "WED-003",
+      "article": "WED-008",
       "price": 12000,
       "short_description": "Арка из белых, мятных и золотых шаров с круглым топпером для памятных снимков.",
       "full_description": "Фотозона в виде арки из воздушных шаров в мятно-золотой гамме с белыми акцентами. Украшена прозрачными шарами с конфетти и живой зеленью, дополнена круглым топпером с каллиграфией.",
@@ -55346,8 +55346,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/25f16d49-7934-43cb-9152-bec5efaa39e1.png",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/9cd124da-b3ca-4cfe-ba3b-58152f055062.webp"
+      "show_on_site": true
     },
     {
       "id": "1662fd4e-f7ce-40d6-90bf-7e18059c6c6c",

@@ -476,6 +476,29 @@
         else p.keep_price_delta = 0;
       }
       p.photozone_type = pzType || p.photozone_type || '';
+      var surface = opts.inscription_surface === 'banner' || opts.inscription_surface === 'circle'
+        ? opts.inscription_surface
+        : '';
+      var extra = String(opts.rental_extra || '').trim();
+      p.inscription_surface = surface;
+      p.rental_extra = extra;
+      if (surface) {
+        var stand = (pzType === 'easel' || p.photozone_type === 'easel') ? 'easel' : 'frame';
+        var base = stand === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны';
+        if (surface === 'banner') base = stand === 'easel' ? 'Мольберт и баннер' : 'Каркас фотозоны и баннер';
+        else if (surface === 'circle' && stand === 'frame') base = 'Каркас фотозоны и круг из полистирола';
+        if (extra) {
+          var phrase = extra.charAt(0).toLocaleLowerCase('ru-RU') + extra.slice(1);
+          if (base.toLowerCase().indexOf(phrase.toLowerCase()) < 0) base += ' и ' + phrase;
+        }
+        p.rental_item = base;
+      } else if (extra) {
+        var rentalBase = String(p.rental_item || '').trim();
+        var extraPhrase = extra.charAt(0).toLocaleLowerCase('ru-RU') + extra.slice(1);
+        if (rentalBase && rentalBase.toLowerCase().indexOf(extraPhrase.toLowerCase()) < 0) {
+          p.rental_item = rentalBase + ' и ' + extraPhrase;
+        }
+      }
     } else if (rentalExplicit || p.has_rental == null) {
       p.has_rental = false;
     }

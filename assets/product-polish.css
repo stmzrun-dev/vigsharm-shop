@@ -1524,7 +1524,7 @@ a.pickup-studio.pickup-studio--hint{
     border-color:#ffd0c6;
     background:#fff;
   }
-  /* Белый круг фотозоны: плоская табличка, текст без блика фольги */
+  /* Белый круг и глянцевый баннер фотозоны: плоская поверхность, текст без блика фольги */
   .ins-stage.is-circle .ins-live-foil{
     filter:drop-shadow(0 8px 16px rgba(90,70,60,.14));
   }

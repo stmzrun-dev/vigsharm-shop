@@ -62,6 +62,8 @@ async function handleRequest(request, env) {
       // Router
       if (path === '/api/ai/read-foil-digits' && method === 'POST')
         return handleReadFoilDigits(request, env);
+      if (path.startsWith('/api/ai/job/') && method === 'GET')
+        return handleAiFillJobStatus(path, env);
       if (path === '/api/ai/detect-character' && method === 'POST')
         return handleDetectCharacter(request, env);
       if (path === '/api/ai/same-composition' && method === 'POST')
@@ -207,6 +209,10 @@ function bytesToBase64(bytes) {
 // без Access-Control-Allow-Origin — в админке это «Failed to fetch» / CORS.
 // Ответ NordRouter должен прийти раньше, чтобы воркер успел вернуть JSON.
 const AI_HTTP_BUDGET_MS = 24000;
+// Фоновая задача не держит браузер: модель может отвечать дольше.
+const AI_JOB_CARD_MS = 90000;
+const AI_JOB_DIGITS_MS = 60000;
+const AI_JOB_CHAR_MS = 60000;
 
 async function nordRequest(endpoint, method, body, env, timeoutMs = 20000) {
   const opts = {
@@ -544,6 +550,14 @@ function applyTrustedFoilReading(data, digits, opts = {}) {
 /** Только крупные фольгированные цифры слева направо. 4 и 5 → «45», не «5». */
 async function handleReadFoilDigits(request, env) {
   const body = await request.json().catch(() => ({}));
+  if (body?.async) {
+    if (!body.image_url) return json({ ok: false, error: 'Missing image_url' }, 400);
+    return startAiFillJob(env, 'read-foil-digits', body);
+  }
+  return runReadFoilDigits(body, env, 15000);
+}
+
+async function runReadFoilDigits(body, env, budgetMs) {
   const image_url = body.image_url;
   if (!image_url) return json({ ok: false, error: 'Missing image_url' }, 400);
 
@@ -570,7 +584,7 @@ async function handleReadFoilDigits(request, env) {
         ]
       }
     ]
-  }, env, 15000);
+  }, env, budgetMs);
 
   if (aiResp.error) {
     return json({ ok: false, error: 'NordRouter API ошибка: ' + (aiResp.error.message || JSON.stringify(aiResp.error)) });
@@ -583,13 +597,13 @@ async function handleReadFoilDigits(request, env) {
     digits = String(text).replace(/\D/g, '').slice(0, 4);
   }
   if (FOIL_TAIL_AMBIGUOUS.has(digits)) {
-    digits = await confirmFoilTail(image_url, digits, env);
+    digits = await confirmFoilTail(image_url, digits, env, Math.min(30000, budgetMs));
   }
   return json({ ok: true, foil_digits: digits });
 }
 
 /** Повторный взгляд: хвост одной «6»/«9» или правда два шара. Сбой проверки оставляет первое чтение. */
-async function confirmFoilTail(image_url, guessed, env) {
+async function confirmFoilTail(image_url, guessed, env, timeoutMs = 8000) {
   let aiResp;
   try {
     aiResp = await nordRequest('/v1/chat/completions', 'POST', {
@@ -613,7 +627,7 @@ async function confirmFoilTail(image_url, guessed, env) {
           ]
         }
       ]
-    }, env, 8000);
+    }, env, timeoutMs);
   } catch {
     return guessed;
   }
@@ -710,6 +724,14 @@ async function handleSameComposition(request, env) {
 /** Персонаж и серия по фото: один шар или целая композиция. */
 async function handleDetectCharacter(request, env) {
   const body = await request.json().catch(() => ({}));
+  if (body?.async) {
+    if (!body.image_url) return json({ ok: false, error: 'Missing image_url' }, 400);
+    return startAiFillJob(env, 'detect-character', body);
+  }
+  return runDetectCharacter(body, env, AI_HTTP_BUDGET_MS);
+}
+
+async function runDetectCharacter(body, env, budgetMs) {
   const image_url = body.image_url;
   if (!image_url) return json({ ok: false, error: 'Missing image_url' }, 400);
   const titleHint = String(body.title_hint || '').trim().slice(0, 80);
@@ -755,7 +777,7 @@ async function handleDetectCharacter(request, env) {
         ]
       }
     ]
-  }, env, AI_HTTP_BUDGET_MS);
+  }, env, budgetMs);
 
   if (aiResp.error) {
     return json({
@@ -1035,7 +1057,8 @@ async function fillRoseTableCard(env, {
   takenTitles,
   roseCategory,
   scene,
-  operator_character
+  operator_character,
+  budgetMs
 }) {
   const takenBlock = takenTitles.length
     ? `Занятые названия (не повторяй и не копируй близко):\n${takenTitles.slice(0, 40).map((t) => `• ${t}`).join('\n')}`
@@ -1089,7 +1112,7 @@ ${takenBlock}`;
     messages,
     temperature: 0.4,
     response_format: { type: 'json_object' }
-  }, env, 18000);
+  }, env, budgetMs || 18000);
   if (aiResp.error) {
     console.error('NordRouter API error:', aiResp.error);
     return json({ ok: false, error: 'NordRouter API ошибка: ' + (aiResp.error.message || JSON.stringify(aiResp.error)) }, 502);
@@ -1378,6 +1401,11 @@ ${avoid.length ? avoid.join(', ') : 'нет'}
 
 async function handleGenerateCard(request, env) {
   const body = await request.json();
+  if (body?.async) return startAiFillJob(env, 'generate-card', body);
+  return runGenerateCard(body, env, AI_HTTP_BUDGET_MS);
+}
+
+async function runGenerateCard(body, env, budgetMs) {
   const {
     title_hint,
     description,
@@ -1443,7 +1471,8 @@ async function handleGenerateCard(request, env) {
       takenTitles,
       roseCategory,
       scene: scene || 'table',
-      operator_character: operatorCharacter
+      operator_character: operatorCharacter,
+      budgetMs
     });
   }
   const boxOnly = (scene || '') !== 'bauble' && !holidayOnly && !roseOnly && compositionLooksLikeSurpriseBox(rawComposition);
@@ -1697,7 +1726,7 @@ ${image_url
     messages,
     temperature: 0.4,
     response_format: { type: 'json_object' }
-  }, env, AI_HTTP_BUDGET_MS);
+  }, env, budgetMs);
 
   if (aiResp.error) {
     console.error('NordRouter API error:', aiResp.error);
@@ -5651,6 +5680,108 @@ async function handleRepriceFromList(request, env) {
     count: changed.length,
     changed: changed.slice(0, 80)
   });
+}
+
+async function startAiFillJob(env, kind, payload) {
+  if (!env.AI_FILL_JOBS) {
+    return json({ ok: false, error: 'Фоновое заполнение не настроено' }, 500);
+  }
+  const id = crypto.randomUUID();
+  const stub = env.AI_FILL_JOBS.get(env.AI_FILL_JOBS.idFromName(id));
+  const started = await stub.fetch('https://ai-fill-job/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, kind, payload })
+  });
+  if (!started.ok) {
+    return json({ ok: false, error: 'Не удалось запустить ИИ' }, 500);
+  }
+  return json({ ok: true, job_id: id, status: 'processing' });
+}
+
+async function handleAiFillJobStatus(path, env) {
+  const id = decodeURIComponent(path.split('/').pop() || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return json({ ok: false, error: 'Нет задачи' }, 400);
+  }
+  if (!env.AI_FILL_JOBS) {
+    return json({ ok: false, error: 'Фоновое заполнение не настроено' }, 500);
+  }
+  const stub = env.AI_FILL_JOBS.get(env.AI_FILL_JOBS.idFromName(id));
+  const res = await stub.fetch('https://ai-fill-job/status');
+  const data = await res.json().catch(() => ({}));
+  if (data.status === 'missing') {
+    return json({ ok: false, status: 'missing', error: 'Задача не найдена' }, 404);
+  }
+  return json(data);
+}
+
+async function runAiFillJob(kind, payload, env) {
+  if (kind === 'read-foil-digits') return runReadFoilDigits(payload, env, AI_JOB_DIGITS_MS);
+  if (kind === 'detect-character') return runDetectCharacter(payload, env, AI_JOB_CHAR_MS);
+  if (kind === 'generate-card') return runGenerateCard(payload, env, AI_JOB_CARD_MS);
+  return json({ ok: false, error: 'Неизвестная задача ИИ' }, 400);
+}
+
+export class AiFillJob {
+  constructor(ctx, env) {
+    this.ctx = ctx;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === '/start' && request.method === 'POST') {
+      const body = await request.json();
+      await this.ctx.storage.put('job', {
+        id: body.id,
+        kind: body.kind,
+        payload: body.payload || {},
+        status: 'queued',
+        created: Date.now()
+      });
+      await this.ctx.storage.setAlarm(Date.now());
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/status') {
+      const job = await this.ctx.storage.get('job');
+      if (!job) return Response.json({ ok: false, status: 'missing', error: 'Задача не найдена' });
+      if (job.status === 'done') return Response.json({ ok: true, status: 'done', ...(job.result || {}) });
+      if (job.status === 'failed') {
+        return Response.json({ ok: false, status: 'failed', error: job.error || 'ИИ не ответил' });
+      }
+      return Response.json({ ok: true, status: job.status || 'processing' });
+    }
+    return new Response('not found', { status: 404 });
+  }
+
+  async alarm() {
+    const job = await this.ctx.storage.get('job');
+    if (!job || job.status === 'done' || job.status === 'failed') return;
+    job.status = 'processing';
+    job.started = Date.now();
+    await this.ctx.storage.put('job', job);
+    try {
+      const resp = await runAiFillJob(job.kind, job.payload || {}, this.env);
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        job.status = 'failed';
+        job.error = data.error || 'ИИ не ответил';
+      } else {
+        job.status = 'done';
+        job.result = data;
+        job.error = '';
+      }
+    } catch (e) {
+      const timedOut = e?.name === 'TimeoutError' || e?.name === 'AbortError';
+      job.status = 'failed';
+      job.error = timedOut
+        ? 'ИИ не ответил вовремя (таймаут). Нажмите ещё раз через несколько секунд.'
+        : (e?.message || String(e));
+    }
+    job.finished = Date.now();
+    await this.ctx.storage.put('job', job);
+  }
 }
 
 

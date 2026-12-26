@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261221-crops"/>
+<link rel="stylesheet" href="styles.css?v=20261226-pz1"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -816,6 +816,25 @@
               <input type="radio" name="photozone-type" id="pz-type-frame" value="frame" checked tabindex="-1"/>
               <input type="radio" name="photozone-type" id="pz-type-easel" value="easel" tabindex="-1"/>
             </div>
+            <div class="form-group photozone-surface">
+              <p class="photozone-surface-label">Куда пишется текст</p>
+              <div class="scene-subchips-row" role="radiogroup" aria-label="Куда пишется текст">
+                <label class="scene-subchip">
+                  <input type="radio" name="inscription-surface" id="pz-surface-banner" value="banner"/>
+                  <span>Баннер</span>
+                </label>
+                <label class="scene-subchip">
+                  <input type="radio" name="inscription-surface" id="pz-surface-circle" value="circle"/>
+                  <span>Круг из полистирола</span>
+                </label>
+              </div>
+              <small class="text-muted">Баннер — глянцевое полотно. Круг — матовая плита. На старой карточке можно пока не выбирать.</small>
+            </div>
+            <div class="form-group photozone-rental-summary">
+              <label for="rental-extra">Ещё в аренду</label>
+              <input id="rental-extra" type="text" autocomplete="off" placeholder="Например: декоративные крылья"/>
+              <small class="text-muted">Если вместе со стойкой сдаётся отдельный декор — впишите его сюда.</small>
+            </div>
             <div class="form-group photozone-rental-summary">
               <label for="rental-item">Что сдаётся в аренду</label>
               <input id="rental-item" type="text" autocomplete="off" placeholder="Каркас фотозоны"/>
@@ -844,7 +863,7 @@
               <input type="checkbox" id="opt-inscription"/>
               <span class="option-card-body">
                 <strong>Персональная надпись</strong>
-                <small>Имя или текст: баблс / звезда / сердце / коробка / круг на мольберте</small>
+                <small>Имя или текст: баблс / звезда / сердце / коробка / баннер или круг фотозоны</small>
               </span>
             </label>
             <label class="option-card">
@@ -1126,6 +1145,15 @@
             <label class="ai-review-opt"><input type="checkbox" id="ai-review-opt-inscription"/><span>Надпись</span></label>
             <label class="ai-review-opt"><input type="checkbox" id="ai-review-opt-rental"/><span>Аренда</span></label>
           </div>
+          <div id="ai-review-photozone" class="ai-review-photozone hidden">
+            <p class="ai-review-section-label">Куда пишется текст</p>
+            <div class="ai-review-opt-chips" role="radiogroup" aria-label="Куда пишется текст">
+              <label class="ai-review-opt"><input type="radio" name="ai-review-inscription-surface" value="banner"/><span>Баннер</span></label>
+              <label class="ai-review-opt"><input type="radio" name="ai-review-inscription-surface" value="circle"/><span>Круг из полистирола</span></label>
+            </div>
+            <label class="ai-review-extra-label" for="ai-review-rental-extra">Ещё в аренду</label>
+            <input id="ai-review-rental-extra" type="text" autocomplete="off" placeholder="Например: декоративные крылья"/>
+          </div>
         </div>
 
         <div class="ai-review-tags is-open" id="ai-review-tags">
@@ -1177,14 +1205,14 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261221-slim1"></script>
-<script src="admin-extended.js?v=20261221-crops"></script>
+<script src="admin.js?v=20261226-pz1"></script>
+<script src="admin-extended.js?v=20261226-pz1"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
 <script src="admin-studio-pro.js?v=20261221-crops"></script>
 <script src="admin-social.js?v=20261221-crops"></script>
-<script src="admin-ai.js?v=20261215-admin-simplify"></script>
+<script src="admin-ai.js?v=20261226-pz1"></script>
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>

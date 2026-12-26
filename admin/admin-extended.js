@@ -1490,10 +1490,8 @@ Object.assign(app, {
         if (advanceEl) advanceEl.checked = true;
         if (rentalEl) rentalEl.checked = true;
         if (pzMeta?.has_inscription && inscriptionEl) inscriptionEl.checked = true;
-        if (rentalItemEl && (!rentalItemEl.value.trim() || rentalItemEl.dataset.autoFill === '1')) {
-          rentalItemEl.value = pzMeta?.rental_item || 'Каркас фотозоны';
-          rentalItemEl.dataset.autoFill = '1';
-        }
+        if (pzType === 'easel' && !this.getInscriptionSurface?.()) this.setInscriptionSurface?.('circle');
+        this.syncPhotozoneRentalPreview?.();
       }
       if (scene === 'ceiling' && rentalEl) rentalEl.checked = false;
       this.syncRequiredFieldHighlights?.();
@@ -1506,6 +1504,50 @@ Object.assign(app, {
     const checked = document.querySelector('input[name="photozone-type"]:checked')
       || document.querySelector('input[name="photozone-type-early"]:checked');
     return checked?.value || 'frame';
+  },
+
+  getInscriptionSurface() {
+    const checked = document.querySelector('input[name="inscription-surface"]:checked');
+    const value = checked?.value || '';
+    return value === 'banner' || value === 'circle' ? value : '';
+  },
+
+  setInscriptionSurface(surface) {
+    const value = surface === 'banner' || surface === 'circle' ? surface : '';
+    document.querySelectorAll('input[name="inscription-surface"]').forEach((el) => {
+      el.checked = !!value && el.value === value;
+    });
+    document.querySelectorAll('input[name="ai-review-inscription-surface"]').forEach((el) => {
+      el.checked = !!value && el.value === value;
+    });
+  },
+
+  syncPhotozoneRentalPreview() {
+    const rentalItemEl = document.getElementById('rental-item');
+    if (!rentalItemEl) return;
+    const surface = this.getInscriptionSurface?.() || '';
+    const extra = (document.getElementById('rental-extra')?.value || '').trim();
+    if (!surface && !extra) {
+      if (!rentalItemEl.value.trim() || rentalItemEl.dataset.autoFill === '1') {
+        const pz = this.getPhotozoneType?.() || 'frame';
+        const meta = (typeof PHOTOZONE_TYPES !== 'undefined' && PHOTOZONE_TYPES[pz]) || null;
+        rentalItemEl.value = meta?.rental_item || 'Каркас фотозоны';
+        rentalItemEl.dataset.autoFill = '1';
+      }
+      return;
+    }
+    if (!surface && rentalItemEl.dataset.autoFill !== '1' && rentalItemEl.value.trim()) {
+      const base = rentalItemEl.value.trim();
+      const phrase = typeof photozoneRentalExtraPhrase === 'function' ? photozoneRentalExtraPhrase(extra) : extra;
+      if (phrase && base.toLowerCase().indexOf(phrase.toLowerCase()) < 0) {
+        rentalItemEl.value = base + ' и ' + phrase;
+      }
+      return;
+    }
+    if (typeof composePhotozoneRental === 'function') {
+      rentalItemEl.value = composePhotozoneRental(this.getPhotozoneType?.() || 'frame', surface, extra);
+      rentalItemEl.dataset.autoFill = '1';
+    }
   },
 
   /** Снять выбор radio-группы. checked=false на текущем пункте браузер часто не отпускает. */
@@ -1565,12 +1607,29 @@ Object.assign(app, {
       this.setPhotozoneType(val);
       const rentalItemEl = document.getElementById('rental-item');
       if (rentalItemEl) rentalItemEl.dataset.autoFill = '1';
+      if (val === 'easel' && !this.getInscriptionSurface?.()) this.setInscriptionSurface?.('circle');
+      this.syncPhotozoneRentalPreview?.();
       this.syncAdvanceOrderFromScene?.();
       this.syncStudioModeHint?.();
     };
     document.querySelectorAll('input[name="photozone-type"], input[name="photozone-type-early"]').forEach((el) => {
       el.addEventListener('change', sync);
     });
+    document.querySelectorAll('input[name="inscription-surface"]').forEach((el) => {
+      el.addEventListener('change', () => {
+        this.setInscriptionSurface?.(el.value);
+        this.syncPhotozoneRentalPreview?.();
+        this.scheduleSaveActiveStudioDraft?.();
+      });
+    });
+    const rentalExtraEl = document.getElementById('rental-extra');
+    if (rentalExtraEl && !rentalExtraEl.dataset.wired) {
+      rentalExtraEl.dataset.wired = '1';
+      rentalExtraEl.addEventListener('input', () => {
+        this.syncPhotozoneRentalPreview?.();
+        this.scheduleSaveActiveStudioDraft?.();
+      });
+    }
     const rentalItemEl = document.getElementById('rental-item');
     if (rentalItemEl) {
       rentalItemEl.addEventListener('input', () => {
@@ -2619,7 +2678,13 @@ Object.assign(app, {
     const pzMeta = pzType && typeof PHOTOZONE_TYPES !== 'undefined' ? PHOTOZONE_TYPES[pzType] : null;
     const floorType = isFloorSave ? (this.getFloorType?.() || '') : null;
     const rentalChecked = !unit && (document.getElementById('opt-rental')?.checked || false);
+    const inscriptionSurface = isPhotozone ? (this.getInscriptionSurface?.() || '') : '';
+    const rentalExtra = isPhotozone ? (document.getElementById('rental-extra')?.value || '').trim() : '';
+    if (isPhotozone) this.syncPhotozoneRentalPreview?.();
     const rentalItem = (document.getElementById('rental-item')?.value || '').trim()
+      || (isPhotozone && typeof composePhotozoneRental === 'function'
+        ? composePhotozoneRental(pzType || 'frame', inscriptionSurface, rentalExtra)
+        : '')
       || pzMeta?.rental_item
       || '';
 
@@ -2675,6 +2740,10 @@ Object.assign(app, {
 
     if (isPhotozone && pzType) {
       clientOptions.photozone_type = pzType;
+      if (inscriptionSurface) clientOptions.inscription_surface = inscriptionSurface;
+      else delete clientOptions.inscription_surface;
+      if (rentalExtra) clientOptions.rental_extra = rentalExtra;
+      else delete clientOptions.rental_extra;
     }
     if (isFloorSave && floorType) {
       clientOptions.floor_type = floorType;
@@ -2897,6 +2966,9 @@ Object.assign(app, {
     const sceneSelect = document.getElementById('scene-select');
     if (sceneSelect) sceneSelect.value = 'auto';
     this.setPhotozoneType?.('frame');
+    this.setInscriptionSurface?.('');
+    const rentalExtraClear = document.getElementById('rental-extra');
+    if (rentalExtraClear) rentalExtraClear.value = '';
     this.setFloorType?.('');
     this.setBouquetType?.('');
     this.setSurprisePose?.('stand');
@@ -3338,6 +3410,9 @@ app.loadProductToForm = function(product) {
     rentalItemEl.dataset.autoFill = rentalItemEl.value ? '0' : '1';
   }
   this.setPhotozoneType?.(opts.photozone_type || (String(rental.item || '').toLowerCase().includes('мольбер') ? 'easel' : 'frame'));
+  this.setInscriptionSurface?.(opts.inscription_surface || '');
+  const rentalExtraEl = document.getElementById('rental-extra');
+  if (rentalExtraEl) rentalExtraEl.value = opts.rental_extra || '';
   const advanceWasOn = !!(opts.advance_order_1_2_days || nestedOn(opts.advance_order));
   const sceneNow = product.scene || '';
   let floorTypeSaved = '';
@@ -3382,10 +3457,12 @@ app.loadProductToForm = function(product) {
   this.syncEditorSteps?.();
   this.syncStep2AiCardUi?.();
   this.syncRequiredFieldHighlights?.();
-  // При редактировании уважаем сохранённый текст аренды, если он был
-  if (rentalItemEl && rental.item) {
+  // При редактировании уважаем сохранённый текст аренды, если поверхность ещё не выбрана
+  if (rentalItemEl && rental.item && !opts.inscription_surface) {
     rentalItemEl.value = rental.item;
     rentalItemEl.dataset.autoFill = '0';
+  } else if (opts.inscription_surface) {
+    this.syncPhotozoneRentalPreview?.();
   }
 };
 

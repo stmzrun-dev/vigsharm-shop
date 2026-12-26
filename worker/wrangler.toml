@@ -16,6 +16,15 @@ binding = "DB"
 database_name = "vigsharm-db"
 database_id = "159f50ce-f89f-4ecb-8c4d-c4796276cfb7"
 
+# Фоновые задачи заполнения карточки: модель может отвечать дольше лимита одного HTTP-запроса.
+[[durable_objects.bindings]]
+name = "AI_FILL_JOBS"
+class_name = "AiFillJob"
+
+[[migrations]]
+tag = "v1-ai-fill-jobs"
+new_sqlite_classes = ["AiFillJob"]
+
 # R2 — раскомментируйте ПОСЛЕ включения R2 в Dashboard
 # (https://dash.cloudflare.com → R2 → Accept / Enable) и:
 #   npx wrangler r2 bucket create vigsharm-photos

@@ -50,6 +50,27 @@ const PHOTOZONE_TYPES = {
   }
 };
 
+function photozoneRentalExtraPhrase(extra) {
+  const s = String(extra || '').trim();
+  if (!s) return '';
+  return s.charAt(0).toLocaleLowerCase('ru-RU') + s.slice(1);
+}
+
+/** Текст аренды: стойка, поверхность для надписи и дополнительный декор. */
+function composePhotozoneRental(type, surface, extra) {
+  const pz = type === 'easel' ? 'easel' : 'frame';
+  let base = pz === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны';
+  if (surface === 'banner') {
+    base = pz === 'easel' ? 'Мольберт и баннер' : 'Каркас фотозоны и баннер';
+  } else if (surface === 'circle') {
+    base = pz === 'easel'
+      ? 'Мольберт с кругом из полистирола'
+      : 'Каркас фотозоны и круг из полистирола';
+  }
+  const phrase = photozoneRentalExtraPhrase(extra);
+  return phrase ? (base + ' и ' + phrase) : base;
+}
+
 /** Тип напольной: опциональный чип «заказ за 1–2 дня» (не выбирается сам). */
 const FLOOR_TYPES = {
   air: {
@@ -479,7 +500,7 @@ const app = {
       'product-title', 'product-article', 'product-slug', 'product-price', 'product-budget',
       'product-category', 'product-composition', 'product-short-desc', 'product-full-desc',
       'product-seo-title', 'product-seo-desc', 'product-character', 'product-age', 'product-series',
-      'rental-item', 'scene-select', 'unit-balloon-size'
+      'rental-item', 'rental-extra', 'scene-select', 'unit-balloon-size'
     ];
     const fields = {};
     fieldIds.forEach((id) => {
@@ -509,6 +530,7 @@ const app = {
       scene: this.currentProduct?.scene || fields['scene-select'] || 'auto',
       tags: this.currentProduct?.tags || [],
       client_options: this.currentProduct?.client_options || {},
+      inscription_surface: this.getInscriptionSurface?.() || '',
       unit_type: this.getUnitBalloonType?.() || '',
       fields,
       checks,
@@ -808,6 +830,12 @@ const app = {
     this.setUnitBalloonType?.(draft.unit_type || draft.client_options?.unit_type || '');
     this.setUnitBalloonWho?.(draft.unit_who || draft.client_options?.unit_who || '');
     this.setUnitHoliday?.(draft.client_options?.unit_holiday || '');
+    this.setInscriptionSurface?.(draft.inscription_surface || draft.client_options?.inscription_surface || '');
+    const extraEl = document.getElementById('rental-extra');
+    if (extraEl && draft.fields?.['rental-extra'] == null) {
+      extraEl.value = draft.client_options?.rental_extra || '';
+    }
+    this.syncPhotozoneRentalPreview?.();
     this.syncEditorSteps?.();
     this.syncAIFillGate?.();
     this.syncAdvanceOrderFromScene?.();

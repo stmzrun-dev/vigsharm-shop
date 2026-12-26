@@ -374,14 +374,12 @@ Object.assign(app, {
       let lastErr = null;
       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
-          const res = await fetch(`${this.workerUrl}/api/ai/detect-character`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
-            body: JSON.stringify({ image_url: imageUrl, title_hint: titleHint })
-          });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok || !json.ok || !json.data) {
-            throw new Error(json.error || `Ошибка ИИ (${res.status})`);
+          const json = await this.callAiFill('/api/ai/detect-character', {
+            image_url: imageUrl,
+            title_hint: titleHint
+          }, { statusEl, label: '✨ Смотрю персонажа на фото…' });
+          if (!json.ok || !json.data) {
+            throw new Error(json.error || 'Ошибка ИИ');
           }
           result = json;
           lastErr = null;
@@ -1191,6 +1189,50 @@ Object.assign(app, {
     return this.escapeHtml(s).replace(/'/g, '&#39;');
   },
 
+  /** Запуск ИИ в фоне: короткий старт, затем опрос, пока модель не ответит. */
+  async callAiFill(path, body, opts = {}) {
+    const res = await fetch(`${this.workerUrl}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+      body: JSON.stringify({ ...body, async: true })
+    });
+    const started = await res.json().catch(() => ({}));
+    if (started.job_id) return this.pollAiFillJob(started.job_id, opts);
+    if (!res.ok || !started.ok) {
+      throw new Error(started.error || `Ошибка ИИ (${res.status})`);
+    }
+    return started;
+  },
+
+  async pollAiFillJob(jobId, opts = {}) {
+    const statusEl = opts.statusEl || null;
+    const label = opts.label || '✨ ИИ заполняет карточку...';
+    const maxAttempts = opts.maxAttempts || 60;
+    let netFails = 0;
+    for (let i = 0; i < maxAttempts; i++) {
+      if (i > 0) await new Promise((r) => setTimeout(r, 2000));
+      let res;
+      try {
+        res = await fetch(`${this.workerUrl}/api/ai/job/${encodeURIComponent(jobId)}`, {
+          headers: this.authHeaders()
+        });
+        netFails = 0;
+      } catch (err) {
+        netFails++;
+        if (netFails >= 5) throw err;
+        continue;
+      }
+      const data = await res.json().catch(() => ({}));
+      if (data.status === 'done' && data.ok) return data;
+      if (data.status === 'failed') throw new Error(data.error || 'ИИ не ответил');
+      if (!res.ok && data.status !== 'queued' && data.status !== 'processing') {
+        throw new Error(data.error || `Ошибка ИИ (${res.status})`);
+      }
+      if (statusEl && i > 0 && i % 4 === 0) statusEl.textContent = label;
+    }
+    throw new Error('ИИ не ответил вовремя (таймаут). Нажмите ещё раз через несколько секунд.');
+  },
+
   async generateAIMetadata(opts = {}) {
     const force = !!opts.force;
     const auto = !!opts.auto;
@@ -1303,13 +1345,10 @@ Object.assign(app, {
         // без паузы: чтение цифр необязательное, но лучше не терять его из-за одного сбоя.
         for (let digitAttempt = 1; digitAttempt <= 2; digitAttempt++) {
           try {
-            const digitRes = await fetch(`${this.workerUrl}/api/ai/read-foil-digits`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
-              body: JSON.stringify({ image_url: imageUrl })
-            });
-            const digitJson = await digitRes.json().catch(() => ({}));
-            if (digitRes.ok && digitJson.ok) {
+            const digitJson = await this.callAiFill('/api/ai/read-foil-digits', {
+              image_url: imageUrl
+            }, { statusEl, label: '🔢 ИИ читает цифры на фото...', maxAttempts: 40 });
+            if (digitJson.ok) {
               foilDigits = String(digitJson.foil_digits || '').replace(/\D/g, '').slice(0, 4);
             }
             break;
@@ -1348,19 +1387,19 @@ Object.assign(app, {
       // NordRouter под нагрузкой то таймаутит, то отвечает 502 — вместо того чтобы
       // заставлять оператора тыкать кнопку заново, тихо повторяем сами (до 3 попыток).
       const isTransientAiError = (msg) => /таймаут|Failed to fetch|NetworkError|Load failed|network|NordRouter API ошибка|AI не вернул ответ|Не удалось сгенерировать метаданные/i.test(String(msg || ''));
-      const maxAttempts = 3;
+      const maxAttempts = 2;
       let result = null;
       let lastErr = null;
       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
-          const res = await fetch(`${this.workerUrl}/api/ai/generate-card`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
-            body: JSON.stringify(generateCardBody)
+          const json = await this.callAiFill('/api/ai/generate-card', generateCardBody, {
+            statusEl,
+            label: foilDigits
+              ? `✨ ИИ заполняет карточку... цифры ${foilDigits}`
+              : '✨ ИИ заполняет карточку...'
           });
-          const json = await res.json().catch(() => ({}));
-          if (!res.ok || !json.ok || !json.data) {
-            throw new Error(json.error || `Не удалось сгенерировать метаданные (${res.status})`);
+          if (!json.ok || !json.data) {
+            throw new Error(json.error || 'Не удалось сгенерировать метаданные');
           }
           result = json;
           lastErr = null;
@@ -1593,6 +1632,23 @@ Object.assign(app, {
         this.scheduleSaveActiveStudioDraft?.();
       });
     });
+    document.querySelectorAll('input[name="ai-review-inscription-surface"]').forEach((el) => {
+      el.addEventListener('change', () => {
+        this.setInscriptionSurface?.(el.value);
+        this.syncPhotozoneRentalPreview?.();
+        this.scheduleSaveActiveStudioDraft?.();
+      });
+    });
+    const reviewExtra = document.getElementById('ai-review-rental-extra');
+    if (reviewExtra && !reviewExtra.dataset.wired) {
+      reviewExtra.dataset.wired = '1';
+      reviewExtra.addEventListener('input', () => {
+        const formExtra = document.getElementById('rental-extra');
+        if (formExtra) formExtra.value = reviewExtra.value;
+        this.syncPhotozoneRentalPreview?.();
+        this.scheduleSaveActiveStudioDraft?.();
+      });
+    }
     const digit1 = document.getElementById('ai-review-opt-digit-1');
     const digit2 = document.getElementById('ai-review-opt-digit-2');
     const onDigit = (n) => {
@@ -1721,6 +1777,29 @@ Object.assign(app, {
     });
   },
 
+  syncAiReviewPhotozoneFields() {
+    const box = document.getElementById('ai-review-photozone');
+    const scene = this.currentProduct?.scene || document.getElementById('scene-select')?.value || '';
+    const isPhotozone = scene === 'photozone' || this.isPhotozoneContext?.();
+    if (box) box.classList.toggle('hidden', !isPhotozone);
+    const surface = this.getInscriptionSurface?.() || '';
+    document.querySelectorAll('input[name="ai-review-inscription-surface"]').forEach((el) => {
+      el.checked = !!surface && el.value === surface;
+    });
+    const extra = document.getElementById('ai-review-rental-extra');
+    const formExtra = document.getElementById('rental-extra');
+    if (extra && formExtra) extra.value = formExtra.value;
+  },
+
+  applyAiReviewPhotozoneFields() {
+    const picked = document.querySelector('input[name="ai-review-inscription-surface"]:checked');
+    if (picked) this.setInscriptionSurface?.(picked.value);
+    const extra = document.getElementById('ai-review-rental-extra');
+    const formExtra = document.getElementById('rental-extra');
+    if (extra && formExtra) formExtra.value = extra.value;
+    this.syncPhotozoneRentalPreview?.();
+  },
+
   syncAiReviewFromForm(data) {
     const set = (id, val) => {
       const el = document.getElementById(id);
@@ -1820,6 +1899,7 @@ Object.assign(app, {
     syncOpt('ai-review-opt-advance', 'opt-advance');
     syncOpt('ai-review-opt-inscription', 'opt-inscription');
     syncOpt('ai-review-opt-rental', 'opt-rental');
+    this.syncAiReviewPhotozoneFields?.();
     this.syncAiReviewDigitOpts?.();
 
     requestAnimationFrame(() => this.autosizeAiReviewComposition?.());
@@ -1852,6 +1932,7 @@ Object.assign(app, {
       const to = document.getElementById(toId);
       if (from && to) to.checked = from.checked;
     });
+    this.applyAiReviewPhotozoneFields?.();
     const d1 = document.getElementById('ai-review-opt-digit-1')?.checked;
     const d2 = document.getElementById('ai-review-opt-digit-2')?.checked;
     const n = d2 ? 2 : d1 ? 1 : 0;

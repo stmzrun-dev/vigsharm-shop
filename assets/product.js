@@ -691,27 +691,69 @@
     if (!p || isFlowerBouquet() || isHenParty()) return false;
     return !!(p.has_inscription || isBubbleUnit() || isNamedUnit());
   }
-  /** Фотозона на мольберте: надпись на белом круге, не на шаре. */
-  function isEaselCircleInscription() {
-    if (!p || !wantsInscription()) return false;
+  function isPhotozoneProduct() {
+    if (!p) return false;
     var opts = p.client_options || {};
-    if (p.photozone_type === 'easel' || opts.photozone_type === 'easel') return true;
+    var tags = p.tags || [];
+    return p.scene === 'photozone'
+      || p.category === 'Фотозона'
+      || tags.indexOf('Фотозона') >= 0
+      || !!p.photozone_type
+      || !!opts.photozone_type;
+  }
+  /** Баннер, круг из полистирола или пусто, пока поверхность не выбрана. Мольберт без отметки остаётся кругом. */
+  function inscriptionSurface() {
+    if (!p) return '';
+    var opts = p.client_options || {};
+    var saved = p.inscription_surface || opts.inscription_surface || '';
+    if (saved === 'banner' || saved === 'circle') return saved;
+    if (!isPhotozoneProduct()) return '';
+    var type = p.photozone_type || opts.photozone_type || '';
     var item = String(p.rental_item || (opts.rental && opts.rental.item) || '');
-    return /мольбер/i.test(item);
+    if (type === 'easel' || /мольбер/i.test(item)) return 'circle';
+    return '';
+  }
+  function isBoardInscription() {
+    if (!p || !wantsInscription()) return false;
+    return isPhotozoneProduct() || inscriptionSurface() === 'circle' || inscriptionSurface() === 'banner';
+  }
+  function isEaselCircleInscription() {
+    return wantsInscription() && inscriptionSurface() === 'circle';
   }
   function insPreviewSrc() {
-    return isEaselCircleInscription()
-      ? 'icons/ins-circle-white.webp?v=3'
-      : 'icons/ins-foil-round.webp?v=5';
+    if (inscriptionSurface() === 'banner') return 'icons/ins-banner-gloss.webp?v=2';
+    if (inscriptionSurface() === 'circle') return 'icons/ins-circle-white.webp?v=3';
+    // Каркас без выбранной поверхности: показываем глянцевое полотно, подпись пока общая.
+    if (isPhotozoneProduct() && wantsInscription()) return 'icons/ins-banner-gloss.webp?v=2';
+    return 'icons/ins-foil-round.webp?v=5';
   }
   function insCopy() {
-    if (isEaselCircleInscription()) {
+    var surface = inscriptionSurface();
+    if (surface === 'banner') {
+      return {
+        title: 'Надпись на баннере',
+        hint: 'Напишите текст на баннере',
+        place: 'на баннере',
+        need: 'Напишите надпись на баннере',
+        field: 'Надпись на баннере'
+      };
+    }
+    if (surface === 'circle') {
       return {
         title: 'Надпись на кругу',
         hint: 'Напишите текст на круге',
         place: 'на кругу',
         need: 'Напишите надпись на круге',
         field: 'Надпись на круге'
+      };
+    }
+    if (isPhotozoneProduct()) {
+      return {
+        title: 'Надпись на фотозоне',
+        hint: 'Напишите текст для фотозоны',
+        place: 'на фотозоне',
+        need: 'Напишите надпись для фотозоны',
+        field: 'Надпись на фотозоне'
       };
     }
     return {
@@ -1209,7 +1251,7 @@
   function insPadHtml() {
     var raw = String(inscription || '').trim();
     var shown = raw || 'Ваш текст';
-    var circle = isEaselCircleInscription();
+    var circle = isBoardInscription();
     return '<div class="ins-stage' + (circle ? ' is-circle' : '') + '">' +
       '<div class="ins-live' + (raw ? ' is-filled' : ' is-empty') + '" aria-hidden="true">' +
       '<img class="ins-live-foil" src="' + insPreviewSrc() + '" alt="" width="560" height="560" decoding="async"/>' +
@@ -1223,7 +1265,7 @@
   function insCompactHtml() {
     var raw = String(inscription || '').trim();
     if (!raw) return '';
-    var circle = isEaselCircleInscription();
+    var circle = isBoardInscription();
     return '<div class="ins-picked-card' + (circle ? ' is-circle' : '') + '">' +
       '<div class="ins-picked-foil" aria-hidden="true">' +
       '<img class="ins-live-foil" src="' + insPreviewSrc() + '" alt="" width="560" height="560" decoding="async"/>' +

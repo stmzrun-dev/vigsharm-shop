@@ -1079,8 +1079,17 @@ body.admin-editor-open{overflow:hidden}
 .photozone-type-block{margin:0 0 14px;padding:12px;border:1px solid #FFE0B2;border-radius:12px;background:#FFFBF5}
 .photozone-type-title{margin:0 0 10px;font-size:14px;font-weight:600;color:#E65100}
 .photozone-type-cards{margin-bottom:10px}
-.photozone-rental-summary{margin:0}
+.photozone-rental-summary{margin:0 0 10px}
 .photozone-rental-summary label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.photozone-surface{margin:0 0 12px}
+.photozone-surface-label{margin:0 0 6px;font-size:13px;font-weight:600}
+.photozone-surface .scene-subchips-row{margin-bottom:6px}
+.ai-review-photozone{margin-top:10px}
+.ai-review-photozone.hidden{display:none!important}
+.ai-review-extra-label{display:block;margin:8px 0 4px;font-size:12px;font-weight:600;color:#616161}
+.ai-review-photozone input[type="text"]{
+  width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #E0E0E0;border-radius:8px;font:inherit
+}
 .photozone-type-block.hidden{display:none!important}
 .photozone-type-early{margin:10px 0 12px;padding:12px;border:1px solid #FFE0B2;border-radius:12px;background:#FFFBF5}
 .photozone-type-early.hidden{display:none!important}

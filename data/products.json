@@ -70,9 +70,11 @@
         "personal_inscription": true,
         "photozone_rental": true,
         "photozone_type": "frame",
+        "inscription_surface": "banner",
+        "rental_extra": "Декоративные крылья",
         "rental": {
           "enabled": true,
-          "item": "Каркас фотозоны",
+          "item": "Каркас фотозоны и баннер и декоративные крылья",
           "days": 3,
           "keep_price_delta": 500
         }
@@ -83,7 +85,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a10ef9e0-2aab-4260-b086-1990d8e55943.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b62a3b98-62dc-498f-894a-cb0c5c2394d0.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b6c39211-8e6b-46cf-ad2d-43fbdbdb49bb.webp"
     },
     {
       "id": "164685a5-1abf-48aa-b413-ec0a720c18c0",

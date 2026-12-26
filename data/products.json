@@ -33,7 +33,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0476fad2-b13b-4b98-bed4-42ac4ddb1c1e.jpg"
@@ -126,7 +127,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg"
@@ -275,8 +277,8 @@
       "slug": "alyy-perezvon",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -400,7 +402,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/dcb8770c-582b-4b4c-a1ee-cde5d3736063.jpg"
@@ -473,8 +476,8 @@
       "slug": "shkola-volshebstva-10",
       "scene": "floor",
       "tags": [
-        "Для мальчика",
-        "Юбилей"
+        "Юбилей",
+        "Для мальчика"
       ],
       "client_options": {
         "available_on_request": false,
@@ -485,7 +488,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/514e9092-f469-485d-913d-47ff49b9122a.jpg"
@@ -727,9 +731,9 @@
       "slug": "paradnyy-raschyot-yubiley",
       "scene": "floor",
       "tags": [
-        "Для него",
         "Юбилей",
-        "23 февраля"
+        "23 февраля",
+        "Для него"
       ],
       "client_options": {
         "available_on_request": false,
@@ -1280,7 +1284,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/d787675b-6aa8-4f71-8916-18889af014cb.jpg"
@@ -1625,7 +1630,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c2665f71-d22b-4e9c-85cd-8f2f8168ea1f.jpg"
@@ -1767,8 +1773,8 @@
       "slug": "yubiley-80-rose-balloons",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -2103,7 +2109,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e94b6821-d3a5-4681-a8d7-e26cadd89c2b.jpg"
@@ -2608,7 +2615,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ca208467-c33c-44eb-a220-6d91d0df8fe7.jpg"
@@ -2959,7 +2967,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/10bf7fca-af2c-4215-aa3f-53422951ee88.jpg"
@@ -3026,8 +3035,8 @@
       "slug": "vykhod-na-pole",
       "scene": "wall_only",
       "tags": [
-        "Для мальчика",
-        "Юбилей"
+        "Юбилей",
+        "Для мальчика"
       ],
       "client_options": {
         "available_on_request": false,
@@ -3107,7 +3116,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3bdada99-5ef4-4be1-88b1-13a4f496bc04.jpg"
@@ -3264,7 +3274,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7beb8d66-bb0d-49b5-87a9-f81d1be5e1b0.jpg"
@@ -3329,8 +3340,8 @@
       "slug": "futbolnyy-yubiley",
       "scene": "wall_only",
       "tags": [
-        "Для мальчика",
-        "Юбилей"
+        "Юбилей",
+        "Для мальчика"
       ],
       "client_options": {
         "available_on_request": false,
@@ -3375,7 +3386,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/5f867d5a-1dcb-4d65-a1ae-5381d90dba7f.jpg"
@@ -3407,8 +3419,8 @@
       "slug": "yubileynaya-kompoziciya-s-ciframi-i-sharemi",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -3531,8 +3543,8 @@
       "slug": "yubilej-30-rozovoe-zoloto",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -3774,8 +3786,8 @@
       "slug": "beloe-zoloto-yubilei-10",
       "scene": "floor",
       "tags": [
-        "Для девочки",
-        "Юбилей"
+        "Юбилей",
+        "Для девочки"
       ],
       "client_options": {
         "available_on_request": false,
@@ -4023,8 +4035,8 @@
       "slug": "serebryaniy-tron",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -4189,7 +4201,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/bf1087e7-0942-4520-8bcb-50e6d668cb46.jpg"
@@ -4226,7 +4239,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/17c8d2a7-e7fe-4801-8300-149023c30ebe.jpg"
@@ -4499,7 +4513,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/713ebd53-7733-4912-9fcc-07e5ac4275cc.jpg"
@@ -4610,7 +4625,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e95f4e1b-416e-41c8-af8f-58a6da546a0a.jpg"
@@ -4722,7 +4738,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/22944317-0887-41e8-9c63-c2727c1eca99.jpg"
@@ -4800,7 +4817,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/80a796ae-ee9b-4149-ad1c-beb586485216.jpg"
@@ -5079,7 +5097,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c81c0abe-c665-41dd-a25e-780738e271cc.jpg"
@@ -5115,7 +5134,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e0f443fd-286f-48e6-9c63-0926880dcdfe.jpg"
@@ -5229,8 +5249,8 @@
       "slug": "cvetushchaya-pyatyorka",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -5360,7 +5380,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8682f6b8-b95d-4b05-af09-f4a2e2ab4266.jpg"
@@ -5608,7 +5629,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/53af8b0e-ac83-4ab3-8d6d-354e3e90bbd1.jpg"
@@ -5685,7 +5707,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c4b3aa19-5eb1-4830-91b0-6063ff3c4706.jpg"
@@ -5722,7 +5745,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e51bb5e5-5f35-4732-902a-b8c37b3a8529.jpg"
@@ -5941,8 +5965,8 @@
       "slug": "zefirnyj-bant-hello-kitty-10",
       "scene": "wall_only",
       "tags": [
-        "Для девочки",
-        "Юбилей"
+        "Юбилей",
+        "Для девочки"
       ],
       "client_options": {
         "available_on_request": false,
@@ -6028,7 +6052,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/619df61b-1108-44e7-818e-c363f8654d70.jpg"
@@ -6220,7 +6245,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/66ddd3b2-3c8a-41bf-8ff5-3acd48a7b7ae.jpg"
@@ -6422,8 +6448,8 @@
       "slug": "yubileynoe-oformlenie-s-ciframi-i-serdtsami",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -6463,8 +6489,8 @@
       "slug": "krasnoe-zoloto",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -6511,7 +6537,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a5707294-8079-4a89-803e-c57a51ab7a04.jpg"
@@ -6617,7 +6644,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/bb8354db-c8a4-43f6-9b6e-60315e05e642.jpg"
@@ -6652,7 +6680,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/84bac8af-86e0-40a2-9faa-3aec895cec8a.jpg"
@@ -6756,7 +6785,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/54b348b3-3cc1-4278-ac34-01143d1eb442.jpg"
@@ -6829,7 +6859,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b0552d1f-83fc-465e-8537-4155ce3448fc.jpg"
@@ -6865,7 +6896,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e5b169be-42d4-4a49-a664-8ee2893efe20.jpg"
@@ -6903,7 +6935,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/83c4b1d8-6e25-462b-a016-7c80efe58d3a.jpg"
@@ -6939,7 +6972,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/62dcca9e-a18d-47d1-ae9b-26650046389b.jpg"
@@ -7302,7 +7336,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4edcd251-3cf7-470b-8e67-096f4a8877a6.jpg"
@@ -7336,7 +7371,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/61de252b-a48f-4f1e-9e62-9a6840a94a6e.jpg"
@@ -7576,7 +7612,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/eb61f6bd-eb55-4e37-b3fc-c95e7b542b24.jpg"
@@ -7759,7 +7796,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/cf81fd16-64c7-4414-bb78-4f7372dda4e2.jpg"
@@ -7794,7 +7832,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/77b24fa5-dc32-473b-965a-ab9dc14761a8.jpg"
@@ -7829,7 +7868,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a74ab6d7-ebf9-4e9b-8b3c-fce65b81e172.jpg"
@@ -7868,7 +7908,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8e16cf53-2af9-462b-a7b0-b1913b40df06.jpg"
@@ -8140,7 +8181,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/adcbe946-5ed8-403a-bf3f-6fff7f222b73.jpg"
@@ -8246,8 +8288,8 @@
       "slug": "raduzhnaya-skazka-2",
       "scene": "floor",
       "tags": [
-        "Для девочки",
-        "Юбилей"
+        "Юбилей",
+        "Для девочки"
       ],
       "client_options": {
         "available_on_request": false,
@@ -8416,7 +8458,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/754e71e6-cc75-4073-92e6-a443debf27fc.jpg"
@@ -8453,7 +8496,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b38e34cc-c250-4de2-a016-a1f055436ba7.jpg"
@@ -8662,7 +8706,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e69be65c-5c98-4bfc-bdac-430072431db1.jpg"
@@ -8899,7 +8944,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6654ff9a-3ba8-4138-abe2-7866bc086de4.jpg"
@@ -9152,7 +9198,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7ab07c58-eb24-48b5-9da5-da8200fcdb05.jpg"
@@ -9424,7 +9471,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/16be9e7e-fd62-4021-827f-f39fa535f8b0.jpg"
@@ -9922,7 +9970,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0958d3c9-072a-4f59-89b6-bafdb6520b92.jpg"
@@ -9997,7 +10046,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/5f25dca0-f025-4f1e-937d-9e1d56e48253.jpg"
@@ -10035,7 +10085,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ba4d7421-441b-4f3f-8d0c-42023801fbb9.jpg"
@@ -14567,7 +14618,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b1e633e0-2d1d-4519-bbfe-fd91ef8472a6.jpg"
@@ -23586,8 +23638,8 @@
       "slug": "prazdnichnyy-bant",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -25130,7 +25182,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/42618b4f-ace0-4b99-bedc-6f07b9fdfa51.jpg"
@@ -26319,7 +26372,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/074d3ecb-814a-4dca-9dcf-64d926b51e46.jpg"
@@ -26357,7 +26411,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7b6e4a3d-0012-4669-8263-93d79ad06f33.jpg"
@@ -26394,7 +26449,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/fac8aca7-f558-4c34-bef4-1aa326fdaefe.jpg"
@@ -26431,7 +26487,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/fa635b5b-86c3-451b-bb9b-f09cf9474e33.jpg"
@@ -26469,7 +26526,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4b6d845d-fe40-48f4-9a38-7045f57493e3.jpg"
@@ -26505,7 +26563,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1edb6b07-0aa1-4ad9-ac85-e930182918b3.jpg"
@@ -26541,7 +26600,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7cbc7dcc-74c5-436b-942b-b881038be669.jpg"
@@ -26576,7 +26636,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2cc40e8e-0ee7-4c1c-af2c-3d51b036385e.jpg"
@@ -26613,7 +26674,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/dba2fa47-4204-474a-bcd5-04927cfceda1.jpg"
@@ -26649,7 +26711,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b5886c80-9d6d-4d76-aa29-fb74439b9734.jpg"
@@ -26689,7 +26752,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9462e2fc-857b-4340-9333-05a45b23729e.jpg"
@@ -26724,7 +26788,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7194d0b2-482a-4f15-ad99-3c73caf954ce.jpg"
@@ -26764,7 +26829,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/10ed6ff7-4107-42a2-a143-87bfc7bef32b.jpg"
@@ -26800,7 +26866,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/afe7e2fd-e463-4eb5-a53f-36a096bb5b4e.jpg"
@@ -26839,7 +26906,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/da18150b-a7b3-4958-b05d-8841b4f90324.jpg"
@@ -26875,7 +26943,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f206fb39-166f-4806-a5a9-8202d23f5fce.jpg"
@@ -26911,7 +26980,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3e67edda-bde6-4120-9249-fc5d143ab64c.jpg"
@@ -26947,7 +27017,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/00364c67-d9cd-48ec-98ae-3dd7bcce7faa.jpg"
@@ -26982,7 +27053,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2578debd-80c0-44c3-9806-9c044dd317b8.jpg"
@@ -27018,7 +27090,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/505ab59c-a1ff-4cae-ac5b-75b3be0c001f.jpg"
@@ -27057,7 +27130,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7854d5f4-c3d1-460e-b976-4f6c2bc2dbe1.jpg"
@@ -27093,7 +27167,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6988cc45-b3dc-4f0e-b2db-fe0a8c9dc96f.jpg"
@@ -27130,7 +27205,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b05f4ea1-acfe-4ced-bbc4-3dc2f4ba452f.jpg"
@@ -27166,7 +27242,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/bd5470b4-c488-483c-96f3-3c52b8172b36.jpg"
@@ -27205,7 +27282,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/17be5cef-6a7b-47dc-b96c-d6d581dc373a.jpg"
@@ -27243,7 +27321,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/daf3a396-10ae-4dbd-afc4-b5f7f324f144.jpg"
@@ -27279,7 +27358,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/905a7acc-8bd1-41e9-a516-cd5eb5558b59.jpg"
@@ -27316,7 +27396,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a3f0c3bc-1a3b-4e1b-a77c-f85733017232.jpg"
@@ -27352,7 +27433,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/040ef565-cbaa-4c1b-910c-ddac4e0c2925.jpg"
@@ -27392,7 +27474,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/14fc7d10-1a73-4d0c-a4f2-cc9eb8f35633.jpg"
@@ -27428,7 +27511,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/fa268abf-8e9a-42ce-9a3d-9bd899dfff68.jpg"
@@ -27464,7 +27548,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0cda76c1-9beb-48e1-a414-143c25d3ce94.jpg"
@@ -27502,7 +27587,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/17d28d07-5377-4253-a838-fe6f1b10a066.jpg"
@@ -27541,7 +27627,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/49a1f58a-6d2a-4f45-a29a-98202ac5d9a6.jpg"
@@ -27576,7 +27663,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/cf470b1b-9079-4b48-8e68-cd6e151745f5.jpg"
@@ -27613,7 +27701,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2fd9ec30-966c-4e77-b348-b2c52172142d.jpg"
@@ -27649,7 +27738,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/953ef0cf-c1ed-48fd-9f48-1161a1716814.jpg"
@@ -27686,7 +27776,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2a4664b7-adb7-4720-959d-56afa26fdf67.jpg"
@@ -27721,7 +27812,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/95336b27-fc61-493a-b47d-d05526f70a52.jpg"
@@ -27757,7 +27849,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/e0ee02ae-67bf-4fe4-9cd9-16f4d9f56062.jpg"
@@ -27797,7 +27890,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1081d196-6a96-4308-beb2-b8fe29c7b92a.jpg"
@@ -27835,7 +27929,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/910d72be-1574-4337-9e7d-c8ae3bf11cbf.jpg"
@@ -27874,7 +27969,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ffe030aa-6702-4d40-a77f-f896a253a2db.jpg"
@@ -27911,7 +28007,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4319c7d1-df66-465a-85c3-f8b387b3e0f9.jpg"
@@ -27948,7 +28045,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8de7df6e-00a6-46b5-b2ef-d934ceae08f5.jpg"
@@ -27985,7 +28083,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6a85ccc2-9ece-4c3a-b963-fdf45a011106.jpg"
@@ -28024,7 +28123,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/40d75fd0-1306-40ac-b6e6-2f86ff61bbe5.jpg"
@@ -28060,7 +28160,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b106f8d1-8ba5-495c-b9ce-3c9f3d4bfc99.jpg"
@@ -28098,7 +28199,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/25f920cd-7326-411a-9509-2dd0c7d8f6db.jpg"
@@ -28135,7 +28237,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/90dce238-b940-46e8-80b1-0117450ba5c8.jpg"
@@ -28172,7 +28275,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/59b8d6bf-9f9c-451d-b80a-ee6a74100ba3.jpg"
@@ -28213,7 +28317,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/d3dc5c28-f914-442b-ab89-56b4d09fcecc.jpg"
@@ -28254,7 +28359,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/909ba239-a8fb-4553-a6bc-27c572f1be63.jpg"
@@ -28291,7 +28397,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2a699379-bb3c-4746-b9c0-a92601fa2740.jpg"
@@ -28327,7 +28434,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3c78f2e8-e545-46ed-aadb-ddea713800ad.jpg"
@@ -28363,7 +28471,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3e144984-e695-4967-b36a-1ca13e4af366.jpg"
@@ -28399,7 +28508,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/45414919-5a6e-4620-bffd-e730d077299f.jpg"
@@ -28437,7 +28547,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7fae1b2c-5866-48f9-bf9f-0a2a3dbba0aa.jpg"
@@ -28476,7 +28587,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/00d50ccc-5966-4259-9764-89218cb0e0a6.jpg"
@@ -28512,7 +28624,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a2544414-7bae-45bb-8fac-9d25203fa07e.jpg"
@@ -28547,7 +28660,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "bouquet_type": "foil"
+        "bouquet_type": "foil",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6ed133d6-77a4-43f5-8c11-48ef9677a430.jpg"
@@ -28587,7 +28701,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a7cbe3d5-c1ae-4700-b012-a97844aac82b.jpg"
@@ -28624,7 +28739,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0e55c21f-42ff-425e-a22b-40d8ccb9e7ad.jpg"
@@ -28661,7 +28777,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ed98595b-3196-4526-b5a2-d07b710ec8d1.jpg"
@@ -28698,7 +28815,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/42ec0d6a-f4cd-4809-b9cb-9f4b8c222427.jpg"
@@ -28734,7 +28852,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0939e453-ed9a-4a59-b777-7162aa84266a.jpg"
@@ -28768,7 +28887,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b8c49d09-e4dc-44e7-a820-b3024f61c44e.jpg"
@@ -28802,7 +28922,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9996aeab-183d-4a5e-bd50-fe8c89dedafa.jpg"
@@ -28841,7 +28962,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/98437696-4323-4fc0-b534-9192bc925dd6.jpg"
@@ -28878,7 +29000,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/42903024-56db-4c52-9129-b0b17634523b.jpg"
@@ -28915,7 +29038,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/dd240545-c011-4e32-9b5b-18feecf5d4d9.jpg"
@@ -28952,7 +29076,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a8810dbd-7d93-47c6-bc58-cf692dbf3f06.jpg"
@@ -28990,7 +29115,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4213bdcb-2488-4bd5-b7cb-923eb38ceecf.jpg"
@@ -29027,7 +29153,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/fe23a76c-a3ad-425f-83c6-91b0f7edd783.jpg"
@@ -29064,7 +29191,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3c9deb09-c8fc-41fc-9e97-eb918b8d0b66.jpg"
@@ -29104,7 +29232,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8bfa5a29-d112-4e9a-9afa-d96805b2e70d.jpg"
@@ -29141,7 +29270,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/98224233-d4f0-458f-8074-8cf1595872a7.jpg"
@@ -29176,7 +29306,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ca5abfc0-3b31-4c72-8bd6-6bab8bd5ad56.jpg"
@@ -29375,7 +29506,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/411a1ba3-8cb2-4619-8143-8b6c829f26bb.jpg"
@@ -30373,7 +30505,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7584ed4e-b69d-49f2-abd0-f239da99e4ff.jpg"
@@ -31594,7 +31727,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4cb9d5ad-55f7-462f-879c-40afee369600.jpg"
@@ -32436,7 +32570,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1913ec9f-77b4-4b29-897b-ec04baddb023.jpg"
@@ -32756,7 +32891,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b2cd2765-ee99-46a1-b639-74c95d275a0e.jpg"
@@ -33763,7 +33899,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9dc853c4-8b05-4e9a-853b-8877869542e7.jpg"
@@ -34169,7 +34306,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f38ddc10-2ddf-421a-8032-15c3bb7a5cf4.jpg"
@@ -34935,7 +35073,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f6bdb0c8-6369-4084-90c1-4bade8dedb34.jpg"
@@ -36496,7 +36635,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a7a432ba-648c-47ea-8a05-bfaa43cb46e0.jpg"
@@ -38775,7 +38915,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2bbb1902-79c3-4a24-8ed5-a35a41ee895e.jpg"
@@ -38895,7 +39036,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/406f5701-f282-41fc-b956-763dbdeb87e0.jpg"
@@ -39119,8 +39261,8 @@
       "slug": "zolotoy-chas",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -39162,8 +39304,8 @@
       "slug": "serdechnyy-duet",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -39250,7 +39392,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f31bc258-6b86-4bac-862b-115c7adb1ef8.jpg"
@@ -39316,8 +39459,8 @@
       "slug": "leopardovyy-shik",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -39556,8 +39699,8 @@
       "slug": "igristyj-prazdnik",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -40382,7 +40525,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3c17fbfe-8c37-41ee-8ecd-c53385a5d81e.jpg"
@@ -40920,7 +41064,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/68ee8741-fe20-434d-835f-e36fb171efb9.jpg"
@@ -44992,7 +45137,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/01914563-b9ef-4ab5-b418-b57a0ae4e3a7.jpg"
@@ -49002,7 +49148,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/caf37ea5-9002-47b6-a85e-b66c5a0991cc.jpg"
@@ -49047,7 +49194,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3e16614c-ea29-471f-ae39-65646a0e474f.jpg"
@@ -49082,7 +49230,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6c350877-9560-4104-a3b8-827bd1d37ac3.jpg"
@@ -49119,7 +49268,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b23d2fa6-6483-4f8f-8633-789210b06ab9.jpg"
@@ -49155,7 +49305,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f148b74c-3f03-4694-88b7-23fd58faeaf9.jpg"
@@ -49194,7 +49345,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b0f48c38-14ac-4511-81b2-1860cc4b0cec.jpg"
@@ -49230,7 +49382,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/08d4c805-e484-4e98-b551-be952ac6896b.jpg"
@@ -49265,7 +49418,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/d6e8cde2-e602-48cd-83dd-a2921fa04495.jpg"
@@ -49301,7 +49455,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/026ca309-3e4b-481d-a472-c23c7f1a205a.jpg"
@@ -49342,7 +49497,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/adb284a1-58a5-4fc0-94de-4daa73c58c4d.jpg"
@@ -49378,7 +49534,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a8d728ff-2049-4c8e-b037-40a20eaf5189.jpg"
@@ -49416,7 +49573,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c186d4b9-004b-41d9-bd3b-10446e58604e.jpg"
@@ -49451,7 +49609,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/26f846d4-5944-4cc7-b8d9-bdfe541c1856.jpg"
@@ -49494,7 +49653,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/907d3e70-29a6-43ba-b956-a9465074646d.jpg"
@@ -49534,7 +49694,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/25413d19-24ab-4883-8da4-215fc3cfce5d.jpg"
@@ -49574,7 +49735,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2aeea236-5640-4e31-9404-1820a9259f58.jpg"
@@ -49612,7 +49774,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b48e07e4-6403-494d-8654-dcc9369368fb.jpg"
@@ -49654,7 +49817,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/71ae31fb-2599-4e43-bb3a-d78cdc1dbed3.jpg"
@@ -49695,7 +49859,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8739f343-7f31-472f-9e4c-73e7f6ac2ca2.jpg"
@@ -49736,7 +49901,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/201f6dfc-fd9d-4738-9740-adda72e9f985.jpg"
@@ -49781,7 +49947,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/090a85b9-d7f0-4c41-8021-8bf374a46781.jpg"
@@ -49819,7 +49986,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c71a051a-fe9d-4216-af25-5d7e18175a20.jpg"
@@ -49859,7 +50027,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/08714e50-3a48-483b-9ebe-dede314e59d6.jpg"
@@ -49896,7 +50065,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a27098e8-63f5-4135-b2a7-ed2905d88caf.jpg"
@@ -49942,7 +50112,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1e787ad6-fb60-433e-85ab-8a503bdc6699.jpg"
@@ -49981,7 +50152,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a0830194-b840-4df5-808b-39cf1cbb88a4.jpg"
@@ -50019,7 +50191,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4a407861-d85c-4e06-94d0-27daa8172a70.jpg"
@@ -50055,7 +50228,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0d2aeb50-96c4-460f-992c-c2a7657db1ae.jpg"
@@ -50094,7 +50268,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2b1f8409-e1cb-4229-a1a4-5ecf815ab42f.jpg"
@@ -50130,7 +50305,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1648c7ab-d4e4-4712-96cb-6c8d63a56702.jpg"
@@ -50166,7 +50342,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f7cf437d-c81b-42bf-be04-0d36658693cd.jpg"
@@ -50202,7 +50379,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0d88cf51-cc6e-4d58-a2cb-aae2a20ba47c.jpg"
@@ -50240,7 +50418,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8242e227-23ca-444f-82a9-082beec0319a.jpg"
@@ -50280,7 +50459,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c009ce99-6e05-4b24-adef-0d6bfb232e34.jpg"
@@ -50316,7 +50496,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/eb46935a-7b7d-472d-85ce-76c8829d55cc.jpg"
@@ -50354,7 +50535,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3c67cd91-7acd-446c-b943-00abf20ad807.jpg"
@@ -50391,7 +50573,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a47f1d15-0619-4765-9d11-f699e1c22a2b.jpg"
@@ -50428,7 +50611,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9d0c02da-e944-4399-8d0b-30d523507e3a.jpg"
@@ -50465,7 +50649,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/48ec03e6-844b-4edc-91a4-8f73a08bd808.jpg"
@@ -50500,7 +50685,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/cf0dad14-5332-439b-a72e-1c4f4a351ef5.jpg"
@@ -50536,7 +50722,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2e5fdf76-5117-4fe8-80a3-520015790f23.jpg"
@@ -50572,7 +50759,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a06c22e2-9c4b-4ba0-af52-805af38675cb.jpg"
@@ -50612,7 +50800,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f76716ed-5d66-443a-832f-a900c7216310.jpg"
@@ -50650,7 +50839,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://i.ibb.co/whXB9jQG/studio-master.jpg"
@@ -50692,7 +50882,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/817ba966-15d2-49d4-b53a-0bcefb38d879.jpg"
@@ -50728,7 +50919,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/59bfbc5c-cf5a-4415-8643-4550acb948be.jpg"
@@ -50803,7 +50995,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7cba28f5-facf-4719-8142-c5126f1df3cd.png"
@@ -50844,7 +51037,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/bda5bc1a-5734-42c6-8c5b-4b49cd6ed290.jpg"
@@ -50881,7 +51075,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/87be1bc8-5798-441b-b115-42f09294e6ab.png"
@@ -50916,7 +51111,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b67ae610-e12b-4332-b0af-b9d6147c7bd0.png"
@@ -50959,7 +51155,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0c6bdb42-cfb6-43ed-abeb-855fb1027dd2.png"
@@ -50999,7 +51196,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/bc73d9f6-d436-42fc-b6f8-4d5b1c980436.png"
@@ -51860,7 +52058,8 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/04b7bf26-7241-40ee-8b4b-51fc37e510d8.png"
@@ -52107,7 +52306,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/56a026c3-2e12-4891-931b-028646de368b.png"
@@ -52422,7 +52622,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ef90cf3e-1388-4df8-a993-c9c2cfd8c8fd.png"
@@ -52614,7 +52815,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ef52d42b-3d3f-4258-a3cd-6b6c825dfbc8.png"
@@ -53178,7 +53380,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/f19dc79a-fcb2-42a3-93d6-ead96b83d85f.png"
@@ -53542,7 +53745,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c4bf1f0d-063b-4dd3-8cf2-663949329e46.png"
@@ -54425,8 +54629,8 @@
       "slug": "zolotaya-pyatyorka",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -54475,7 +54679,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4fb1f349-299a-48db-993a-eb8c513a33a9.png"
@@ -54665,7 +54870,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/767f6337-8a36-4563-b13a-bb73bc1202bb.png"
@@ -54739,7 +54945,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/83909dd4-834b-4758-b6bf-04cd0135d09f.jpg"
@@ -54788,7 +54995,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2461d31b-09b7-41e9-adbd-23a297215be0.jpg"
@@ -54816,8 +55024,8 @@
       "slug": "futbolnyj-rubezh",
       "scene": "floor",
       "tags": [
-        "Для мальчика",
-        "Юбилей"
+        "Юбилей",
+        "Для мальчика"
       ],
       "client_options": {
         "available_on_request": false,
@@ -55170,7 +55378,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/5cace656-373c-43ee-a63c-661b3fe76f53.png"
@@ -55213,7 +55422,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ae16aa12-f07f-4a9f-b237-52026c3618b5.png"
@@ -55254,7 +55464,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b49a7bb0-c274-4dfe-b936-f48e929b97a3.png"
@@ -55299,7 +55510,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/36941f0d-c187-4bfb-9634-ae2b8be8280f.png"
@@ -55326,8 +55538,7 @@
       "slug": "myatnyi-shepot",
       "scene": "photozone",
       "tags": [
-        "Свадьба и девичник",
-        "Фотозона"
+        "Свадьба и девичник"
       ],
       "client_options": {
         "available_on_request": false,
@@ -55431,7 +55642,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8eb199ff-16a2-4f33-9ad7-c9861ffddcc4.png"
@@ -55476,7 +55688,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ca8cc3c6-f3e9-4716-be0e-d8f6f3397f24.png"
@@ -55517,7 +55730,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c2e403e1-c41c-45b2-a1b7-f676cc2e832f.png"
@@ -55559,7 +55773,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/63df6d62-3414-4ef9-aed5-47ec2d537f90.png"
@@ -55602,7 +55817,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/80d47dbe-b750-46ae-a2ff-d5a856256822.png"
@@ -55637,7 +55853,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/da4d6495-7a7a-41ba-8353-01d9cbbb0c5f.jpg"
@@ -55672,7 +55889,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ab293709-f76d-4dc0-b10e-607c753ae385.png"
@@ -55711,7 +55929,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/272f343c-8a5e-49d8-a515-3a5067afec25.png"
@@ -55745,7 +55964,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/51d55d1a-de66-48a0-83b6-388111da9175.png"
@@ -55780,7 +56000,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/714c8a11-ff38-413d-a749-c15dfacc45d8.png"
@@ -55919,7 +56140,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b43ecbea-fe98-40b3-9d00-5d41efbf599f.png"
@@ -55987,7 +56209,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/311ec7df-64db-4f7c-bf4f-a74e4921a738.png"
@@ -56021,7 +56244,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c100e197-7b50-41d0-9029-faa64b283ad4.jpg"
@@ -56055,7 +56279,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/216c4cc0-26e9-4dce-8770-6413ea805349.jpg"
@@ -56089,7 +56314,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/35813e60-6461-49d6-956c-ac495f2ca8ec.png"
@@ -56124,7 +56350,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/74e3b453-a4f4-4452-aaf4-01e9a023c2b0.png"
@@ -56158,7 +56385,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/d5c39ee2-4da6-479e-85a8-7dcabd4e28bd.png"
@@ -56193,7 +56421,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/cfef7e78-ff8a-4e86-9ba8-98ff1b6a5a6a.png"
@@ -56227,7 +56456,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9a8fda58-03c8-42a6-b832-043925be69b8.png"
@@ -56307,7 +56537,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6c61f18e-15ae-445e-abbb-e285166e3736.png"
@@ -56382,7 +56613,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3467cc62-ea89-4b24-9fee-8c504b55262b.png"
@@ -56409,9 +56641,9 @@
       "slug": "chempionskiy-trofey",
       "scene": "floor",
       "tags": [
-        "Для него",
         "Юбилей",
-        "Напольные композиции"
+        "Напольные композиции",
+        "Для него"
       ],
       "client_options": {
         "available_on_request": false,
@@ -56576,7 +56808,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2240a36b-3b44-4bd9-9169-23d35ff24f73.png"
@@ -56687,7 +56920,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/44d7056c-9c4a-42de-96b7-0c4109ff066e.jpg"
@@ -56836,7 +57070,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/af0fc0ad-d442-4366-8f50-78c0d359eef0.png"
@@ -56865,9 +57100,9 @@
       "slug": "biryuzovyy-tost",
       "scene": "floor",
       "tags": [
-        "Для неё",
         "Юбилей",
-        "Напольные композиции"
+        "Напольные композиции",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -56912,8 +57147,8 @@
       "slug": "izumrudnyj-yubilej",
       "scene": "floor",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -57031,9 +57266,9 @@
       "slug": "zolotaya-vyderzhka",
       "scene": "floor",
       "tags": [
-        "Для него",
         "Юбилей",
-        "Напольные композиции"
+        "Напольные композиции",
+        "Для него"
       ],
       "client_options": {
         "available_on_request": false,
@@ -57279,7 +57514,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/65121ae3-b61b-4655-add6-5307c314f14c.png"
@@ -57349,7 +57585,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8d522df2-d75b-402d-b3d7-96658368a27c.png"
@@ -57384,7 +57621,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a0e7ffea-df38-48c7-b315-f63b73077d7d.png"
@@ -57411,9 +57649,9 @@
       "slug": "igristyj-yubilej",
       "scene": "floor",
       "tags": [
-        "Для неё",
         "Юбилей",
-        "Напольные композиции"
+        "Напольные композиции",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -57835,7 +58073,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2bf2644b-dc3d-4bd9-ba45-26dc46549b5d.png"
@@ -57871,7 +58110,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0e46416a-2434-4a55-8291-e0c913dc447d.png"
@@ -57948,7 +58188,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/a1ebb1dc-b360-4fdd-bca9-94d240cfcae7.png"
@@ -58011,9 +58252,9 @@
       "slug": "zolotaya-princessa",
       "scene": "floor",
       "tags": [
-        "Для девочки",
         "Юбилей",
-        "Напольные композиции"
+        "Напольные композиции",
+        "Для девочки"
       ],
       "client_options": {
         "available_on_request": false,
@@ -58066,7 +58307,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0085e6bc-344a-4b64-b485-c45a8ceee202.jpg"
@@ -58137,8 +58379,8 @@
       "slug": "yagodnaya-sladost",
       "scene": "wall_only",
       "tags": [
-        "Для неё",
-        "Юбилей"
+        "Юбилей",
+        "Для неё"
       ],
       "client_options": {
         "available_on_request": false,
@@ -58234,7 +58476,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3dfc936d-1d32-46cf-ba22-9388fa6f1c47.png"
@@ -58277,7 +58520,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/820c24e4-2443-425e-8354-b99149bee9e2.png"
@@ -58358,7 +58602,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b53024bd-f3be-4d89-bb6a-eb9ce37230b9.png"
@@ -58433,7 +58678,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b135c069-d85d-49c6-b020-d0e9e988ec73.png"
@@ -58474,7 +58720,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7b520b4c-b990-43ba-a925-546bdc25ec5b.png"
@@ -58516,7 +58763,8 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "floor_type": "air"
+        "floor_type": "air",
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4978f8e7-0ece-4a6d-bbe5-3a953b02b710.png"
@@ -58594,7 +58842,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b38eb0c6-c75d-42fa-ba23-a5543bc2701d.png"
@@ -58759,7 +59008,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c77a9465-cd21-40b0-927c-aa9768165e48.jpg"
@@ -58806,7 +59056,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/de2dbb2b-3f4e-4295-bd3c-fe1ecd5a1e7e.jpg"
@@ -58844,7 +59095,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c50c7fd4-18cb-4f0c-a661-a8f825ac05d7.png"
@@ -59084,7 +59336,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://vigsharm.ru/images/vk-jpg/FIG-003.jpg?v=20261216vk"
@@ -59201,7 +59454,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/71bfe9e2-928e-4d5d-9421-4e7eb4a12f91.png"
@@ -59236,7 +59490,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": true,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для мальчика"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/cb78a6e6-24a8-4d18-aa2d-bb39bc25b982.png"
@@ -59270,7 +59525,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b832b84d-b41e-4fee-91ec-61f155a15b39.png"
@@ -59304,7 +59560,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Для неё"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/5bbed9cc-ac7f-4e20-9831-fc38a0b7f32a.png"
@@ -59331,8 +59588,7 @@
       "slug": "shkolnyy-molbert-1-sentyabrya",
       "scene": "photozone",
       "tags": [
-        "1 сентября",
-        "Фотозона"
+        "1 сентября"
       ],
       "client_options": {
         "available_on_request": false,
@@ -59396,7 +59652,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c7878c00-fdeb-4bd4-8b48-647836d68d16.png"
@@ -59439,7 +59696,8 @@
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/97b97341-fdeb-4e12-be75-5324712e263e.png"
@@ -59478,7 +59736,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/4af36feb-3531-4aef-b5ba-1835640a7539.jpg"
@@ -59554,7 +59813,8 @@
           "item": "Каркас фотозоны",
           "days": 3,
           "keep_price_delta": 500
-        }
+        },
+        "shelf_who": "Для него"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7f6d3c65-be5f-4741-bacc-34584fdbc3d9.png"
@@ -59589,7 +59849,8 @@
         "advance_order_1_2_days": true,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/1f7291f0-916e-4397-b0db-18778d4a2020.png"
@@ -59632,7 +59893,8 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        }
+        },
+        "shelf_who": "Для девочки"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/65923897-5f1d-4481-ae82-496965c16ddc.png"

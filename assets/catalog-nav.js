@@ -2700,9 +2700,10 @@
   }
 
   function scrollToReadyShelf() {
-    var board = document.getElementById('catalog-idea-board');
-    var on = board && (board.querySelector('[data-idea].is-on') || board.querySelector('[data-pick].is-on'));
-    var target = (on && on.closest('.pick-band')) || board;
+    var who = document.querySelector('#catalog-idea-board [data-shelf-who]');
+    var whoBand = who && who.closest('.pick-band');
+    var heading = document.querySelector('.catalog-results-heading');
+    var target = whoBand || heading;
     if (!target) return;
     var gap = catalogScrollGap();
     var top = target.getBoundingClientRect().top + window.pageYOffset - gap;

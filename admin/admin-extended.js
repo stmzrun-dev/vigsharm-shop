@@ -2167,6 +2167,7 @@ Object.assign(app, {
     container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
       cb.addEventListener('change', () => {
         this.applyManualShelfChoice?.(cb.value, cb.checked);
+        this.renderShelfWhoPicks?.();
       });
     });
   },
@@ -2703,6 +2704,8 @@ Object.assign(app, {
     };
 
     const prevGender = this.currentProduct?.client_options || {};
+    const shelfWho = String(this._shelfWhoPick || '').trim();
+    if (shelfWho && this.shelfWhoChoices?.(this.formShelfLabels?.() || []).length) clientOptions.shelf_who = shelfWho;
     if (prevGender.catalog_pin === true || prevGender.catalog_pin === 1) clientOptions.catalog_pin = true;
     if (prevGender.order_page) clientOptions.order_page = prevGender.order_page;
     if (prevGender.price_caption) clientOptions.price_caption = prevGender.price_caption;
@@ -2975,6 +2978,8 @@ Object.assign(app, {
     this.setSurpriseMoney?.(false);
     this.setUnitBalloonType?.('');
     this.setUnitBalloonWho?.('');
+    this._shelfWhoPick = '';
+    this.renderShelfWhoPicks?.();
     this.setLetterInk?.('');
     this.setUnitHoliday?.('');
     const unitSizeEl = document.getElementById('unit-balloon-size');
@@ -3381,6 +3386,8 @@ app.loadProductToForm = function(product) {
   const tags = product.tags || [];
   document.querySelectorAll('#tags-for-who input, #tags-occasion input, #tags-dates input, #tags-type input')
     .forEach(cb => { cb.checked = tags.includes(cb.value); });
+  this._shelfWhoPick = String(product.client_options?.shelf_who || '').trim();
+  this.renderShelfWhoPicks?.();
 
   // Опции клиента (новый flat + legacy nested)
   const opts = product.client_options || {};

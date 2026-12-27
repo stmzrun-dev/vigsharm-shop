@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261226-pz1"/>
+<link rel="stylesheet" href="styles.css?v=20261226-who2"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -62,6 +62,7 @@
         </div>
         <div class="products-header-actions">
           <button class="btn primary" onclick="app.newProduct()">+ Добавить товар</button>
+          <button class="btn outline" type="button" onclick="app.openWhoMarkup()">Разметить кому</button>
           <details class="products-more" id="products-more">
             <summary class="btn outline">Ещё</summary>
             <div class="products-more-menu">
@@ -802,6 +803,11 @@
               <div class="chips chips-grid" id="tags-dates"></div>
               <div class="chips chips-grid" id="tags-type"></div>
             </div>
+            <div id="shelf-who-block" class="shelf-who-block" hidden>
+              <p class="shelf-who-label">Узкий поиск на полке</p>
+              <p class="text-muted">Только внутри этой полки. Общий кружок и артикул не меняются.</p>
+              <div class="shelf-who-picks" id="shelf-who-picks"></div>
+            </div>
           </details>
         </section>
 
@@ -1178,6 +1184,11 @@
               <span class="ai-review-tag-h">Тип</span>
               <div class="chips chips-grid" id="ai-review-tags-type"></div>
             </div>
+            <div id="ai-review-shelf-who" class="shelf-who-block" hidden>
+              <p class="shelf-who-label">Узкий поиск на полке</p>
+              <p class="text-muted">Только внутри этой полки. Общий кружок и артикул не меняются.</p>
+              <div class="shelf-who-picks" id="ai-review-shelf-who-picks"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1187,6 +1198,19 @@
       <button type="button" class="btn secondary" onclick="app.saveDraftFromAiReview()">Черновик</button>
       <button type="button" class="btn primary" onclick="app.publishFromAiReview()">Опубликовать</button>
     </footer>
+  </div>
+</div>
+
+<div id="who-markup-overlay" class="who-markup-overlay hidden" hidden role="dialog" aria-modal="true" aria-labelledby="who-markup-title">
+  <div class="who-markup-panel">
+    <header class="who-markup-head">
+      <div>
+        <p class="who-markup-kicker">Быстрая разметка</p>
+        <h2 id="who-markup-title">Кому эта работа</h2>
+      </div>
+      <button type="button" class="who-markup-close" onclick="app.closeWhoMarkup()" aria-label="Закрыть">×</button>
+    </header>
+    <div id="who-markup-body" class="who-markup-body"></div>
   </div>
 </div>
 
@@ -1205,14 +1229,14 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261226-pz1"></script>
-<script src="admin-extended.js?v=20261226-pz1"></script>
+<script src="admin.js?v=20261226-who2"></script>
+<script src="admin-extended.js?v=20261226-who2"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
 <script src="admin-studio-pro.js?v=20261221-crops"></script>
 <script src="admin-social.js?v=20261221-crops"></script>
-<script src="admin-ai.js?v=20261226-pz1"></script>
+<script src="admin-ai.js?v=20261226-who2"></script>
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>

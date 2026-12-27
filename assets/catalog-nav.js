@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  /* «Универсальные» — внутренняя полка (данные/ИИ), на витрине не показываем */
+  /* «Универсальные» — без своего кружка. Детская карточка видна у мальчиков и девочек, взрослая — у него и у неё. */
   var BOUQUET_KINDS = ['Букет из шаров', 'Цветы из шаров', 'Букет с мишками', 'Букет с бабочками', 'Букет из мыльных роз'];
   var READY_SUBCATS = ['Для девочки', 'Для мальчика', 'Для неё', 'Для мамы', 'Для него', 'На выписку', 'Фигуры из шаров', 'Букеты'].concat(BOUQUET_KINDS, ['Арки', 'Шар-сюрприз', 'Коробка-сюрприз', 'Гендер-пати', 'Из роз', 'Мишки из роз', 'Мыльные розы', 'Крафтовый букет']);
   var UNIT_SUBCATS = ['Латексные шары', 'Кристалл Ассорти', 'Металлик Ассорти', 'Пастель MACARON Ассорти', 'Пастель Ассорти', 'Сердце Ассорти', 'Шары с рисунком', 'Фольгированные фигуры', 'Ходячие фигуры', 'Круги, звёзды и сердца', 'Шары с конфетти', 'Шары хром', 'Шары Браш', 'Дабл стафф', 'Шары Super Agate', 'Шары Bubble', 'Парящие шары', 'Фольгированные цифры', 'Именные шары'];
@@ -928,9 +928,100 @@
     if (title.indexOf('пастель ') === 0) return 'Пастель Ассорти';
     return '';
   }
+  var WHO_CIRCLES = ['Для мальчика', 'Для девочки', 'Для него', 'Для неё'];
+  var EXPLICIT_WHO = ['Для мальчика', 'Для девочки', 'Для него', 'Для неё', 'Для мамы', 'Геймерам'];
+  function productLabels(p) {
+    return [p && p.category].concat((p && p.tags) || []).filter(Boolean);
+  }
+  function productIsUniversal(p) {
+    return productLabels(p).indexOf('Универсальные') >= 0;
+  }
+  function productHasExplicitWho(p) {
+    var labels = productLabels(p);
+    return EXPLICIT_WHO.some(function (name) { return labels.indexOf(name) >= 0; });
+  }
+  /* Нейтральная карточка без явного «кому». Выписка и 1 годик остаются на своих полках. */
+  function productUniversalFitsWho(p, label) {
+    if (WHO_CIRCLES.indexOf(label) < 0) return false;
+    if (!productIsUniversal(p) || productHasExplicitWho(p) || isUnitProduct(p)) return false;
+    var labels = productLabels(p);
+    if (labels.indexOf('На выписку') >= 0 || labels.indexOf('1 годик') >= 0) return false;
+    var age = String((p && p.age_group) || '').trim();
+    if (label === 'Для мальчика' || label === 'Для девочки') return age !== 'Для взрослых';
+    return age === 'Для взрослых' || age === 'Для любого возраста';
+  }
+  var SHELF_WHO = {
+    'На выписку': [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки']],
+    '1 годик': [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки']],
+    'Юбилей': [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки']],
+    'Фигуры из шаров': [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки']],
+    'Коробка-сюрприз': [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки']],
+    'Фотозона': [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки']]
+  };
+  function shelfWhoPicks(name) {
+    return SHELF_WHO[name] || [];
+  }
+  function productOnReadyShelf(p, shelf) {
+    return !isUnitProduct(p) && productHasLabel(p, shelf);
+  }
+  function productShelfWhoMark(p) {
+    var opts = p && p.client_options;
+    if (typeof opts === 'string') {
+      try { opts = JSON.parse(opts); } catch (e) { opts = null; }
+    }
+    return String((opts && opts.shelf_who) || '').trim();
+  }
+  /* Узкий поиск живёт внутри полки. Пометка shelf_who не открывает общий кружок. */
+  function productFitsShelfWho(p, who) {
+    var mark = productShelfWhoMark(p);
+    if (mark === who) return true;
+    if (mark === 'Универсальные') {
+      var shelfAge = String((p && p.age_group) || '').trim();
+      if (who === 'Для мальчика' || who === 'Для девочки') return shelfAge !== 'Для взрослых';
+      if (who === 'Для него' || who === 'Для неё') return shelfAge === 'Для взрослых' || shelfAge === 'Для любого возраста';
+      return false;
+    }
+    if (mark) return false;
+    if (p.category === who || (p.tags || []).indexOf(who) >= 0) return true;
+    if (!productIsUniversal(p) || productHasExplicitWho(p) || isUnitProduct(p)) return false;
+    var age = String((p && p.age_group) || '').trim();
+    if (who === 'Для мальчика' || who === 'Для девочки') return age !== 'Для взрослых';
+    if (who === 'Для него' || who === 'Для неё') return age === 'Для взрослых' || age === 'Для любого возраста';
+    return false;
+  }
+  function shelfWhoReady(shelf) {
+    var picks = shelfWhoPicks(shelf);
+    if (!picks.length || !products.length) return false;
+    var rows = products.filter(function (p) { return productOnReadyShelf(p, shelf); });
+    if (!rows.length) return false;
+    var marked = rows.filter(function (p) {
+      return picks.some(function (row) { return productFitsShelfWho(p, row[1]); });
+    }).length;
+    var chips = picks.filter(function (row) {
+      return rows.some(function (p) { return productFitsShelfWho(p, row[1]); });
+    });
+    return chips.length >= 2 && marked * 2 >= rows.length;
+  }
+  function visibleShelfWho(shelf) {
+    if (!shelfWhoReady(shelf)) return [];
+    var rows = products.filter(function (p) { return productOnReadyShelf(p, shelf); });
+    return shelfWhoPicks(shelf).filter(function (row) {
+      return rows.some(function (p) { return productFitsShelfWho(p, row[1]); });
+    });
+  }
+  function shelfWhoBand(shelf) {
+    var rows = visibleShelfWho(shelf);
+    if (!rows.length) return '';
+    return '<div class="pick-band pick-band-why"><p class="pick-kicker">Кому</p><div class="pick-more">' +
+      rows.map(function (row) {
+        var on = filter === row[1];
+        return '<button type="button" class="' + (on ? 'is-on' : '') + '" data-shelf-who="' + esc(row[1]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(row[0]) + '</button>';
+      }).join('') + '</div></div>';
+  }
   function productHasLabel(p, label) {
     var tags = p.tags || [];
     if (p.category === label || tags.indexOf(label) >= 0) return true;
+    if (productUniversalFitsWho(p, label)) return true;
     if (latexAssortLabel(p) === label) return true;
     /* Кружок «Арки» на витрине, в карточке категория «Арка из шаров». */
     if (label === 'Арки') return p.category === 'Арка из шаров' || tags.indexOf('Арка из шаров') >= 0;
@@ -1049,14 +1140,10 @@
   function deepLinkScrollMode() {
     if (!urlHasDeepLink()) return null;
     if ((category === 'Для девочки' || category === 'Для мальчика') && !age) return 'age';
-    if (group === 'ready') {
-      if (category === 'Букеты' || BOUQUET_KINDS.indexOf(category) >= 0 || category === 'Крафтовый букет') {
-        return 'bouquet';
-      }
-      if (category === 'Из роз' || ROSE_KINDS.indexOf(category) >= 0) {
-        return 'bouquet';
-      }
+    if (group === 'ready' && (category === 'Букеты' || category === 'Из роз')) {
+      return 'bouquet';
     }
+    if (group === 'ready' && category !== 'Все товары') return 'shelf';
     if (group === 'unit') {
       var type = activeUnitType();
       if (type && type[2] === 'latex') {
@@ -1455,7 +1542,9 @@
       var matchQ = !searched || productMatchesSearch(p, parsed);
       var matchC = searched || category === 'Все товары' || productHasLabel(p, category);
       var matchP = priceInBucket(p.price, priceIdx);
-      var matchF = searched || !filter || p.category === filter || (p.tags || []).indexOf(filter) >= 0;
+      var matchF = searched || !filter || (shelfWhoPicks(category).length
+        ? productFitsShelfWho(p, filter)
+        : (p.category === filter || (p.tags || []).indexOf(filter) >= 0));
       var matchCh = searched || !character || characterMatches(p, character);
       var matchA = searched || !age || p.age_group === age;
       var matchShape = searched || !shape || namedShapeKey(p) === shape;
@@ -2158,7 +2247,7 @@
     }
     unitStep = '';
     closePickSheet();
-    render({ scroll: group === 'ready' && category !== 'Все товары' });
+    render({ scroll: group === 'ready' ? readyScrollTarget(category) : false });
   }
 
   function renderCapsule() {
@@ -2333,7 +2422,8 @@
       what.map(function (name) { return hero(name, READY_PHOTOS[name] || '', ideaLabel(name)); }).join('') + '</div></div>' +
       bouquetChips +
       roseChips +
-      ageChips;
+      ageChips +
+      shelfWhoBand(category);
   }
 
   function closeReadySheet() {
@@ -2378,6 +2468,14 @@
         paintReadySheet();
       });
     });
+    body.querySelectorAll('[data-shelf-who]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var value = b.getAttribute('data-shelf-who');
+        filter = filter === value ? '' : value;
+        render({ resultsOnly: true });
+        paintReadySheet();
+      });
+    });
     scheduleCenterActiveRails(body);
   }
 
@@ -2417,6 +2515,7 @@
     readySheet.querySelector('[data-ready-reset]').addEventListener('click', function () {
       category = 'Все товары';
       age = '';
+      filter = '';
       render({ resultsOnly: true });
       paintReadySheet();
     });
@@ -2578,9 +2677,32 @@
   /* Букеты / из роз: к полоске «Какие», не к сетке. */
   function scrollToBouquetBand() {
     var board = document.getElementById('catalog-idea-board');
-    var pill = board && (board.querySelector('.pick-kind') || board.querySelector('.pick-band-why .pick-more [data-idea]'));
-    var target = pill && pill.closest('.pick-band');
+    var target = null;
+    if (board) {
+      board.querySelectorAll('.pick-band').forEach(function (band) {
+        if (target) return;
+        var kicker = band.querySelector('.pick-kicker');
+        if (kicker && kicker.textContent.trim() === 'Какие') target = band;
+      });
+    }
     if (!target) return scrollToResults();
+    var gap = catalogScrollGap();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
+    catalogEaseScroll(top);
+  }
+
+  function readyScrollTarget(next) {
+    if (!next || next === 'Все товары') return false;
+    if (next === 'Для девочки' || next === 'Для мальчика') return 'age';
+    if (next === 'Букеты' || next === 'Из роз') return 'bouquet';
+    return 'shelf';
+  }
+
+  function scrollToReadyShelf() {
+    var board = document.getElementById('catalog-idea-board');
+    var on = board && board.querySelector('[data-idea].is-on');
+    var target = (on && on.closest('.pick-band')) || board;
+    if (!target) return;
     var gap = catalogScrollGap();
     var top = target.getBoundingClientRect().top + window.pageYOffset - gap;
     catalogEaseScroll(top);
@@ -2684,8 +2806,7 @@
         character = '';
         filter = '';
         showAllReady = false;
-        var toAge = next === 'Для девочки' || next === 'Для мальчика';
-        render({ scroll: toAge ? 'age' : category !== 'Все товары' });
+        render({ scroll: readyScrollTarget(next) });
       });
     });
     old.querySelectorAll('[data-age-pick]').forEach(function (b) {
@@ -2693,6 +2814,13 @@
         var value = b.getAttribute('data-age-pick');
         age = age === value ? '' : value;
         render();
+      });
+    });
+    old.querySelectorAll('[data-shelf-who]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var value = b.getAttribute('data-shelf-who');
+        filter = filter === value ? '' : value;
+        render({ resultsOnly: true });
       });
     });
     old.querySelectorAll('[data-pick]').forEach(function (b) {
@@ -2809,6 +2937,8 @@
     syncCatalogStickyPad();
     if (opts.scroll === 'age') {
       requestAnimationFrame(function () { scrollToAgeBand(); });
+    } else if (opts.scroll === 'shelf' || opts.scroll === 'who') {
+      requestAnimationFrame(function () { scrollToReadyShelf(); });
     } else if (opts.scroll === 'bouquet') {
       requestAnimationFrame(function () { scrollToBouquetBand(); });
     } else if (opts.scroll === 'unitExtra') {
@@ -2820,7 +2950,7 @@
 
   function groupTitle() {
     if (q.trim()) return 'Поиск: «' + q.trim() + '»';
-    if (filter) return filter;
+    if (filter && !shelfWhoPicks(category).length) return filter;
     if (character) return character;
     if (category !== 'Все товары') return displayCategory(category);
     return '';

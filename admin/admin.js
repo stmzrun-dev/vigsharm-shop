@@ -212,6 +212,7 @@ const app = {
     this.setupFormEvents();
     this.renderCategories();
     this.renderTags();
+    this.renderShelfWhoPicks();
     this.wireFormHelpers();
     this.wireFilters();
     this.switchTab('products');
@@ -1043,10 +1044,29 @@ const app = {
     if (isUnit) add('unit', this.productShelfLabel('unit', p));
     LIST_HOLIDAYS.forEach((h) => { if (unique.includes(h)) add('holidays', h); });
     if (!isUnit) readyLabels.forEach((label) => { if (unique.includes(label)) add('ready', label); });
+    if (!isUnit) this.universalWhoShelves(p).forEach((shelf) => add('ready', shelf));
+    if (!isUnit && (p.category === 'Универсальные' || unique.includes('Универсальные'))) add('ready', 'Универсальные');
     const character = String(p.character || p.character_name || '').trim();
     if (character && !isUnit) add('characters', character);
     if (!places.length) add('ready', p.category || 'Без категории');
     return places;
+  },
+
+  /** Нейтральная карточка без явного «кому»: дети — мальчикам и девочкам, взрослые — ему и ей. */
+  universalWhoShelves(p) {
+    const labels = [p?.category].concat(Array.isArray(p?.tags) ? p.tags : [])
+      .map((t) => String(t || '').trim())
+      .filter(Boolean);
+    if (!labels.includes('Универсальные')) return [];
+    const explicit = ['Для мальчика', 'Для девочки', 'Для него', 'Для неё', 'Для мамы', 'Геймерам'];
+    if (explicit.some((name) => labels.includes(name))) return [];
+    if (p?.category === 'Шары поштучно' || labels.includes('Шары поштучно')) return [];
+    if (labels.includes('На выписку') || labels.includes('1 годик')) return [];
+    const age = String(p?.age_group || '').trim();
+    const shelves = [];
+    if (age !== 'Для взрослых') shelves.push('Для мальчика', 'Для девочки');
+    if (age === 'Для взрослых' || age === 'Для любого возраста') shelves.push('Для него', 'Для неё');
+    return shelves;
   },
 
   renderGroupBody(groupId, items, searching) {
@@ -1073,7 +1093,7 @@ const app = {
       ? LIST_HOLIDAYS
       : (groupId === 'unit'
         ? [...UNIT_SHELF_ORDER, ...LIST_HOLIDAYS, 'Разное']
-        : [...who, ...occasions, ...types]);
+        : [...who, 'Универсальные', ...occasions, ...types]);
     const buckets = new Map();
     rows.forEach(({ product, shelf }) => {
       const label = shelf || 'Без категории';
@@ -1296,6 +1316,8 @@ const app = {
   applyManualShelfChoice(tag, checked) {
     const name = String(tag || '').trim();
     if (!name || this.articlePrefixFor(name) === 'DG') return;
+    /* «Универсальные» — пометка «подходит обоим», а не смена главной полки и артикула. */
+    if (name === 'Универсальные') return;
     const catEl = document.getElementById('product-category');
     const reviewCat = document.getElementById('ai-review-category');
     const setCat = (value) => {
@@ -2804,6 +2826,286 @@ const app = {
     } catch (e) {
       this.toast('Ошибка: ' + e.message, 'error');
       console.error('[saveProduct]', e);
+    }
+  },
+
+  WHO_MARKUP_SHELVES: [
+    { id: 'На выписку', label: 'Выписка', picks: [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки'], ['Обоим', 'Универсальные']] },
+    { id: '1 годик', label: '1 годик', picks: [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки'], ['Обоим', 'Универсальные']] },
+    { id: 'Юбилей', label: 'Юбилей', picks: [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']] },
+    { id: 'Фигуры из шаров', label: 'Фигуры', picks: [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']] },
+    { id: 'Коробка-сюрприз', label: 'Коробка', picks: [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']] },
+    { id: 'Фотозона', label: 'Фотозона', picks: [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']] }
+  ],
+  WHO_MARKUP_MARKS: ['Для мальчика', 'Для девочки', 'Для него', 'Для неё', 'Для мамы', 'Геймерам', 'Универсальные'],
+
+  whoMarkupLabels(p) {
+    return [p?.category].concat(Array.isArray(p?.tags) ? p.tags : [])
+      .map((t) => String(t || '').trim())
+      .filter(Boolean);
+  },
+
+  whoMarkupOnShelf(p, shelf) {
+    if (!p || p.category === 'Шары поштучно' || (p.tags || []).includes('Шары поштучно')) return false;
+    return this.whoMarkupLabels(p).includes(shelf);
+  },
+
+  shelfWhoChoices(labels) {
+    const list = labels || [];
+    if (list.includes('На выписку') || list.includes('1 годик')) {
+      return [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки'], ['Обоим', 'Универсальные']];
+    }
+    if (['Юбилей', 'Фигуры из шаров', 'Коробка-сюрприз', 'Фотозона'].some((name) => list.includes(name))) {
+      return [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']];
+    }
+    return [];
+  },
+
+  formShelfLabels() {
+    const category = document.getElementById('product-category')?.value || '';
+    const tags = [...document.querySelectorAll('#tags-for-who input:checked, #tags-occasion input:checked, #tags-dates input:checked, #tags-type input:checked')]
+      .map((el) => el.value);
+    return [category].concat(tags).filter(Boolean);
+  },
+
+  renderShelfWhoPicks() {
+    const choices = this.shelfWhoChoices(this.formShelfLabels());
+    const paint = (blockId, picksId) => {
+      const block = document.getElementById(blockId);
+      const picks = document.getElementById(picksId);
+      if (!block || !picks) return;
+      block.hidden = !choices.length;
+      picks.innerHTML = choices.map((row) =>
+        '<button type="button" class="' + (this._shelfWhoPick === row[1] ? 'is-on' : '') + '" data-shelf-who-pick="' + row[1] + '">' + row[0] + '</button>'
+      ).join('');
+      picks.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const value = btn.getAttribute('data-shelf-who-pick');
+          this._shelfWhoPick = this._shelfWhoPick === value ? '' : value;
+          this.renderShelfWhoPicks();
+        });
+      });
+    };
+    paint('shelf-who-block', 'shelf-who-picks');
+    paint('ai-review-shelf-who', 'ai-review-shelf-who-picks');
+  },
+
+  whoMarkupMarked(p) {
+    const mark = String(p?.client_options?.shelf_who || '').trim();
+    if (mark) return true;
+    const labels = this.whoMarkupLabels(p);
+    return this.WHO_MARKUP_MARKS.some((name) => labels.includes(name));
+  },
+
+  whoMarkupQueue(shelf, includeMarked) {
+    return (this.products || [])
+      .filter((p) => this.whoMarkupOnShelf(p, shelf) && (includeMarked || !this.whoMarkupMarked(p)))
+      .slice()
+      .sort((a, b) => String(a.article || '').localeCompare(String(b.article || ''), 'ru'));
+  },
+
+  whoMarkupPhoto(p) {
+    const photos = Array.isArray(p?.photos) ? p.photos : [];
+    const first = typeof photos[0] === 'string' ? photos[0] : photos[0]?.url;
+    return p?.main_photo || first || p?.thumb_photo || '';
+  },
+
+  openWhoMarkup() {
+    this._whoMarkup = { shelf: '', index: 0, includeMarked: false, busy: false, last: null };
+    const overlay = document.getElementById('who-markup-overlay');
+    if (!overlay) return;
+    overlay.hidden = false;
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    this.paintWhoMarkup();
+    if (!this._whoMarkupKeys) {
+      this._whoMarkupKeys = (e) => this.onWhoMarkupKey(e);
+      document.addEventListener('keydown', this._whoMarkupKeys);
+    }
+  },
+
+  closeWhoMarkup() {
+    const overlay = document.getElementById('who-markup-overlay');
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.classList.add('hidden');
+    }
+    document.body.style.overflow = '';
+    this._whoMarkup = null;
+    if (this._whoMarkupKeys) {
+      document.removeEventListener('keydown', this._whoMarkupKeys);
+      this._whoMarkupKeys = null;
+    }
+    this.renderProducts();
+  },
+
+  paintWhoMarkup() {
+    const body = document.getElementById('who-markup-body');
+    const title = document.getElementById('who-markup-title');
+    if (!body || !this._whoMarkup) return;
+    if (!this._whoMarkup.shelf) {
+      if (title) title.textContent = 'Какую полку разметить';
+      body.innerHTML = '<p class="who-markup-lead">Фото и одна кнопка. Полка и артикул не меняются. «Обоим» — карточка подойдёт обоим адресатам этой полки.</p>' +
+        '<div class="who-markup-shelves">' + this.WHO_MARKUP_SHELVES.map((shelf) => {
+          const all = this.whoMarkupQueue(shelf.id, true);
+          const left = this.whoMarkupQueue(shelf.id, false).length;
+          return '<button type="button" class="who-markup-shelf' + (left ? '' : ' is-done') + '" onclick="app.startWhoMarkupShelf(\'' + shelf.id.replace(/'/g, '') + '\')">' +
+            '<strong>' + this.escapeHtml(shelf.label) + '</strong>' +
+            '<span>' + (left ? ('осталось ' + left + ' из ' + all.length) : ('все ' + all.length + ' размечены')) + '</span></button>';
+        }).join('') + '</div>';
+      return;
+    }
+    const shelf = this.WHO_MARKUP_SHELVES.find((row) => row.id === this._whoMarkup.shelf);
+    const queue = this.whoMarkupQueue(shelf.id, this._whoMarkup.includeMarked);
+    if (this._whoMarkup.index > queue.length) this._whoMarkup.index = queue.length;
+    const p = queue[this._whoMarkup.index];
+    if (title) title.textContent = shelf.label;
+    if (!p) {
+      body.innerHTML = '<p class="who-markup-lead">На этой полке не осталось карточек без пометки.</p>' +
+        '<div class="who-markup-nav"><button type="button" onclick="app.whoMarkupBackToShelves()">К полкам</button>' +
+        '<button type="button" onclick="app.whoMarkupToggleMarked()">Показать уже размеченные</button></div>';
+      return;
+    }
+    const photo = this.whoMarkupPhoto(p);
+    const shelfMark = String(p?.client_options?.shelf_who || '').trim();
+    const marks = [...new Set([shelfMark].concat(this.whoMarkupLabels(p)).filter((name) => name && this.WHO_MARKUP_MARKS.includes(name)))];
+    body.innerHTML =
+      '<p class="who-markup-progress">' + (this._whoMarkup.index + 1) + ' из ' + queue.length +
+        (this._whoMarkup.includeMarked ? ' · вместе с уже размеченными' : ' · без пометки') + '</p>' +
+      (photo ? '<img class="who-markup-photo" src="' + this.escapeHtml(photo) + '" alt=""/>' : '<div class="who-markup-photo"></div>') +
+      '<div class="who-markup-meta"><strong>' + this.escapeHtml(p.title || 'Без названия') + '</strong>' +
+      '<small>' + this.escapeHtml(p.article || 'без артикула') + ' · ' + this.escapeHtml(p.category || '') +
+      (p.age_group ? ' · ' + this.escapeHtml(p.age_group) : '') +
+      (marks.length ? ' · сейчас: ' + this.escapeHtml(marks.join(', ')) : '') + '</small></div>' +
+      '<div class="who-markup-actions">' + shelf.picks.map((row, i) =>
+        '<button type="button" class="' + (row[1] === 'Универсальные' ? 'is-both' : '') + '" onclick="app.saveWhoMarkup(\'' + row[1] + '\')">' +
+        this.escapeHtml(row[0]) + '</button>'
+      ).join('') + '</div>' +
+      '<div class="who-markup-nav">' +
+        '<button type="button" onclick="app.whoMarkupStep(-1)"' + (this._whoMarkup.index <= 0 ? ' disabled' : '') + '>Назад</button>' +
+        '<button type="button" onclick="app.whoMarkupStep(1)">Пропустить</button>' +
+        '<button type="button" onclick="app.whoMarkupUndo()"' + (this._whoMarkup.last ? '' : ' disabled') + '>Отменить последнюю</button>' +
+        '<button type="button" onclick="app.whoMarkupToggleMarked()">' + (this._whoMarkup.includeMarked ? 'Только без пометки' : 'Уже размеченные') + '</button>' +
+        '<button type="button" onclick="app.whoMarkupBackToShelves()">К полкам</button>' +
+      '</div>';
+  },
+
+  startWhoMarkupShelf(shelf) {
+    if (!this._whoMarkup) return;
+    this._whoMarkup.shelf = shelf;
+    this._whoMarkup.index = 0;
+    this._whoMarkup.includeMarked = false;
+    this.paintWhoMarkup();
+  },
+
+  whoMarkupBackToShelves() {
+    if (!this._whoMarkup) return;
+    this._whoMarkup.shelf = '';
+    this._whoMarkup.index = 0;
+    this.paintWhoMarkup();
+  },
+
+  whoMarkupToggleMarked() {
+    if (!this._whoMarkup) return;
+    this._whoMarkup.includeMarked = !this._whoMarkup.includeMarked;
+    this._whoMarkup.index = 0;
+    this.paintWhoMarkup();
+  },
+
+  whoMarkupStep(dir) {
+    if (!this._whoMarkup || !this._whoMarkup.shelf) return;
+    const queue = this.whoMarkupQueue(this._whoMarkup.shelf, this._whoMarkup.includeMarked);
+    const next = this._whoMarkup.index + dir;
+    if (next < 0 || next >= queue.length) return;
+    this._whoMarkup.index = next;
+    this.paintWhoMarkup();
+  },
+
+  whoMarkupNextTags(p, choice) {
+    const drop = ['Для мальчика', 'Для девочки', 'Для него', 'Для неё', 'Универсальные'];
+    const tags = (Array.isArray(p.tags) ? p.tags : []).map((t) => String(t || '').trim()).filter(Boolean)
+      .filter((t) => !drop.includes(t));
+    tags.push(choice);
+    return [...new Set(tags)];
+  },
+
+  async saveWhoMarkup(choice) {
+    if (!this._whoMarkup || this._whoMarkup.busy || !this._whoMarkup.shelf) return;
+    const shelf = this._whoMarkup.shelf;
+    const queue = this.whoMarkupQueue(shelf, this._whoMarkup.includeMarked);
+    const p = queue[this._whoMarkup.index];
+    if (!p || !p.id || p._snapshotOnly) {
+      this.toast('Эту карточку сейчас нельзя сохранить', 'error');
+      return;
+    }
+    const prevTags = Array.isArray(p.tags) ? p.tags.slice() : [];
+    const prevOpts = p.client_options && typeof p.client_options === 'object' ? { ...p.client_options } : {};
+    const nextOpts = { ...prevOpts, shelf_who: choice };
+    this._whoMarkup.busy = true;
+    try {
+      await this.putProductFields(p.id, { client_options: nextOpts });
+      p.client_options = nextOpts;
+      this._whoMarkup.last = { id: p.id, tags: prevTags, client_options: prevOpts, shelf: shelf };
+      if (p.status === 'published') this.markStorefrontDirty('updated');
+      const fresh = this.whoMarkupQueue(shelf, this._whoMarkup.includeMarked);
+      if (this._whoMarkup.includeMarked) this._whoMarkup.index = Math.min(this._whoMarkup.index + 1, fresh.length);
+      else if (this._whoMarkup.index > fresh.length) this._whoMarkup.index = fresh.length;
+      this.paintWhoMarkup();
+    } catch (e) {
+      this.toast('Не удалось сохранить пометку: ' + e.message, 'error');
+    } finally {
+      if (this._whoMarkup) this._whoMarkup.busy = false;
+    }
+  },
+
+  async whoMarkupUndo() {
+    const last = this._whoMarkup?.last;
+    if (!last || this._whoMarkup.busy) return;
+    const p = (this.products || []).find((row) => String(row.id) === String(last.id));
+    if (!p) return;
+    this._whoMarkup.busy = true;
+    try {
+      await this.putProductFields(p.id, { tags: last.tags, client_options: last.client_options || {} });
+      p.tags = last.tags.slice();
+      p.client_options = { ...(last.client_options || {}) };
+      this._whoMarkup.last = null;
+      this._whoMarkup.shelf = last.shelf;
+      this._whoMarkup.includeMarked = true;
+      const queue = this.whoMarkupQueue(last.shelf, true);
+      const at = queue.findIndex((row) => String(row.id) === String(p.id));
+      this._whoMarkup.index = at >= 0 ? at : 0;
+      if (p.status === 'published') this.markStorefrontDirty('updated');
+      this.paintWhoMarkup();
+    } catch (e) {
+      this.toast('Не удалось отменить: ' + e.message, 'error');
+    } finally {
+      if (this._whoMarkup) this._whoMarkup.busy = false;
+    }
+  },
+
+  onWhoMarkupKey(e) {
+    if (!this._whoMarkup) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      this.closeWhoMarkup();
+      return;
+    }
+    if (!this._whoMarkup.shelf || this._whoMarkup.busy) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.whoMarkupStep(1);
+      return;
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.whoMarkupStep(-1);
+      return;
+    }
+    const shelf = this.WHO_MARKUP_SHELVES.find((row) => row.id === this._whoMarkup.shelf);
+    const n = Number(e.key);
+    if (shelf && n >= 1 && n <= shelf.picks.length) {
+      e.preventDefault();
+      this.saveWhoMarkup(shelf.picks[n - 1][1]);
     }
   },
 

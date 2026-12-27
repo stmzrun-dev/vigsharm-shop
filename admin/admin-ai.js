@@ -1771,6 +1771,7 @@ Object.assign(app, {
         cb.closest('.chip')?.classList.toggle('is-on', cb.checked);
         this.syncBouquetTypeFromReviewChip?.(cb, containerId, sourceSelector);
         this.applyManualShelfChoice?.(cb.value, cb.checked);
+        this.renderShelfWhoPicks?.();
         this.renderAiReviewTagsSummary?.();
         this.scheduleSaveActiveStudioDraft?.();
       });
@@ -1883,11 +1884,13 @@ Object.assign(app, {
 
     const deferred = (typeof DEFERRED_TYPE_TAGS !== 'undefined' && DEFERRED_TYPE_TAGS) || ['Шар-сюрприз'];
     const typeTags = ((typeof TAGS !== 'undefined' && TAGS.type) || []).filter((t) => !deferred.includes(t) && t !== 'Напольные композиции');
-    const whoTags = (TAGS?.forWho || []).filter((t) => t !== 'Универсальные');
+    const whoTags = (TAGS?.forWho || []).slice();
     this.renderAiReviewTagGroup?.('ai-review-tags-for-who', whoTags, '#tags-for-who');
     this.renderAiReviewTagGroup?.('ai-review-tags-occasion', TAGS?.occasion || [], '#tags-occasion');
     this.renderAiReviewTagGroup?.('ai-review-tags-dates', TAGS?.dates || [], '#tags-dates');
     this.renderAiReviewTagGroup?.('ai-review-tags-type', typeTags, '#tags-type');
+    this._shelfWhoPick = String(this.currentProduct?.client_options?.shelf_who || this._shelfWhoPick || '').trim();
+    this.renderShelfWhoPicks?.();
     this.renderAiReviewTagsSummary?.();
     this.syncRequiredFieldHighlights?.();
 
@@ -1956,10 +1959,6 @@ Object.assign(app, {
         if (formCb) formCb.checked = cb.checked;
       });
     });
-    document.querySelectorAll('#tags-for-who input[value="Универсальные"]').forEach((cb) => {
-      cb.checked = false;
-    });
-
     const showEl = document.getElementById('show-on-site');
     // при публикации выставится отдельно; в оверлее галочки нет
     void showEl;

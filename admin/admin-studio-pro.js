@@ -58,8 +58,17 @@ Object.assign(app, {
     return scene === 'unit_balloon' && this.getUnitBalloonType?.() === 'walker';
   },
 
+  /** Парящие: леска и грузик на полу — кадр как у сцены «Пол». */
+  isFloatOnFloor(scene) {
+    return scene === 'unit_balloon' && this.getUnitBalloonType?.() === 'float';
+  },
+
+  isUnitOnFloor(scene) {
+    return this.isWalkerOnFloor(scene) || this.isFloatOnFloor(scene);
+  },
+
   isWallOnlyScene(scene) {
-    if (this.isWalkerOnFloor(scene)) return false;
+    if (this.isUnitOnFloor(scene)) return false;
     return ['wall_only', 'unit_balloon', 'handheld_bouquet'].includes(scene);
   },
 
@@ -250,7 +259,7 @@ Object.assign(app, {
 
     const posKey = scene === 'photozone'
       ? ((this.getPhotozoneType?.() || 'frame') === 'easel' ? 'photozone_easel' : 'photozone_frame')
-      : (this.isWalkerOnFloor?.(scene) ? 'floor' : scene);
+      : (this.isUnitOnFloor?.(scene) ? 'floor' : scene);
     const config = positioning[posKey] || positioning[scene] || positioning.floor;
     const aspectRatio = productWidth / productHeight;
     let drawWidth = canvasSize * config.targetWidth;
@@ -1415,6 +1424,8 @@ Object.assign(app, {
         ? '✋ Manus: AI переснимает букет — стена + рука...'
         : this.isWalkerOnFloor?.(scene)
           ? '🪵 Ходячая фигура: стена + пол, как напольная...'
+        : this.isFloatOnFloor?.(scene)
+          ? '🎈 Парящий шар: леска, грузик и пол...'
           : scene === 'ceiling'
           ? '☁️ Потолок: связка сверху, линия потолка, без пола...'
           : scene === 'table'

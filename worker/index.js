@@ -2399,6 +2399,15 @@ function isWalkerOnFloor(scene, opts) {
   return scene === 'unit_balloon' && opts?.unit_type === 'walker';
 }
 
+/** Парящий шар: леска, мелкие шарики и грузик на полу — кадр с полом, не «только стена». */
+function isFloatOnFloor(scene, opts) {
+  return scene === 'unit_balloon' && opts?.unit_type === 'float';
+}
+
+function isUnitOnFloor(scene, opts) {
+  return isWalkerOnFloor(scene, opts) || isFloatOnFloor(scene, opts);
+}
+
 function baublePoseOf(opts) {
   return opts?.bauble_pose === 'box' || opts?.bauble_pose === 'scatter' ? opts.bauble_pose : 'tree';
 }
@@ -2577,7 +2586,7 @@ FORBIDDEN: floor, baseboard, laminate, drop-ceiling tiles, ceiling grid, lamps, 
 OUTPUT: one square 1:1 catalog photo — the same hanging set under a plain studio ceiling line, beige-grey wall below, no floor.`;
   }
 
-  if (isWallOnlyScene(scene) && !isWalkerOnFloor(scene, opts)) {
+  if (isWallOnlyScene(scene) && !isUnitOnFloor(scene, opts)) {
     const unit = scene === 'unit_balloon';
     return `Rephotograph this VigSharm balloon product for a square catalog card — Manus style: one REAL photograph shot by a professional product photographer in a commercial catalog studio (NOT a cutout/sticker composite, NOT a phone snap in a dark room).
 
@@ -2841,6 +2850,37 @@ ${forbidden}
 OUTPUT: one square 1:1 professional catalog photo — balloon figure LARGE, perfectly VERTICAL, near the wall on LIGHT pale-oak laminate (no table, no invented feet balloons), natural catalog light, human scale ≥1 m.`;
   }
 
+  if (isFloatOnFloor(scene, opts)) {
+    return `Edit this FLOATING BALLOON photo (парящий шар) for a square VigSharm catalog card. Change ONLY the room and lighting. Do not rebuild the product.
+
+PRODUCT — the whole strand is the product:
+- Large helium balloon, a thin fishing line (леска) down from its knot, small balloons tied along that line, and a weight (грузик) on the floor
+- KEEP the fishing line. It must stay slightly visible: a thin clear or pale-grey thread against the wall, from the large balloon down to the weight — like a real photo of this product, not a thick ribbon and not erased
+- Small balloons stay tied on that same line, same count and places as the source
+- If the source shows several strands, keep every strand, every line, every small balloon, and every weight
+- Do NOT leave balloons hanging in empty air with no line. Do NOT replace the fishing line with a satin ribbon. Do NOT invent extra strands or extra small balloons
+
+${lock}
+
+${logoClean}
+
+${peopleClean}
+
+ROOM — use the SECOND reference: warm beige-grey wall, white baseboard, LIGHT pale-oak laminate.
+- The weight stands on the laminate. Soft contact shadow only under the weight
+- Show the floor. Do NOT crop to a wall-only frame and do NOT put the large balloon on the floor
+- Remove furniture, tables, chairs, chandelier, people, venue walls, watermarks, and packaging badges
+- The full strand fills most of the frame height: large balloon toward the top, weight toward the bottom, line visible between them
+
+${brightLight}
+
+${brightFloor}
+
+FORBIDDEN: erased fishing line, balloons floating with no line, thick ribbon instead of леска, wall-only crop with no floor, furniture, people, extra balloons, changed colors, plastic CGI.
+
+OUTPUT: one square 1:1 catalog photo — same floating balloon strand, fishing line slightly visible, weight on the studio floor.`;
+  }
+
   const walkerNote = isWalkerOnFloor(scene, opts) ? `WALKING FOIL FIGURE (подтип «Ходячие», сцена поштучно):
 - ONE walking foil figure. It STANDS ON THE FLOOR on its own feet or cardboard base — same room as a floor composition: warm beige-grey wall, white baseboard, LIGHT laminate.
 - Feet / base touch the laminate. Soft contact shadow only under the feet. Do NOT float the figure on a wall-only background and do NOT crop the floor away.
@@ -2863,6 +2903,7 @@ Use the SECOND reference image as the real VigSharm studio environment — match
 
 WHAT MOVES INTO THE STUDIO — product only:
 - Carry ONLY the product: balloons, ribbons, balloon weights that belong to those balloons, and a gift / surprise box when it is part of the composition (printed birthday box, open lid with balloons).
+- A thin fishing line (леска) is PRODUCT when the source has it. Keep it slightly visible from the balloon down to its weight. Do not erase the line as a scratch or a room prop, and do not leave those balloons hanging with no line. Small balloons tied on that line stay on the line.
 - Room props are NOT product. DELETE them in place — do NOT translate them with the composition: vase, glass, dried flowers, pampas grass, houseplant, random object on the floor, decor that is not tied to the balloons.
 - Hang-tags / бирки: do not move them. Erase each tag where it already hangs (ribbon or balloon underneath) OR leave it pixel-locked on the SAME balloon. FORBIDDEN: a tag in a new position, on a different balloon, or dangling in empty space.
 
@@ -2935,6 +2976,15 @@ KEEP exactly: balloon count, colors, prints, ribbons, inscription, and the fill 
 Do not add balloons.`.trim();
   }
   const walkerFloor = isWalkerOnFloor(scene, opts);
+  const floatFloor = isFloatOnFloor(scene, opts);
+  if (floatFloor) {
+    return `Edit this floating balloon photo. Change only the room. Keep the product.
+
+Large balloon, thin fishing line down to a weight, small balloons tied on that line. KEEP the fishing line slightly visible from the balloon to the weight. Do not erase the line. Do not leave balloons floating with no line. Do not turn the line into a ribbon.
+Room from the SECOND reference: beige-grey wall, white baseboard, light laminate. Weight stands on the floor. Remove furniture and people.
+Square 1:1, real photo.
+KEEP balloon count, colors, line, small balloons, and weight.`.trim();
+  }
   const wallRoom = ['wall_only', 'unit_balloon', 'handheld_bouquet'].includes(scene) && !walkerFloor;
   const room = wallRoom
     ? 'Replace the room with the SECOND reference: warm light beige-grey studio WALL only. No floor, no baseboard, no laminate.'
@@ -2969,9 +3019,12 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const ceiling = scene === 'ceiling';
   const table = scene === 'table';
   const tableHint = '\n\nTABLE SCENE: the SECOND reference includes a round pale-oak side table. KEEP that exact table (top, four legs, position in the frame). Sit the product centered on the tabletop. Do NOT remove the table. Do NOT put the product on the floor. Do NOT invent another table.';
-  const wallOnly = ceiling || (['wall_only', 'unit_balloon', 'handheld_bouquet'].includes(scene) && !isWalkerOnFloor(scene, opts));
+  const floatFloor = isFloatOnFloor(scene, opts);
+  const wallOnly = ceiling || (['wall_only', 'unit_balloon', 'handheld_bouquet'].includes(scene) && !isUnitOnFloor(scene, opts));
   const wallHint = '\n\nTarget room: VigSharm studio wall from the SECOND reference — warm light beige-grey plaster, natural catalog softbox daylight (not overexposed wash). Copy reference wall tone; do NOT darken into taupe/muddy grey and do NOT blow out to pure white. NO invented mottled/smudged wall.';
-  const floorHint = '\n\nTarget FLOOR from the SECOND reference — LIGHT pale oak / light grey-beige laminate matching reference brightness. Place ONLY the product CLOSE to the white baseboard (short floor strip only — not mid-room): balloons, ribbons, their weights, and a gift/surprise box if it is part of the composition. DELETE room props in place — do NOT move them with the product: vase, glass, dried flowers, pampas grass, houseplant, random floor object. Hang-tags: erase in place or keep pixel-locked on the same balloon — NEVER relocate a tag. Soft contact shadows only under the original balloon base. REMOVE any table, stolik, glass table, stool, chair, wire stand or other furniture from the source — the existing balloon base sits directly on the laminate. A printed gift box that presents the balloons is PRODUCT, not furniture — keep it. Do NOT invent new balloons under the base. FORBIDDEN: dark brown/charcoal laminate; large empty floor toward the wall; keeping a table under the product; carrying a vase/pampas/stray object into the studio; a hang-tag moved to a new spot or another balloon; any real people/models in the frame. If source has a person posing with balloons: erase them completely, keep only the balloon product. If source has a mirror/vanity: remove it; count ONLY real balloons on the floor in front of the glass — NEVER copy balloons that exist only as mirror reflections (e.g. one real heart + reflection → output one heart). A foil heart touching the vanity frame is still ONE heart: one red weight on the real floor means ONE heart and ONE ribbon bundle. Do NOT split it into a pair while erasing the mirror. A foil digit beside a mirror is ONE digit: the shape inside the glass is a reflection even if it reads as another number (a side-view 6 looks like 1 — do NOT output 16) and even if the reflection shows a crown, flower base, and floor. A latex balloon seen only in the glass — a partial circle under the ivy or in the gap beside the digit — is a reflection: drop it, do not draw it as a full balloon. Shapes of balloons on a glossy floor are reflections too. Ivy on the frame and a potted plant next to the mirror are room props — erase them, do not move them into the studio.';
+  const floorHint = '\n\nTarget FLOOR from the SECOND reference — LIGHT pale oak / light grey-beige laminate matching reference brightness. Place ONLY the product CLOSE to the white baseboard (short floor strip only — not mid-room): balloons, ribbons, their weights, and a gift/surprise box if it is part of the composition. DELETE room props in place — do NOT move them with the product: vase, glass, dried flowers, pampas grass, houseplant, random floor object. Hang-tags: erase in place or keep pixel-locked on the same balloon — NEVER relocate a tag. Soft contact shadows only under the original balloon base. REMOVE any table, stolik, glass table, stool, chair, wire stand or other furniture from the source — the existing balloon base sits directly on the laminate. A printed gift box that presents the balloons is PRODUCT, not furniture — keep it. Do NOT invent new balloons under the base. FORBIDDEN: dark brown/charcoal laminate; large empty floor toward the wall; keeping a table under the product; carrying a vase/pampas/stray object into the studio; a hang-tag moved to a new spot or another balloon; any real people/models in the frame. If source has a person posing with balloons: erase them completely, keep only the balloon product. If source has a mirror/vanity: remove it; count ONLY real balloons on the floor in front of the glass — NEVER copy balloons that exist only as mirror reflections (e.g. one real heart + reflection → output one heart). A foil heart touching the vanity frame is still ONE heart: one red weight on the real floor means ONE heart and ONE ribbon bundle. Do NOT split it into a pair while erasing the mirror. A foil digit beside a mirror is ONE digit: the shape inside the glass is a reflection even if it reads as another number (a side-view 6 looks like 1 — do NOT output 16) and even if the reflection shows a crown, flower base, and floor. A latex balloon seen only in the glass — a partial circle under the ivy or in the gap beside the digit — is a reflection: drop it, do not draw it as a full balloon. Shapes of balloons on a glossy floor are reflections too. Ivy on the frame and a potted plant next to the mirror are room props — erase them, do not move them into the studio. A thin fishing line (леска) is PRODUCT: keep it slightly visible from the balloon to its weight. Do NOT erase the line.';
+  const floatHint = '\n\nFLOATING BALLOON: keep the thin fishing line slightly visible from each large balloon down to its weight on the laminate. Small balloons stay tied on that line. Do NOT erase the line. Do NOT leave balloons hanging in empty air. Do NOT put the large balloon on the floor. The weight stands on the laminate. Remove furniture, people, and the original room.';
+  const floorishHint = floatFloor ? floatHint : floorHint;
   const surpriseHang = scene === 'surprise' && opts?.surprise_pose === 'hang';
   const ceilingHint = ceiling
     ? '\n\nCEILING HANG: copy the SECOND reference room — narrow plain ceiling band at the top, beige-grey wall below, no floor. Highest balloons meet that ceiling line. Ribbons may leave the top edge. NO floor, NO baseboard, NO laminate, NO tiles, NO lamps. Do NOT copy brick or a drop ceiling from the source. Do NOT stand the product on a floor and do NOT center it mid-wall.'
@@ -2994,7 +3047,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
       ? baubleHint
       : (scene === 'surprise'
       ? (wallHint + surpriseHint)
-      : (ceiling ? (wallHint + ceilingHint) : (table ? (wallHint + tableHint) : (wallOnly ? wallHint : (wallHint + floorHint)))));
+      : (ceiling ? (wallHint + ceilingHint) : (table ? (wallHint + tableHint) : (wallOnly ? wallHint : (wallHint + floorishHint)))));
   const withRef = (input) => (keepBg ? input : { ...input, reference_image: referenceUrl });
   const asInput = (input) => (storyFrame ? input : withRef(input));
   const storyFrame = opts.frame === 'story' || aspect === '9:16';
@@ -3015,7 +3068,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const attempts = [];
 
   const pushBanana = () => {
-    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorHint)))));
+    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorishHint)))));
     attempts.push({
       model: 'image/nano-banana-2',
       input: asInput({
@@ -3066,7 +3119,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
       });
       return attempts;
     }
-    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorHint)))));
+    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorishHint)))));
     const pair = !keepBg && referenceUrl;
     attempts.push({
       model: 'image/nano-banana-pro',
@@ -3085,7 +3138,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   // Last chance after Pro and chat. nano-banana-2 and Flux reject this studio text
   // over 5000 characters. Sunburst and GPT Image 2 still take it whole — same request as the first shot.
   if (prefer === 'banana' || prefer === 'fast') {
-    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorHint)))));
+    const bananaExtra = scene === 'bauble' ? baubleHint : (keepBg ? '' : (scene === 'surprise' ? surpriseHint : (ceiling ? ceilingHint : (table ? tableHint : (wallOnly ? '' : floorishHint)))));
     const full = prompt + bananaExtra;
     if (full.length > 5000) {
       console.log('[Studio Rephotograph] banana prompt chars=', full.length, 'full text → sunburst/gpt');
@@ -3168,7 +3221,7 @@ async function handleStudioRephotograph(request, env) {
       : (body.prefer === 'pro' ? 'pro'
         : (body.prefer === 'pro-chat' ? 'pro-chat' : 'quality')));
   const photozone_type = body.photozone_type === 'easel' ? 'easel' : 'frame';
-  const unit_type = body.unit_type === 'walker' ? 'walker' : '';
+  const unit_type = body.unit_type === 'walker' || body.unit_type === 'float' ? body.unit_type : '';
   const bouquet_type = body.bouquet_type === 'flowers' ? 'flowers' : '';
   const surprise_pose = body.surprise_pose === 'hang' ? 'hang' : (scene === 'surprise' ? 'stand' : '');
   const bauble_pose = body.bauble_pose === 'box' || body.bauble_pose === 'scatter'
@@ -3189,11 +3242,11 @@ async function handleStudioRephotograph(request, env) {
 
   let prompt = buildRephotographPrompt(scene, { photozone_type, unit_type, bouquet_type, surprise_pose, bauble_pose });
   if (frame === 'post') {
-    prompt += '\n\nOUTPUT 4:5 portrait. Keep the ENTIRE balloon arrangement fully inside the frame: every balloon, digit, character and ribbon tip complete, with studio wall visible around the set. Do not crop, do not zoom in, do not cut off any balloon.';
+    prompt += '\n\nOUTPUT 4:5 portrait. Keep the ENTIRE balloon arrangement fully inside the frame: every balloon, digit, character, ribbon tip, fishing line and weight complete, with studio wall visible around the set. Do not crop, do not zoom in, do not cut off any balloon.';
   } else if (frame === 'story' && scene === 'wall_only') {
     prompt = 'This photo is already the finished VigSharm studio card. Output 9:16. Copy the balloons, digits, lettering, and ribbons. Do not rebuild them. Circles stay circles. Do not squash or stretch any balloon. Make the arrangement larger, so the blank wall above it is modest. Every balloon stays fully inside the frame. A slim strip of the same studio wall remains visible on the left and on the right. Do not touch either side edge with a balloon. Do not leave a wide empty wall on only one side. Do not lengthen, continue, or redraw ribbons. Keep each ribbon the same length and the same curls as in this photo. Shift the whole arrangement down until those existing ribbon tips cross the bottom edge. The wall under the ribbons must not remain. Do not cut a balloon to do this. Extra frame height is studio wall above the balloons. Do not bring back the old room, flowers, or furniture.';
   } else if (frame === 'story') {
-    prompt = 'This photo is already the finished VigSharm studio card. Output 9:16. Do not rebuild the balloons, digits, lettering, or ribbons. Keep the product and the studio already in this photo. Do not restore flowers, furniture, or colors from an older room, including the view through a digit hole. Do not add a large empty floor. Do not crop the product.';
+    prompt = 'This photo is already the finished VigSharm studio card. Output 9:16. Do not rebuild the balloons, digits, lettering, ribbons, or fishing line. Keep the product and the studio already in this photo. Do not restore flowers, furniture, or colors from an older room, including the view through a digit hole. Do not add a large empty floor. Do not crop the product.';
   }
   if (prefer === 'pro-chat') {
     if (keepBg || !reference_url) {

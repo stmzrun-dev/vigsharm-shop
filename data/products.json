@@ -583,7 +583,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -593,8 +595,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg"
@@ -602,7 +603,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6734a560-f0c9-4b2a-beba-06376f36b0ae.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/09f66f21-2280-480c-be30-79308d7203b4.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8688bc5b-2b14-49ed-bb53-a72964048462.webp"
     },
     {
       "id": "7b063d68-5ac1-48b1-9890-ccae3343aec5",
@@ -1740,7 +1741,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -1750,8 +1753,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/d787675b-6aa8-4f71-8916-18889af014cb.jpg"
@@ -1759,7 +1761,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d787675b-6aa8-4f71-8916-18889af014cb.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/cf074023-b331-4978-a0f1-314221fd497c.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f7073840-e945-41b2-b95a-b1d58ae5e446.webp"
     },
     {
       "id": "ded2612e-444c-4376-8cfa-93a071dd65b3",
@@ -41483,7 +41485,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Универсальные",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -41493,8 +41497,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 2
-        },
-        "shelf_who": "Универсальные"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/68ee8741-fe20-434d-835f-e36fb171efb9.jpg"
@@ -41502,7 +41505,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/68ee8741-fe20-434d-835f-e36fb171efb9.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/62dcece5-65fe-4913-b718-00e6ced0141c.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/18bccafb-df9e-4c6a-b4a0-f30faa1765a4.webp"
     },
     {
       "id": "e3ed7059-5d38-49f8-94e8-0e7b34f7a77c",
@@ -45519,14 +45522,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/01914563-b9ef-4ab5-b418-b57a0ae4e3a7.jpg"
@@ -45534,7 +45538,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/01914563-b9ef-4ab5-b418-b57a0ae4e3a7.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b690bbf4-edb0-469b-ab7a-d9f9dc02c8eb.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b1d24b5f-a2d2-4619-8d3c-6f3b95405b7f.webp"
     },
     {
       "id": "d8b26432-674a-4efb-8feb-58ac48fc49bc",
@@ -55224,7 +55228,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -55234,8 +55240,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/2461d31b-09b7-41e9-adbd-23a297215be0.jpg"
@@ -55243,7 +55248,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2461d31b-09b7-41e9-adbd-23a297215be0.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/91064bef-ae27-4ffb-a4d7-bbfc6b22aa4d.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/358aa81d-4461-4a34-9375-2a70725444bd.webp"
     },
     {
       "id": "901665f3-fe3f-4855-8fdf-feff72c95353",
@@ -55567,14 +55572,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для неё",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для неё"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/5cace656-373c-43ee-a63c-661b3fe76f53.png"
@@ -55582,7 +55588,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5cace656-373c-43ee-a63c-661b3fe76f53.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/152df9e9-1de7-45d3-a9f9-22a2ce820a7c.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1d5857a9-c100-470e-bef5-722b4f149b54.webp"
     },
     {
       "id": "ceefe451-1b5b-4cf9-b708-c6f6882fbf15",
@@ -55611,14 +55617,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/ae16aa12-f07f-4a9f-b237-52026c3618b5.png"
@@ -55626,7 +55633,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/ae16aa12-f07f-4a9f-b237-52026c3618b5.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/44a34677-b53a-481d-8a27-4de686fedb07.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b7e937e3-47aa-4d6c-be7e-097fec23793c.webp"
     },
     {
       "id": "9c22af8a-a722-4b38-a311-6a299921c93d",
@@ -55653,14 +55660,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b49a7bb0-c274-4dfe-b936-f48e929b97a3.png"
@@ -55668,7 +55676,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b49a7bb0-c274-4dfe-b936-f48e929b97a3.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/3c8e91d5-a99a-4c7d-903f-1e92fb21cfe5.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5148ca36-dd48-4d70-b343-863cf2763bd4.webp"
     },
     {
       "id": "60212e5f-d9ee-4a75-a568-8064b0c0a603",
@@ -55695,7 +55703,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -55705,8 +55715,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/36941f0d-c187-4bfb-9634-ae2b8be8280f.png"
@@ -55714,7 +55723,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/36941f0d-c187-4bfb-9634-ae2b8be8280f.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7da2751a-7516-4096-ac6c-99b0cf9e12f2.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8eea9a66-f3fb-4a1e-9342-0f114fce761f.webp"
     },
     {
       "id": "828bf927-4d39-4cae-837a-f9bde44fd692",
@@ -55742,9 +55751,10 @@
         "personal_inscription": false,
         "photozone_rental": true,
         "photozone_type": "frame",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
-          "item": "Каркас фотозоны",
+          "item": "Каркас фотозоны и круг из полистирола",
           "days": 3,
           "keep_price_delta": 500
         }
@@ -55754,7 +55764,8 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/25f16d49-7934-43cb-9152-bec5efaa39e1.png",
       "status": "published",
-      "show_on_site": true
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/97a72121-c62d-4691-8f27-95f7a7300a6c.webp"
     },
     {
       "id": "1662fd4e-f7ce-40d6-90bf-7e18059c6c6c",
@@ -55827,7 +55838,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -55837,8 +55850,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/8eb199ff-16a2-4f33-9ad7-c9861ffddcc4.png"
@@ -55846,7 +55858,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/8eb199ff-16a2-4f33-9ad7-c9861ffddcc4.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/43bdcf09-0f5f-4e0f-9c92-a6a6fd7075d9.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a2e37f51-7cec-4489-a7ea-3ca4bfe64141.webp"
     },
     {
       "id": "415168d4-ed23-463c-bb37-625a382d1412",
@@ -55919,14 +55931,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Универсальные",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Универсальные"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c2e403e1-c41c-45b2-a1b7-f676cc2e832f.png"
@@ -55934,7 +55947,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c2e403e1-c41c-45b2-a1b7-f676cc2e832f.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/caf16c46-eba2-4b2a-8817-3c5d83768e00.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/81d1f8a2-35b7-4e1d-a556-0afcb48240d4.webp"
     },
     {
       "id": "d9fa6d5a-8986-44c8-9957-602a578d8cc8",
@@ -55962,14 +55975,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/63df6d62-3414-4ef9-aed5-47ec2d537f90.png"
@@ -55977,7 +55991,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/63df6d62-3414-4ef9-aed5-47ec2d537f90.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/88581fcc-1c86-48e4-9089-e384d8a3acab.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/97c9d457-cf2c-47c8-83d0-a40f9a012933.webp"
     },
     {
       "id": "816d2834-87c5-4aaa-bcd8-103f5a71bdf1",
@@ -58619,7 +58633,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -58629,8 +58645,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/3dfc936d-1d32-46cf-ba22-9388fa6f1c47.png"
@@ -58638,7 +58653,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/3dfc936d-1d32-46cf-ba22-9388fa6f1c47.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/af7e3fe0-d70f-4796-a8d0-e97fa6f25581.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e1265c22-9b3d-4a92-9d5b-49d19adb1b16.webp"
     },
     {
       "id": "1068b0a6-b003-4592-b79f-d68b0413bf2d",
@@ -58667,14 +58682,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/820c24e4-2443-425e-8354-b99149bee9e2.png"
@@ -58682,7 +58698,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/820c24e4-2443-425e-8354-b99149bee9e2.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/4cf544eb-df26-453c-991b-d6f60c532a8a.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e8ce7aa9-a11f-4298-9278-5786b5d020c7.webp"
     },
     {
       "id": "9ef9888a-718c-46ef-b061-77146401ba2e",
@@ -58749,14 +58765,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/b53024bd-f3be-4d89-bb6a-eb9ce37230b9.png"
@@ -58764,7 +58781,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b53024bd-f3be-4d89-bb6a-eb9ce37230b9.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/886a83bc-48c8-4dee-870f-7c209adefbd3.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c0486b7b-b718-4721-9af3-943f54407956.webp"
     },
     {
       "id": "2ac24320-446a-4ad3-9326-1396973886ed",
@@ -58867,14 +58884,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7b520b4c-b990-43ba-a925-546bdc25ec5b.png"
@@ -58882,7 +58900,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7b520b4c-b990-43ba-a925-546bdc25ec5b.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e734cfd6-31ed-4ee2-a1f2-002b5a12f74e.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/9fab54e5-7fe1-49dc-bd11-c5f7dd5a53b6.webp"
     },
     {
       "id": "0166dbb7-2da2-4808-878c-f74ccb9fe9ca",
@@ -59157,7 +59175,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для мальчика",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -59167,8 +59187,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для мальчика"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/de2dbb2b-3f4e-4295-bd3c-fe1ecd5a1e7e.jpg"
@@ -59176,7 +59195,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/de2dbb2b-3f4e-4295-bd3c-fe1ecd5a1e7e.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/96e03e24-e3a3-4c83-bd66-34076b0a91f3.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c23e058e-e3a4-44cb-9f92-3ee4fe58edae.webp"
     },
     {
       "id": "a340189b-0189-4ec9-ba10-73237cf7c959",
@@ -59753,7 +59772,9 @@
         "number_choice": true,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
@@ -59763,8 +59784,7 @@
         "digit_choice": {
           "enabled": true,
           "count_on_photo": 1
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/c7878c00-fdeb-4bd4-8b48-647836d68d16.png"
@@ -59772,7 +59792,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c7878c00-fdeb-4bd4-8b48-647836d68d16.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b23ce4d6-a2e0-44e1-a1f0-748b812b49a1.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b4ace3ef-3f2b-4e27-8fbf-e83d68fbedf3.webp"
     },
     {
       "id": "0be64ab3-0e4e-4f80-b944-5cb3eb982b26",
@@ -59801,14 +59821,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/97b97341-fdeb-4e12-be75-5324712e263e.png"
@@ -59816,7 +59837,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/97b97341-fdeb-4e12-be75-5324712e263e.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5af74e3e-cca2-4d19-94cb-3217d434301a.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/ac08a838-f97c-4d49-929c-0b9cd2f2acf1.webp"
     },
     {
       "id": "19d37ecc-28d5-44b4-8200-702904d0c6f5",
@@ -59918,14 +59939,15 @@
         "number_choice": false,
         "personal_inscription": false,
         "photozone_rental": true,
+        "shelf_who": "Для него",
         "photozone_type": "frame",
+        "inscription_surface": "banner",
         "rental": {
           "enabled": true,
-          "item": "Каркас фотозоны",
+          "item": "Каркас фотозоны и баннер",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для него"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/7f6d3c65-be5f-4741-bacc-34584fdbc3d9.png"
@@ -59933,7 +59955,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7f6d3c65-be5f-4741-bacc-34584fdbc3d9.png",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/397722f6-6996-4bcc-8b07-d3fd038ccfae.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c5caf2ee-bebb-4997-9db2-582f5f37dbe9.webp"
     },
     {
       "id": "ae0f8c1f-49f0-4f98-ba52-d35257f8a4ab",

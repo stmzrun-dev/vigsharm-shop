@@ -176,8 +176,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e7063f84-f26e-4516-9aae-e5f07ec712d5.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e7063f84-f26e-4516-9aae-e5f07ec712d5.jpg"
+      "show_on_site": true
     },
     {
       "id": "fee71d6f-975d-4037-9a64-4f74a9b0a505",
@@ -215,8 +214,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b4a75ba6-55d6-4b72-bbc9-8755419e09bd.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b4a75ba6-55d6-4b72-bbc9-8755419e09bd.jpg"
+      "show_on_site": true
     },
     {
       "id": "fc7a071b-cd96-436a-abeb-6b65cdcff783",
@@ -1446,8 +1444,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c8aeae20-3e7d-437e-9879-5452d3209338.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c8aeae20-3e7d-437e-9879-5452d3209338.jpg"
+      "show_on_site": true
     },
     {
       "id": "1b5c4438-6f52-4e11-a6a1-5a40e2129beb",
@@ -1680,8 +1677,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5f33d461-0455-4192-b28a-fe4e36b6d4d9.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5f33d461-0455-4192-b28a-fe4e36b6d4d9.jpg"
+      "show_on_site": true
     },
     {
       "id": "b2e0e5b9-63ef-48e2-8945-3185708a2570",
@@ -1755,8 +1751,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b3fd327-d586-4784-bfa1-06fbb4585382.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0b3fd327-d586-4784-bfa1-06fbb4585382.jpg"
+      "show_on_site": true
     },
     {
       "id": "f14a6116-ecde-4a24-a601-919c1888c36d",
@@ -2555,8 +2550,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/de152eca-1a79-4033-9e3b-68db56ad7426.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/de152eca-1a79-4033-9e3b-68db56ad7426.jpg"
+      "show_on_site": true
     },
     {
       "id": "d7bc2b23-38bf-47a0-9c47-8a9f8f4c11ab",
@@ -2824,8 +2818,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0ce55794-a423-4447-9b30-94c3fd3528f0.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0ce55794-a423-4447-9b30-94c3fd3528f0.jpg"
+      "show_on_site": true
     },
     {
       "id": "a0dfc2a9-056e-4e37-bf59-44ed7d27e91b",
@@ -3325,8 +3318,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b34fe44d-2dcd-493f-9832-02d3b6e1d5c3.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b34fe44d-2dcd-493f-9832-02d3b6e1d5c3.jpg"
+      "show_on_site": true
     },
     {
       "id": "3a85a359-096d-4024-af93-083a8c860408",
@@ -3487,8 +3479,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d7150819-9a2a-444d-acde-c036c92a48ed.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d7150819-9a2a-444d-acde-c036c92a48ed.jpg"
+      "show_on_site": true
     },
     {
       "id": "87945095-6a30-48e2-baf5-ea0595da0e04",
@@ -14697,7 +14688,8 @@
         "letter_ink": "light"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/a6c610d1-e3ec-4360-bac5-62247387ed39.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a6c610d1-e3ec-4360-bac5-62247387ed39.jpg",
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3bea46c7-d8db-4887-b6cc-10b255651cd9.jpg"
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a6c610d1-e3ec-4360-bac5-62247387ed39.jpg",
       "status": "published",
@@ -55567,8 +55559,7 @@
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/25f16d49-7934-43cb-9152-bec5efaa39e1.png",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/25f16d49-7934-43cb-9152-bec5efaa39e1.png"
+      "show_on_site": true
     },
     {
       "id": "1662fd4e-f7ce-40d6-90bf-7e18059c6c6c",

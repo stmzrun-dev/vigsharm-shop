@@ -27,14 +27,15 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": true,
+        "shelf_who": "Для девочки",
         "photozone_type": "easel",
+        "inscription_surface": "circle",
         "rental": {
           "enabled": true,
           "item": "Мольберт с кругом из полистирола",
           "days": 3,
           "keep_price_delta": 500
-        },
-        "shelf_who": "Для девочки"
+        }
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/0476fad2-b13b-4b98-bed4-42ac4ddb1c1e.jpg"
@@ -42,7 +43,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0476fad2-b13b-4b98-bed4-42ac4ddb1c1e.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0707925b-c346-4677-bbfa-fe5513e26a22.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a8eb7045-5d59-43c1-980f-93e6449a24c1.webp"
     },
     {
       "id": "52a13145-4aa9-4883-b143-f8181ec808fd",
@@ -4634,7 +4635,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e95f4e1b-416e-41c8-af8f-58a6da546a0a.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/03189999-514e-4b5c-9459-6c18d1a3efe1.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f9360cd6-8770-4097-9777-4ae869467605.webp"
     },
     {
       "id": "a88b3abe-4e04-47b0-b91d-86b27d7f4e52",
@@ -7662,41 +7663,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6f99dde3-9686-41c3-b5f5-ecb85fa61785.webp"
     },
     {
-      "id": "dbbb78c1-4bd0-446b-8819-61d710e6b30e",
-      "title": "Красный колпак",
-      "article": "FIG-035",
-      "price": 4700,
-      "short_description": "Фигура Деда Мороза из шаров с красной шубой, белым воротником и зелёной ёлкой-туловищем.",
-      "full_description": "Скрутка в виде Деда Мороза с зелёным туловищем-ёлкой, красной шубой, белым воротником и красным носом. Устойчивая напольная композиция на коричневом основании.",
-      "composition": [
-        "фигура из шаров"
-      ],
-      "category": "Фигуры из шаров",
-      "character": "Дед Мороз",
-      "age_group": "Для любого возраста",
-      "seo_title": "Фигура Деда Мороза из шаров — Армавир | VigSharm",
-      "seo_description": "Напольная фигура Деда Мороза из воздушных шаров с зелёной ёлкой и красной шубой. Яркое украшение для новогоднего праздника в Армавире.",
-      "slug": "zimniy-gost-3",
-      "scene": "balloon_figures",
-      "tags": [
-        "Фигуры из шаров"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": false,
-        "personal_inscription": false,
-        "photozone_rental": false
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/d016b1ed-5547-4eb5-bd71-1d14bda2e1ca.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d016b1ed-5547-4eb5-bd71-1d14bda2e1ca.jpg",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/ad20537e-2597-4862-b30f-a95c6734dbe3.webp"
-    },
-    {
       "id": "bb6e6290-be8c-4cd8-8af4-ba1a4f5a9a1c",
       "title": "Воздушный кураж",
       "article": "NY-003",
@@ -8036,7 +8002,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/86c0430d-83f6-410f-b2db-039bef83aa23.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/9a15be42-7987-4a5f-b46c-7232cfbc2c26.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a57cfd42-1b88-4842-845f-4e8507fa571c.webp"
     },
     {
       "id": "517d2d66-e0e3-4a0f-9245-76f8d1316448",
@@ -27282,16 +27248,14 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false,
-        "shelf_who": "Универсальные"
+        "photozone_rental": false
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/17be5cef-6a7b-47dc-b96c-d6d581dc373a.jpg"
       ],
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/17be5cef-6a7b-47dc-b96c-d6d581dc373a.jpg",
       "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/348b64ba-f47b-4666-98aa-96968e156205.webp"
+      "show_on_site": true
     },
     {
       "id": "ca6d9e97-9d1d-4a7d-a23f-49203c79671d",
@@ -41443,47 +41407,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a9c1430a-20e9-4414-b78d-80673a8e0463.webp"
     },
     {
-      "id": "d193d089-9924-4be2-b475-537aabcd9257",
-      "title": "Серебряная элегантность",
-      "article": "HIM-019",
-      "price": 3700,
-      "short_description": "Композиция в серебряно-черно-белой гамме с цифрами и звездой.",
-      "full_description": "Композиция в элегантной серебряной, черной и белой палитре с фольгированными цифрами и звездой. Сдержанное оформление для стильного праздника.",
-      "composition": [
-        "2 цифры",
-        "звезда",
-        "шар хром",
-        "8 шаров"
-      ],
-      "category": "Для него",
-      "age_group": "Для взрослых",
-      "seo_title": "Серебряная элегантность — композиция из шаров, Армавир",
-      "seo_description": "Стильная композиция с цифрами, звездой и шарами в серебряно-черно-белой гамме. Сдержанное оформление для взрослого праздника в Армавире.",
-      "slug": "serebryanaya-elegantnost",
-      "scene": "wall_only",
-      "tags": [
-        "Для него"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 2
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/e127aa7a-e525-48fd-8fce-72b0103355df.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/e127aa7a-e525-48fd-8fce-72b0103355df.jpg",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/837f527d-5cc8-48d4-9920-314dc955a89c.webp"
-    },
-    {
       "id": "f458e89d-9b0d-43b6-bdd4-8d6d448c89f9",
       "title": "Боевая машина",
       "article": "HIM-018",
@@ -41707,8 +41630,7 @@
         "number_choice": false,
         "personal_inscription": true,
         "photozone_rental": false,
-        "surprise_pose": "stand",
-        "gift_inside": true
+        "surprise_pose": "stand"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/868a5701-3463-4acc-80f1-07daee984b9f.jpg"
@@ -51209,42 +51131,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/459c186b-7fdb-46ad-8f57-4c6707991322.webp"
     },
     {
-      "id": "8c1f0ae8-3235-4fe1-827e-249969477a1f",
-      "title": "Фиолетовое сияние",
-      "article": "GRL-067",
-      "price": 2880,
-      "short_description": "Композиция из фольгированных звёзд, хромированных шаров и конфетти в фиолетово-серебряной гамме.",
-      "full_description": "Настенная композиция с двумя фольгированными звёздами, хромированными шарами и прозрачными шарами с фиолетовым конфетти.",
-      "composition": [
-        "2 фольгированные звезды",
-        "3 шара с конфетти",
-        "8 хромированных шаров"
-      ],
-      "category": "Для девочки",
-      "age_group": "Для подростков",
-      "seo_title": "Фиолетовое сияние — композиция из шаров в Армавире",
-      "seo_description": "Композиция из фольгированных звёзд, хромированных шаров и конфетти в фиолетово-серебряной гамме. Доставка воздушных шаров в Армавире.",
-      "slug": "fioletovoe-siyanie",
-      "scene": "wall_only",
-      "tags": [
-        "Для девочки"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": false,
-        "photozone_rental": false
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/fadbb3e4-de73-4777-8bbb-6deebb29c4bc.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/fadbb3e4-de73-4777-8bbb-6deebb29c4bc.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e94834ed-f92c-41ab-b736-89237304ab40.webp"
-    },
-    {
       "id": "b841fd2b-70b6-45fe-9569-f8404eecbcd4",
       "title": "Золотое сердце",
       "article": "HER-011",
@@ -51921,43 +51807,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/d57b83c8-2c01-4679-af55-361b51e18c4e.webp"
     },
     {
-      "id": "5dd6d099-63f6-498a-a10c-6ab3b5d12756",
-      "title": "Усатая банда",
-      "article": "GRL-064",
-      "price": 3700,
-      "short_description": "Три фольгированные фигуры котов из мультфильма и яркие латексные шары.",
-      "full_description": "Композиция с тремя героями мультсериала и разноцветными шарами. Узнаваемые персонажи и яркие краски создают весёлое настроение.",
-      "composition": [
-        "3 фольгированные фигуры",
-        "5 латексных шаров"
-      ],
-      "category": "Для девочки",
-      "character": "Три кота",
-      "age_group": "Для детей",
-      "series_name": "Три кота",
-      "seo_title": "Шары Три кота — набор с героями мультфильма в Армавире",
-      "seo_description": "Композиция с тремя фольгированными фигурами героев мультсериала Три кота и яркими латексными шарами. Доставка воздушных шаров в Армавире.",
-      "slug": "tri-kota-2",
-      "scene": "wall_only",
-      "tags": [
-        "Для девочки"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": false,
-        "photozone_rental": false
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/cb4d6e9b-c686-4f33-9c4d-318cb6bd63a1.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/cb4d6e9b-c686-4f33-9c4d-318cb6bd63a1.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/bbf41963-9b76-48be-9c4b-8fabbd7672bc.webp"
-    },
-    {
       "id": "4ab8adcc-bb44-4f80-ac23-b4a9e16377db",
       "title": "Щенячий дозор",
       "article": "BOY-039",
@@ -52317,43 +52166,6 @@
       "status": "published",
       "show_on_site": true,
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/faed4ea8-f57b-470e-9529-3879a2ab20b8.webp"
-    },
-    {
-      "id": "d7d51625-8b45-426d-ac40-640ebbef998a",
-      "title": "Космический первопроходец",
-      "article": "BOY-033",
-      "price": 2710,
-      "short_description": "Фольгированный космонавт, синяя звезда с надписью и фонтан из девяти шаров.",
-      "full_description": "Композиция с фольгированной фигурой космонавта, синей звездой с персональной надписью и фонтаном из девяти шаров в бело-синей гамме.",
-      "composition": [
-        "фольгированная фигура космонавта",
-        "фольгированная звезда с надписью",
-        "9 латексных шаров"
-      ],
-      "category": "Для мальчика",
-      "character": "Космонавт",
-      "age_group": "Для детей",
-      "seo_title": "Космический первопроходец — воздушные шары Армавир",
-      "seo_description": "Композиция с фольгированным космонавтом, синей звездой с надписью и фонтаном из девяти шаров. Доставка воздушных шаров в Армавире.",
-      "slug": "kosmicheskiy-pervoprokhodets",
-      "scene": "wall_only",
-      "tags": [
-        "Для мальчика"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": true,
-        "photozone_rental": false
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/8ce3b01a-1e49-4fb5-9bdd-e6054f22becc.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/8ce3b01a-1e49-4fb5-9bdd-e6054f22becc.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6efe87a9-71fe-4542-97e1-dad983a5ab42.webp"
     },
     {
       "id": "5e45d082-a5fa-4a4b-aa21-9dd2dd44e1a4",
@@ -53633,45 +53445,6 @@
       "status": "published",
       "show_on_site": true,
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/8126a9ee-95f8-40da-a2cf-58fa886da792.webp"
-    },
-    {
-      "id": "167c2d5e-e04a-4e41-94cf-8b06857bd25c",
-      "title": "Золотые пчёлки",
-      "article": "GRL-036",
-      "price": 2730,
-      "short_description": "Фольгированная кукла LOL в золотом наряде с розовой звездой и яркими шарами.",
-      "full_description": "Композиция с фольгированной куклой LOL в золотисто-чёрном костюме, розовой звездой с индивидуальной надписью и набором хромированных и матовых шаров в розово-чёрно-золотой гамме.",
-      "composition": [
-        "фольгированная фигура LOL",
-        "фольгированная звезда с индивидуальной надписью",
-        "3 хромированных шара",
-        "6 латексных шаров"
-      ],
-      "category": "Для девочки",
-      "character": "LOL",
-      "age_group": "Для детей",
-      "series_name": "LOL Surprise",
-      "seo_title": "Шары с куклой LOL на день рождения девочке — Армавир",
-      "seo_description": "Композиция с фольгированной куклой LOL, розовой звездой с надписью и яркими шарами. Доставка воздушных шаров в Армавире.",
-      "slug": "zolotye-pchelki",
-      "scene": "wall_only",
-      "tags": [
-        "Для девочки"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": false,
-        "personal_inscription": true,
-        "photozone_rental": false
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/a0f0bba5-97c5-48a3-9fcc-c57a266ada0a.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a0f0bba5-97c5-48a3-9fcc-c57a266ada0a.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6f1ed41f-55f1-436a-a19f-6213c589a1d6.webp"
     },
     {
       "id": "5afa4b79-8c73-407e-be13-2b55d725777a",
@@ -55047,50 +54820,6 @@
       "status": "published",
       "show_on_site": true,
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6edcfd34-56bd-404c-998d-7696ab7d7133.webp"
-    },
-    {
-      "id": "d583ca16-7f0a-443c-a600-3862688be52f",
-      "title": "Буба в гостях",
-      "article": "UNI-004",
-      "price": 4080,
-      "short_description": "Напольная композиция с фольгированной цифрой 5 и героем мультфильма в бирюзово-серебристых тонах.",
-      "full_description": "Напольная композиция включает крупную фольгированную цифру 5, фигуру Бубы, звезду с надписью и три фонтана из латексных и хромированных шаров в бирюзово-серебристой гамме.",
-      "composition": [
-        "напольная композиция",
-        "3 латексных шара",
-        "2 хромированных шара",
-        "3 напольные композиции"
-      ],
-      "category": "Универсальные",
-      "character": "Буба",
-      "age_group": "Для детей",
-      "series_name": "Буба",
-      "seo_title": "Композиция с Бубой и цифрой 5 — Армавир | VigSharm",
-      "seo_description": "Напольная композиция с героем мультфильма Бубой, фольгированной цифрой 5 и шарами в бирюзово-серебристых тонах. Доставка в Армавире.",
-      "slug": "buba-v-gostyah",
-      "scene": "floor",
-      "tags": [
-        "Универсальные",
-        "Напольные композиции"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/08746065-cc99-4a6f-a33a-5ee7f4df0502.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/08746065-cc99-4a6f-a33a-5ee7f4df0502.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1dbaa6da-5163-421a-962c-3780d4a97c09.webp"
     },
     {
       "id": "57978dd2-9831-4750-8253-cf44da94c56c",
@@ -58278,48 +58007,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/982fdff0-f974-4354-8fa1-04323037f1b4.webp"
     },
     {
-      "id": "ce9764fa-0104-45ee-9977-3027d7046aa5",
-      "title": "Щенячий сюрприз",
-      "article": "BOX-001",
-      "price": 4720,
-      "short_description": "Бирюзовая коробка-сюрприз с цифрой и шарами в нежных оттенках мяты и карамели.",
-      "full_description": "Коробка-сюрприз в бирюзовом цвете с персонализированной надписью и декором. Фольгированная цифра и фонтан из хромированных и латексных шаров создают праздничное настроение.",
-      "composition": [
-        "коробка 70x70x70 с индивидуальной надписью и декором",
-        "фольгированная цифра",
-        "3 хромированных шара",
-        "7 латексных шаров"
-      ],
-      "category": "Коробка-сюрприз",
-      "age_group": "Для детей",
-      "seo_title": "Коробка-сюрприз с шарами — Армавир | VigSharm",
-      "seo_description": "Бирюзовая коробка-сюрприз с цифрой и фонтаном из хромированных шаров. Персонализированное оформление. Доставка по Армавиру.",
-      "slug": "shchenyachiy-syurpriz",
-      "scene": "floor",
-      "tags": [
-        "Коробка-сюрприз"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        },
-        "shelf_who": "Для мальчика"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/0085e6bc-344a-4b64-b485-c45a8ceee202.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/0085e6bc-344a-4b64-b485-c45a8ceee202.jpg",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/77ba924c-a134-4db0-86e6-6447f6a19824.webp"
-    },
-    {
       "id": "de573bc8-ecb8-4900-9ec0-3dec7ba5a77e",
       "title": "Красный рубеж",
       "article": "HER-005",
@@ -58774,48 +58461,6 @@
       "status": "published",
       "show_on_site": true,
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/36a9f5c0-9bdd-436c-ad6c-193baf897006.webp"
-    },
-    {
-      "id": "4d1990fa-cac9-4db5-b371-aa2898eb3589",
-      "title": "Жирафик-улыбашка",
-      "article": "UNI-012",
-      "price": 3360,
-      "short_description": "Композиция с фольгированным жирафом, золотой цифрой и шарами в нежных тонах.",
-      "full_description": "Настенная композиция с улыбающимся жирафом, золотой цифрой-единицей и букетом латексных шаров. Нежная палитра золота, белого и оливкового создаёт спокойную праздничную атмосферу.",
-      "composition": [
-        "фольгированная цифра",
-        "фольгированная фигура жирафа",
-        "2 шара с конфетти",
-        "2 шара хром",
-        "6 латексных шаров"
-      ],
-      "category": "Универсальные",
-      "age_group": "Для детей",
-      "seo_title": "Жирафик-улыбашка — композиция с цифрой и шарами в Армавире",
-      "seo_description": "Настенная композиция с фольгированным жирафом, золотой цифрой и шарами в нежных тонах. Универсальное оформление детского праздника от VigSharm.",
-      "slug": "zhirafik-ulyibashka",
-      "scene": "wall_only",
-      "tags": [
-        "Универсальные"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 1
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/7e2c973d-b53a-42a2-abdf-c62473945e52.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7e2c973d-b53a-42a2-abdf-c62473945e52.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1a32b014-a9c9-46f6-ba96-a3ae2fe68bd9.webp"
     },
     {
       "id": "22c4ef0f-80e7-45ec-a55f-a40008547d56",

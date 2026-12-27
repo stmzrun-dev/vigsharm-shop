@@ -2,6 +2,91 @@
   "ok": true,
   "products": [
     {
+      "id": "e4c5fd2d-f94d-4b1f-885e-1a4da13ab57e",
+      "title": "Ягодный румянец",
+      "article": "HER-004",
+      "price": 4940,
+      "short_description": "Красная композиция на стене: фольгированные цифры, две фигуры клубники и шары с сердечками.",
+      "full_description": "На фото красная композиция на стене: две фольгированные цифры, две фигуры клубники, красные шары и прозрачные с конфетти-сердечками.",
+      "composition": [
+        "2 цифры",
+        "2 фигуры",
+        "4 латексных шаров с конфетти",
+        "8 латексных шаров"
+      ],
+      "category": "Для неё",
+      "character": "Клубника",
+      "age_group": "Для взрослых",
+      "seo_title": "Шары с цифрами 45, клубникой и сердечками — Армавир",
+      "seo_description": "Красная композиция на стену: две фольгированные цифры 45, две фигуры клубники, шары с конфетти-сердечками. Доставка по Армавиру.",
+      "slug": "yagodnyy-rumanets",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/40344f24-8a76-4f2f-9a56-0c1169972af5.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/40344f24-8a76-4f2f-9a56-0c1169972af5.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/92edc27f-a84d-4071-a561-e377ccfd2707.webp"
+    },
+    {
+      "id": "df94f428-12b3-446f-8882-6e8dec4017f2",
+      "title": "Коралловый прилив",
+      "article": "GRL-036",
+      "price": 3510,
+      "short_description": "Розовая цифра, русалка с рыбкой и связка гелиевых шаров с конфетти на стене.",
+      "full_description": "На фото настенная композиция: розовая фольгированная цифра, фигура русалки с жёлтой рыбкой и связка шаров с конфетти и кристалл.",
+      "composition": [
+        "цифра",
+        "фигура",
+        "7 латексных шаров с конфетти",
+        "3 шара кристалл"
+      ],
+      "category": "Для девочки",
+      "character": "Русалочка Ариэль",
+      "age_group": "Для детей",
+      "series_name": "Русалочка",
+      "seo_title": "Русалка и шары с конфетти на день рождения — Армавир",
+      "seo_description": "Настенная композиция: розовая фольгированная цифра, фигура русалки с рыбкой, гелиевые шары с конфетти и кристалл. Армавир.",
+      "slug": "hvost-na-udachu",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d6a4171c-fb3d-4138-b279-83f25165af3a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d6a4171c-fb3d-4138-b279-83f25165af3a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1640e790-1a15-4fba-944f-bf36bdae6c04.webp"
+    },
+    {
       "id": "f524a97c-72f9-44ae-ae67-c2d3538cefa8",
       "title": "Парящий зелёный хром",
       "article": "UNT-728",
@@ -58526,49 +58611,6 @@
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c7e7af2f-3d06-4a0e-af8f-4ab322b2ede2.webp"
     },
     {
-      "id": "67c3e3b9-1b3b-4fe6-ad56-c08baa3ad6bf",
-      "title": "Ягодная сладость",
-      "article": "HER-004",
-      "price": 4940,
-      "short_description": "Яркая композиция с цифрами и фольгированными клубничками в красных тонах.",
-      "full_description": "Композиция включает красные фольгированные цифры, две фигуры клубники, латексные шары и шары с конфетти. Идеально для создания праздничного настроения.",
-      "composition": [
-        "2 фольгированные цифры",
-        "2 фольгированные фигуры «Клубника»",
-        "4 шара с конфетти",
-        "8 латексных шаров"
-      ],
-      "category": "Для неё",
-      "character": "Клубника",
-      "age_group": "Для взрослых",
-      "seo_title": "Воздушные шары с клубникой и цифрами — Армавир",
-      "seo_description": "Яркая композиция из шаров с фольгированными клубничками, цифрами и конфетти. Закажите оформление шарами в Армавире.",
-      "slug": "yagodnaya-sladost",
-      "scene": "wall_only",
-      "tags": [
-        "Юбилей",
-        "Для неё"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": false,
-        "number_choice": true,
-        "personal_inscription": false,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 2
-        }
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/acff6f23-0291-4860-89fd-e79c738e0078.png"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/acff6f23-0291-4860-89fd-e79c738e0078.png",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/d9f9b661-091b-4f37-aeb4-a7ad33f373dc.webp"
-    },
-    {
       "id": "b1aed28b-a0ec-48a9-ac45-89220965c24d",
       "title": "Чёрное серебро",
       "article": "HIM-034",
@@ -59104,49 +59146,6 @@
       "status": "published",
       "show_on_site": true,
       "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2f6d7a91-a125-405a-bd84-1576e6af26b0.webp"
-    },
-    {
-      "id": "73fad62f-21ba-48ca-bde8-e9fa5625f5a8",
-      "title": "Сияющие дивы",
-      "article": "BOX-053",
-      "price": 5000,
-      "short_description": "Коробка-сюрприз с фольгированными куклами LOL, золотой цифрой и воздушными шарами.",
-      "full_description": "Композиция с двумя фольгированными фигурами кукол LOL в золотисто-розовой гамме, фольгированной цифрой и шарами с конфетти. Коробка украшена индивидуальной надписью и декором.",
-      "composition": [
-        "коробка 70x70x70 с индивидуальной надписью и декором",
-        "2 фольгированные фигуры",
-        "фольгированная цифра",
-        "2 шара с конфетти",
-        "6 латексных шаров"
-      ],
-      "category": "Коробка-сюрприз",
-      "age_group": "Для детей",
-      "seo_title": "Коробка-сюрприз с куклами LOL и шарами в Армавире",
-      "seo_description": "Композиция с фольгированными фигурами LOL, золотой цифрой и шарами. Коробка с индивидуальной надписью. Доставка по Армавиру.",
-      "slug": "siyayushchie-divy",
-      "scene": "floor",
-      "tags": [
-        "Коробка-сюрприз"
-      ],
-      "client_options": {
-        "available_on_request": false,
-        "advance_order_1_2_days": true,
-        "number_choice": true,
-        "personal_inscription": true,
-        "photozone_rental": false,
-        "digit_choice": {
-          "enabled": true,
-          "count_on_photo": 2
-        },
-        "shelf_who": "Для девочки"
-      },
-      "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/c77a9465-cd21-40b0-927c-aa9768165e48.jpg"
-      ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c77a9465-cd21-40b0-927c-aa9768165e48.jpg",
-      "status": "published",
-      "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c80a8d9a-5656-4c4a-9eb4-e802f0bd6f8f.webp"
     },
     {
       "id": "6c775540-8849-4b5a-a640-4faf1a6e1081",

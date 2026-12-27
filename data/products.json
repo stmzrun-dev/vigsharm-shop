@@ -2,6 +2,130 @@
   "ok": true,
   "products": [
     {
+      "id": "f524a97c-72f9-44ae-ae67-c2d3538cefa8",
+      "title": "Парящий зелёный хром",
+      "article": "UNT-728",
+      "price": 250,
+      "short_description": "Парящий зелёный хром",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-15",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c6de2d9c-5989-4041-8185-8e6e7d7095a1.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c6de2d9c-5989-4041-8185-8e6e7d7095a1.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/305470d8-6328-40ac-97b9-6cd7b114a3d3.webp"
+    },
+    {
+      "id": "d06e4bc0-1d66-425e-a735-83b02064c11b",
+      "title": "Парящий синий хром",
+      "article": "UNT-727",
+      "price": 250,
+      "short_description": "Парящий синий хром",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-14",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/f6fdf455-06e4-4029-b35c-f401a4d28744.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/f6fdf455-06e4-4029-b35c-f401a4d28744.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e3cba7f5-33c3-449b-a382-320edb606875.webp"
+    },
+    {
+      "id": "97fe5146-7393-49f2-b5ed-4b4e20b04170",
+      "title": "Парящий синий",
+      "article": "UNT-726",
+      "price": 250,
+      "short_description": "Парящий синий",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-13",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/889bb8df-330f-4cfd-ba4c-5c22689daf77.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/889bb8df-330f-4cfd-ba4c-5c22689daf77.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/23e5dc70-cc85-403b-9634-c66f531b47ca.webp"
+    },
+    {
+      "id": "25f18326-a3f7-43f7-b8ea-244212cf9010",
+      "title": "Парящий зелёный",
+      "article": "UNT-725",
+      "price": 250,
+      "short_description": "Парящий зелёный",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-12",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/7c8298b4-b180-473c-884f-af1d6eb60b36.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7c8298b4-b180-473c-884f-af1d6eb60b36.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0efb2509-01cc-412a-a99e-bcc6fea41208.webp"
+    },
+    {
       "id": "7083c5d7-40be-4412-afb9-40b350e93426",
       "title": "Парящий фуксия",
       "article": "UNT-724",

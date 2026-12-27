@@ -1609,6 +1609,7 @@ Object.assign(app, {
           if (mappedBouquet) this.setBouquetType?.(mappedBouquet);
           else if ((this.currentProduct?.scene || document.getElementById('scene-select')?.value) === 'handheld_bouquet') this.setBouquetType?.('foil');
           this.syncArticlePreview?.(el.value);
+          this.renderShelfWhoPicks?.();
         }
         if (fromId === 'ai-review-price') this.syncBudgetFromPrice?.();
         this.syncRequiredFieldHighlights?.();

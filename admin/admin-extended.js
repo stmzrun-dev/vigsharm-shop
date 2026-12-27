@@ -1055,6 +1055,7 @@ Object.assign(app, {
     document.getElementById('product-category')?.addEventListener('change', () => {
       this.syncArticlePreview?.(document.getElementById('product-category')?.value);
       this.syncOccasionShelfFields?.();
+      this.renderShelfWhoPicks?.();
       if (this.cardFieldsAreManual?.()) return;
       if (!this.isOccasionShelf?.()) return;
       // Полка-повод: отметить повод/дату; аудиторию «для кого» не сбрасывать
@@ -1067,6 +1068,7 @@ Object.assign(app, {
           if (cb.value === 'Фотозона' && this.isPhotozoneContext?.()) return;
           cb.checked = false;
         });
+      this.renderShelfWhoPicks?.();
     });
   },
 

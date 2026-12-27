@@ -1144,6 +1144,7 @@
       return 'bouquet';
     }
     if (group === 'ready' && category !== 'Все товары') return 'shelf';
+    if (group === 'holidays' && category !== 'Все товары') return 'shelf';
     if (group === 'unit') {
       var type = activeUnitType();
       if (type && type[2] === 'latex') {
@@ -2700,7 +2701,7 @@
 
   function scrollToReadyShelf() {
     var board = document.getElementById('catalog-idea-board');
-    var on = board && board.querySelector('[data-idea].is-on');
+    var on = board && (board.querySelector('[data-idea].is-on') || board.querySelector('[data-pick].is-on'));
     var target = (on && on.closest('.pick-band')) || board;
     if (!target) return;
     var gap = catalogScrollGap();
@@ -2830,7 +2831,7 @@
           category = category === name ? 'Все товары' : name;
           character = '';
           filter = '';
-          render({ scroll: category !== 'Все товары' });
+          render({ scroll: category !== 'Все товары' ? 'shelf' : false });
           return;
         }
         if (group === 'characters') {

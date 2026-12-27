@@ -884,6 +884,7 @@ const app = {
       catEl.addEventListener('change', () => {
         this.syncUnitBalloonForm?.(true);
         this.syncAdvanceOrderFromScene?.();
+        this.renderShelfWhoPicks?.();
       });
     }
 
@@ -2852,13 +2853,17 @@ const app = {
 
   shelfWhoChoices(labels) {
     const list = labels || [];
-    if (list.includes('На выписку') || list.includes('1 годик')) {
-      return [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки'], ['Обоим', 'Универсальные']];
-    }
-    if (['Юбилей', 'Фигуры из шаров', 'Коробка-сюрприз', 'Фотозона'].some((name) => list.includes(name))) {
-      return [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']];
-    }
-    return [];
+    const category = document.getElementById('product-category')?.value
+      || document.getElementById('ai-review-category')?.value
+      || '';
+    const kids = [['Мальчик', 'Для мальчика'], ['Девочка', 'Для девочки'], ['Обоим', 'Универсальные']];
+    const shelf = [['Для него', 'Для него'], ['Для неё', 'Для неё'], ['Для мальчика', 'Для мальчика'], ['Для девочки', 'Для девочки'], ['Обоим', 'Универсальные']];
+    const choicesFor = (name) => {
+      if (name === 'На выписку' || name === '1 годик') return kids;
+      if (name === 'Юбилей' || name === 'Фигуры из шаров' || name === 'Коробка-сюрприз' || name === 'Фотозона') return shelf;
+      return null;
+    };
+    return choicesFor(category) || choicesFor(list.find((name) => choicesFor(name))) || [];
   },
 
   formShelfLabels() {
@@ -2870,6 +2875,7 @@ const app = {
 
   renderShelfWhoPicks() {
     const choices = this.shelfWhoChoices(this.formShelfLabels());
+    if (this._shelfWhoPick && !choices.some((row) => row[1] === this._shelfWhoPick)) this._shelfWhoPick = '';
     const paint = (blockId, picksId) => {
       const block = document.getElementById(blockId);
       const picks = document.getElementById(picksId);

@@ -2,6 +2,347 @@
   "ok": true,
   "products": [
     {
+      "id": "7083c5d7-40be-4412-afb9-40b350e93426",
+      "title": "Парящий фуксия",
+      "article": "UNT-724",
+      "price": 250,
+      "short_description": "Парящий фуксия",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-11",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/99636912-e583-4ebd-a812-7af38e56ad20.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/99636912-e583-4ebd-a812-7af38e56ad20.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/b1a7f6e7-119c-4697-b3c3-4d15be91ea9d.webp"
+    },
+    {
+      "id": "fec26fa5-29e8-4a6a-af0f-20b2a21182e1",
+      "title": "Парящий прозрачный",
+      "article": "UNT-723",
+      "price": 250,
+      "short_description": "Парящий прозрачный",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-10",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/513e7c8b-3d37-4016-a40f-768d8fdffbf7.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/513e7c8b-3d37-4016-a40f-768d8fdffbf7.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c6e5aad8-32cb-46ce-b168-c11e528cf09b.webp"
+    },
+    {
+      "id": "15148bcc-3b79-425a-95b3-43258f060709",
+      "title": "Парящий голубой",
+      "article": "UNT-722",
+      "price": 250,
+      "short_description": "Парящий голубой",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-9",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3097aa7d-6389-40d2-8529-2262491a0b9a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/3097aa7d-6389-40d2-8529-2262491a0b9a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a3e04f31-aa55-4d5b-929c-b1fb5214957b.webp"
+    },
+    {
+      "id": "9dd0937a-01d6-4ec3-9a80-a05d1bb3bd31",
+      "title": "Парящий красный",
+      "article": "UNT-721",
+      "price": 250,
+      "short_description": "Парящий красный",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-8",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/52e6a056-73d9-4e62-a9f7-9b21bc625f3e.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/52e6a056-73d9-4e62-a9f7-9b21bc625f3e.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/24a2ef57-23a7-4cc7-859e-3d0116474df2.webp"
+    },
+    {
+      "id": "e425fd39-b2df-4b2f-aada-b1b9e9f49882",
+      "title": "Парящий черный",
+      "article": "UNT-720",
+      "price": 250,
+      "short_description": "Парящий черный",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-7",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/50d03d68-5ef0-445a-a9fb-868ddb035c3c.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/50d03d68-5ef0-445a-a9fb-868ddb035c3c.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7270dd0b-1eff-4465-acf1-c033ced28e87.webp"
+    },
+    {
+      "id": "e5ed3a2f-507d-43ef-a370-644bc9c5cd0e",
+      "title": "Парящий бежевый",
+      "article": "UNT-719",
+      "price": 250,
+      "short_description": "Парящий бежевый",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-6",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/401fdaf8-4f8e-480c-b2f2-de6390f62d3b.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/401fdaf8-4f8e-480c-b2f2-de6390f62d3b.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/69f0ce2b-e890-4914-8ea5-de45be9ac096.webp"
+    },
+    {
+      "id": "3088a81f-6314-4c73-82dc-9c0aa0c278e3",
+      "title": "Парящий розовый хром",
+      "article": "UNT-718",
+      "price": 250,
+      "short_description": "Парящий розовый хром",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-5",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/1fc56ffc-fe86-44dc-a35a-8b07f4dfc88f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/1fc56ffc-fe86-44dc-a35a-8b07f4dfc88f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/411a9656-8643-4092-a0c3-2d0ab082e2b3.webp"
+    },
+    {
+      "id": "59557b55-62af-4fdd-acbf-951bae0246e0",
+      "title": "Парящий розовый",
+      "article": "UNT-717",
+      "price": 250,
+      "short_description": "Парящий розовый",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-4",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/7535680a-389f-49f3-8c69-c1203b774c62.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7535680a-389f-49f3-8c69-c1203b774c62.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f1549941-88b8-4e12-bd53-98464b81d6a5.webp"
+    },
+    {
+      "id": "4fb98d06-3ca5-4280-aebd-80a75c8c7d0a",
+      "title": "Парящий белый",
+      "article": "UNT-716",
+      "price": 250,
+      "short_description": "Парящий белый",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-3",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c6a548ce-8d0d-4e8f-95ab-05105ca2d8a9.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c6a548ce-8d0d-4e8f-95ab-05105ca2d8a9.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/071fa626-6ce7-447a-bb4e-15efcc213f7d.webp"
+    },
+    {
+      "id": "fd126cc0-91de-4cb8-8c81-376639f228c3",
+      "title": "Парящий серебро",
+      "article": "UNT-715",
+      "price": 250,
+      "short_description": "Парящий серебро",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy-2",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/00723de4-40bc-4fce-a256-9b081ee0e7ac.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/00723de4-40bc-4fce-a256-9b081ee0e7ac.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f190947a-356e-4de0-a485-f91ce8c03a4b.webp"
+    },
+    {
+      "id": "43346d24-066c-49eb-87a1-c33687147810",
+      "title": "Парящий золотой",
+      "article": "UNT-117",
+      "price": 250,
+      "short_description": "Парящий золотой",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-zolotoy",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Парящие шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "float"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/893e9b24-7b2a-4f7e-a02b-98a5711ead8e.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/893e9b24-7b2a-4f7e-a02b-98a5711ead8e.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/54d24a4c-3fbf-440b-acc9-51d7cf465696.webp"
+    },
+    {
       "id": "063383d8-a80a-4632-bece-33b739a62a68",
       "title": "Крылатый комплимент",
       "article": "PHT-019",

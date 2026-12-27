@@ -301,6 +301,24 @@
     if (thumb && /^https?:\/\//i.test(String(thumb))) return String(thumb);
     return window.vigGridPhoto ? window.vigGridPhoto(p) : '';
   };
+  /** Русский список: «А и Б», «А, Б и В». */
+  function joinRuList(parts) {
+    var items = (parts || []).map(function (s) { return String(s || '').trim(); }).filter(Boolean);
+    if (items.length <= 1) return items[0] || '';
+    if (items.length === 2) return items[0] + ' и ' + items[1];
+    return items.slice(0, -1).join(', ') + ' и ' + items[items.length - 1];
+  }
+  function splitRuList(text) {
+    return String(text || '').split(/\s*,\s*|\s+и\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function appendRuListPhrase(base, phrase) {
+    var extra = String(phrase || '').trim();
+    var head = String(base || '').trim();
+    if (!extra) return head;
+    if (!head) return extra.charAt(0).toLocaleUpperCase('ru-RU') + extra.slice(1);
+    if (head.toLowerCase().indexOf(extra.toLowerCase()) >= 0) return head;
+    return joinRuList(splitRuList(head).concat([extra]));
+  }
   window.vigNormalizeProduct = function (p) {
     if (!p) return p;
     p.sku = p.sku || p.article || '';
@@ -484,20 +502,23 @@
       p.rental_extra = extra;
       if (surface) {
         var stand = (pzType === 'easel' || p.photozone_type === 'easel') ? 'easel' : 'frame';
-        var base = stand === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны';
-        if (surface === 'banner') base = stand === 'easel' ? 'Мольберт и баннер' : 'Каркас фотозоны и баннер';
-        else if (surface === 'circle' && stand === 'frame') base = 'Каркас фотозоны и круг из полистирола';
+        var parts = [];
+        if (surface === 'banner') {
+          parts.push(stand === 'easel' ? 'Мольберт' : 'Каркас фотозоны', 'баннер');
+        } else if (surface === 'circle' && stand === 'frame') {
+          parts.push('Каркас фотозоны', 'круг из полистирола');
+        } else {
+          parts.push(stand === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны');
+        }
         if (extra) {
           var phrase = extra.charAt(0).toLocaleLowerCase('ru-RU') + extra.slice(1);
-          if (base.toLowerCase().indexOf(phrase.toLowerCase()) < 0) base += ' и ' + phrase;
+          if (parts.join(' ').toLowerCase().indexOf(phrase.toLowerCase()) < 0) parts.push(phrase);
         }
-        p.rental_item = base;
+        p.rental_item = joinRuList(parts);
       } else if (extra) {
         var rentalBase = String(p.rental_item || '').trim();
         var extraPhrase = extra.charAt(0).toLocaleLowerCase('ru-RU') + extra.slice(1);
-        if (rentalBase && rentalBase.toLowerCase().indexOf(extraPhrase.toLowerCase()) < 0) {
-          p.rental_item = rentalBase + ' и ' + extraPhrase;
-        }
+        if (rentalBase) p.rental_item = appendRuListPhrase(rentalBase, extraPhrase);
       }
     } else if (rentalExplicit || p.has_rental == null) {
       p.has_rental = false;

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261227-who3"/>
+<link rel="stylesheet" href="styles.css?v=20261227-both1"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -68,7 +68,7 @@
             <div class="products-more-menu">
               <button type="button" class="btn outline" id="export-storefront-btn" onclick="app.deployStorefrontSync()" title="Запустить sync каталога и цен на сайт (GitHub Actions → Pages)">Выложить на сайт</button>
               <button type="button" class="btn outline" onclick="app.exportStorefrontSnapshot()" title="Скачать data/products.json вручную (запасной путь)">Скачать products.json</button>
-              <button type="button" class="btn outline" id="bulk-thumb-btn" onclick="app.bulkGenerateThumbs()" title="Сгенерировать WebP-превью 480px для товаров без thumb_photo">Оптимизировать фото</button>
+              <button type="button" class="btn outline" id="bulk-thumb-btn" onclick="app.bulkGenerateThumbs()" title="Собрать лёгкие превью из текущего главного фото: пустые и устаревшие">Оптимизировать фото</button>
               <button type="button" class="btn outline" id="audit-cards-btn" onclick="app.auditCards()" title="Проверить все карточки: поля, дубли, категория, состав и цена">Проверить карточки</button>
               <button type="button" class="btn outline" id="vk-feed-copy-btn" onclick="app.copyVkFeedUrl()" title="Ссылка YML для «Добавить товар → Из файла» во ВК">Ссылка каталога для ВК</button>
             </div>
@@ -1184,11 +1184,10 @@
               <span class="ai-review-tag-h">Тип</span>
               <div class="chips chips-grid" id="ai-review-tags-type"></div>
             </div>
-            <div id="ai-review-shelf-who" class="shelf-who-block" hidden>
-              <p class="shelf-who-label">Узкий поиск на полке</p>
-              <p class="text-muted">Только внутри этой полки. Общий кружок и артикул не меняются.</p>
-              <div class="shelf-who-picks" id="ai-review-shelf-who-picks"></div>
-            </div>
+          </div>
+          <div id="ai-review-shelf-who" class="shelf-who-block ai-review-shelf-who" hidden>
+            <label class="shelf-who-label" for="ai-review-shelf-who-select" id="ai-review-shelf-who-label">Кому на полке</label>
+            <select id="ai-review-shelf-who-select"></select>
           </div>
         </div>
       </div>
@@ -1229,14 +1228,14 @@
   </div>
 </div>
 
-<script src="admin.js?v=20261227-who3"></script>
-<script src="admin-extended.js?v=20261227-who3"></script>
+<script src="admin.js?v=20261227-both1"></script>
+<script src="admin-extended.js?v=20261227-both1"></script>
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
 <script src="admin-studio-pro.js?v=20261221-crops"></script>
 <script src="admin-social.js?v=20261221-crops"></script>
-<script src="admin-ai.js?v=20261227-who3"></script>
+<script src="admin-ai.js?v=20261227-both1"></script>
 <script src="admin-reference-background.js"></script>
 <script src="admin-orders.js?v=1"></script>
 <script src="admin-price.js?v=7"></script>

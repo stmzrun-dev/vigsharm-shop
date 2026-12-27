@@ -1020,6 +1020,7 @@ Object.assign(app, {
     const age = this.ageFromCategory(cat || document.getElementById('product-category')?.value);
     const ageEl = document.getElementById('product-age');
     if (ageEl && age) ageEl.value = age;
+    this.renderShelfWhoPicks?.();
     return age;
   },
 
@@ -1541,7 +1542,9 @@ Object.assign(app, {
     if (!surface && rentalItemEl.dataset.autoFill !== '1' && rentalItemEl.value.trim()) {
       const base = rentalItemEl.value.trim();
       const phrase = typeof photozoneRentalExtraPhrase === 'function' ? photozoneRentalExtraPhrase(extra) : extra;
-      if (phrase && base.toLowerCase().indexOf(phrase.toLowerCase()) < 0) {
+      if (phrase && typeof appendRuListPhrase === 'function') {
+        rentalItemEl.value = appendRuListPhrase(base, phrase);
+      } else if (phrase && base.toLowerCase().indexOf(phrase.toLowerCase()) < 0) {
         rentalItemEl.value = base + ' и ' + phrase;
       }
       return;
@@ -2571,8 +2574,9 @@ Object.assign(app, {
   // === Form Data Collection ===
   categoryFromSectionTags(tags) {
     const list = Array.isArray(tags) ? tags : [];
+    const who = this.whoCategoryFromTags?.(list) || '';
+    if (who) return who;
     const groups = [
-      (typeof TAGS !== 'undefined' && TAGS.forWho) || [],
       (typeof TAGS !== 'undefined' && TAGS.occasion) || [],
       (typeof TAGS !== 'undefined' && TAGS.dates) || [],
       (typeof TAGS !== 'undefined' && TAGS.type) || []
@@ -2626,14 +2630,19 @@ Object.assign(app, {
     if (unit && !shortDesc && titleValue) shortDesc = titleValue.slice(0, 110);
 
     let category = document.getElementById('product-category').value || (unit ? 'Шары поштучно' : '');
+    const forWhoCats = (typeof TAGS !== 'undefined' && TAGS.forWho) || [];
+    if (!unit && (!category || forWhoCats.includes(category))) {
+      const whoCat = this.whoCategoryFromTags?.(tags) || '';
+      if (whoCat) category = whoCat;
+    }
     if (!category) {
       category = this.categoryFromSectionTags?.(tags) || '';
-      if (category) {
-        const catEl = document.getElementById('product-category');
-        if (catEl) catEl.value = category;
-        const reviewCat = document.getElementById('ai-review-category');
-        if (reviewCat) reviewCat.value = category;
-      }
+    }
+    if (category) {
+      const catEl = document.getElementById('product-category');
+      if (catEl) catEl.value = category;
+      const reviewCat = document.getElementById('ai-review-category');
+      if (reviewCat) reviewCat.value = category;
     }
     const scene = unit ? 'unit_balloon' : (this.currentProduct.scene || 'floor');
     if (unit && !tags.includes('Шары поштучно')) tags.push('Шары поштучно');
@@ -3112,6 +3121,75 @@ Object.assign(app, {
     if (current) current.textContent = 'Прерываю после текущего товара…';
   },
 
+  async proxyAdminImage(url) {
+    const proxyRes = await fetch(`${this.workerUrl}/api/admin/proxy-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+      body: JSON.stringify({ url })
+    });
+    if (!proxyRes.ok) throw new Error(`Proxy HTTP ${proxyRes.status}`);
+    return proxyRes.blob();
+  },
+
+  imageFromBlob(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('image'));
+      };
+      img.src = url;
+    });
+  },
+
+  drawContained(img, size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, size, size);
+    const scale = Math.min(size / img.width, size / img.height);
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    ctx.drawImage(img, Math.round((size - w) / 2), Math.round((size - h) / 2), w, h);
+    return ctx.getImageData(0, 0, size, size).data;
+  },
+
+  /** Средняя разница кадров. Совпавший уменьшенный кадр даёт около 1, другой фон — заметно больше. */
+  async previewDiffScore(mainBlob, thumbBlob) {
+    const mainImg = await this.imageFromBlob(mainBlob);
+    const thumbImg = await this.imageFromBlob(thumbBlob);
+    const size = 64;
+    const a = this.drawContained(mainImg, size);
+    const b = this.drawContained(thumbImg, size);
+    let sum = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      sum += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+    }
+    return sum / ((a.length / 4) * 3);
+  },
+
+  async thumbNeedsRefresh(mainUrl, thumbUrl) {
+    const thumb = String(thumbUrl || '');
+    if (!/^https?:\/\//i.test(thumb)) return true;
+    if (thumb === String(mainUrl || '')) return false;
+    try {
+      const mainBlob = await this.proxyAdminImage(mainUrl);
+      const thumbBlob = await this.proxyAdminImage(thumb);
+      const score = await this.previewDiffScore(mainBlob, thumbBlob);
+      return score >= 12;
+    } catch (e) {
+      console.warn('[bulkThumb] compare failed, rebuild:', e);
+      return true;
+    }
+  },
+
   // ─── Пакетная генерация превью ────────────────────────────────────────────
   async bulkGenerateThumbs() {
     if (this._bulkThumbRunning) {
@@ -3123,7 +3201,6 @@ Object.assign(app, {
       return;
     }
 
-    // Подбираем товары без thumb_photo, у которых есть фото-URL
     const getMainUrl = (p) =>
       p.main_photo
       || (Array.isArray(p.photos) && (
@@ -3131,21 +3208,17 @@ Object.assign(app, {
       ))
       || '';
 
-    const toProcess = this.products.filter((p) => !p.thumb_photo && !!getMainUrl(p));
-
-    if (!toProcess.length) {
-      this.toast('У всех товаров с фото уже есть превью 👍', 'info');
+    const candidates = this.products.filter((p) => !!getMainUrl(p));
+    if (!candidates.length) {
+      this.toast('Нет товаров с фото', 'info');
       return;
     }
 
-    const n = toProcess.length;
-    const approxSec = Math.ceil(n * 0.6);
     const confirmed = confirm(
-      `Сгенерировать WebP-превью (480px) для ${n} товар${n === 1 ? 'а' : 'ов'} без превью?\n\n` +
-      `• Скачивает оригинал по URL фото\n` +
-      `• Сжимает через canvas → WebP 480px / 0.82\n` +
-      `• Загружает как thumb_photo\n\n` +
-      `Примерное время: ~${approxSec} сек. Если CORS заблокирован — товар пропускается.`
+      `Проверить превью у ${candidates.length} товаров и пересобрать пустые или устаревшие?\n\n` +
+      `• Сверяет лёгкое превью с текущим главным фото\n` +
+      `• Если кадра нет или он другой — собирает WebP заново\n` +
+      `• Совпадающие превью не трогает`
     );
     if (!confirmed) return;
 
@@ -3154,6 +3227,41 @@ Object.assign(app, {
     const btn = document.getElementById('bulk-thumb-btn');
     if (btn) { btn.disabled = true; btn.textContent = '⏳ Идёт оптимизация…'; }
 
+    this.showThumbGenProgress(0, candidates.length, 'Проверяю превью…');
+
+    const toProcess = [];
+    let checked = 0;
+    for (const product of candidates) {
+      if (this._bulkThumbAbort) break;
+      const mainUrl = getMainUrl(product);
+      const label = (product.title || `#${product.id}`).slice(0, 48);
+      this.updateThumbGenProgress(checked, candidates.length, label);
+      try {
+        if (await this.thumbNeedsRefresh(mainUrl, product.thumb_photo)) toProcess.push(product);
+      } catch (e) {
+        toProcess.push(product);
+      }
+      checked++;
+      this.updateThumbGenProgress(checked, candidates.length, '');
+    }
+
+    if (this._bulkThumbAbort) {
+      this._bulkThumbRunning = false;
+      this.hideThumbGenProgress();
+      if (btn) { btn.disabled = false; btn.textContent = 'Оптимизировать фото'; }
+      this.toast('Проверка прервана', 'info');
+      return;
+    }
+
+    if (!toProcess.length) {
+      this._bulkThumbRunning = false;
+      this.hideThumbGenProgress();
+      if (btn) { btn.disabled = false; btn.textContent = 'Оптимизировать фото'; }
+      this.toast('Все превью совпадают с главными фото', 'success');
+      return;
+    }
+
+    const n = toProcess.length;
     this.showThumbGenProgress(0, n, '');
 
     let done = 0, success = 0, skipped = 0;
@@ -3166,16 +3274,9 @@ Object.assign(app, {
       this.updateThumbGenProgress(done, n, label);
 
       try {
-        // 1. Скачиваем оригинал через прокси-воркер (обходим CORS Yandex/любого хранилища)
         let blob;
         try {
-          const proxyRes = await fetch(`${this.workerUrl}/api/admin/proxy-image`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
-            body: JSON.stringify({ url: mainUrl })
-          });
-          if (!proxyRes.ok) throw new Error(`Proxy HTTP ${proxyRes.status}`);
-          blob = await proxyRes.blob();
+          blob = await this.proxyAdminImage(mainUrl);
         } catch (fetchErr) {
           console.warn(`[bulkThumb] пропуск ${product.id} — proxy failed:`, fetchErr.message);
           skipped++;
@@ -3184,7 +3285,6 @@ Object.assign(app, {
           continue;
         }
 
-        // 2. Canvas → WebP 480px / 0.82
         const file = new File([blob], 'photo.jpg', { type: blob.type || 'image/jpeg' });
         const thumbBlob = await this.generateThumbBlob(file);
         if (!thumbBlob) {
@@ -3195,7 +3295,6 @@ Object.assign(app, {
           continue;
         }
 
-        // 3. Загружаем превью на /api/upload/thumb
         const uuid = (typeof crypto !== 'undefined' && crypto.randomUUID)
           ? crypto.randomUUID()
           : (Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -3213,7 +3312,6 @@ Object.assign(app, {
           throw new Error(upData.error || `Upload failed: HTTP ${upRes.status}`);
         }
 
-        // 4. Сохраняем thumb_photo в товаре через PUT
         const putRes = await fetch(`${this.workerUrl}/api/products/${product.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
@@ -3224,7 +3322,6 @@ Object.assign(app, {
           throw new Error(putData.error || `PUT failed: HTTP ${putRes.status}`);
         }
 
-        // 5. Обновляем локальный кеш
         const local = this.products.find((p) => String(p.id) === String(product.id));
         if (local) local.thumb_photo = upData.url;
 
@@ -3237,7 +3334,6 @@ Object.assign(app, {
       done++;
       this.updateThumbGenProgress(done, n, '');
 
-      // Небольшая пауза, чтобы не перегружать сеть и Worker
       if (!this._bulkThumbAbort) {
         await new Promise((r) => setTimeout(r, 350));
       }
@@ -3245,14 +3341,14 @@ Object.assign(app, {
 
     this._bulkThumbRunning = false;
     this.hideThumbGenProgress();
-    if (btn) { btn.disabled = false; btn.textContent = '🖼 Оптимизировать фото'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Оптимизировать фото'; }
 
     const aborted = this._bulkThumbAbort;
     const msg = aborted
       ? `Прервано. Готово: ${success}, пропущено: ${skipped}`
       : skipped === 0
-        ? `Готово! Превью сгенерированы для ${success} товар${success === 1 ? 'а' : 'ов'} 🎉`
-        : `Готово: ${success} превью. Пропущено (CORS/ошибка): ${skipped}`;
+        ? `Готово! Обновлены превью у ${success} товар${success === 1 ? 'а' : 'ов'}`
+        : `Готово: ${success} превью. Пропущено: ${skipped}`;
     this.toast(msg, success > 0 ? 'success' : 'info');
 
     if (success > 0) this.markStorefrontDirty('updated');

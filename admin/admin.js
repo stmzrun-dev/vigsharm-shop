@@ -56,19 +56,42 @@ function photozoneRentalExtraPhrase(extra) {
   return s.charAt(0).toLocaleLowerCase('ru-RU') + s.slice(1);
 }
 
+/** Русский список: «А и Б», «А, Б и В». */
+function joinRuList(parts) {
+  const items = (parts || []).map((s) => String(s || '').trim()).filter(Boolean);
+  if (items.length <= 1) return items[0] || '';
+  if (items.length === 2) return items[0] + ' и ' + items[1];
+  return items.slice(0, -1).join(', ') + ' и ' + items[items.length - 1];
+}
+
+function splitRuList(text) {
+  return String(text || '').split(/\s*,\s*|\s+и\s+/).map((s) => s.trim()).filter(Boolean);
+}
+
+/** Дописать пункт к уже собранной фразе аренды, без второго «и». */
+function appendRuListPhrase(base, phrase) {
+  const extra = String(phrase || '').trim();
+  const head = String(base || '').trim();
+  if (!extra) return head;
+  if (!head) return extra.charAt(0).toLocaleUpperCase('ru-RU') + extra.slice(1);
+  if (head.toLowerCase().indexOf(extra.toLowerCase()) >= 0) return head;
+  return joinRuList(splitRuList(head).concat([extra]));
+}
+
 /** Текст аренды: стойка, поверхность для надписи и дополнительный декор. */
 function composePhotozoneRental(type, surface, extra) {
   const pz = type === 'easel' ? 'easel' : 'frame';
-  let base = pz === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны';
+  const parts = [];
   if (surface === 'banner') {
-    base = pz === 'easel' ? 'Мольберт и баннер' : 'Каркас фотозоны и баннер';
-  } else if (surface === 'circle') {
-    base = pz === 'easel'
-      ? 'Мольберт с кругом из полистирола'
-      : 'Каркас фотозоны и круг из полистирола';
+    parts.push(pz === 'easel' ? 'Мольберт' : 'Каркас фотозоны', 'баннер');
+  } else if (surface === 'circle' && pz === 'frame') {
+    parts.push('Каркас фотозоны', 'круг из полистирола');
+  } else {
+    parts.push(pz === 'easel' ? 'Мольберт с кругом из полистирола' : 'Каркас фотозоны');
   }
   const phrase = photozoneRentalExtraPhrase(extra);
-  return phrase ? (base + ' и ' + phrase) : base;
+  if (phrase) parts.push(phrase);
+  return joinRuList(parts);
 }
 
 /** Тип напольной: опциональный чип «заказ за 1–2 дня» (не выбирается сам). */
@@ -213,6 +236,10 @@ const app = {
     this.renderCategories();
     this.renderTags();
     this.renderShelfWhoPicks();
+    if (!this._shelfWhoAgeWired) {
+      this._shelfWhoAgeWired = true;
+      document.getElementById('product-age')?.addEventListener('change', () => this.renderShelfWhoPicks());
+    }
     this.wireFormHelpers();
     this.wireFilters();
     this.switchTab('products');
@@ -1309,16 +1336,36 @@ const app = {
     return articleEl.value;
   },
 
+  /** Главная полка «для кого»: обе стороны или «Универсальные» дают UNI. */
+  whoCategoryFromTags(tags) {
+    const list = Array.isArray(tags) ? tags : [];
+    const boy = list.includes('Для мальчика');
+    const girl = list.includes('Для девочки');
+    const him = list.includes('Для него');
+    const her = list.includes('Для неё');
+    if (list.includes('Универсальные') || (boy && girl) || (him && her)) return 'Универсальные';
+    const singles = ['Для мальчика', 'Для девочки', 'Для него', 'Для неё', 'Для мамы', 'Геймерам'];
+    return singles.find((name) => list.includes(name)) || '';
+  },
+
+  checkedSectionTags() {
+    const overlay = document.getElementById('ai-review-overlay');
+    const reviewOpen = !!(overlay && !overlay.hidden && !overlay.classList.contains('hidden'));
+    const selector = reviewOpen
+      ? '#ai-review-tags-for-who input:checked, #ai-review-tags-occasion input:checked, #ai-review-tags-dates input:checked, #ai-review-tags-type input:checked'
+      : '#tags-for-who input:checked, #tags-occasion input:checked, #tags-dates input:checked, #tags-type input:checked';
+    return [...document.querySelectorAll(selector)].map((el) => el.value);
+  },
+
   /**
    * Ручная галочка раздела в окне проверки или в форме.
    * Включённый раздел становится категорией и получает свой префикс.
    * Снятие текущего раздела отдаёт артикул другому отмеченному разделу.
+   * Полка-повод остаётся главной, пока её галочка включена.
    */
   applyManualShelfChoice(tag, checked) {
     const name = String(tag || '').trim();
     if (!name || this.articlePrefixFor(name) === 'DG') return;
-    /* «Универсальные» — пометка «подходит обоим», а не смена главной полки и артикула. */
-    if (name === 'Универсальные') return;
     const catEl = document.getElementById('product-category');
     const reviewCat = document.getElementById('ai-review-category');
     const setCat = (value) => {
@@ -1330,14 +1377,19 @@ const app = {
       }
       this.syncArticlePreview?.(next);
     };
+    const forWho = (typeof TAGS !== 'undefined' && TAGS.forWho) || [];
+    const tags = this.checkedSectionTags();
+    const current = String(catEl?.value || '').trim();
+    if (forWho.includes(name)) {
+      if (current && !forWho.includes(current) && tags.includes(current)) return;
+      setCat(this.whoCategoryFromTags(tags) || this.categoryFromSectionTags?.(tags) || '');
+      return;
+    }
     if (checked) {
       setCat(name);
       return;
     }
-    if ((catEl?.value || '') !== name) return;
-    const tags = [...document.querySelectorAll(
-      '#tags-for-who input:checked, #tags-occasion input:checked, #tags-dates input:checked, #tags-type input:checked'
-    )].map((el) => el.value);
+    if (current !== name) return;
     setCat(this.categoryFromSectionTags?.(tags) || '');
   },
 
@@ -2747,15 +2799,16 @@ const app = {
       data.photos = this.currentProduct.photos.map(p => p.url).filter(Boolean);
       data.main_photo = data.photos[0] || null;
 
-      // Новое главное фото не должно оставлять старое превью каталога.
+      // Превью каталога всегда собирается из текущего главного фото.
+      // Иначе сетка может показать старый кадр, даже если ссылка не менялась.
       const prevMain = this.currentProduct.loaded_main_photo || '';
       const mainChanged = !!data.main_photo && data.main_photo !== prevMain;
       const mainPhoto = this.currentProduct.photos[0];
-      let thumbSource = mainPhoto?.file || null;
-      if (!thumbSource && mainChanged && typeof this.fileFromPhotoSource === 'function') {
-        thumbSource = await this.fileFromPhotoSource(mainPhoto?.url || data.main_photo);
-      }
-      if (mainChanged) {
+      if (data.main_photo) {
+        let thumbSource = mainPhoto?.file || null;
+        if (!thumbSource && typeof this.fileFromPhotoSource === 'function') {
+          thumbSource = await this.fileFromPhotoSource(mainPhoto?.url || data.main_photo);
+        }
         let nextThumb = null;
         if (thumbSource && typeof this.generateAndUploadThumb === 'function') {
           try {
@@ -2764,7 +2817,9 @@ const app = {
             console.warn('[saveProduct] thumb generation skipped:', e);
           }
         }
-        data.thumb_photo = nextThumb || null;
+        if (nextThumb) data.thumb_photo = nextThumb;
+        else if (mainChanged) data.thumb_photo = null;
+        else data.thumb_photo = this.currentProduct.thumb_photo || data.thumb_photo || null;
         this.currentProduct.thumb_photo = data.thumb_photo;
       }
 
@@ -2863,23 +2918,71 @@ const app = {
       if (name === 'Юбилей' || name === 'Фигуры из шаров' || name === 'Коробка-сюрприз' || name === 'Фотозона') return shelf;
       return null;
     };
-    return choicesFor(category) || choicesFor(list.find((name) => choicesFor(name))) || [];
+    const shelfName = (choicesFor(category) && category) || list.find((name) => choicesFor(name)) || '';
+    const rows = choicesFor(shelfName) || [];
+    if (!rows.length) return [];
+    const both = this.shelfWhoBothLabel(this.shelfWhoAgeValue(), shelfName);
+    return rows.map((row) => row[1] === 'Универсальные' ? [both, 'Универсальные'] : row);
+  },
+
+  /** Подпись «Обоим» повторяет, кому витрина покажет карточку при этой полке и возрасте. */
+  shelfWhoBothLabel(age, shelfName) {
+    if (shelfName === 'На выписку' || shelfName === '1 годик') return 'Обоим: мальчик и девочка';
+    const value = String(age || '').trim();
+    if (value === 'Для любого возраста') return 'Обоим: всем';
+    if (value === 'Для взрослых') return 'Обоим: ему и ей';
+    return 'Обоим: мальчик и девочка';
+  },
+
+  shelfWhoAgeValue() {
+    const overlay = document.getElementById('ai-review-overlay');
+    const reviewOpen = !!(overlay && !overlay.hidden && !overlay.classList.contains('hidden'));
+    if (reviewOpen) {
+      const reviewAge = String(document.getElementById('ai-review-age')?.value || '').trim();
+      if (reviewAge) return reviewAge;
+    }
+    return String(document.getElementById('product-age')?.value || '').trim();
   },
 
   formShelfLabels() {
-    const category = document.getElementById('product-category')?.value || '';
-    const tags = [...document.querySelectorAll('#tags-for-who input:checked, #tags-occasion input:checked, #tags-dates input:checked, #tags-type input:checked')]
-      .map((el) => el.value);
+    const category = document.getElementById('product-category')?.value
+      || document.getElementById('ai-review-category')?.value
+      || '';
+    const overlay = document.getElementById('ai-review-overlay');
+    const reviewOpen = !!(overlay && !overlay.hidden && !overlay.classList.contains('hidden'));
+    const selector = reviewOpen
+      ? '#ai-review-tags-for-who input:checked, #ai-review-tags-occasion input:checked, #ai-review-tags-dates input:checked, #ai-review-tags-type input:checked'
+      : '#tags-for-who input:checked, #tags-occasion input:checked, #tags-dates input:checked, #tags-type input:checked';
+    const tags = [...document.querySelectorAll(selector)].map((el) => el.value);
     return [category].concat(tags).filter(Boolean);
   },
 
+  shelfWhoShelfName(labels) {
+    const list = labels || [];
+    const category = document.getElementById('product-category')?.value
+      || document.getElementById('ai-review-category')?.value
+      || '';
+    const known = (name) => name === 'На выписку' || name === '1 годик'
+      || name === 'Юбилей' || name === 'Фигуры из шаров'
+      || name === 'Коробка-сюрприз' || name === 'Фотозона';
+    if (known(category)) return category;
+    return list.find((name) => known(name)) || '';
+  },
+
+  shelfWhoShelfTitle(name) {
+    if (name === 'На выписку') return 'Выписка';
+    if (name === 'Фигуры из шаров') return 'Фигуры';
+    if (name === 'Коробка-сюрприз') return 'Коробка';
+    return name || '';
+  },
+
   renderShelfWhoPicks() {
-    const choices = this.shelfWhoChoices(this.formShelfLabels());
+    const labels = this.formShelfLabels();
+    const choices = this.shelfWhoChoices(labels);
     if (this._shelfWhoPick && !choices.some((row) => row[1] === this._shelfWhoPick)) this._shelfWhoPick = '';
-    const paint = (blockId, picksId) => {
-      const block = document.getElementById(blockId);
-      const picks = document.getElementById(picksId);
-      if (!block || !picks) return;
+    const block = document.getElementById('shelf-who-block');
+    const picks = document.getElementById('shelf-who-picks');
+    if (block && picks) {
       block.hidden = !choices.length;
       picks.innerHTML = choices.map((row) =>
         '<button type="button" class="' + (this._shelfWhoPick === row[1] ? 'is-on' : '') + '" data-shelf-who-pick="' + row[1] + '">' + row[0] + '</button>'
@@ -2891,9 +2994,28 @@ const app = {
           this.renderShelfWhoPicks();
         });
       });
-    };
-    paint('shelf-who-block', 'shelf-who-picks');
-    paint('ai-review-shelf-who', 'ai-review-shelf-who-picks');
+    }
+    const reviewBlock = document.getElementById('ai-review-shelf-who');
+    const reviewSelect = document.getElementById('ai-review-shelf-who-select');
+    const reviewLabel = document.getElementById('ai-review-shelf-who-label');
+    if (reviewBlock && reviewSelect) {
+      reviewBlock.hidden = !choices.length;
+      const shelfTitle = this.shelfWhoShelfTitle(this.shelfWhoShelfName(labels));
+      if (reviewLabel) reviewLabel.textContent = shelfTitle ? ('Кому на полке «' + shelfTitle + '»') : 'Кому на полке';
+      const current = this._shelfWhoPick || '';
+      reviewSelect.innerHTML = '<option value="">Не указано</option>' + choices.map((row) =>
+        '<option value="' + this.escapeHtml(row[1]) + '">' + this.escapeHtml(row[0]) + '</option>'
+      ).join('');
+      reviewSelect.value = choices.some((row) => row[1] === current) ? current : '';
+      if (!reviewSelect.dataset.wired) {
+        reviewSelect.dataset.wired = '1';
+        reviewSelect.addEventListener('change', () => {
+          this._shelfWhoPick = reviewSelect.value;
+          this.renderShelfWhoPicks();
+          this.scheduleSaveActiveStudioDraft?.();
+        });
+      }
+    }
   },
 
   whoMarkupMarked(p) {
@@ -2951,7 +3073,7 @@ const app = {
     if (!body || !this._whoMarkup) return;
     if (!this._whoMarkup.shelf) {
       if (title) title.textContent = 'Какую полку разметить';
-      body.innerHTML = '<p class="who-markup-lead">Фото и одна кнопка. Полка и артикул не меняются. «Обоим» — карточка подойдёт обоим адресатам этой полки.</p>' +
+      body.innerHTML = '<p class="who-markup-lead">Фото и одна кнопка. Полка и артикул не меняются. Подпись «Обоим» зависит от возраста карточки: детский — мальчик и девочка, взрослый — ему и ей, любой возраст — всем.</p>' +
         '<div class="who-markup-shelves">' + this.WHO_MARKUP_SHELVES.map((shelf) => {
           const all = this.whoMarkupQueue(shelf.id, true);
           const left = this.whoMarkupQueue(shelf.id, false).length;
@@ -2975,6 +3097,7 @@ const app = {
     const photo = this.whoMarkupPhoto(p);
     const shelfMark = String(p?.client_options?.shelf_who || '').trim();
     const marks = [...new Set([shelfMark].concat(this.whoMarkupLabels(p)).filter((name) => name && this.WHO_MARKUP_MARKS.includes(name)))];
+    const bothLabel = this.shelfWhoBothLabel(p.age_group, shelf.id);
     body.innerHTML =
       '<p class="who-markup-progress">' + (this._whoMarkup.index + 1) + ' из ' + queue.length +
         (this._whoMarkup.includeMarked ? ' · вместе с уже размеченными' : ' · без пометки') + '</p>' +
@@ -2983,9 +3106,9 @@ const app = {
       '<small>' + this.escapeHtml(p.article || 'без артикула') + ' · ' + this.escapeHtml(p.category || '') +
       (p.age_group ? ' · ' + this.escapeHtml(p.age_group) : '') +
       (marks.length ? ' · сейчас: ' + this.escapeHtml(marks.join(', ')) : '') + '</small></div>' +
-      '<div class="who-markup-actions">' + shelf.picks.map((row, i) =>
+      '<div class="who-markup-actions">' + shelf.picks.map((row) =>
         '<button type="button" class="' + (row[1] === 'Универсальные' ? 'is-both' : '') + '" onclick="app.saveWhoMarkup(\'' + row[1] + '\')">' +
-        this.escapeHtml(row[0]) + '</button>'
+        this.escapeHtml(row[1] === 'Универсальные' ? bothLabel : row[0]) + '</button>'
       ).join('') + '</div>' +
       '<div class="who-markup-nav">' +
         '<button type="button" onclick="app.whoMarkupStep(-1)"' + (this._whoMarkup.index <= 0 ? ' disabled' : '') + '>Назад</button>' +

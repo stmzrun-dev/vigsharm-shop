@@ -2434,8 +2434,9 @@ body.ai-review-open{overflow:hidden}
 .who-markup-progress{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--admin-muted)}
 .who-markup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .who-markup-actions button{
-  flex:1 1 140px;min-height:48px;border:1.5px solid var(--admin-border);
-  border-radius:999px;background:#fff;font:inherit;font-weight:750;padding:0 14px
+  flex:1 1 160px;min-height:48px;border:1.5px solid var(--admin-border);
+  border-radius:999px;background:#fff;font:inherit;font-weight:750;padding:8px 14px;
+  line-height:1.2;white-space:normal
 }
 .who-markup-actions button.is-both{border-color:#f0c2b8;background:var(--admin-accent-soft)}
 .who-markup-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -2461,9 +2462,21 @@ body.ai-review-open{overflow:hidden}
 .shelf-who-block{margin-top:12px}
 .shelf-who-label{margin:0 0 4px;font-size:14px;font-weight:750}
 .shelf-who-block .text-muted{margin:0 0 8px;font-size:13px}
+#ai-review-overlay .ai-review-shelf-who{
+  margin-top:2px;padding:6px 8px;border-radius:10px;
+  border:1px solid var(--admin-border);background:#fff
+}
+#ai-review-overlay .ai-review-shelf-who .shelf-who-label{
+  display:block;margin:0 0 4px;font-size:10px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--admin-info)
+}
+#ai-review-overlay .ai-review-shelf-who select{
+  width:100%;min-height:34px;font-size:13px;font-weight:650;
+  padding:6px 9px;border-radius:8px;border:1px solid var(--admin-border);background:#fafaf9
+}
 .shelf-who-picks{display:flex;flex-wrap:wrap;gap:8px}
 .shelf-who-picks button{
   min-height:44px;border:1.5px solid var(--admin-border);border-radius:999px;
-  background:#fff;font:inherit;font-weight:700;padding:0 14px
+  background:#fff;font:inherit;font-weight:700;padding:8px 14px;line-height:1.2;white-space:normal
 }
 .shelf-who-picks button.is-on{border-color:#f0c2b8;background:var(--admin-accent-soft)}

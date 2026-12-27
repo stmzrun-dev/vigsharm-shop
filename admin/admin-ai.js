@@ -1611,6 +1611,7 @@ Object.assign(app, {
           this.syncArticlePreview?.(el.value);
           this.renderShelfWhoPicks?.();
         }
+        if (fromId === 'ai-review-age') this.renderShelfWhoPicks?.();
         if (fromId === 'ai-review-price') this.syncBudgetFromPrice?.();
         this.syncRequiredFieldHighlights?.();
         this.scheduleSaveActiveStudioDraft?.();

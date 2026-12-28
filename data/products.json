@@ -2,6 +2,68 @@
   "ok": true,
   "products": [
     {
+      "id": "45a6159d-9683-41c9-b9ed-9e9d926588c1",
+      "title": "Светящийся ассорти",
+      "article": "UNT-730",
+      "price": 200,
+      "short_description": "Светящийся ассорти",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-belyy-2",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Светящиеся шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "led"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c0e05021-9305-48eb-8489-dad793c6503a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c0e05021-9305-48eb-8489-dad793c6503a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2e7d9c9b-bfbf-4091-9342-e8ae769cacb9.webp"
+    },
+    {
+      "id": "895f0bf9-a946-4b75-8bdb-f28882a0f61d",
+      "title": "Светящийся белый",
+      "article": "UNT-729",
+      "price": 200,
+      "short_description": "Светящийся белый",
+      "composition": [],
+      "category": "Шары поштучно",
+      "age_group": "Для любого возраста",
+      "slug": "paryaschiy-belyy",
+      "scene": "unit_balloon",
+      "tags": [
+        "Шары поштучно",
+        "Светящиеся шары"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "unit_type": "led"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/37a314da-4508-42f9-99a0-74f3253aed2f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/37a314da-4508-42f9-99a0-74f3253aed2f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/566dd707-d745-4a96-9a59-bbdf02db06cf.webp"
+    },
+    {
       "id": "28a58b37-3fd3-4648-922e-3b7cac5dec98",
       "title": "Мятный полёт",
       "article": "BTF-002",

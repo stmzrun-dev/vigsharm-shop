@@ -2,6 +2,114 @@
   "ok": true,
   "products": [
     {
+      "id": "28a58b37-3fd3-4648-922e-3b7cac5dec98",
+      "title": "Мятный полёт",
+      "article": "BTF-002",
+      "price": 1200,
+      "short_description": "Букет с голубыми бабочками в прозрачной упаковке, с тёплой подсветкой и бирюзовой лентой.",
+      "full_description": "На фото букет на каркасе: голубые бабочки с рисунком на крыльях, прозрачная плёнка с нитями огоньков и объёмная бирюзовая упаковка с атласным бантом. Держат его на весу за ленту.",
+      "composition": [
+        "букет с бабочками"
+      ],
+      "category": "Букет с бабочками",
+      "age_group": "Для любого возраста",
+      "seo_title": "Букет из шаров с бабочками бирюзовый — Армавир",
+      "seo_description": "Букет из шаров с голубыми бабочками, упаковка бирюзовая, подсветка. Нежный подарок без повода. Доставка по Армавиру.",
+      "slug": "buket-sharov-babochki-biryuzovyj",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Букет с бабочками"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "bouquet_type": "butterfly"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/ab0f2546-207d-4292-abad-344de8177b70.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/ab0f2546-207d-4292-abad-344de8177b70.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/ab83846e-507a-45ec-95aa-e25d67088099.webp"
+    },
+    {
+      "id": "85d4b77d-c4c0-4d5f-a227-8f3a0e5ebde7",
+      "title": "Лунный вестник",
+      "article": "GRL-064",
+      "price": 2640,
+      "short_description": "Фольгированная белая сова с сиреневым сердцем и шарами бирюзовых и сиреневых оттенков.",
+      "full_description": "Композиция на стену с крупной фольгированной фигурой совы в полёте, сиреневым сердцем и латексными шарами бирюзовой и сиреневой гаммы.",
+      "composition": [
+        "фигура",
+        "3 сердца",
+        "6 латексных шаров"
+      ],
+      "category": "Для девочки",
+      "character": "Букля",
+      "age_group": "Для детей",
+      "series_name": "Гарри Поттер",
+      "seo_title": "Шары с совой «Лунный вестник» в Армавире",
+      "seo_description": "Композиция на стену с фольгированной совой, сердцем и шарами сиреневых и бирюзовых оттенков. Доставка по Армавиру.",
+      "slug": "lunnyy-vestnik",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/2c6a8b48-fdf9-41b1-83d6-ac806ac4da53.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2c6a8b48-fdf9-41b1-83d6-ac806ac4da53.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f65e6bc6-bb24-4508-b157-132697cfd160.webp"
+    },
+    {
+      "id": "422f9fd7-cff7-45a7-805a-c81259d5dcfb",
+      "title": "Порхающий свет",
+      "article": "BTF-001",
+      "price": 1200,
+      "short_description": "Букет из лиловых бабочек с тёплой LED-гирляндой в многослойной сиреневой упаковке с белым бантом.",
+      "full_description": "Букет из множества лиловых бабочек, переплетённых тёплой LED-гирляндой, обёрнут слоями сиреневой бумаги и белой органзой. Мягкое мерцание огней создаёт эффект светящегося роя.",
+      "composition": [
+        "букет с бабочками"
+      ],
+      "category": "Букет с бабочками",
+      "age_group": "Для любого возраста",
+      "seo_title": "Букет с бабочками и подсветкой — Армавир | VigSharm",
+      "seo_description": "Букет из лиловых бабочек с LED-гирляндой в сиреневой упаковке. Нежный подарок с мерцающим эффектом. Доставка по Армавиру.",
+      "slug": "shepot-krylyev",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Букет с бабочками"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "bouquet_type": "butterfly"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/b1488420-0a9f-459e-801f-897cdf3b8441.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b1488420-0a9f-459e-801f-897cdf3b8441.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/95c27be7-3198-4b2b-b880-2e435b58966b.webp"
+    },
+    {
       "id": "e4c5fd2d-f94d-4b1f-885e-1a4da13ab57e",
       "title": "Ягодный румянец",
       "article": "HER-004",
@@ -27800,7 +27908,8 @@
         "advance_order_1_2_days": false,
         "number_choice": false,
         "personal_inscription": false,
-        "photozone_rental": false
+        "photozone_rental": false,
+        "shelf_who": "Универсальные"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/17be5cef-6a7b-47dc-b96c-d6d581dc373a.jpg"

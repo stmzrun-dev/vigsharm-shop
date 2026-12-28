@@ -2727,6 +2727,21 @@ html body .product-page .client-block:not(.is-next):not(.is-done){
   box-shadow:0 6px 18px rgba(40,36,60,.04)!important;
 }
 
+/* Подпись над полем: «Надпись» не должна стоять слева и съезжать вверх */
+html body .product-page .client-ins:has(> .client-digit-label){
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+}
+html body .product-page .client-ins:has(> .client-digit-label) > .client-digit-label{
+  margin:0;
+}
+html body .product-page .client-ins:has(> .client-digit-label) > input,
+html body .product-page .client-ins:has(> .client-digit-label) > textarea{
+  width:100%;
+}
+
 /* Contact / address fields — same language as inscription */
 html body .product-page .client-contact .client-ins,
 html body .product-page #client-addr .client-ins{

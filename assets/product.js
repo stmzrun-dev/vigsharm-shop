@@ -36,9 +36,12 @@
     if (/мишк/.test(t) && /роз/.test(t)) return 'rosebear';
     if ((/плюшев/.test(t) || /мягк/.test(t)) && /мишк|игруш/.test(t)) return 'teddy';
     if (/мишк/.test(t) && !/фольг/.test(t) && !/фигур/.test(t)) return 'teddy';
+    if (/купюр|деньг|банкнот/.test(t)) return 'money';
     if (/шляпн|упаковк/.test(t)) return 'hatbox';
+    // Тассел раньше ленты: «лента тассел» — кисточка, не бант
+    if (/тассел|tassel/.test(t) && !/бабл|bubble|стеклян/.test(t)) return 'tassel';
     // «шары с бантиками» — это шары, не отдельный бант
-    if (/лент|бант|атлас/.test(t) && !/шар|бабл|bubble|стеклянн|латекс|гелиев/.test(t)) return 'ribbon';
+    if (/лент|бант|атлас/.test(t) && !/шар|бабл|bubble|стеклянн|латекс|гелиев|тассел|tassel/.test(t)) return 'ribbon';
     if (/дабл|double[\s-]?stuff/.test(t)) return 'double';
     if (/хром|chrome|зеркал/.test(t)) return 'chrome';
     // Баблс = стеклянный шар: внутренний шар + прозрачная оболочка
@@ -54,7 +57,6 @@
     if (/коробк|сюрприз|box/.test(t)) return 'box';
     // Кубики с шариками — до «шарик»→mini
     if (/кубик/.test(t)) return 'cubes';
-    if (/тассел|tassel/.test(t) && !/бабл|bubble|стеклян/.test(t)) return 'tassel';
     if (/арк/.test(t)) return 'arch';
     if (/фотозон|мольберт|каркас/.test(t)) return 'photozone';
     // Скрутка / «фигура из шаров» ≠ фольгированная фигура (\w не берёт кириллицу)
@@ -64,6 +66,7 @@
     if (/ромаш|лили|тюльпан|цветк|цветы|цветов/.test(t)) return 'tulip';
     if (/букет/.test(t)) return 'bouquet';
     if (/парящ/.test(t)) return 'float';
+    if (/светящ|светодиод|\bled\b/.test(t)) return 'led';
     if (/именн/.test(t)) return 'name';
     if (/печат|принтов|рисун/.test(t)) return 'print';
     if (/надпис/.test(t)) return 'name';
@@ -101,7 +104,8 @@
       ? '20261217-twist-p'
       : ((key === 'figure')
       ? '20261217-foilfig16p'
-      : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p' : (key === 'heart' ? '20261217-heart2p' : '18')))))))))))))))))))))))))))))))));
+      : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'led') ? '20261228-led2' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p'       : (key === 'heart' ? '20261217-heart2p' : '18'))))))))))))))))))))))))))))))))));
+    if (key === 'money') v = '20261228-money2';
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32"/>';
   }
   /* Hide «Состав» when one line adds nothing beyond the photo/title. */
@@ -115,7 +119,7 @@
     var t = normCompText(label);
     if (!t) return true;
     if (/\d/.test(t)) return false;
-    if (/цифр|хром|конфетт|надпис|лент|бант|грузик|\bсм\b|бабл|bubble|агат|браш|ходяч|парящ|двойн|дабл|мини|маленьк|больш|стеклян|гелиев|латекс|фольг/.test(t)) return false;
+    if (/цифр|хром|конфетт|надпис|лент|бант|грузик|\bсм\b|бабл|bubble|агат|браш|ходяч|парящ|светящ|двойн|дабл|мини|маленьк|больш|стеклян|гелиев|латекс|фольг/.test(t)) return false;
     if (p && p.category) {
       var cat = normCompText(p.category);
       if (cat && (t === cat || t.indexOf(cat) === 0 || cat.indexOf(t) === 0)) return true;
@@ -247,6 +251,16 @@
     var opts = p.client_options || {};
     var tags = p.tags || [];
     return opts.unit_type === 'bubble' || p.category === 'Шары Bubble' || tags.indexOf('Шары Bubble') >= 0;
+  }
+  function isLedUnit() {
+    if (!p) return false;
+    var opts = p.client_options || {};
+    var tags = p.tags || [];
+    return opts.unit_type === 'led' || p.category === 'Светящиеся шары' || tags.indexOf('Светящиеся шары') >= 0;
+  }
+  function ledFlightNoteHtml() {
+    if (!isLedUnit()) return '';
+    return '<p class="product-hang-note" role="note">Летает в среднем 8–12 часов.</p>';
   }
   function isNamedUnit() {
     if (!p) return false;
@@ -523,7 +537,7 @@
       '</div>';
   }
   var SURPRISE_COLORS = ['розовый', 'золотой', 'красный', 'синий', 'белый', 'чёрный', 'фиолетовый', 'голубой'];
-  var SURPRISE_BILLS = [50, 100, 500, 1000];
+  var SURPRISE_BILLS = [50, 100, 200, 500, 1000];
   var SURPRISE_MIX_BILLS = [50, 100, 200, 500, 1000, 2000, 5000];
   var SURPRISE_MIX_TOTAL = 10;
   function isSurpriseProduct() {
@@ -690,22 +704,23 @@
       btn('girl', 'Для девочки') + btn('boy', 'Для мальчика') +
       '</div></fieldset></div>';
   }
+  function surpriseBillsHtml() {
+    if (!surpriseMoney()) return '';
+    return '<fieldset class="surprise-bills"><legend>Купюры · ' + surpriseBillLegend() + '</legend><div class="surprise-bill-row">' +
+      SURPRISE_BILLS.map(function (denom) {
+        var on = !surpriseCustom && surpriseBill === denom;
+        var sum = denom * SURPRISE_MIX_TOTAL;
+        return '<button type="button" class="' + (on ? 'selected' : '') + '" data-act="surprise-bill" data-v="' + denom + '" aria-pressed="' + on + '">' +
+          '<strong>10 × ' + denom.toLocaleString('ru-RU') + ' ₽</strong><small>' + sum.toLocaleString('ru-RU') + ' ₽</small></button>';
+      }).join('') +
+      '<button type="button" class="surprise-bill-custom' + (surpriseCustom ? ' selected' : '') + '" data-act="surprise-custom" aria-pressed="' + surpriseCustom + '">' +
+      '<strong>Свой вариант</strong><small>Разные купюры, всего 10</small></button></div>' +
+      (surpriseCustom ? surpriseMixHtml() : '') +
+      '</fieldset>';
+  }
   function surpriseOptionsHtml() {
     if (!surpriseNeedsOptions()) return '';
-    var bills = '';
-    if (surpriseMoney()) {
-      bills = '<fieldset class="surprise-bills"><legend>Купюры · ' + surpriseBillLegend() + '</legend><div class="surprise-bill-row">' +
-        SURPRISE_BILLS.map(function (denom) {
-          var on = !surpriseCustom && surpriseBill === denom;
-          var sum = denom * SURPRISE_MIX_TOTAL;
-          return '<button type="button" class="' + (on ? 'selected' : '') + '" data-act="surprise-bill" data-v="' + denom + '" aria-pressed="' + on + '">' +
-            '<strong>10 × ' + denom.toLocaleString('ru-RU') + ' ₽</strong><small>' + sum.toLocaleString('ru-RU') + ' ₽</small></button>';
-        }).join('') +
-        '<button type="button" class="surprise-bill-custom' + (surpriseCustom ? ' selected' : '') + '" data-act="surprise-custom" aria-pressed="' + surpriseCustom + '">' +
-        '<strong>Свой вариант</strong><small>Разные купюры, всего 10</small></button></div>' +
-        (surpriseCustom ? surpriseMixHtml() : '') +
-        '</fieldset>';
-    }
+    var bills = surpriseBillsHtml();
     return '<div class="surprise-options">' +
       bubbleColorRow('Цвет шара', SURPRISE_COLORS, surpriseColor, 'surprise-color') +
       '<label class="client-ins' + (String(inscription || '').trim() ? ' is-filled' : '') + '">' +
@@ -2221,6 +2236,7 @@
       })() +
       '<div class="product-base-price"><small>' + (isFlowerBouquet() ? 'Цена букета' : (isUnit() && !isPerMeter()) ? 'Цена за штуку' : isPerMeter() ? 'Цена за метр' : 'Цена за композицию') + '</small><strong>' + (priceFrom() ? 'от ' : '') + Number(p.price).toLocaleString('ru-RU') + ' ₽</strong></div>' +
       surpriseHangNoteHtml() +
+      ledFlightNoteHtml() +
       giftInsideNoteHtml() +
       (leadText
         ? '<div class="product-lead"><p>' + esc(leadText) + '</p></div>'
@@ -2293,8 +2309,6 @@
     return { top: headerH + 12, bottom: barH + 12 };
   }
 
-  var billPlaceGen = 0;
-
   function visibleRootEl(selector) {
     var list = root.querySelectorAll(selector);
     for (var i = 0; i < list.length; i++) {
@@ -2304,71 +2318,74 @@
     return list[0] || null;
   }
 
-  function snapshotGalleryBox() {
-    var box = root.querySelector('.product-page-main-image');
-    if (!box) return null;
-    var r = box.getBoundingClientRect();
-    return { w: Math.round(r.width), h: Math.round(r.height) };
-  }
+  var CLIENT_STEP_ORDER = ['client-qty', 'client-digits', 'client-gender', 'client-surprise', 'client-hen-main', 'client-hen-heart', 'client-ins', 'client-rental', 'client-ful', 'client-addr', 'client-when', 'client-contact'];
 
-  function holdGalleryBox(size) {
-    if (!size || !size.w || !size.h) return;
-    if (window.innerWidth !== size.viewW) return;
-    var box = root.querySelector('.product-page-main-image');
-    if (!box) return;
-    var r = box.getBoundingClientRect();
-    if (Math.abs(r.width - size.w) < 2 && Math.abs(r.height - size.h) < 2) return;
-    box.style.width = size.w + 'px';
-    box.style.height = size.h + 'px';
-    box.style.maxWidth = '100%';
-  }
-
-  function releaseGalleryBox() {
-    var box = root.querySelector('.product-page-main-image');
-    if (!box) return;
-    box.style.width = '';
-    box.style.height = '';
-    box.style.maxWidth = '';
-  }
-
-  /** Keep the tapped bill control under the finger after the card redraws. */
-  function keepBillControlPlace(selector, redraw) {
-    var before = visibleRootEl(selector);
-    var top = before ? before.getBoundingClientRect().top : null;
-    var y = window.scrollY || window.pageYOffset || 0;
-    var gallery = snapshotGalleryBox();
-    if (gallery) gallery.viewW = window.innerWidth;
-    var gen = ++billPlaceGen;
-    var htmlEl = document.documentElement;
-    var prevAnchor = htmlEl.style.overflowAnchor;
-    htmlEl.style.overflowAnchor = 'none';
-    redraw();
-    function restore() {
-      if (gen !== billPlaceGen) return;
-      holdGalleryBox(gallery);
-      var again = visibleRootEl(selector);
-      if (again && top != null) {
-        var delta = again.getBoundingClientRect().top - top;
-        if (Math.abs(delta) > 0.5) {
-          window.scrollTo(0, (window.scrollY || window.pageYOffset || 0) + delta);
-        }
-      } else {
-        window.scrollTo(0, y);
+  function insertClientStep(wrap, node, id) {
+    var idx = CLIENT_STEP_ORDER.indexOf(id);
+    for (var i = idx + 1; i < CLIENT_STEP_ORDER.length; i++) {
+      var later = wrap.querySelector('#' + CLIENT_STEP_ORDER[i]);
+      if (later) {
+        wrap.insertBefore(node, later);
+        return;
       }
     }
-    restore();
-    requestAnimationFrame(function () {
-      restore();
-      requestAnimationFrame(restore);
-    });
-    setTimeout(function () {
-      if (gen !== billPlaceGen) return;
-      restore();
-      releaseGalleryBox();
-      restore();
-      htmlEl.style.overflowAnchor = prevAnchor;
-    }, 90);
-    setTimeout(restore, 280);
+    wrap.appendChild(node);
+  }
+
+  function paintSurpriseBills() {
+    var html = surpriseBillsHtml();
+    if (!html) return;
+    var holder = document.createElement('div');
+    holder.innerHTML = html;
+    var fresh = holder.firstElementChild;
+    if (!fresh) return;
+    var fields = root.querySelectorAll('fieldset.surprise-bills');
+    for (var i = 0; i < fields.length; i++) {
+      var node = i === 0 ? fresh : fresh.cloneNode(true);
+      fields[i].replaceWith(node);
+      wire(node);
+    }
+  }
+
+  function syncSurpriseClientSteps() {
+    var surprise = root.querySelector('#client-surprise');
+    if (surprise) surprise.classList.toggle('is-done', surpriseReady());
+    if (useMobileFlow()) {
+      var wrap = root.querySelector('.client-order');
+      if (wrap) {
+        var parsed = document.createElement('div');
+        parsed.innerHTML = clientOrderHtml();
+        var freshWrap = parsed.querySelector('.client-order') || parsed;
+        var tail = ['client-rental', 'client-ful', 'client-addr', 'client-when', 'client-contact'];
+        for (var t = 0; t < tail.length; t++) {
+          var id = tail[t];
+          var old = wrap.querySelector('#' + id);
+          var neu = freshWrap.querySelector('#' + id);
+          if (old && !neu) old.remove();
+          else if (!old && neu) {
+            insertClientStep(wrap, neu, id);
+            wire(neu);
+          } else if (old && neu) {
+            old.classList.toggle('is-next', neu.classList.contains('is-next'));
+            old.classList.toggle('is-done', neu.classList.contains('is-done'));
+          }
+        }
+      }
+    }
+    markClientNext();
+  }
+
+  function afterSurpriseBillsChange(focusSel) {
+    syncSurpriseInscriptionFromDom();
+    saveDraft();
+    paintSurpriseBills();
+    syncSurpriseClientSteps();
+    refreshTotals();
+    if (!focusSel) return;
+    var focusEl = visibleRootEl(focusSel);
+    if (focusEl && !focusEl.disabled && focusEl.focus) {
+      try { focusEl.focus({ preventScroll: true }); } catch (e) { try { focusEl.focus(); } catch (_) {} }
+    }
   }
 
   /** Reliable step scroll: sticky header + bottom CTA must not cover the target. */
@@ -2498,8 +2515,9 @@
     render();
   }
 
-  function wire() {
-    root.querySelectorAll('[data-act]').forEach(function (el) {
+  function wire(scope) {
+    var host = scope && scope.querySelectorAll ? scope : root;
+    host.querySelectorAll('[data-act]').forEach(function (el) {
       var act = el.getAttribute('data-act');
       if (act === 'qty') {
         el.addEventListener('change', function () { setQty(el.value); });
@@ -2600,34 +2618,30 @@
           var gal = root.querySelector('.product-page-main-image');
           if (gal && gal.scrollIntoView) gal.scrollIntoView({ block: 'nearest' });
         });
-      } else if (act === 'surprise-color' || act === 'surprise-bill' || act === 'surprise-custom') {
+      } else if (act === 'surprise-color') {
         el.addEventListener('click', function () {
           var v = el.getAttribute('data-v') || '';
-          var placeSel = act === 'surprise-custom' ? '[data-act="surprise-custom"]' : '';
-          function applyChoice() {
-            if (act === 'surprise-color') surpriseColor = surpriseColor === v ? '' : v;
-            else if (act === 'surprise-custom') {
-              surpriseCustom = !surpriseCustom;
-              surpriseBill = 0;
-              surpriseMix = emptySurpriseMix();
-            } else {
-              var n = Number(v);
-              var samePreset = !surpriseCustom && surpriseBill === n;
-              surpriseCustom = false;
-              surpriseMix = emptySurpriseMix();
-              surpriseBill = samePreset ? 0 : n;
-            }
-            saveDraft();
-            render();
-            if (act === 'surprise-custom' && surpriseCustom) {
-              var firstPlus = visibleRootEl('[data-act="surprise-mix"][data-d="1"]');
-              if (firstPlus && firstPlus.focus) {
-                try { firstPlus.focus({ preventScroll: true }); } catch (e) { try { firstPlus.focus(); } catch (_) {} }
-              }
-            }
+          surpriseColor = surpriseColor === v ? '' : v;
+          saveDraft();
+          render();
+        });
+      } else if (act === 'surprise-bill' || act === 'surprise-custom') {
+        el.addEventListener('click', function () {
+          var v = el.getAttribute('data-v') || '';
+          if (act === 'surprise-custom') {
+            surpriseCustom = !surpriseCustom;
+            surpriseBill = 0;
+            surpriseMix = emptySurpriseMix();
+          } else {
+            var n = Number(v);
+            var samePreset = !surpriseCustom && surpriseBill === n;
+            surpriseCustom = false;
+            surpriseMix = emptySurpriseMix();
+            surpriseBill = samePreset ? 0 : n;
           }
-          if (placeSel) keepBillControlPlace(placeSel, applyChoice);
-          else applyChoice();
+          afterSurpriseBillsChange(act === 'surprise-custom' && surpriseCustom
+            ? '[data-act="surprise-mix"][data-d="1"]'
+            : '');
         });
       } else if (act === 'surprise-mix') {
         el.addEventListener('click', function () {
@@ -2639,18 +2653,10 @@
           if (next < 0) next = 0;
           if (delta > 0 && surpriseMixCount() >= SURPRISE_MIX_TOTAL) return;
           if (next > SURPRISE_MIX_TOTAL) next = SURPRISE_MIX_TOTAL;
-          var placeSel = '[data-act="surprise-mix"][data-v="' + denom + '"][data-d="' + delta + '"]';
-          keepBillControlPlace(placeSel, function () {
-            surpriseCustom = true;
-            surpriseBill = 0;
-            surpriseMix[denom] = next;
-            saveDraft();
-            render();
-            var again = visibleRootEl(placeSel);
-            if (again && !again.disabled && again.focus) {
-              try { again.focus({ preventScroll: true }); } catch (e) { try { again.focus(); } catch (_) {} }
-            }
-          });
+          surpriseCustom = true;
+          surpriseBill = 0;
+          surpriseMix[denom] = next;
+          afterSurpriseBillsChange('[data-act="surprise-mix"][data-v="' + denom + '"][data-d="' + delta + '"]');
         });
       } else if (act === 'bubble-ink' || act === 'bubble-fill' || act === 'bubble-confetti') {
         el.addEventListener('mousedown', function (e) { e.preventDefault(); });

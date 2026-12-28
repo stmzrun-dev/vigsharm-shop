@@ -2113,6 +2113,7 @@ Object.assign(app, {
     if (hay.includes('Шары Super Agate')) return 'agate';
     if (hay.includes('Шары Bubble')) return 'bubble';
     if (hay.includes('Парящие шары')) return 'float';
+    if (hay.includes('Светящиеся шары')) return 'led';
     if (hay.includes('Именные шары')) return 'named';
     if (hay.includes('Латексные шары')) return 'latex';
     return '';

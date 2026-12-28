@@ -197,6 +197,19 @@
       "updated_at": "2026-12-27T19:24:43.569Z"
     },
     {
+      "id": "led",
+      "group_id": "latex",
+      "sort_order": 9,
+      "title": "Светящийся шар",
+      "price": 200,
+      "price_from": 0,
+      "unit": "",
+      "catalog_category": "Шары поштучно",
+      "catalog_query": "Светящиеся шары",
+      "subhead": "летает 8–12 часов",
+      "updated_at": "2026-12-27T16:45:00.000Z"
+    },
+    {
       "id": "figure",
       "group_id": "special",
       "sort_order": 1,

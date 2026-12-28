@@ -8,6 +8,9 @@ Object.assign(app, {
   MASTER_SIZE: 2048,
   WEBP_QUALITY: 1.0,
   DEFAULT_REFERENCE_BG: '../assets/reference/reference-background.png',
+  /** Тёмный фон: светящийся шар, светодиод должен остаться виден. */
+  DEFAULT_REFERENCE_LED: '../assets/reference/reference-led-dark.webp',
+  REFERENCE_LED_VERSION: 'v1',
   /** Стена + линия потолка, без пола. Только сцена ceiling. */
   DEFAULT_REFERENCE_CEILING: '../assets/reference/reference-ceiling.webp',
   REFERENCE_CEILING_VERSION: 'v1',
@@ -1349,7 +1352,28 @@ Object.assign(app, {
     }
   },
 
+  async ensureLedReferenceHttpsUrl() {
+    const ver = this.REFERENCE_LED_VERSION || 'v1';
+    const cached = this.studioReferenceLedUrl || '';
+    if (this.studioReferenceLedVersion === ver && /^https?:\/\//i.test(cached)) return cached;
+
+    const blobRes = await fetch(this.DEFAULT_REFERENCE_LED);
+    if (!blobRes.ok) throw new Error('Не удалось загрузить тёмный эталон для светящихся шаров');
+    const blob = await blobRes.blob();
+    const file = new File([blob], 'vigsharm-reference-led-dark.webp', { type: blob.type || 'image/webp' });
+    const uploadResult = await this.uploadPhoto(file);
+    if (!uploadResult.ok) {
+      throw new Error(uploadResult.error || 'Не удалось загрузить тёмный эталон для светящихся шаров');
+    }
+    this.studioReferenceLedUrl = uploadResult.url;
+    this.studioReferenceLedVersion = ver;
+    return uploadResult.url;
+  },
+
   async ensureReferenceHttpsUrl(scene) {
+    if (scene === 'unit_balloon' && this.getUnitBalloonType?.() === 'led') {
+      return this.ensureLedReferenceHttpsUrl();
+    }
     if (scene === 'ceiling') return this.ensureCeilingReferenceHttpsUrl();
     if (scene === 'table') return this.ensureTableReferenceHttpsUrl();
     if (scene === 'bauble') {
@@ -1434,6 +1458,8 @@ Object.assign(app, {
           ? ((this.getBaublePose?.() || 'tree') === 'tree'
             ? '🎄 Ёлка: шар вешаем на ветку...'
             : '🎄 Стол: шары лежат на новогоднем столе...')
+          : (scene === 'unit_balloon' && this.getUnitBalloonType?.() === 'led')
+          ? '💡 Светящийся шар: тёмный фон, светодиод оставляем...'
           : (scene === 'wall_only' || scene === 'unit_balloon')
           ? '🧱 Manus: sunburst → banana pro → banana...'
           : '📸 AI переснимает в студии (sunburst → banana pro → banana)...';

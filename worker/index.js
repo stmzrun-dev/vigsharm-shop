@@ -2586,6 +2586,21 @@ FORBIDDEN: floor, baseboard, laminate, drop-ceiling tiles, ceiling grid, lamps, 
 OUTPUT: one square 1:1 catalog photo — the same hanging set under a plain studio ceiling line, beige-grey wall below, no floor.`;
   }
 
+  if (scene === 'unit_balloon' && opts?.unit_type === 'led') {
+    return `Rephotograph this LED balloon for a square catalog card. Keep the real balloon and the light inside it.
+
+TASK:
+1. Replace ONLY the room with the SECOND reference: a plain dark background. No beige wall, no floor, no door, no window, no furniture.
+2. KEEP the LED glow. The balloon stays lit from inside. Do not switch the light off. Do not replace the glow with ordinary daylight latex.
+3. Keep balloon count, colors, shape, knot, and ribbon. Do not add balloons.
+4. Remove people, packaging badges, size labels, and watermarks.
+5. Square 1:1. Real photograph, not CGI.
+
+FORBIDDEN: bright studio wall, daylight wash that kills the glow, dark muddy recolor of the balloon itself, extra balloons, sticker cutout, people, text.
+
+OUTPUT: one square catalog photo of the same glowing balloon on the dark reference background.`;
+  }
+
   if (isWallOnlyScene(scene) && !isUnitOnFloor(scene, opts)) {
     const unit = scene === 'unit_balloon';
     return `Rephotograph this VigSharm balloon product for a square catalog card — Manus style: one REAL photograph shot by a professional product photographer in a commercial catalog studio (NOT a cutout/sticker composite, NOT a phone snap in a dark room).
@@ -2977,6 +2992,14 @@ Do not add balloons.`.trim();
   }
   const walkerFloor = isWalkerOnFloor(scene, opts);
   const floatFloor = isFloatOnFloor(scene, opts);
+  if (scene === 'unit_balloon' && opts?.unit_type === 'led') {
+    return `Edit this LED balloon photo. Change only the room. Keep the balloon and the light inside it.
+
+Replace the room with the SECOND reference: plain dark background. No beige wall, no floor, no door, no window.
+KEEP the LED glow. Do not turn the light off. Do not relight the balloon as ordinary daylight latex.
+Keep count, colors, knot, and ribbon. Do not add balloons.
+Square 1:1, real photo.`.trim();
+  }
   if (floatFloor) {
     return `Edit this floating balloon photo. Change only the room. Keep the product.
 
@@ -3041,9 +3064,13 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
       : baublePose === 'scatter'
         ? '\n\nBAUBLE SCATTER: the SECOND reference is the decorated round table. KEEP that table and its New Year decor. Every ornament from the source lies on the tabletop. Same count. Do NOT hang them. Do NOT put them in a box. Do NOT put them on the floor.'
         : '';
+  const ledDark = scene === 'unit_balloon' && opts?.unit_type === 'led';
+  const ledHint = '\n\nTarget room: plain dark background from the SECOND reference. KEEP the LED glow inside the balloon. Do NOT replace it with a beige studio wall and do NOT wash the balloon with daylight.';
   const roomHint = keepBg
     ? '\n\nKeep the original background exactly. Do not use a studio wall or floor.'
-    : scene === 'bauble'
+    : ledDark
+      ? ledHint
+      : scene === 'bauble'
       ? baubleHint
       : (scene === 'surprise'
       ? (wallHint + surpriseHint)
@@ -3221,7 +3248,7 @@ async function handleStudioRephotograph(request, env) {
       : (body.prefer === 'pro' ? 'pro'
         : (body.prefer === 'pro-chat' ? 'pro-chat' : 'quality')));
   const photozone_type = body.photozone_type === 'easel' ? 'easel' : 'frame';
-  const unit_type = body.unit_type === 'walker' || body.unit_type === 'float' ? body.unit_type : '';
+  const unit_type = body.unit_type === 'walker' || body.unit_type === 'float' || body.unit_type === 'led' ? body.unit_type : '';
   const bouquet_type = body.bouquet_type === 'flowers' ? 'flowers' : '';
   const surprise_pose = body.surprise_pose === 'hang' ? 'hang' : (scene === 'surprise' ? 'stand' : '');
   const bauble_pose = body.bauble_pose === 'box' || body.bauble_pose === 'scatter'
@@ -5387,6 +5414,7 @@ const PRICE_LIST_SEED = [
   ['brush', 'latex', 6, 'Шары Браш', 150, 0, '', 'Шары поштучно', 'Шары Браш', ''],
   ['float', 'latex', 7, 'Парящий шар', 250, 0, '', 'Шары поштучно', 'Парящие шары', 'леска, грузик и мелкие шарики'],
   ['double', 'latex', 8, 'Дабл стафф', 220, 0, '', 'Шары поштучно', 'Дабл стафф', 'стекло или конфетти между слоями'],
+  ['led', 'latex', 9, 'Светящийся шар', 200, 0, '', 'Шары поштучно', 'Светящиеся шары', 'летает 8–12 часов'],
   ['foil-round', 'foil', 1, 'Круг, звезда или сердце', 300, 0, '', 'Шары поштучно', 'Круг, звезда или сердце', ''],
   ['foil-text', 'foil', 2, 'С надписью', 400, 0, '', 'Шары поштучно', 'С надписью', ''],
   ['foil-figure', 'foil', 3, 'Фольгированная фигура', 500, 1, '', 'Шары поштучно', 'Фольгированная фигура', ''],
@@ -5439,6 +5467,11 @@ async function ensurePriceListTable(env) {
     `INSERT OR IGNORE INTO price_list
       (id, group_id, sort_order, title, price, price_from, unit, catalog_category, catalog_query, subhead, updated_at)
      VALUES ('double', 'latex', 8, 'Дабл стафф', 220, 0, '', 'Шары поштучно', 'Дабл стафф', 'стекло или конфетти между слоями', ?)`
+  ).bind(now).run();
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO price_list
+      (id, group_id, sort_order, title, price, price_from, unit, catalog_category, catalog_query, subhead, updated_at)
+     VALUES ('led', 'latex', 9, 'Светящийся шар', 200, 0, '', 'Шары поштучно', 'Светящиеся шары', 'летает 8–12 часов', ?)`
   ).bind(now).run();
   await env.DB.prepare(
     `INSERT OR IGNORE INTO price_list
@@ -5652,6 +5685,7 @@ function matchCompositionLine(line) {
     [/агат/, 'agate'],
     [/браш|brush/, 'brush'],
     [/парящ/, 'float'],
+    [/светящ|светодиод|\bled\b/, 'led'],
     [/рисунк/, 'print'],
     [/цифр/, 'digit'],
     [/фольг.*фигур|фигур.*фольг/, 'foil-figure'],

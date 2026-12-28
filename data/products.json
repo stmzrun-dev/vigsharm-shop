@@ -2,11 +2,11 @@
   "ok": true,
   "products": [
     {
-      "id": "45a6159d-9683-41c9-b9ed-9e9d926588c1",
-      "title": "Светящийся ассорти",
+      "id": "28522191-f03f-4a32-9fc4-809c6dc2b3d5",
+      "title": "Светящийся микс",
       "article": "UNT-730",
       "price": 250,
-      "short_description": "Светящийся ассорти",
+      "short_description": "Светящийся микс",
       "composition": [],
       "category": "Шары поштучно",
       "age_group": "Для любого возраста",
@@ -25,15 +25,15 @@
         "unit_type": "led"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/c0e05021-9305-48eb-8489-dad793c6503a.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/828f7cff-48c5-4b57-a987-394420d95baa.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c0e05021-9305-48eb-8489-dad793c6503a.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/828f7cff-48c5-4b57-a987-394420d95baa.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2e7d9c9b-bfbf-4091-9342-e8ae769cacb9.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/4e47f39f-d9fb-4636-aa8c-a812bcc0e19b.webp"
     },
     {
-      "id": "895f0bf9-a946-4b75-8bdb-f28882a0f61d",
+      "id": "048a8c77-cea9-48ca-b4cc-e4bcf85838be",
       "title": "Светящийся белый",
       "article": "UNT-729",
       "price": 250,
@@ -56,12 +56,12 @@
         "unit_type": "led"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/1dd00cac-9d16-4e88-a9e6-dfaaeba142bc.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/18dd9c46-4e9d-4042-9224-613e7b5f7185.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/1dd00cac-9d16-4e88-a9e6-dfaaeba142bc.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/18dd9c46-4e9d-4042-9224-613e7b5f7185.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/0f8afc15-289f-45b7-bb18-4c33193fa068.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/baa89e22-e8b2-4278-bfa4-fb6f772d55d8.webp"
     },
     {
       "id": "28a58b37-3fd3-4648-922e-3b7cac5dec98",

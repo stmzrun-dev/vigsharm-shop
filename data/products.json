@@ -42292,20 +42292,20 @@
     },
     {
       "id": "1a573bde-a28a-4c1c-8fc6-4d534858a551",
-      "title": "Monex-box",
+      "title": "Баблобокс",
       "article": "SUR-003",
       "price": 2000,
-      "short_description": "Прозрачный золотой шар с купюрами внутри.",
-      "full_description": "Большой прозрачный шар золотого цвета с надписью, чёрным бантом и сюрпризом внутри. Внутри — купюры на гирлянде.",
+      "short_description": "Шар с деньгами. Купюры лежат в коробке и выходят гирляндой. Номинал на выбор.",
+      "full_description": "Баблобокс — шар с деньгами на подставке. Шар с надписью и бантом, шляпная коробка. Купюры складываются в коробку и выходят гирляндой, когда шар поднимают. Цвет шара, надпись и 10 купюр выбираете при заказе. Цена 2 000 ₽, сумма купюр отдельно.",
       "composition": [
         "шар с надписью",
         "шляпная коробка",
-        "10 купюр"
+        "10 купюр, номинал на выбор"
       ],
       "category": "Шар-сюрприз",
       "age_group": "Для любого возраста",
-      "seo_title": "Шар-сюрприз с деньгами Армавир — Золотой запас",
-      "seo_description": "Прозрачный золотой шар-сюрприз с купюрами внутри. Эффектный подарок на день рождения. Доставка в Армавире.",
+      "seo_title": "Баблобокс — шар с деньгами в Армавире",
+      "seo_description": "Баблобокс, шар с деньгами. Купюры лежат в коробке, номинал на выбор. Доставка в Армавире.",
       "slug": "zolotoy-zapas",
       "scene": "surprise",
       "tags": [
@@ -42318,7 +42318,8 @@
         "personal_inscription": true,
         "photozone_rental": false,
         "surprise_pose": "stand",
-        "surprise_money": true
+        "surprise_money": true,
+        "price_caption": "Купюры отдельно"
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9ef58dc1-9496-48ec-a233-3503435d4cd7.jpg"
@@ -42326,7 +42327,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9ef58dc1-9496-48ec-a233-3503435d4cd7.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/02cd08e7-a857-405e-b463-1174ff4f8cfd.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/56bcbef1-f69e-4c24-8709-58603b622d50.webp"
     },
     {
       "id": "3621cbb5-40ad-4b99-9e3d-968a4d42f252",

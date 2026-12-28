@@ -1756,6 +1756,7 @@
       ? 'Цена за метр'
       : ((catLabel === 'Шары поштучно' || unitShelf || (p.tags || []).indexOf('Шары поштучно') >= 0) ? 'Цена за штуку' : 'Цена за композицию');
     if (optsEarly.price_caption) priceNote = String(optsEarly.price_caption);
+    else if (optsEarly.surprise_money || optsEarly.surprise_bills) priceNote = 'Купюры отдельно';
     var cat = unitShelf || catLabel;
     var requestBadge = p.available_on_request ? '<em class="product-request-badge">Под заказ</em>' : '';
     /* Advance badge only when category is missing — avoid noisy repeat on every card */

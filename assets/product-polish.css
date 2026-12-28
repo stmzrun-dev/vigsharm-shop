@@ -1081,6 +1081,13 @@ a.pickup-studio.pickup-studio--hint{
   display:grid;
   gap:12px;
 }
+.product-money-price-note{
+  margin:6px 0 0;
+  color:#6f6f78;
+  font-size:14px;
+  line-height:1.35;
+  font-weight:650;
+}
 .gender-options{margin:0}
 .gender-fills{border:0;margin:0;padding:0}
 .gender-fills legend{
@@ -1254,6 +1261,9 @@ a.pickup-studio.pickup-studio--hint{
   }
   .product-page.is-client-order .product-lead{
     display:none!important;
+  }
+  html body .product-page.is-client-order.is-money-surprise .product-lead{
+    display:flex!important;
   }
 
   .client-block{

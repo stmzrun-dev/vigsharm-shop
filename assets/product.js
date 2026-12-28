@@ -586,6 +586,16 @@
     var opts = p.client_options || {};
     return !!(opts.surprise_money || opts.surprise_bills);
   }
+  function surpriseMoneyPriceNoteHtml() {
+    if (!surpriseMoney()) return '';
+    return '<p class="product-money-price-note">' + Number(p.price).toLocaleString('ru-RU') + ' ₽ + купюры отдельно</p>';
+  }
+  function surpriseStepHint() {
+    if (!surpriseReady()) return surpriseMoney() ? 'цвет, надпись, купюры' : 'цвет и надпись';
+    var bits = [surpriseColor, String(inscription || '').trim()];
+    if (surpriseMoney() && surpriseBillsReady()) bits.push(surpriseBillLegend());
+    return bits.filter(Boolean).join(' · ');
+  }
   function emptySurpriseMix() {
     var mix = {};
     SURPRISE_MIX_BILLS.forEach(function (denom) { mix[denom] = 0; });
@@ -891,7 +901,7 @@
   function inscriptionOk() { return !wantsInscription() || !!String(inscription || '').trim(); }
   function syncSurpriseInscriptionFromDom() {
     if (!root || !surpriseNeedsOptions()) return;
-    var input = visibleRootEl('#client-surprise [data-act="inscription"]');
+    var input = visibleRootEl('#client-surprise [data-act="inscription"]') || visibleRootEl('#product-step-surprise [data-act="inscription"]');
     if (input) inscription = input.value;
   }
   /** После надписи на шаре-сюрпризе открыть следующий шаг, когда клавиатура ушла. */
@@ -908,13 +918,8 @@
       return;
     }
     if (!surpriseReady()) return;
-    if (root.querySelector('#client-ful')) {
-      softScrollTo(clientNextId());
-      return;
-    }
-    var focusId = clientNextId();
+    if (root.querySelector('#client-ful')) return;
     render();
-    softScrollTo(focusId);
   }
   function whenOk() { return !!(orderDate && orderTime); }
   /** Formats phone as +7 XXX XXX-XX-XX, auto-inserts +7, caps at 10 digits after 7. */
@@ -2140,9 +2145,7 @@
 
     var fulfilled = fulfillment;
     var extraOrderFields = '';
-    if (surpriseNeedsOptions()) {
-      extraOrderFields += surpriseOptionsHtml();
-    } else if (isHenParty()) {
+    if (isHenParty()) {
       extraOrderFields += henSurnameBlock('main', false) + henSurnameBlock('heart', false);
     } else if (wantsInscription()) {
       extraOrderFields += '<label class="config-input inscription-field"><span>' + insCopy().field + '</span>' +
@@ -2186,7 +2189,7 @@
     var ready = isOrderReady();
     var orderBtn = orderCta('full');
     var mobileFlowOn = useMobileFlow();
-    var pageClass = 'product-page' + (mobileFlowOn ? ' is-mobile-flow is-client-order' : '') + (isBubbleUnit() ? ' is-bubble-card' : '') + (isNamedUnit() ? ' is-named-card' : '') + (mobileFlowOn && ready ? ' is-order-ready' : '');
+    var pageClass = 'product-page' + (mobileFlowOn ? ' is-mobile-flow is-client-order' : '') + (isBubbleUnit() ? ' is-bubble-card' : '') + (isNamedUnit() ? ' is-named-card' : '') + (surpriseMoney() ? ' is-money-surprise' : '') + (mobileFlowOn && ready ? ' is-order-ready' : '');
 
     var desc = String(p.description || '').trim();
     var compItems = String(p.composition || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -2235,6 +2238,7 @@
         return size ? '<p class="product-balloon-size">Размер: ' + esc(size) + '</p>' : '';
       })() +
       '<div class="product-base-price"><small>' + (isFlowerBouquet() ? 'Цена букета' : (isUnit() && !isPerMeter()) ? 'Цена за штуку' : isPerMeter() ? 'Цена за метр' : 'Цена за композицию') + '</small><strong>' + (priceFrom() ? 'от ' : '') + Number(p.price).toLocaleString('ru-RU') + ' ₽</strong></div>' +
+      surpriseMoneyPriceNoteHtml() +
       surpriseHangNoteHtml() +
       ledFlightNoteHtml() +
       giftInsideNoteHtml() +
@@ -2255,6 +2259,10 @@
       '<section class="product-configurator product-step is-open" id="product-step-gender" data-details="gender">' +
       '<header class="config-title"><div><strong>Начинка</strong><small>' + esc(genderLabel() || 'выберите') + '</small></div></header>' +
       '<div class="product-step-content">' + genderOptionsHtml() + '</div></section>') : '') +
+      (surpriseNeedsOptions() ? (
+      '<section class="product-configurator product-step is-open" id="product-step-surprise" data-details="surprise">' +
+      '<header class="config-title"><div><strong>Шар</strong><small>' + esc(surpriseStepHint()) + '</small></div></header>' +
+      '<div class="product-step-content">' + surpriseOptionsHtml() + '</div></section>') : '') +
       (isUnit() ? '' : (
       '<section class="order-details product-step is-open" id="product-step-date" data-details="date">' +
       '<header class="config-title"><div><strong>' + (stepNum ? stepNum + '. ' : '') + 'Дата и получение</strong><small>' + esc(fulfillmentTitle()) + '</small></div></header>' +
@@ -2418,6 +2426,10 @@
       var focusEl = null;
       if (which === 'params') {
         focusEl = d.querySelector('.digit-options button:not(.selected)') || d.querySelector('[data-act="digit"]');
+      } else if (which === 'surprise') {
+        if (!surpriseColor) focusEl = d.querySelector('[data-act="surprise-color"]');
+        else if (!String(inscription || '').trim()) focusEl = d.querySelector('[data-act="inscription"]');
+        else focusEl = d.querySelector(surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]');
       } else if (which === 'date') {
         if (!inscriptionOk()) focusEl = d.querySelector('[data-act="inscription"]');
         else if (!fulfillment) focusEl = d.querySelector('[data-act="ful"]');
@@ -2728,8 +2740,9 @@
           }
           if (!inscriptionOk()) return;
           insEditOpen = false;
+          var y = window.scrollY || window.pageYOffset || 0;
           render();
-          if (useMobileFlow()) softScrollTo(clientNextId());
+          window.scrollTo(0, y);
         });
       } else if (act === 'hen-main' || act === 'hen-heart') {
         el.addEventListener('input', function () {
@@ -3381,7 +3394,8 @@
       return;
     }
     if (surpriseNeedsOptions() && !surpriseReady()) {
-      openDetails('date');
+      if (useMobileFlow()) softScrollTo('client-surprise');
+      else openDetails('surprise');
       var miss = !surpriseColor
         ? '[data-act="surprise-color"]'
         : (!String(inscription || '').trim() ? '[data-act="inscription"]' : (surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]'));

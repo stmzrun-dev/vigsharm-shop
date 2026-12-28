@@ -5,7 +5,7 @@
       "id": "45a6159d-9683-41c9-b9ed-9e9d926588c1",
       "title": "Светящийся ассорти",
       "article": "UNT-730",
-      "price": 200,
+      "price": 250,
       "short_description": "Светящийся ассорти",
       "composition": [],
       "category": "Шары поштучно",
@@ -36,7 +36,7 @@
       "id": "895f0bf9-a946-4b75-8bdb-f28882a0f61d",
       "title": "Светящийся белый",
       "article": "UNT-729",
-      "price": 200,
+      "price": 250,
       "short_description": "Светящийся белый",
       "composition": [],
       "category": "Шары поштучно",
@@ -56,12 +56,12 @@
         "unit_type": "led"
       },
       "photos": [
-        "https://storage.yandexcloud.net/vigsharm-photos/products/37a314da-4508-42f9-99a0-74f3253aed2f.jpg"
+        "https://storage.yandexcloud.net/vigsharm-photos/products/abb326c9-ef6d-4087-b8ca-4d62ae673f7f.jpg"
       ],
-      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/37a314da-4508-42f9-99a0-74f3253aed2f.jpg",
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/abb326c9-ef6d-4087-b8ca-4d62ae673f7f.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/566dd707-d745-4a96-9a59-bbdf02db06cf.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/df8cc7a4-116b-484b-ad30-d93c7ced26ee.webp"
     },
     {
       "id": "28a58b37-3fd3-4648-922e-3b7cac5dec98",

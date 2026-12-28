@@ -2590,15 +2590,15 @@ OUTPUT: one square 1:1 catalog photo — the same hanging set under a plain stud
     return `Rephotograph this LED balloon for a square catalog card. Keep the real balloon and the light inside it.
 
 TASK:
-1. Replace ONLY the room with the SECOND reference: a plain dark background. No beige wall, no floor, no door, no window, no furniture.
-2. KEEP the LED glow. The balloon stays lit from inside. Do not switch the light off. Do not replace the glow with ordinary daylight latex.
+1. Replace ONLY the room with the SECOND reference: a dark studio wall. Copy that dark tone. Do not brighten the wall into beige, grey daylight, or white.
+2. KEEP THE LIGHT ON. White balloons stay softly lit from inside, brighter at the bottom by the LED. Colored balloons keep their own colored glow. Do not turn them into ordinary unlit latex. Do not relight them with daylight or a bright softbox. Do not make white balloons flat grey-white.
 3. Keep balloon count, colors, shape, knot, and ribbon. Do not add balloons.
-4. Remove people, packaging badges, size labels, and watermarks.
-5. Square 1:1. Real photograph, not CGI.
+4. Remove doors, door frames, windows, people, packaging badges, size labels, and watermarks.
+5. Square 1:1. Balloons stay large in the upper part of the frame. Keep the ribbons. Real photograph, not CGI.
 
-FORBIDDEN: bright studio wall, daylight wash that kills the glow, dark muddy recolor of the balloon itself, extra balloons, sticker cutout, people, text.
+FORBIDDEN: bright studio wall, daylight wash that kills the glow, unlit white latex, dark muddy recolor of the balloon itself, extra balloons, sticker cutout, people, text, doors.
 
-OUTPUT: one square catalog photo of the same glowing balloon on the dark reference background.`;
+OUTPUT: one square catalog photo of the same glowing balloons on the dark reference background.`;
   }
 
   if (isWallOnlyScene(scene) && !isUnitOnFloor(scene, opts)) {
@@ -2995,9 +2995,9 @@ Do not add balloons.`.trim();
   if (scene === 'unit_balloon' && opts?.unit_type === 'led') {
     return `Edit this LED balloon photo. Change only the room. Keep the balloon and the light inside it.
 
-Replace the room with the SECOND reference: plain dark background. No beige wall, no floor, no door, no window.
-KEEP the LED glow. Do not turn the light off. Do not relight the balloon as ordinary daylight latex.
-Keep count, colors, knot, and ribbon. Do not add balloons.
+Replace the room with the SECOND reference: dark studio wall. Copy that dark tone. Do not brighten it into a beige daylight wall.
+KEEP THE LIGHT ON. White balloons stay lit from inside. Colored balloons keep their colored glow. Do not turn the light off. Do not relight the balloons as ordinary daylight latex.
+Remove doors and door frames. Keep count, colors, knot, and ribbon. Do not add balloons.
 Square 1:1, real photo.`.trim();
   }
   if (floatFloor) {
@@ -3065,7 +3065,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
         ? '\n\nBAUBLE SCATTER: the SECOND reference is the decorated round table. KEEP that table and its New Year decor. Every ornament from the source lies on the tabletop. Same count. Do NOT hang them. Do NOT put them in a box. Do NOT put them on the floor.'
         : '';
   const ledDark = scene === 'unit_balloon' && opts?.unit_type === 'led';
-  const ledHint = '\n\nTarget room: plain dark background from the SECOND reference. KEEP the LED glow inside the balloon. Do NOT replace it with a beige studio wall and do NOT wash the balloon with daylight.';
+  const ledHint = '\n\nTarget room: dark studio wall from the SECOND reference. Copy that dark tone; do NOT brighten the wall. KEEP THE LIGHT ON: white balloons lit from inside, colored balloons glowing in their own color. Do NOT replace the wall with a beige studio wall, do NOT wash the balloons with daylight, and do NOT turn the light off. Remove doors and door frames.';
   const roomHint = keepBg
     ? '\n\nKeep the original background exactly. Do not use a studio wall or floor.'
     : ledDark

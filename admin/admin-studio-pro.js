@@ -9,8 +9,8 @@ Object.assign(app, {
   WEBP_QUALITY: 1.0,
   DEFAULT_REFERENCE_BG: '../assets/reference/reference-background.png',
   /** Тёмный фон: светящийся шар, светодиод должен остаться виден. */
-  DEFAULT_REFERENCE_LED: '../assets/reference/reference-led-dark.webp',
-  REFERENCE_LED_VERSION: 'v1',
+  DEFAULT_REFERENCE_LED: '../assets/reference/reference-led-dark.webp?v=v2',
+  REFERENCE_LED_VERSION: 'v2',
   /** Стена + линия потолка, без пола. Только сцена ceiling. */
   DEFAULT_REFERENCE_CEILING: '../assets/reference/reference-ceiling.webp',
   REFERENCE_CEILING_VERSION: 'v1',

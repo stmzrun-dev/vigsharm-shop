@@ -1157,6 +1157,42 @@ a.pickup-studio.pickup-studio--hint{
 .surprise-bill-row button strong{font-size:14px}
 .surprise-bill-row button small{color:#8a6a45}
 .surprise-bill-row .surprise-bill-custom{grid-column:1 / -1}
+.surprise-bills.is-custom .surprise-bill-row{grid-template-columns:1fr}
+.surprise-bill-count{
+  display:grid;
+  gap:8px;
+  margin:0 0 10px;
+}
+.surprise-bill-count-label{
+  font-size:13px;
+  font-weight:700;
+  color:#6f6f78;
+}
+.surprise-bill-count-row{
+  display:grid;
+  grid-template-columns:repeat(6, minmax(0, 1fr));
+  gap:6px;
+}
+.surprise-bill-count-row button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 0;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.08);
+  background:#fff;
+  font:inherit;
+  font-weight:800;
+  font-size:16px;
+  color:#1c1c1c;
+  text-align:center;
+}
+.surprise-bill-count-row button.selected{
+  border-color:#ff6b5a;
+  background:#fff5f3;
+  box-shadow:0 0 0 1px #ff6b5a33;
+}
 .surprise-mix{
   display:grid;
   gap:8px;
@@ -1214,10 +1250,21 @@ a.pickup-studio.pickup-studio--hint{
   .surprise-mix-list{
     grid-template-columns:1fr 1fr;
   }
+  .surprise-bill-count-row{
+    gap:8px;
+  }
+  .surprise-bill-count-row button{
+    min-height:48px;
+    font-size:17px;
+  }
 }
 @media (min-width:1021px){
   .surprise-mix-row{min-height:44px}
   .surprise-mix-step button{width:40px;height:40px}
+  .surprise-bill-count-row button{
+    min-height:44px;
+    font-size:16px;
+  }
 }
 
 .flower-qty-sum strong{

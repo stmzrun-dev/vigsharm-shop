@@ -166,6 +166,7 @@
   var surpriseBill = 0;
   var surpriseCustom = false;
   var surpriseMix = {};
+  var surpriseBillNeed = 10;
   var genderFill = '';
   var henReveal = '';
   var henInsidePreloaded = false;
@@ -537,8 +538,9 @@
       '</div>';
   }
   var SURPRISE_COLORS = ['розовый', 'золотой', 'красный', 'синий', 'белый', 'чёрный', 'фиолетовый', 'голубой'];
-  var SURPRISE_BILLS = [50, 100, 200, 500, 1000];
-  var SURPRISE_MIX_BILLS = [50, 100, 200, 500, 1000, 2000, 5000];
+  var SURPRISE_BILLS = [100, 200, 500, 1000, 2000, 5000];
+  var SURPRISE_MIX_BILLS = [100, 200, 500, 1000, 2000, 5000];
+  var SURPRISE_BILL_MIN = 5;
   var SURPRISE_MIX_TOTAL = 10;
   function isSurpriseProduct() {
     if (!p) return false;
@@ -624,34 +626,67 @@
       return surpriseMix[denom] + ' × ' + denom.toLocaleString('ru-RU') + ' ₽';
     });
   }
+  function surpriseBillNeedOk(n) {
+    n = Number(n);
+    return n >= SURPRISE_BILL_MIN && n <= SURPRISE_MIX_TOTAL;
+  }
+  function setSurpriseBillNeed(n) {
+    n = Number(n);
+    if (!surpriseBillNeedOk(n)) return false;
+    surpriseBillNeed = n;
+    trimSurpriseMixToNeed();
+    return true;
+  }
+  function trimSurpriseMixToNeed() {
+    var extra = surpriseMixCount() - surpriseBillNeed;
+    if (extra <= 0) return;
+    for (var i = SURPRISE_MIX_BILLS.length - 1; i >= 0 && extra > 0; i--) {
+      var denom = SURPRISE_MIX_BILLS[i];
+      var have = Number(surpriseMix[denom]) || 0;
+      if (!have) continue;
+      var drop = Math.min(have, extra);
+      surpriseMix[denom] = have - drop;
+      extra -= drop;
+    }
+  }
   function surpriseBillCount() {
     if (!surpriseMoney()) return 0;
     if (surpriseCustom) return surpriseMixCount();
-    return surpriseBill ? SURPRISE_MIX_TOTAL : 0;
+    return surpriseBill ? surpriseBillNeed : 0;
   }
   function surpriseBillsReady() {
     if (!surpriseMoney()) return true;
-    if (surpriseCustom) return surpriseMixCount() === SURPRISE_MIX_TOTAL;
+    if (surpriseCustom) return surpriseMixCount() === surpriseBillNeed;
     return SURPRISE_BILLS.indexOf(surpriseBill) >= 0;
   }
   function surpriseBillSum() {
     if (!surpriseBillsReady()) return 0;
     if (surpriseCustom) return surpriseMixSum();
-    return surpriseBill * SURPRISE_MIX_TOTAL;
+    return surpriseBill * surpriseBillNeed;
   }
   function surpriseBillLine() {
     if (!surpriseBillsReady()) return '';
     var head = surpriseCustom
       ? joinRuList(surpriseMixParts())
-      : (SURPRISE_MIX_TOTAL + ' × ' + surpriseBill.toLocaleString('ru-RU') + ' ₽');
+      : (surpriseBillNeed + ' × ' + surpriseBill.toLocaleString('ru-RU') + ' ₽');
     return head + ' = ' + surpriseBillSum().toLocaleString('ru-RU') + ' ₽';
   }
   function surpriseBillLegend() {
     if (surpriseBillsReady()) {
-      return surpriseCustom ? joinRuList(surpriseMixParts()) : (SURPRISE_MIX_TOTAL + ' × ' + surpriseBill.toLocaleString('ru-RU') + ' ₽');
+      return surpriseCustom ? joinRuList(surpriseMixParts()) : (surpriseBillNeed + ' × ' + surpriseBill.toLocaleString('ru-RU') + ' ₽');
     }
-    if (surpriseCustom) return 'набрано ' + surpriseMixCount() + ' из ' + SURPRISE_MIX_TOTAL;
+    if (surpriseCustom) return 'набрано ' + surpriseMixCount() + ' из ' + surpriseBillNeed;
     return 'выберите';
+  }
+  function surpriseBillNeedHtml() {
+    var bits = [];
+    for (var n = SURPRISE_BILL_MIN; n <= SURPRISE_MIX_TOTAL; n++) {
+      var on = surpriseBillNeed === n;
+      bits.push('<button type="button" class="' + (on ? 'selected' : '') + '" data-act="surprise-bill-need" data-v="' + n + '" aria-pressed="' + on + '">' + n + '</button>');
+    }
+    return '<div class="surprise-bill-count">' +
+      '<span class="surprise-bill-count-label">Сколько купюр</span>' +
+      '<div class="surprise-bill-count-row" role="group" aria-label="Сколько купюр">' + bits.join('') + '</div></div>';
   }
   function surpriseMixHtml() {
     var total = surpriseMixCount();
@@ -662,12 +697,12 @@
         '<div class="surprise-mix-step">' +
         '<button type="button" data-act="surprise-mix" data-v="' + denom + '" data-d="-1" aria-label="Убрать купюру ' + denom + ' ₽"' + (count <= 0 ? ' disabled' : '') + '>−</button>' +
         '<span>' + count + '</span>' +
-        '<button type="button" data-act="surprise-mix" data-v="' + denom + '" data-d="1" aria-label="Добавить купюру ' + denom + ' ₽"' + (total >= SURPRISE_MIX_TOTAL ? ' disabled' : '') + '>+</button>' +
+        '<button type="button" data-act="surprise-mix" data-v="' + denom + '" data-d="1" aria-label="Добавить купюру ' + denom + ' ₽"' + (total >= surpriseBillNeed ? ' disabled' : '') + '>+</button>' +
         '</div></div>';
     }).join('');
-    var status = total === SURPRISE_MIX_TOTAL
+    var status = total === surpriseBillNeed
       ? surpriseBillLine()
-      : ('Набрано ' + total + ' из ' + SURPRISE_MIX_TOTAL + (total ? (' · ' + surpriseMixSum().toLocaleString('ru-RU') + ' ₽') : ''));
+      : ('Набрано ' + total + ' из ' + surpriseBillNeed + (total ? (' · ' + surpriseMixSum().toLocaleString('ru-RU') + ' ₽') : ''));
     return '<div class="surprise-mix"><div class="surprise-mix-list">' + rows + '</div><p class="surprise-mix-status">' + status + '</p></div>';
   }
   function surpriseReady() {
@@ -716,15 +751,17 @@
   }
   function surpriseBillsHtml() {
     if (!surpriseMoney()) return '';
-    return '<fieldset class="surprise-bills"><legend>Купюры · ' + surpriseBillLegend() + '</legend><div class="surprise-bill-row">' +
-      SURPRISE_BILLS.map(function (denom) {
-        var on = !surpriseCustom && surpriseBill === denom;
-        var sum = denom * SURPRISE_MIX_TOTAL;
-        return '<button type="button" class="' + (on ? 'selected' : '') + '" data-act="surprise-bill" data-v="' + denom + '" aria-pressed="' + on + '">' +
-          '<strong>10 × ' + denom.toLocaleString('ru-RU') + ' ₽</strong><small>' + sum.toLocaleString('ru-RU') + ' ₽</small></button>';
-      }).join('') +
+    var packs = surpriseCustom ? '' : SURPRISE_BILLS.map(function (denom) {
+      var on = surpriseBill === denom;
+      var sum = denom * surpriseBillNeed;
+      return '<button type="button" class="' + (on ? 'selected' : '') + '" data-act="surprise-bill" data-v="' + denom + '" aria-pressed="' + on + '">' +
+        '<strong>' + surpriseBillNeed + ' × ' + denom.toLocaleString('ru-RU') + ' ₽</strong><small>' + sum.toLocaleString('ru-RU') + ' ₽</small></button>';
+    }).join('');
+    return '<fieldset class="surprise-bills' + (surpriseCustom ? ' is-custom' : '') + '"><legend>Купюры · ' + surpriseBillLegend() + '</legend>' +
+      surpriseBillNeedHtml() +
+      '<div class="surprise-bill-row">' + packs +
       '<button type="button" class="surprise-bill-custom' + (surpriseCustom ? ' selected' : '') + '" data-act="surprise-custom" aria-pressed="' + surpriseCustom + '">' +
-      '<strong>Свой вариант</strong><small>Разные купюры, всего 10</small></button></div>' +
+      '<strong>Свой вариант</strong><small>' + (surpriseCustom ? 'Нажмите ещё раз, чтобы выбрать пачку' : ('Разные купюры, набрать ' + surpriseBillNeed)) + '</small></button></div>' +
       (surpriseCustom ? surpriseMixHtml() : '') +
       '</fieldset>';
   }
@@ -1015,7 +1052,7 @@
     if (isGenderProduct() && !genderFill) return kind === 'short' ? 'Выберите начинку' : 'Выберите начинку шара';
     if (surpriseNeedsOptions() && !surpriseColor) return kind === 'short' ? 'Выберите цвет' : 'Выберите цвет шара';
     if (surpriseNeedsOptions() && !String(inscription || '').trim()) return kind === 'short' ? 'Нужна надпись' : 'Напишите надпись на шаре';
-    if (surpriseMoney() && !surpriseBillsReady()) return kind === 'short' ? (surpriseCustom ? 'Наберите 10 купюр' : 'Укажите купюры') : (surpriseCustom ? 'Наберите 10 купюр' : 'Укажите купюры');
+    if (surpriseMoney() && !surpriseBillsReady()) return kind === 'short' ? (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры') : (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры');
     if (isHenParty() && !henMainText()) return kind === 'short' ? 'Фамилия на шаре' : 'Напишите фамилию на большом шаре';
     if (isHenParty() && !henHeartText()) return kind === 'short' ? 'Фамилия на сердце' : 'Напишите фамилию на сердце';
     if (!inscriptionOk()) return kind === 'short' ? 'Нужна надпись' : insCopy().need;
@@ -1794,7 +1831,7 @@
         fulfillment: fulfillment, address: address, quantity: qty,
         customerPhone: customerPhone, customerName: customerName, orderNote: orderNote,
         bubbleInk: bubbleInk, bubbleFill: bubbleFill, bubbleConfetti: bubbleConfetti,
-        surpriseColor: surpriseColor, surpriseBill: surpriseBill, surpriseCustom: surpriseCustom, surpriseMix: surpriseMix, genderFill: genderFill, henReveal: henReveal
+        surpriseColor: surpriseColor, surpriseBill: surpriseBill, surpriseCustom: surpriseCustom, surpriseMix: surpriseMix, surpriseBillNeed: surpriseBillNeed, genderFill: genderFill, henReveal: henReveal
       }));
     } catch (e) {}
   }
@@ -1830,17 +1867,19 @@
       surpriseCustom = d.surpriseCustom === true;
       surpriseMix = emptySurpriseMix();
       surpriseBill = 0;
+      surpriseBillNeed = SURPRISE_MIX_TOTAL;
+      if (surpriseBillNeedOk(d.surpriseBillNeed)) surpriseBillNeed = Number(d.surpriseBillNeed);
       if (surpriseCustom) {
         var restoredTotal = 0;
         if (d.surpriseMix && typeof d.surpriseMix === 'object') {
           SURPRISE_MIX_BILLS.forEach(function (denom) {
-            var count = Math.max(0, Math.min(SURPRISE_MIX_TOTAL, Number(d.surpriseMix[denom]) || 0));
-            if (restoredTotal + count > SURPRISE_MIX_TOTAL) count = SURPRISE_MIX_TOTAL - restoredTotal;
+            var count = Math.max(0, Math.min(surpriseBillNeed, Number(d.surpriseMix[denom]) || 0));
+            if (restoredTotal + count > surpriseBillNeed) count = surpriseBillNeed - restoredTotal;
             surpriseMix[denom] = count;
             restoredTotal += count;
           });
         } else if (SURPRISE_MIX_BILLS.indexOf(Number(d.surpriseBill)) >= 0) {
-          surpriseMix[Number(d.surpriseBill)] = SURPRISE_MIX_TOTAL;
+          surpriseMix[Number(d.surpriseBill)] = surpriseBillNeed;
         }
       } else if (SURPRISE_BILLS.indexOf(Number(d.surpriseBill)) >= 0) {
         surpriseBill = Number(d.surpriseBill);
@@ -2387,6 +2426,8 @@
     syncSurpriseInscriptionFromDom();
     saveDraft();
     paintSurpriseBills();
+    var hint = root.querySelector('#product-step-surprise .config-title small');
+    if (hint) hint.textContent = surpriseStepHint();
     syncSurpriseClientSteps();
     refreshTotals();
     if (!focusSel) return;
@@ -2637,6 +2678,11 @@
           saveDraft();
           render();
         });
+      } else if (act === 'surprise-bill-need') {
+        el.addEventListener('click', function () {
+          if (!setSurpriseBillNeed(el.getAttribute('data-v'))) return;
+          afterSurpriseBillsChange('[data-act="surprise-bill-need"][data-v="' + surpriseBillNeed + '"]');
+        });
       } else if (act === 'surprise-bill' || act === 'surprise-custom') {
         el.addEventListener('click', function () {
           var v = el.getAttribute('data-v') || '';
@@ -2663,8 +2709,8 @@
           var current = Number(surpriseMix[denom]) || 0;
           var next = current + delta;
           if (next < 0) next = 0;
-          if (delta > 0 && surpriseMixCount() >= SURPRISE_MIX_TOTAL) return;
-          if (next > SURPRISE_MIX_TOTAL) next = SURPRISE_MIX_TOTAL;
+          if (delta > 0 && surpriseMixCount() >= surpriseBillNeed) return;
+          if (next > surpriseBillNeed) next = surpriseBillNeed;
           surpriseCustom = true;
           surpriseBill = 0;
           surpriseMix[denom] = next;

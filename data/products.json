@@ -2,6 +2,171 @@
   "ok": true,
   "products": [
     {
+      "id": "06dc9245-effa-4672-923d-265dbeaf3bb8",
+      "title": "Золотой венец",
+      "article": "GRL-222",
+      "price": 4500,
+      "short_description": "Золотые цифры в окружении цветов из шаров и короны на макушке.",
+      "full_description": "Напольная композиция из золотых фольгированных цифр, дополненная короной и объёмными цветами в фуксии, персике и золоте на хромированных шарах.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "age_group": "Для подростков",
+      "seo_title": "Золотая напольная композиция с короной | VigSharm Армавир",
+      "seo_description": "Напольная композиция из золотых цифр, короны и цветов из шаров. Доставка по Армавиру.",
+      "slug": "zolotoy-venec-korona-cifry",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/822efa6a-799c-4194-a6cf-c837bb95b90f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/822efa6a-799c-4194-a6cf-c837bb95b90f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f7ce76a3-aeb4-42b4-a775-b24f9f7e0d7b.webp"
+    },
+    {
+      "id": "f82daadd-7021-4b73-9790-b87ee25b0561",
+      "title": "Сладкий марш",
+      "article": "UNI-009",
+      "price": 3000,
+      "short_description": "Ходячая фигура-торт с надписью Happy Birthday и золотая цифра в окружении воздушных шаров.",
+      "full_description": "На фото напольная композиция: фигура-торт со свечами и надписью Happy Birthday на золотых ножках и золотая фольгированная цифра рядом со связкой белых, золотых и цветных шаров и звездой.",
+      "composition": [
+        "Напольная композиция",
+        "ходячая фигура"
+      ],
+      "category": "Универсальные",
+      "age_group": "Для малышей",
+      "seo_title": "Напольная композиция с тортом и цифрой 2 — Армавир",
+      "seo_description": "Напольная фигура-торт с надписью Happy Birthday и золотая цифра 2 в связке белых, золотых и цветных шаров. Доставка в Армавире.",
+      "slug": "napolnaya-kompoziciya-s-tortom-i-cifroy-2",
+      "scene": "floor",
+      "tags": [
+        "Для девочки",
+        "Для мальчика",
+        "Универсальные"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/6b845d93-e81b-4daa-964a-6703fa31e0e8.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/6b845d93-e81b-4daa-964a-6703fa31e0e8.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/a65ed286-cdf6-4b6f-a8ee-be13ab65c000.webp"
+    },
+    {
+      "id": "aec33bcb-a4a3-45fa-a90f-04a6aad708f5",
+      "title": "Рог и макарун",
+      "article": "GRL-067",
+      "price": 4500,
+      "short_description": "Серебристая цифра с ресничками, золотым рогом и макарунами на розовой основе.",
+      "full_description": "Напольная композиция: серебристая фольгированная цифра с ресничками, над ней золотой рог, ушки и цветы из шаров. Основа из розовых шаров с золотыми бусинами, цветами и фигурой единорога.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Единорог",
+      "age_group": "Для малышей",
+      "series_name": "Единороги",
+      "seo_title": "Цифра-шар с единорогом и макарунами, напольная композиция, Армавир",
+      "seo_description": "Напольная композиция с серебристой фольгированной цифрой, золотым рогом единорога, розовыми макарунами и цветами из шаров. Цифру можно сменить. Армавир.",
+      "slug": "rog-i-makarun",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/794b7c53-55f7-4494-b6c5-877edcd41f4c.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/794b7c53-55f7-4494-b6c5-877edcd41f4c.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/80156f1b-59a5-473b-a088-982d608364b2.webp"
+    },
+    {
+      "id": "7a201f9b-cf91-4789-b9bf-c144e2cbf600",
+      "title": "Полёт над замком",
+      "article": "UNI-004",
+      "price": 5000,
+      "short_description": "Напольная композиция с Гарри Поттером, белой совой, метлой и золотой фольгированной цифрой.",
+      "full_description": "На полу собрана композиция из золотых и серебряных шаров с фигурами Гарри Поттера и белой совы, метлой и шаром с гербами факультетов. Верх украшает крупная фольгированная цифра.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Универсальные",
+      "character": "Гарри Поттер",
+      "age_group": "Для детей",
+      "series_name": "Гарри Поттер",
+      "seo_title": "Шары с Гарри Поттером и совой на день рождения — Армавир",
+      "seo_description": "Напольная композиция из шаров с Гарри Поттером, белой совой, метлой и гербами факультетов. Дополним цифрой и надписью. Доставка по Армавиру.",
+      "slug": "shkola-volshebstva-3",
+      "scene": "floor",
+      "tags": [
+        "Для девочки",
+        "Для мальчика",
+        "Универсальные"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/2128a65c-6064-4e55-a013-847c56d06633.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2128a65c-6064-4e55-a013-847c56d06633.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f245a5c3-2970-4899-b021-3cbaad598f54.webp"
+    },
+    {
       "id": "28522191-f03f-4a32-9fc4-809c6dc2b3d5",
       "title": "Светящийся микс",
       "article": "UNT-730",

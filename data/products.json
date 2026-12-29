@@ -2,6 +2,165 @@
   "ok": true,
   "products": [
     {
+      "id": "638b2b7e-c695-48b1-994c-6401a3745a9f",
+      "title": "Полный газ",
+      "article": "BOY-139",
+      "price": 8500,
+      "short_description": "Красная гоночная машинка, синяя цифра и звёзды с конфетти на стене.",
+      "full_description": "На стене композиция из красной фольгированной машинки, крупной синей цифры и золотых звёзд. Дополняют её красные, синие и золотые шары, часть с конфетти.",
+      "composition": [
+        "фигура",
+        "цифра",
+        "12 звезд",
+        "5 латексных шаров с конфетти",
+        "15 латексных шаров"
+      ],
+      "category": "Для мальчика",
+      "character": "Молния Маккуин",
+      "age_group": "Для детей",
+      "series_name": "Тачки",
+      "seo_title": "Гоночная композиция из шаров с цифрой 8 — Армавир",
+      "seo_description": "Красная гоночная машинка, синяя фольгированная цифра 8, золотые звёзды и шары с конфетти на стене. Доставка шаров в Армавире.",
+      "slug": "polnyy-gaz",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/8c6e0790-15f7-4fb6-ab81-2ea7671ba7ca.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/8c6e0790-15f7-4fb6-ab81-2ea7671ba7ca.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2cfea291-0e75-4cc0-828f-331eb79e2a27.webp"
+    },
+    {
+      "id": "30ced81b-a192-46c6-96b0-0460f508efe5",
+      "title": "Синий капитан",
+      "article": "BOY-033",
+      "price": 3760,
+      "short_description": "Бело-голубая связка шаров с большим баблом «С днём рождения, сыночек!»",
+      "full_description": "Связка из голубых, белых и печатных шаров с крупным баблом-надписью на белом фоне. Синяя лента и голубая палитра.",
+      "composition": [
+        "баблс с надписью",
+        "9 латексных шаров",
+        "4 латексных шаров с рисунком"
+      ],
+      "category": "Для мальчика",
+      "age_group": "Для детей",
+      "seo_title": "Синий капитан — связка шаров с надписью, Армавир",
+      "seo_description": "Бело-голубая связка шаров с баблом и надписью «С днём рождения, сыночек!». Для мальчика, Армавир.",
+      "slug": "siniy-kapitan",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/699fed44-072f-4ab6-ba99-e9a67ef64aff.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/699fed44-072f-4ab6-ba99-e9a67ef64aff.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1b38a5ce-5202-4863-bc18-d65f76d1d5ab.webp"
+    },
+    {
+      "id": "82b4caa0-0b59-4d3b-92a3-44aab0c1b942",
+      "title": "Горошек и шарм",
+      "article": "FIG-035",
+      "price": 4000,
+      "short_description": "Фигура из шаров в виде Минни Маус с бантом в горошек и букетом цветов из шаров.",
+      "full_description": "Крупная фигура из шаров: голова Минни Маус с красным бантом в белый горошек, чёрными ушками и улыбкой, в лапках — букетик розовых и белых шаров-цветов на длинных стеблях.",
+      "composition": [
+        "фигура из шаров"
+      ],
+      "category": "Фигуры из шаров",
+      "character": "Минни Маус",
+      "age_group": "Для детей",
+      "series_name": "Микки Маус и друзья",
+      "seo_title": "Фигура из шаров Минни Маус с букетом — Армавир",
+      "seo_description": "Фигура из шаров Минни Маус с красным бантом в горошек и букетом цветов. Доставка по Армавиру.",
+      "slug": "goroshek-i-sharm",
+      "scene": "balloon_figures",
+      "tags": [
+        "Фигуры из шаров"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/b7f047c3-92b2-48b2-b933-29f8d86e889b.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/b7f047c3-92b2-48b2-b933-29f8d86e889b.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/2e5f6212-9ee6-41d8-9833-e1deb3633068.webp"
+    },
+    {
+      "id": "829590a0-9fb0-406b-aae9-438c7c9d82c2",
+      "title": "Тропический шарм",
+      "article": "UNI-011",
+      "price": 5000,
+      "short_description": "Напольная композиция с золотыми цифрами, фламинго, коктейлем и розовым цветком.",
+      "full_description": "Композиция на полу из золотых цифр, фольгированного фламинго и коктейля, дополненная крупным розовым цветком и гелиевыми шарами в розово-золотой гамме.",
+      "composition": [
+        "напольная композиция",
+        "5 латексных шаров"
+      ],
+      "category": "Универсальные",
+      "character": "Фламинго",
+      "age_group": "Для взрослых",
+      "seo_title": "Напольная композиция с фламинго Армавир",
+      "seo_description": "Яркая напольная композиция из шаров с фламинго, коктейлем и цветком в розово-золотой гамме. Доставка по Армавиру.",
+      "slug": "tropicheskiy-sharm-floor",
+      "scene": "floor",
+      "tags": [
+        "Для девочки",
+        "Универсальные",
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/5739634d-6393-4952-986b-c42347cc7a66.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/5739634d-6393-4952-986b-c42347cc7a66.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6c27dfee-cdae-41cc-b8b1-da8dab352705.webp"
+    },
+    {
       "id": "bc44ae48-f8a8-40a0-9d37-cc2e90df567b",
       "title": "Кремовый водопад",
       "article": "HER-068",
@@ -1639,7 +1798,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/30e4e32c-d1dc-48a5-9e77-462f87a34be8.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/95d13627-9b1f-47df-aad0-21cbee886988.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/67b4fd94-8e72-4742-98d5-e26909a79e69.webp"
     },
     {
       "id": "1aee0ad7-ffdf-47bf-b33a-e3bce53586f8",

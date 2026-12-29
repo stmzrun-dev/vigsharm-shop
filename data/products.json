@@ -42318,8 +42318,7 @@
         "personal_inscription": true,
         "photozone_rental": false,
         "surprise_pose": "stand",
-        "surprise_money": true,
-        "price_caption": "Купюры отдельно"
+        "surprise_money": true
       },
       "photos": [
         "https://storage.yandexcloud.net/vigsharm-photos/products/9ef58dc1-9496-48ec-a233-3503435d4cd7.jpg"

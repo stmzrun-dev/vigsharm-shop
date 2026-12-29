@@ -2,6 +2,46 @@
   "ok": true,
   "products": [
     {
+      "id": "bc44ae48-f8a8-40a0-9d37-cc2e90df567b",
+      "title": "Кремовый водопад",
+      "article": "HER-068",
+      "price": 6000,
+      "short_description": "Напольная композиция: двухъярусный торт из фольги, шары хром и цветок с бантом.",
+      "full_description": "На фото напольная композиция из розовых и золотых шаров хром. В центре двухъярусный фольгированный торт с разноцветной глазурью, сверху серебряные цифры и связка гелиевых шаров, сбоку цветок из шаров с бантом.",
+      "composition": [
+        "напольная композиция",
+        "6 шаров хром"
+      ],
+      "category": "Для неё",
+      "age_group": "Для взрослых",
+      "seo_title": "Напольная композиция с шарами хром и тортом — Армавир",
+      "seo_description": "Напольная композиция: фольгированный торт в два яруса, розовые и золотые шары хром, цветок из шаров с бантом. Доставка по Армавиру.",
+      "slug": "napolnaya-kompoziciya-tort-hrom",
+      "scene": "floor",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d30243d5-6e53-4638-bd47-af97bfe5602f.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d30243d5-6e53-4638-bd47-af97bfe5602f.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/41c4c3d3-32d4-4cb8-8e76-5b80f352aa0a.webp"
+    },
+    {
       "id": "06dc9245-effa-4672-923d-265dbeaf3bb8",
       "title": "Золотой венец",
       "article": "GRL-222",

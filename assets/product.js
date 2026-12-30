@@ -1176,16 +1176,12 @@
     if (!parts.length) return 'Выберите дату и время';
     return 'Выбрано: ' + parts.join(', ');
   }
-  function whenCompactLabel() {
+  function whenCompactDateText() {
     var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-    var parts = [];
-    if (orderDate) {
-      var a = String(orderDate).split('-');
-      if (a.length === 3) parts.push(Number(a[2]) + ' ' + months[Number(a[1]) - 1]);
-      else parts.push(dateLabel());
-    }
-    if (orderTime) parts.push(timeLabel());
-    return parts.join(', ');
+    if (!orderDate) return '';
+    var a = String(orderDate).split('-');
+    if (a.length === 3) return Number(a[2]) + ' ' + months[Number(a[1]) - 1];
+    return dateLabel();
   }
   function showWhenPad() {
     return !whenOk() || whenEditOpen;
@@ -1196,14 +1192,18 @@
       '<div class="order-time-field">' + timeHtml() + '</div></div>';
   }
   function whenCompactHtml() {
-    var label = whenCompactLabel();
-    if (!label) return '';
+    var dateText = whenCompactDateText();
+    var timeText = orderTime ? timeLabel() : '';
+    if (!dateText && !timeText) return '';
+    var strong = '';
+    if (dateText) strong += '<span class="when-picked-date">' + esc(dateText) + (timeText ? ',' : '') + '</span>';
+    if (timeText) strong += '<span class="when-picked-time">' + esc(timeText) + '</span>';
     return '<div class="when-picked-card">' +
       '<span class="when-picked-icons" aria-hidden="true">' +
       '<img src="icons/dt-date.webp?v=2" alt="" width="56" height="56"/>' +
       '<img src="icons/dt-time.webp?v=2" alt="" width="56" height="56"/>' +
       '</span>' +
-      '<div class="when-picked-meta"><strong>' + esc(label) + '</strong><span>к получению</span></div>' +
+      '<div class="when-picked-meta"><strong>' + strong + '</strong><span>к получению</span></div>' +
       '<button type="button" class="digit-picked-edit" data-act="when-edit">Изменить</button>' +
       '</div>';
   }

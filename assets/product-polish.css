@@ -1776,9 +1776,32 @@ a.pickup-studio.pickup-studio--hint{
     font-weight:600;
     color:#9a9aa3;
   }
+  .when-picked-date,
+  .when-picked-time{
+    display:inline;
+  }
+  .when-picked-time::before{
+    content:' ';
+  }
   @media (max-width:767px){
-    .when-picked-icons img{width:40px;height:40px}
+    .when-picked-card{
+      gap:8px;
+      padding:10px 10px 10px 8px;
+    }
+    .when-picked-icons{gap:0}
+    .when-picked-icons img{width:36px;height:36px}
     .when-picked-meta strong{font-size:14px}
+    .when-picked-date,
+    .when-picked-time{
+      display:block;
+      white-space:nowrap;
+    }
+    .when-picked-time::before{content:none}
+    .when-picked-meta > span{white-space:nowrap}
+    .when-picked-card .digit-picked-edit{
+      padding:8px 11px;
+      font-size:12px;
+    }
   }
   @media (min-width:768px) and (max-width:1020px){
     .when-picked-icons img{width:48px;height:48px}

@@ -2418,15 +2418,6 @@ const mirrorHeartLock = `HEART AGAINST A MIRROR FRAME — still ONE heart:
 - Count hearts by weights and ribbon bundles on the REAL floor in front of the mirror, not by shapes in the glass or along the frame
 - One red weight on the real floor → output EXACTLY ONE heart and ONE ribbon bundle. Do NOT split it into a pair while erasing the mirror`;
 
-/** Стоячий сюрприз с подарком или купюрами: один и тот же белый столик. На эталоне комнаты его нет. */
-const surpriseStudioTable = 'one small, low, square side table in plain matte white, centered in the frame and facing the camera straight on. Its flat top is only a little wider than the product base, with a thick straight front edge and short square white legs visible underneath';
-
-const surpriseTableKeep = 'Keep the whole product exactly as photographed: the balloon, its inscription letter by letter, everything inside it, its own base or gift box with all its contents, and every decoration and ribbon attached to it. Add nothing to the product';
-
-const surpriseTableRemove = 'Remove any table or stool from the source photo, unrelated room objects, mirrors and their reflections, houseplants, hands, and people. If the product is held in a hand, remove the hand and stand the product on the white studio table';
-
-const surpriseTableRoom = 'warm light beige-grey wall, white baseboard, and LIGHT pale-oak laminate';
-
 function buildRephotographPrompt(scene, opts = {}) {
   const photozoneType = opts.photozone_type === 'easel' ? 'easel' : 'frame';
   if (scene === 'arch') {
@@ -2768,29 +2759,6 @@ PLACEMENT: lay the ornaments together in the center of the tabletop, in front of
 OUTPUT: one square 1:1 real catalog photo. The same ornaments lying on that decorated table. Not a 3D render.`;
   }
 
-  if (scene === 'surprise' && opts.surprise_pose === 'table') {
-    return `Edit the provided SURPRISE BALLOON photo for a square VigSharm catalog card. Move the same product onto the studio table and replace the room and lighting. NEVER rebuild the product.
-
-POSE — STANDING ON THE STUDIO TABLE (critical):
-- Use the same studio table in every photo: ${surpriseStudioTable}.
-- Add this table even though the SECOND reference shows an empty room. It is the only new object allowed.
-- Stand the product upright in the center of the tabletop. Soft contact shadow under the product.
-- ${surpriseTableKeep}.
-- ${surpriseTableRemove}.
-
-PRODUCT LOCK: same balloon count, shapes, proportions, colors, and prints. Keep print on the product's own packaging. Remove watermarks.
-
-ROOM: use the SECOND reference around and behind the table: ${surpriseTableRoom}.
-
-SCALE: the WHOLE product is inside the frame with a small margin above and on both sides. The product fills about 75–80% of frame height. The table sits in the lower part of the frame.
-
-${brightLight}
-
-FORBIDDEN: cropped product, any other table design, extra balloons, changed text or colors, sticker/cutout look, plastic CGI.
-
-OUTPUT: one square 1:1 real catalog photo of the same product standing on the small white studio table.`;
-  }
-
   if (scene === 'surprise') {
     const hanging = opts.surprise_pose === 'hang';
     const pose = hanging
@@ -3012,14 +2980,6 @@ Square 1:1, bright catalog light, real photo.
 KEEP exactly: shape, colors, texture, ribbon, bow, and text on the ribbon.
 Do not add flowers or people.`.trim();
   }
-  if (scene === 'surprise' && opts.surprise_pose === 'table') {
-    return `Edit this VigSharm surprise-balloon photo. Do not rebuild the product.
-Room from the SECOND reference: ${surpriseTableRoom}.
-Add ${surpriseStudioTable}. Stand the product upright in the center of its top.
-${surpriseTableKeep}.
-${surpriseTableRemove}.
-The whole product stays inside the frame. Square 1:1, bright natural catalog light, soft shadow only. Real photo, not CGI.`;
-  }
   if (scene === 'surprise') {
     const hanging = opts.surprise_pose === 'hang';
     return `Edit this VigSharm surprise-balloon photo. Change only the room and lighting. Do not rebuild the product.
@@ -3094,10 +3054,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const ceilingHint = ceiling
     ? '\n\nCEILING HANG: copy the SECOND reference room — narrow plain ceiling band at the top, beige-grey wall below, no floor. Highest balloons meet that ceiling line. Ribbons may leave the top edge. NO floor, NO baseboard, NO laminate, NO tiles, NO lamps. Do NOT copy brick or a drop ceiling from the source. Do NOT stand the product on a floor and do NOT center it mid-wall.'
     : '';
-  const surpriseTable = scene === 'surprise' && opts?.surprise_pose === 'table';
   const surpriseHint = scene !== 'surprise' ? ''
-    : surpriseTable
-    ? '\n\nSURPRISE BALLOON ON TABLE: the reference room is empty, but this photo MUST have ' + surpriseStudioTable + '. The product stands on it, fully inside the frame. Keep the product\'s own base or gift box and its contents.'
     : (surpriseHang
       ? '\n\nSURPRISE BALLOON HANGING: same studio wall, baseboard and LIGHT laminate, but the balloon stays suspended from its ribbon at the top. Do NOT set it on the floor. Do NOT add a stand. Soft shadow on the floor only.'
       : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. KEEP the gift box, candy, chocolate, and soap roses — they are PRODUCT. If a hand holds the box, remove the hand and place the box on the studio floor. REMOVE a foreign table, mirror, plants, and any hand. Do NOT delete the gift as furniture. Do NOT invent new balloons under the base.');
@@ -3197,7 +3154,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
       model: 'image/nano-banana-pro',
       input: {
         prompt: prompt + bananaExtra + (pair
-          ? '\n\nTWO IMAGES in order: image 1 is the product photo to keep. image 2 is the VigSharm studio reference. Copy the room from image 2 only (wall, baseboard, floor or ceiling as that photo shows). Do not invent a different room.' + (surpriseTable ? ' The one addition is the white studio table described above.' : '')
+          ? '\n\nTWO IMAGES in order: image 1 is the product photo to keep. image 2 is the VigSharm studio reference. Copy the room from image 2 only (wall, baseboard, floor or ceiling as that photo shows). Do not invent a different room.'
           : '') + (storyFrame ? '' : storyPlace),
         image: pair ? [imageUrl, referenceUrl] : imageUrl,
         aspect_ratio: aspect,
@@ -3295,8 +3252,7 @@ async function handleStudioRephotograph(request, env) {
   const photozone_type = body.photozone_type === 'easel' ? 'easel' : 'frame';
   const unit_type = body.unit_type === 'walker' || body.unit_type === 'float' || body.unit_type === 'led' ? body.unit_type : '';
   const bouquet_type = body.bouquet_type === 'flowers' ? 'flowers' : '';
-  const surprise_pose = body.surprise_pose === 'hang' ? 'hang'
-    : (scene === 'surprise' ? (body.surprise_table === true ? 'table' : 'stand') : '');
+  const surprise_pose = body.surprise_pose === 'hang' ? 'hang' : (scene === 'surprise' ? 'stand' : '');
   const bauble_pose = body.bauble_pose === 'box' || body.bauble_pose === 'scatter'
     ? body.bauble_pose
     : (scene === 'bauble' ? 'tree' : '');
@@ -3325,7 +3281,7 @@ async function handleStudioRephotograph(request, env) {
     if (keepBg || !reference_url) {
       return json({ ok: false, error: 'Ошибка rephotograph: для чата нужны фото товара и эталон' }, 400);
     }
-    const chatPrompt = `${prompt}\n\nThe FIRST image is the product photo. Keep that product. The SECOND image is the VigSharm studio reference. Copy the room from the second image only.${surprise_pose === 'table' && frame !== 'story' ? ' The one addition is the white studio table described above.' : ''}`;
+    const chatPrompt = `${prompt}\n\nThe FIRST image is the product photo. Keep that product. The SECOND image is the VigSharm studio reference. Copy the room from the second image only.`;
     const chatModels = ['google/gemini-3-pro-image', 'google/gemini-3.1-flash-image-preview'];
     let aiResp = null;
     let usedChat = '';

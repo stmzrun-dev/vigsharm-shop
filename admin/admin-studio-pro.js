@@ -1400,11 +1400,6 @@ Object.assign(app, {
     return uploadResult.url;
   },
 
-  /** «Стоит» с подарком или купюрами: студия ставит товар на белый столик. */
-  surpriseTableOn() {
-    return this.getSurprisePose?.() !== 'hang' && !!(this.surpriseGiftOn?.() || this.surpriseMoneyOn?.());
-  },
-
   async callRephotographMaster(imageUrl, scene, statusEl, format) {
     // Без restore: лишний шаг (часто content-policy на персонажах) и +1–3 мин.
     const keepBg = scene === 'arch';
@@ -1424,7 +1419,6 @@ Object.assign(app, {
               unit_type: scene === 'unit_balloon' ? (this.getUnitBalloonType?.() || '') : '',
               bouquet_type: scene === 'handheld_bouquet' ? (this.getBouquetType?.() || '') : '',
               surprise_pose: scene === 'surprise' ? (this.getSurprisePose?.() || 'stand') : '',
-              surprise_table: scene === 'surprise' && !!this.surpriseTableOn?.(),
               bauble_pose: scene === 'bauble' ? (this.getBaublePose?.() || 'tree') : '',
               photozone_type: scene === 'photozone' ? (this.getPhotozoneType?.() || 'frame') : undefined,
               resolution: format?.frame === 'story' ? '4K' : '2K',

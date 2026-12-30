@@ -2418,6 +2418,16 @@ const mirrorHeartLock = `HEART AGAINST A MIRROR FRAME — still ONE heart:
 - Count hearts by weights and ribbon bundles on the REAL floor in front of the mirror, not by shapes in the glass or along the frame
 - One red weight on the real floor → output EXACTLY ONE heart and ONE ribbon bundle. Do NOT split it into a pair while erasing the mirror`;
 
+/** Стоячий сюрприз: один и тот же светлый стол в каждом кадре. На эталоне комнаты стола нет. */
+const surpriseStudioTable = 'one wide rectangular studio table with a smooth matte top in very light pale oak and a faint fine wood grain. The bare tabletop runs straight across the FULL width of the frame and fills the bottom 20% of it, with one straight thin front edge near the bottom of the frame. No tablecloth and no decor on it';
+
+const surpriseStandingKeep = 'the balloon, its inscription, feathers, banknotes inside, mini balloons and confetti inside, the balloon base, the balloon flower, gold beads, the gift box, candy, chocolate, soap roses, ribbons and bows, and the product\'s own supports (latex ring base, black cylinder, small product plinth, clear money tube, column of banknotes)';
+
+const surpriseStandingRemove = 'any table, stool, chair, or white side table from the source photo, plus foreign room props, the mirror and its reflections, houseplants, and any hand or person';
+
+/** Пост 4:5 из готового квадрата приходит без положения: висящий шар должен остаться висящим. */
+const surpriseKeepPose = 'This is an already finished studio photo. Keep the pose and the support exactly as shown. If the balloon hangs from its ribbon, keep it hanging and do NOT add a table or a stand. If it stands on a table, keep that same table. If it stands on the floor, keep it on the floor. Keep every part of the product: inscription, fill, base, gift box, banknotes, ribbons.';
+
 function buildRephotographPrompt(scene, opts = {}) {
   const photozoneType = opts.photozone_type === 'easel' ? 'easel' : 'frame';
   if (scene === 'arch') {
@@ -2759,21 +2769,51 @@ PLACEMENT: lay the ornaments together in the center of the tabletop, in front of
 OUTPUT: one square 1:1 real catalog photo. The same ornaments lying on that decorated table. Not a 3D render.`;
   }
 
+  if (scene === 'surprise' && opts.surprise_pose === 'keep') {
+    return `Reframe this finished VigSharm SURPRISE BALLOON studio photo. NEVER rebuild the product.
+
+${surpriseKeepPose}
+
+Extend the same studio background to fill the new frame. Bright natural catalog light. Real photo, not CGI.`;
+  }
+
+  if (scene === 'surprise' && opts.surprise_pose !== 'hang') {
+    return `Edit the provided SURPRISE BALLOON photo for a square VigSharm catalog card. Move the same product onto the studio table and replace the room and lighting — NEVER rebuild the product.
+
+POSE — STANDING ON THE STUDIO TABLE (critical):
+- STUDIO TABLE, identical in every photo: ${surpriseStudioTable}.
+- ADD this table even though the SECOND reference shows an empty room. It is the only new object allowed.
+- ALWAYS use this exact table. Never keep, copy, or adapt the table or stool from the source photo.
+- Stand the whole product upright in the center of the tabletop, resting on its own base or gift box. Soft contact shadow under it. Do NOT put the product on the floor.
+- KEEP every part of the product that is in the source photo: ${surpriseStandingKeep}. These are PRODUCT, not furniture or room props.
+- Keep only what the source has. Do NOT add any of these items when they are missing, and do NOT invent extra balloons under the product.
+- Do not empty the box, delete the filling, banknotes, feathers, or beads, or replace candy or soap roses with other flowers.
+- REMOVE ${surpriseStandingRemove}.
+- If a hand is holding the gift box, REMOVE the hand and PLACE the box with the balloon on this studio table.
+
+PRODUCT LOCK:
+- Same balloon count, shapes, proportions, colors, prints, and arrangement. Keep the same color palette.
+- Copy the inscription letter by letter. Keep brand print on candy and chocolate packaging.
+- Remove watermarks and overlaid shop logos.
+- A balloon seen only in a mirror is a reflection. Drop it.
+
+ROOM: behind the table, use only the plain warm light beige-grey wall from the SECOND reference. The tabletop covers the floor and baseboard.
+
+SCALE: the whole product is fully visible and fills approximately 65–75% of frame height. Ribbons may hang over the front edge but stay inside the frame.
+
+${brightLight}
+
+FORBIDDEN: the source table or stool, any other table design, furniture besides the studio table, people, hands, mirrors, plants, extra balloons, changed text or colors, sticker/cutout look, plastic CGI.
+
+OUTPUT: one square 1:1 real catalog photo — the same surprise balloon with all its parts, standing on the light pale-oak studio table in front of the studio wall.`;
+  }
+
   if (scene === 'surprise') {
-    const hanging = opts.surprise_pose === 'hang';
-    const pose = hanging
-      ? `POSE — HANGING (critical):
+    const pose = `POSE — HANGING (critical):
 - The balloon HANGS from its ribbon or string at the TOP of the frame. It does NOT stand on the floor and does NOT rest on a pedestal.
 - Keep the suspension ribbon, bow, curly ribbons, and everything inside the balloon (mini balloons, confetti, money).
 - Do NOT add a stand, cup, weight cluster, or floor base.
-- The studio floor is visible below, but the balloon floats above it. Soft shadow on the laminate only — the balloon does not touch the floor.`
-      : `POSE — STANDING (critical):
-- The balloon STANDS on the laminate, close to the white baseboard: on its own base, or on the gift box that belongs to this product.
-- KEEP every support that belongs to THIS gift: latex ring base, balloon pedestal, black cylinder, white platform, clear tube, and the column of banknotes. These are the PRODUCT, not furniture.
-- KEEP the gift with the balloon: the box, candy, chocolate, and soap roses. They are PRODUCT. Do not empty the box, do not delete the filling, and do not replace candy or soap roses with other flowers.
-- If a hand is holding the box, REMOVE the hand and PLACE the box with the balloon on the studio floor, close to the white baseboard.
-- Do NOT delete money, bills, or the stand that holds them.
-- REMOVE a foreign table, a mirror, plants, and any hand. If the product already has its own base or gift box, that base or box sits directly on the laminate. Do NOT invent extra balloons under it.`;
+- The studio floor is visible below, but the balloon floats above it. Soft shadow on the laminate only — the balloon does not touch the floor.`;
     return `Edit the provided SURPRISE BALLOON photo for a square VigSharm catalog card. Change ONLY the room background and lighting — NEVER rebuild the balloon.
 
 ${lock}
@@ -2794,7 +2834,7 @@ ${brightFloor}
 
 ${forbidden}
 
-OUTPUT: one square 1:1 catalog photo — same surprise balloon, ${hanging ? 'hanging from the top on its ribbon, not standing on the floor' : 'standing on the studio floor with its product base or gift box kept (money column, candy, chocolate, and soap roses kept)'}, studio room only, natural catalog light.`;
+OUTPUT: one square 1:1 catalog photo — same surprise balloon, hanging from the top on its ribbon, not standing on the floor, studio room only, natural catalog light.`;
   }
 
   if (scene === 'table') {
@@ -2980,16 +3020,25 @@ Square 1:1, bright catalog light, real photo.
 KEEP exactly: shape, colors, texture, ribbon, bow, and text on the ribbon.
 Do not add flowers or people.`.trim();
   }
+  if (scene === 'surprise' && opts.surprise_pose === 'keep') {
+    return `Reframe this VigSharm surprise-balloon photo. ${surpriseKeepPose} Extend the same studio background. Bright natural catalog light. Real photo, not CGI.`;
+  }
+  if (scene === 'surprise' && opts.surprise_pose !== 'hang') {
+    return `Edit this VigSharm surprise-balloon photo. Do not rebuild the product.
+
+Always use the same studio table: ${surpriseStudioTable}. Add it even though the SECOND reference has no table. Behind it, use only the warm light beige-grey wall from the SECOND reference.
+The product STANDS upright in the center of this tabletop, on its own base or gift box. Do not put it on the floor.
+KEEP exactly every product part that is in the source: ${surpriseStandingKeep}. Do not add parts the source does not have. Keep balloon count, colors, and prints.
+REMOVE ${surpriseStandingRemove}. If a hand holds the gift box, remove the hand and place the box with the balloon on this studio table.
+Square 1:1, bright natural catalog light, soft shadow only. Real photo, not CGI.`;
+  }
   if (scene === 'surprise') {
-    const hanging = opts.surprise_pose === 'hang';
     return `Edit this VigSharm surprise-balloon photo. Change only the room and lighting. Do not rebuild the product.
 
 Replace the room with the SECOND reference: warm light beige-grey wall, white baseboard, LIGHT pale-oak laminate.
-${hanging
-    ? 'The balloon HANGS from its ribbon at the top. Do not stand it on the floor. Do not add a pedestal. Keep the bow and whatever is inside.'
-    : 'The balloon STANDS near the baseboard on its own base or on its gift box. Keep the pedestal, money tube, and banknotes — they are the product, not furniture. Keep the box, candy, chocolate, and soap roses. If a hand holds the box, remove the hand and place the box on the studio floor. Remove a foreign table, mirror, plants, and any hand.'}
+The balloon HANGS from its ribbon at the top. Do not stand it on the floor. Do not add a pedestal. Keep the bow and whatever is inside.
 Square 1:1, bright natural catalog light, soft shadow only. Real photo, not CGI.
-KEEP exactly: balloon count, colors, prints, ribbons, inscription, the fill inside the balloon${hanging ? '' : ', and the gift box with candy, chocolate, or soap roses'}.
+KEEP exactly: balloon count, colors, prints, ribbons, inscription, the fill inside the balloon.
 Do not add balloons.`.trim();
   }
   const walkerFloor = isWalkerOnFloor(scene, opts);
@@ -3057,7 +3106,9 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const surpriseHint = scene !== 'surprise' ? ''
     : (surpriseHang
       ? '\n\nSURPRISE BALLOON HANGING: same studio wall, baseboard and LIGHT laminate, but the balloon stays suspended from its ribbon at the top. Do NOT set it on the floor. Do NOT add a stand. Soft shadow on the floor only.'
-      : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. KEEP the gift box, candy, chocolate, and soap roses — they are PRODUCT. If a hand holds the box, remove the hand and place the box on the studio floor. REMOVE a foreign table, mirror, plants, and any hand. Do NOT delete the gift as furniture. Do NOT invent new balloons under the base.');
+      : opts?.surprise_pose === 'keep'
+      ? '\n\nSURPRISE BALLOON REFRAME: ' + surpriseKeepPose
+      : '\n\nSURPRISE BALLOON STANDING: the reference room is empty, but this photo MUST have the studio table: ' + surpriseStudioTable + '. The product stands on that tabletop. KEEP every existing part of the product, including the base, gift box, filling, and banknotes. Do NOT delete the gift as furniture or room props. Do NOT invent new balloons under the base.');
   const baublePose = scene === 'bauble' ? baublePoseOf(opts) : '';
   const baubleHint = baublePose === 'tree'
     ? '\n\nBAUBLE ON TREE: the SECOND reference is a Christmas tree close-up. Hang the ornament on that tree. Same ornament, same count. No studio floor, no table, no box, no extra ornaments.'
@@ -3154,7 +3205,9 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
       model: 'image/nano-banana-pro',
       input: {
         prompt: prompt + bananaExtra + (pair
-          ? '\n\nTWO IMAGES in order: image 1 is the product photo to keep. image 2 is the VigSharm studio reference. Copy the room from image 2 only (wall, baseboard, floor or ceiling as that photo shows). Do not invent a different room.'
+          ? (scene === 'surprise' && !surpriseHang
+            ? '\n\nTWO IMAGES in order: image 1 is the product photo to keep. image 2 is the VigSharm studio reference. ' + (opts?.surprise_pose === 'keep' ? 'Keep the setting shown in image 1.' : 'Take only the wall from image 2 and add the studio table described above.')
+            : '\n\nTWO IMAGES in order: image 1 is the product photo to keep. image 2 is the VigSharm studio reference. Copy the room from image 2 only (wall, baseboard, floor or ceiling as that photo shows). Do not invent a different room.')
           : '') + (storyFrame ? '' : storyPlace),
         image: pair ? [imageUrl, referenceUrl] : imageUrl,
         aspect_ratio: aspect,
@@ -3252,7 +3305,8 @@ async function handleStudioRephotograph(request, env) {
   const photozone_type = body.photozone_type === 'easel' ? 'easel' : 'frame';
   const unit_type = body.unit_type === 'walker' || body.unit_type === 'float' || body.unit_type === 'led' ? body.unit_type : '';
   const bouquet_type = body.bouquet_type === 'flowers' ? 'flowers' : '';
-  const surprise_pose = body.surprise_pose === 'hang' ? 'hang' : (scene === 'surprise' ? 'stand' : '');
+  const surprise_pose = body.surprise_pose === 'hang' ? 'hang'
+    : (scene === 'surprise' ? (frame === 'post' && !body.surprise_pose ? 'keep' : 'stand') : '');
   const bauble_pose = body.bauble_pose === 'box' || body.bauble_pose === 'scatter'
     ? body.bauble_pose
     : (scene === 'bauble' ? 'tree' : '');
@@ -3281,7 +3335,7 @@ async function handleStudioRephotograph(request, env) {
     if (keepBg || !reference_url) {
       return json({ ok: false, error: 'Ошибка rephotograph: для чата нужны фото товара и эталон' }, 400);
     }
-    const chatPrompt = `${prompt}\n\nThe FIRST image is the product photo. Keep that product. The SECOND image is the VigSharm studio reference. Copy the room from the second image only.`;
+    const chatPrompt = `${prompt}\n\nThe FIRST image is the product photo. Keep that product. The SECOND image is the VigSharm studio reference. ${surprise_pose === 'stand' && frame !== 'story' ? 'Take only the wall from the second image and add the studio table described above.' : surprise_pose === 'keep' ? 'Keep the setting shown in the first image.' : 'Copy the room from the second image only.'}`;
     const chatModels = ['google/gemini-3-pro-image', 'google/gemini-3.1-flash-image-preview'];
     let aiResp = null;
     let usedChat = '';

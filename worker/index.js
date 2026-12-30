@@ -2768,10 +2768,12 @@ OUTPUT: one square 1:1 real catalog photo. The same ornaments lying on that deco
 - Do NOT add a stand, cup, weight cluster, or floor base.
 - The studio floor is visible below, but the balloon floats above it. Soft shadow on the laminate only — the balloon does not touch the floor.`
       : `POSE — STANDING (critical):
-- The balloon STANDS on its own base on the laminate, close to the white baseboard.
+- The balloon STANDS on the laminate, close to the white baseboard: on its own base, or on the gift box that belongs to this product.
 - KEEP every support that belongs to THIS gift: latex ring base, balloon pedestal, black cylinder, white platform, clear tube, and the column of banknotes. These are the PRODUCT, not furniture.
+- KEEP the gift with the balloon: the box, candy, chocolate, and soap roses. They are PRODUCT. Do not empty the box, do not delete the filling, and do not replace candy or soap roses with other flowers.
+- If a hand is holding the box, REMOVE the hand and PLACE the box with the balloon on the studio floor, close to the white baseboard.
 - Do NOT delete money, bills, or the stand that holds them.
-- Remove only an unrelated photo table. If the product already has its own base, that base sits directly on the laminate. Do NOT invent extra balloons under it.`;
+- REMOVE a foreign table, a mirror, plants, and any hand. If the product already has its own base or gift box, that base or box sits directly on the laminate. Do NOT invent extra balloons under it.`;
     return `Edit the provided SURPRISE BALLOON photo for a square VigSharm catalog card. Change ONLY the room background and lighting — NEVER rebuild the balloon.
 
 ${lock}
@@ -2792,7 +2794,7 @@ ${brightFloor}
 
 ${forbidden}
 
-OUTPUT: one square 1:1 catalog photo — same surprise balloon, ${hanging ? 'hanging from the top on its ribbon, not standing on the floor' : 'standing on its own product base (money column and pedestal kept)'}, studio room only, natural catalog light.`;
+OUTPUT: one square 1:1 catalog photo — same surprise balloon, ${hanging ? 'hanging from the top on its ribbon, not standing on the floor' : 'standing on the studio floor with its product base or gift box kept (money column, candy, chocolate, and soap roses kept)'}, studio room only, natural catalog light.`;
   }
 
   if (scene === 'table') {
@@ -2985,9 +2987,9 @@ Do not add flowers or people.`.trim();
 Replace the room with the SECOND reference: warm light beige-grey wall, white baseboard, LIGHT pale-oak laminate.
 ${hanging
     ? 'The balloon HANGS from its ribbon at the top. Do not stand it on the floor. Do not add a pedestal. Keep the bow and whatever is inside.'
-    : 'The balloon STANDS on its own base near the baseboard. Keep the pedestal, money tube, and banknotes — they are the product, not furniture.'}
+    : 'The balloon STANDS near the baseboard on its own base or on its gift box. Keep the pedestal, money tube, and banknotes — they are the product, not furniture. Keep the box, candy, chocolate, and soap roses. If a hand holds the box, remove the hand and place the box on the studio floor. Remove a foreign table, mirror, plants, and any hand.'}
 Square 1:1, bright natural catalog light, soft shadow only. Real photo, not CGI.
-KEEP exactly: balloon count, colors, prints, ribbons, inscription, and the fill inside the balloon.
+KEEP exactly: balloon count, colors, prints, ribbons, inscription, the fill inside the balloon${hanging ? '' : ', and the gift box with candy, chocolate, or soap roses'}.
 Do not add balloons.`.trim();
   }
   const walkerFloor = isWalkerOnFloor(scene, opts);
@@ -3055,7 +3057,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const surpriseHint = scene !== 'surprise' ? ''
     : (surpriseHang
       ? '\n\nSURPRISE BALLOON HANGING: same studio wall, baseboard and LIGHT laminate, but the balloon stays suspended from its ribbon at the top. Do NOT set it on the floor. Do NOT add a stand. Soft shadow on the floor only.'
-      : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. Do NOT delete them as furniture. Do NOT invent new balloons under the base.');
+      : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. KEEP the gift box, candy, chocolate, and soap roses — they are PRODUCT. If a hand holds the box, remove the hand and place the box on the studio floor. REMOVE a foreign table, mirror, plants, and any hand. Do NOT delete the gift as furniture. Do NOT invent new balloons under the base.');
   const baublePose = scene === 'bauble' ? baublePoseOf(opts) : '';
   const baubleHint = baublePose === 'tree'
     ? '\n\nBAUBLE ON TREE: the SECOND reference is a Christmas tree close-up. Hang the ornament on that tree. Same ornament, same count. No studio floor, no table, no box, no extra ornaments.'

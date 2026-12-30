@@ -3,6 +3,7 @@
 
 import { AwsClient } from 'aws4fetch';
 import { handleVkYmlFeed } from './vk-yml.js';
+import { joinCompositionFragments } from './composition-join.js';
 
 export default {
   async fetch(request, env) {
@@ -1854,6 +1855,89 @@ function applyDischargeCategoryPriority(data, rawComposition = '') {
 }
 
 /**
+ * Оборот «с X и Y» / «с X, Y и Z» остаётся одним пунктом: «баблс с перьями, купюрами и надписью».
+ * Делим, если дальше начинается самостоятельный пункт («… и коробка», «…, 5 шаров»).
+ */
+function continuesWithPhrase(left, right, strict) {
+  const l = String(left || '').toLowerCase().replace(/ё/g, 'е');
+  const r = String(right || '').toLowerCase().replace(/ё/g, 'е');
+  if (!/(?:^|\s)со?\s+\S/.test(l)) return false;
+  if (/(?:^|\s)с\s+\S+\s+сторон/.test(l)) return false;
+  // Строки с «цифра» и «фигура» дальше схлопываются в одно слово, поэтому их не склеиваем.
+  const collapses = (s) => /цифр/.test(s) || (/фигур/.test(s) && !/из\s+шар/.test(s));
+  if (collapses(l) || collapses(r)) return false;
+
+  const words = r.split(/\s+/).map((w) => w.replace(/^[^a-zа-я0-9]+|[^a-zа-я0-9]+$/g, '')).filter(Boolean);
+  if (!words.length) return false;
+  if (words[0] === 'с' || words[0] === 'со') return !strict;
+
+  const counted = /^\d/.test(words[0]);
+  const start = counted ? 1 : 0;
+  const nominative = /^(?:хром|дом|гном|альбом|объем|шлем|крем|герой|слой|змей|хоккей|юбилей|музей|клей|дисплей|ручей|воробей|соловей)$/;
+  const indeclinable = /^(?:конфетти|фото|лого|видео|эмодзи|какао|манго|киви|рафф?аэлло|киндер|мини|макси|тассел)$/;
+  // «большой шар» — отдельный пункт, «большой звездой» — продолжение: решает следующее слово.
+  const adjOy = /^(?:(?:не)?больш|золот|голуб|друг|втор|шест|седьм|восьм|прост|дорог|молод|крут|цветн|резн|смешн|жив|родн|прям|морск|двойн|именн|надувн|подвесн|расписн|ручн|стальн|светов|озорн|пуст|боков|шаров)ой$/;
+  const instrumental = /(?:[ое]м|[ое]й|[ое]ю|ью|[аяыиь]ми)$/;
+
+  for (let i = start; i < words.length && i < 4; i++) {
+    const w = words[i];
+    if (/^(?:с|со|из|в|во|на|для|без|под|над|от|по|к)$/.test(w)) return i > start;
+    if (nominative.test(w)) return false;
+    if (indeclinable.test(w) || /^[a-z]/.test(w)) return !counted && !strict;
+    if (adjOy.test(w) && i + 1 < words.length) continue;
+    return instrumental.test(w);
+  }
+  return false;
+}
+
+function splitCompositionOnAnd(piece) {
+  const out = [];
+  for (const group of String(piece || '').split(/\s+\+\s+/)) {
+    const bits = group.split(/\s+и\s+/i).map((s) => s.trim()).filter(Boolean);
+    if (!bits.length) continue;
+    let current = bits[0];
+    for (const bit of bits.slice(1)) {
+      if (continuesWithPhrase(current, bit)) {
+        current += ' и ' + bit;
+      } else {
+        out.push(current);
+        current = bit;
+      }
+    }
+    out.push(current);
+  }
+  return out;
+}
+
+/** Части одной строки, разделённые запятыми → пункты состава. */
+function splitCompositionList(pieces) {
+  const out = [];
+  const head = (s) => String(s || '').split(/\s+(?:и|\+)\s+/i)[0];
+  // «конфетти» или «фото» после запятой держим, только если перечисление закрывается «и».
+  const closesWithAnd = (left, from) => {
+    for (let j = from; j < pieces.length; j++) {
+      const bits = pieces[j].split(/\s+и\s+/i);
+      if (!continuesWithPhrase(left, bits[0])) return false;
+      if (bits.length > 1) return continuesWithPhrase(left, bits[1]);
+    }
+    return false;
+  };
+  pieces.forEach((piece, i) => {
+    const prev = out[out.length - 1];
+    const first = head(piece);
+    const joined = !!prev && !/\sи\s/i.test(prev.split(/(?:^|\s)со?\s/i).pop())
+      && (continuesWithPhrase(prev, first, true) || closesWithAnd(prev, i));
+    if (joined) {
+      out.pop();
+      out.push(...splitCompositionOnAnd(prev + ', ' + piece));
+    } else {
+      out.push(...splitCompositionOnAnd(piece));
+    }
+  });
+  return out;
+}
+
+/**
  * Состав только из текста оператора. Ответ ИИ по composition не используем.
  * «5 шаров и напольная композиция» → ["5 латексных шаров", "напольная композиция"].
  */
@@ -1870,11 +1954,7 @@ function formatCompositionFromRaw(rawComposition) {
   const parts = [];
   for (const chunk of chunks) {
     const byComma = chunk.split(/,\s*/).map(stripBullet).filter(Boolean);
-    for (const piece of byComma) {
-      const byAnd = piece.split(/\s+(?:и|\+)\s+/i).map(stripBullet).filter(Boolean);
-      if (byAnd.length >= 2) parts.push(...byAnd);
-      else parts.push(piece);
-    }
+    parts.push(...splitCompositionList(byComma).map(stripBullet).filter(Boolean));
   }
 
   return parts.map(formatOneCompositionItem).filter(Boolean);
@@ -4857,7 +4937,7 @@ function formatCompositionDesc(product) {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  if (parts.length) return parts.join(' · ').slice(0, 300);
+  if (parts.length) return joinCompositionFragments(parts).join(' · ').slice(0, 300);
   const short = String(product?.short_description || product?.seo_description || '').trim();
   return short.slice(0, 300);
 }

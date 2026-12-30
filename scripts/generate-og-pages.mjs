@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { joinCompositionFragments } from '../worker/composition-join.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -44,7 +45,7 @@ function formatDescription(product) {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  if (parts.length) return parts.join(' · ').slice(0, 300);
+  if (parts.length) return joinCompositionFragments(parts).join(' · ').slice(0, 300);
   const short = String(
     product?.short_description || product?.seo_description || ''
   ).trim();

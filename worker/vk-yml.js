@@ -1,6 +1,8 @@
 // Публичный YML-фид композиций для импорта в товары сообщества ВК.
 // Поштучные шары и одноцветные сердца/звёзды по 300 ₽ не выгружаем.
 
+import { joinCompositionFragments } from './composition-join.js';
+
 const UNIT_SUBCATS = [
   'Латексные шары', 'Кристалл Ассорти', 'Металлик Ассорти',
   'Пастель MACARON Ассорти', 'Пастель Ассорти', 'Сердце Ассорти',
@@ -111,7 +113,7 @@ function compositionLines(product) {
   if (typeof composition === 'string') {
     try { composition = JSON.parse(composition); } catch { composition = []; }
   }
-  return Array.isArray(composition) ? composition.map(stripMarkup).filter(Boolean) : [];
+  return Array.isArray(composition) ? joinCompositionFragments(composition.map(stripMarkup).filter(Boolean)) : [];
 }
 
 function offerDescription(product) {

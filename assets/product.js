@@ -37,6 +37,9 @@
     if ((/плюшев/.test(t) || /мягк/.test(t)) && /мишк|игруш/.test(t)) return 'teddy';
     if (/мишк/.test(t) && !/фольг/.test(t) && !/фигур/.test(t)) return 'teddy';
     if (/купюр|деньг|банкнот/.test(t)) return 'money';
+    // Сладости — раньше «шляпн» и «коробк»: «коробка Raffaello» получает конфеты.
+    // «конфетти» и шары/фигуры с конфетами остаются при своих иконках.
+    if (/конфет(?!т)|raffaello|рафф?аэл|шоколад|сладост/.test(t) && !/шар|бабл|bubble|фигур/.test(t)) return 'candy';
     if (/шляпн|упаковк/.test(t)) return 'hatbox';
     // Тассел раньше ленты: «лента тассел» — кисточка, не бант
     if (/тассел|tassel/.test(t) && !/бабл|bubble|стеклян/.test(t)) return 'tassel';
@@ -64,6 +67,7 @@
     if (/фигур|персонаж|зайц|единорог|бабоч/.test(t)) return 'figure';
     if (/напольн|стойк/.test(t)) return 'floor';
     if (/ромаш|лили|тюльпан|цветк|цветы|цветов/.test(t)) return 'tulip';
+    if (/гипсофил/.test(t) && !/шар|букет/.test(t)) return 'tulip';
     if (/букет/.test(t)) return 'bouquet';
     if (/парящ/.test(t)) return 'float';
     if (/светящ|светодиод|\bled\b/.test(t)) return 'led';
@@ -109,6 +113,7 @@
       ? '20261217-foilfig16p'
       : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'led') ? '20261228-led2' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p'       : (key === 'heart' ? '20261217-heart2p' : '18'))))))))))))))))))))))))))))))))));
     if (key === 'money') v = '20261228-money2';
+    if (key === 'candy') v = '20261230-candy2';
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32"/>';
   }
   /* Hide «Состав» when one line adds nothing beyond the photo/title. */
@@ -557,18 +562,16 @@
     var opts = p.client_options || {};
     return opts.surprise_gift === true || opts.surprise_gift === 1 || opts.surprise_gift === '1';
   }
-  function surpriseNeedsOptions() {
-    if (!isSurpriseProduct()) return false;
-    if (surpriseGiftOn()) return true;
-    var pose = p.surprise_pose || (p.client_options && p.client_options.surprise_pose);
-    return pose !== 'hang';
-  }
-  function surpriseNeedsColor() {
-    return surpriseNeedsOptions() && !surpriseGiftOn();
-  }
   function surpriseGiftNoteHtml() {
     if (!surpriseGiftOn()) return '';
     return '<p class="product-hang-note" role="note">Наполнение как на фото. Замену напишите в комментарии.</p>';
+  }
+  function surpriseNeedsOptions() {
+    if (!isSurpriseProduct()) return false;
+    /* Подарок в коробке: без выбора цвета, надпись — как у обычной карточки. */
+    if (surpriseGiftOn()) return false;
+    var pose = p.surprise_pose || (p.client_options && p.client_options.surprise_pose);
+    return pose !== 'hang';
   }
   function surpriseHangNoteHtml() {
     if (!isSurpriseProduct()) return '';
@@ -600,7 +603,7 @@
     return '<p class="product-gift-hint">Если кладёте подарок внутрь — напишите здесь и привезите его заранее.</p>';
   }
   function surpriseMoney() {
-    if (!surpriseNeedsOptions() || surpriseGiftOn()) return false;
+    if (!surpriseNeedsOptions()) return false;
     if (p.surprise_money) return true;
     var opts = p.client_options || {};
     return !!(opts.surprise_money || opts.surprise_bills);
@@ -610,13 +613,8 @@
     return '<p class="product-money-price-note">' + Number(p.price).toLocaleString('ru-RU') + ' ₽ + купюры отдельно</p>';
   }
   function surpriseStepHint() {
-    if (!surpriseReady()) {
-      if (surpriseGiftOn()) return 'надпись';
-      return surpriseMoney() ? 'цвет, надпись, купюры' : 'цвет и надпись';
-    }
-    var bits = [];
-    if (surpriseNeedsColor()) bits.push(surpriseColor);
-    bits.push(String(inscription || '').trim());
+    if (!surpriseReady()) return surpriseMoney() ? 'цвет, надпись, купюры' : 'цвет и надпись';
+    var bits = [surpriseColor, String(inscription || '').trim()];
     if (surpriseMoney() && surpriseBillsReady()) bits.push(surpriseBillLegend());
     return bits.filter(Boolean).join(' · ');
   }
@@ -729,7 +727,7 @@
   }
   function surpriseReady() {
     if (!surpriseNeedsOptions()) return true;
-    if (surpriseNeedsColor() && !surpriseColor) return false;
+    if (!surpriseColor) return false;
     if (!String(inscription || '').trim()) return false;
     if (surpriseMoney() && !surpriseBillsReady()) return false;
     return true;
@@ -791,8 +789,7 @@
     if (!surpriseNeedsOptions()) return '';
     var bills = surpriseBillsHtml();
     return '<div class="surprise-options">' +
-      surpriseGiftNoteHtml() +
-      (surpriseNeedsColor() ? bubbleColorRow('Цвет шара', SURPRISE_COLORS, surpriseColor, 'surprise-color') : '') +
+      bubbleColorRow('Цвет шара', SURPRISE_COLORS, surpriseColor, 'surprise-color') +
       '<label class="client-ins' + (String(inscription || '').trim() ? ' is-filled' : '') + '">' +
       '<span class="client-digit-label">Надпись</span>' +
       '<input value="' + esc(inscription) + '" maxlength="60" data-act="inscription" placeholder="С Днём Рождения!" inputmode="text" autocomplete="off"/>' +
@@ -883,6 +880,7 @@
     if (!p || isFlowerBouquet() || isHenParty()) return false;
     /* Стоячий шар-сюрприз уже спрашивает надпись в блоке «Шар». */
     if (surpriseNeedsOptions()) return false;
+    if (surpriseGiftOn()) return true;
     return !!(p.has_inscription || isBubbleUnit() || isNamedUnit());
   }
   function isPhotozoneProduct() {
@@ -968,7 +966,7 @@
   function revealSurpriseAfterInscription() {
     if (!useMobileFlow() || !root || !surpriseNeedsOptions()) return;
     syncSurpriseInscriptionFromDom();
-    if ((surpriseNeedsColor() && !surpriseColor) || !String(inscription || '').trim()) return;
+    if (!surpriseColor || !String(inscription || '').trim()) return;
     if (surpriseMoney() && !surpriseBillsReady()) {
       softScrollTo('client-surprise');
       var bill = visibleRootEl('[data-act="surprise-bill"]');
@@ -1073,7 +1071,7 @@
     if (!digitsOk()) return kind === 'short' ? 'Выберите цифру' : ('Выберите ' + (effDigits() === 2 ? 'обе цифры' : 'цифру'));
     if (isUnit()) return 'В набор';
     if (isGenderProduct() && !genderFill) return kind === 'short' ? 'Выберите начинку' : 'Выберите начинку шара';
-    if (surpriseNeedsColor() && !surpriseColor) return kind === 'short' ? 'Выберите цвет' : 'Выберите цвет шара';
+    if (surpriseNeedsOptions() && !surpriseColor) return kind === 'short' ? 'Выберите цвет' : 'Выберите цвет шара';
     if (surpriseNeedsOptions() && !String(inscription || '').trim()) return kind === 'short' ? 'Нужна надпись' : 'Напишите надпись на шаре';
     if (surpriseMoney() && !surpriseBillsReady()) return kind === 'short' ? (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры') : (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры');
     if (isHenParty() && !henMainText()) return kind === 'short' ? 'Фамилия на шаре' : 'Напишите фамилию на большом шаре';
@@ -1780,7 +1778,7 @@
     if (isPerMeter()) lines.push('Длина: ' + qty + ' м');
     else if (isUnit()) lines.push('Количество: ' + qty + ' шт.');
     if (surpriseNeedsOptions()) {
-      if (surpriseNeedsColor()) lines.push('Цвет шара: ' + (surpriseColor || 'не выбран'));
+      lines.push('Цвет шара: ' + (surpriseColor || 'не выбран'));
       lines.push('Надпись: ' + (String(inscription || '').trim() || 'не указана'));
       if (surpriseMoney()) {
         lines.push(surpriseBillsReady()
@@ -2302,6 +2300,7 @@
       '<div class="product-base-price"><small>' + (isFlowerBouquet() ? 'Цена букета' : (isUnit() && !isPerMeter()) ? 'Цена за штуку' : isPerMeter() ? 'Цена за метр' : 'Цена за композицию') + '</small><strong>' + (priceFrom() ? 'от ' : '') + Number(p.price).toLocaleString('ru-RU') + ' ₽</strong></div>' +
       surpriseMoneyPriceNoteHtml() +
       surpriseHangNoteHtml() +
+      surpriseGiftNoteHtml() +
       ledFlightNoteHtml() +
       giftInsideNoteHtml() +
       (leadText
@@ -2491,7 +2490,7 @@
       if (which === 'params') {
         focusEl = d.querySelector('.digit-options button:not(.selected)') || d.querySelector('[data-act="digit"]');
       } else if (which === 'surprise') {
-        if (surpriseNeedsColor() && !surpriseColor) focusEl = d.querySelector('[data-act="surprise-color"]');
+        if (!surpriseColor) focusEl = d.querySelector('[data-act="surprise-color"]');
         else if (!String(inscription || '').trim()) focusEl = d.querySelector('[data-act="inscription"]');
         else focusEl = d.querySelector(surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]');
       } else if (which === 'date') {
@@ -3468,7 +3467,7 @@
     if (surpriseNeedsOptions() && !surpriseReady()) {
       if (useMobileFlow()) softScrollTo('client-surprise');
       else openDetails('surprise');
-      var miss = (surpriseNeedsColor() && !surpriseColor)
+      var miss = !surpriseColor
         ? '[data-act="surprise-color"]'
         : (!String(inscription || '').trim() ? '[data-act="inscription"]' : (surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]'));
       var missEl = root.querySelector(miss);

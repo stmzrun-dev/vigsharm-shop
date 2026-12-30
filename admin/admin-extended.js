@@ -833,6 +833,7 @@ Object.assign(app, {
     if (scene !== 'table') this.setRoseType?.('');
     if (scene !== 'surprise') {
       this.setSurprisePose?.('stand');
+      this.setSurpriseGift?.(false);
       this.setSurpriseMoney?.(false);
     }
     if (scene !== 'bauble') this.setBaublePose?.('tree');
@@ -1674,6 +1675,7 @@ Object.assign(app, {
   },
 
   surpriseMoneyOn() {
+    if (this.surpriseGiftOn?.()) return false;
     return !!document.getElementById('surprise-money-early')?.checked;
   },
 
@@ -1681,7 +1683,19 @@ Object.assign(app, {
     const el = document.getElementById('surprise-money-early');
     if (!el) return;
     el.defaultChecked = false;
+    el.checked = !!on && !this.surpriseGiftOn?.();
+  },
+
+  surpriseGiftOn() {
+    return !!document.getElementById('surprise-gift-early')?.checked;
+  },
+
+  setSurpriseGift(on) {
+    const el = document.getElementById('surprise-gift-early');
+    if (!el) return;
+    el.defaultChecked = false;
     el.checked = !!on;
+    if (el.checked) this.setSurpriseMoney?.(false);
   },
 
   publishTabActive() {
@@ -1724,7 +1738,14 @@ Object.assign(app, {
     document.querySelectorAll('input[name="surprise-pose-early"]').forEach((el) => {
       el.addEventListener('change', sync);
     });
-    document.getElementById('surprise-money-early')?.addEventListener('change', sync);
+    document.getElementById('surprise-money-early')?.addEventListener('change', () => {
+      if (this.surpriseGiftOn?.()) this.setSurpriseMoney?.(false);
+      sync();
+    });
+    document.getElementById('surprise-gift-early')?.addEventListener('change', () => {
+      if (this.surpriseGiftOn?.()) this.setSurpriseMoney?.(false);
+      sync();
+    });
   },
 
   getRoseType() {
@@ -2765,7 +2786,8 @@ Object.assign(app, {
     }
     if (scene === 'surprise') {
       clientOptions.surprise_pose = this.getSurprisePose?.() === 'hang' ? 'hang' : 'stand';
-      if (clientOptions.surprise_pose !== 'hang' && this.surpriseMoneyOn?.()) clientOptions.surprise_money = true;
+      if (this.surpriseGiftOn?.()) clientOptions.surprise_gift = true;
+      else if (clientOptions.surprise_pose !== 'hang' && this.surpriseMoneyOn?.()) clientOptions.surprise_money = true;
     }
     if (scene === 'bauble') {
       clientOptions.bauble_pose = this.getBaublePose?.() || 'tree';
@@ -2987,6 +3009,7 @@ Object.assign(app, {
     this.setFloorType?.('');
     this.setBouquetType?.('');
     this.setSurprisePose?.('stand');
+    this.setSurpriseGift?.(false);
     this.setSurpriseMoney?.(false);
     this.setUnitBalloonType?.('');
     this.setUnitBalloonWho?.('');
@@ -3538,6 +3561,7 @@ app.loadProductToForm = function(product) {
   this.setSurprisePose?.(surprisePoseSaved);
   const baublePoseSaved = opts.bauble_pose === 'box' || opts.bauble_pose === 'scatter' ? opts.bauble_pose : 'tree';
   this.setBaublePose?.(sceneNow === 'bauble' ? baublePoseSaved : 'tree');
+  this.setSurpriseGift?.(!!opts.surprise_gift);
   this.setSurpriseMoney?.(!!opts.surprise_money);
   this.setUnitBalloonType?.(this.inferUnitBalloonType?.(product) || '');
   this.setUnitBalloonWho?.(this.inferUnitBalloonWho?.(product) || '');

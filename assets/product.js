@@ -67,6 +67,7 @@
     if (/фигур|персонаж|зайц|единорог|бабоч/.test(t)) return 'figure';
     if (/напольн|стойк/.test(t)) return 'floor';
     if (/ромаш|лили|тюльпан|цветк|цветы|цветов/.test(t)) return 'tulip';
+    if (/гипсофил/.test(t) && !/шар|букет/.test(t)) return 'tulip';
     if (/букет/.test(t)) return 'bouquet';
     if (/парящ/.test(t)) return 'float';
     if (/светящ|светодиод|\bled\b/.test(t)) return 'led';
@@ -112,7 +113,7 @@
       ? '20261217-foilfig16p'
       : ((key === 'gender') ? '20261217-gender5p' : (key === 'crystal' ? '20261217-crystal2p' : (key === 'float' ? '20261217-float4p' : ((key === 'led') ? '20261228-led2' : ((key === 'butterfly') ? '20261217-btf-p' : (key === 'teddy' ? '20261217-teddy-p' : ((key === 'tulip') ? '20261217-tulip3p' : ((key === 'bouquet') ? '20261217-bqt-p' : ((key === 'rose') ? '20261217-rose2p' : ((key === 'rosebear') ? '20261217-heart2p' : ((key === 'hatbox') ? '20261217-hat3p' : ((key === 'ribbon') ? '20261217-ribbon-p' : (key === 'arch' ? '20261217-arch-p' : (key === 'walker' ? '20261217-walker2p' : (key === 'confetti' ? '20261217-conf2p' : (key === 'bubble' ? '20261217-bubble5p' : (key === 'agate' ? '20261217-agate-p' : (key === 'brush' ? '20261217-brush-p' : (key === 'double' ? '20261217-double13p' : (key === 'box' ? '20261217-box2p' : (key === 'cubes' ? '20261217-cubes2p' : (key === 'tassel' ? '20261217-tassel2p' : (key === 'photozone' ? '20261217-pz4p' : (key === 'floor' ? '20261217-floor2p' : (key === 'name' ? '20261217-name3p' : (key === 'print' ? '20261217-print6p' : (key === 'mini' ? '20261217-mini-p' : (key === 'circle' ? '20261217-circle3p' : (key === 'star' ? '20261217-star2p'       : (key === 'heart' ? '20261217-heart2p' : '18'))))))))))))))))))))))))))))))))));
     if (key === 'money') v = '20261228-money2';
-    if (key === 'candy') v = '20261230-candy1';
+    if (key === 'candy') v = '20261230-candy2';
     return '<img class="comp-ico" src="icons/comp-' + key + '.webp?v=' + v + '" alt="" width="32" height="32"/>';
   }
   /* Hide «Состав» when one line adds nothing beyond the photo/title. */

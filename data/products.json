@@ -2,6 +2,86 @@
   "ok": true,
   "products": [
     {
+      "id": "b716639b-d368-4b09-beaf-9c93fd53e9c4",
+      "title": "Мешок хотелок",
+      "article": "SUR-006",
+      "price": 2000,
+      "short_description": "Прозрачный шар с перьями, купюрами и розовой надписью на связке розовых шаров в золотом обрамлении.",
+      "full_description": "Прозрачный шар-сюрприз с перьями, купюрами, розовой надписью и золотой короной, по кругу — мелкие золотые шарики. Основание — розовая связка шаров на белой подставке.",
+      "composition": [
+        "баблс с перьями",
+        "купюрами",
+        "надписью"
+      ],
+      "category": "Шар-сюрприз",
+      "age_group": "Для детей",
+      "seo_title": "Шар-сюрприз с купюрами и перьями на хотелки, Армавир",
+      "seo_description": "Шар-сюрприз с перьями, купюрами и розовой надписью: прозрачный шар в золотом обрамлении и розовая связка шаров на подставке. Армавир.",
+      "slug": "shar-syurpriz-kupyury-perya",
+      "scene": "surprise",
+      "tags": [
+        "Шар-сюрприз"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "surprise_pose": "stand",
+        "surprise_money": true
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3dbca615-bb68-4cff-a4c9-3586e72d4005.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/3dbca615-bb68-4cff-a4c9-3586e72d4005.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/3823a4d3-e249-4716-9555-bf64b549eadc.webp"
+    },
+    {
+      "id": "3c6b210f-3cf0-4e13-95b7-e69069e02fc7",
+      "title": "Парящая тайна",
+      "article": "SUR-005",
+      "price": 2000,
+      "short_description": "Прозрачный шар с розовым сердцем и перьями на шляпной коробке с гипсофилой.",
+      "full_description": "Прозрачная сфера с розовым сердцем, перьями и поздравительной надписью, ленты спускаются к шляпной коробке с гипсофилой и бантом.",
+      "composition": [
+        "бабалс с перьями",
+        "надписью",
+        "сердце",
+        "шляпная коробка",
+        "гипсофила",
+        "ленты",
+        "банты"
+      ],
+      "category": "Шар-сюрприз",
+      "age_group": "Для взрослых",
+      "seo_title": "Шар-сюрприз с сердцем и гипсофилой в Армавире",
+      "seo_description": "Прозрачный шар-сюрприз с розовым сердцем, перьями и надписью для сестры. Шляпная коробка с гипсофилой и лентами. Доставка по Армавиру.",
+      "slug": "shar-surpriz-serdtse-gipsofila",
+      "scene": "surprise",
+      "tags": [
+        "Шар-сюрприз"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "surprise_pose": "stand",
+        "surprise_gift": true
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/870ac83d-803b-4fb9-84f8-df2b18d83f34.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/870ac83d-803b-4fb9-84f8-df2b18d83f34.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/3e5ddd63-1d0b-4006-9cc4-cdcd53cfa4db.webp"
+    },
+    {
       "id": "002ff140-cc73-4930-80b2-4e7da6f243be",
       "title": "Сладость внутри",
       "article": "SUR-004",

@@ -1475,7 +1475,8 @@ async function runGenerateCard(body, env, budgetMs) {
       budgetMs
     });
   }
-  const boxOnly = (scene || '') !== 'bauble' && !holidayOnly && !roseOnly && compositionLooksLikeSurpriseBox(rawComposition);
+  const surpriseOnly = (scene || '') === 'surprise';
+  const boxOnly = (scene || '') !== 'bauble' && !surpriseOnly && !holidayOnly && !roseOnly && compositionLooksLikeSurpriseBox(rawComposition);
   const bouquetOnly = !holidayOnly && !boxOnly && !roseOnly && (
     (scene || '') === 'handheld_bouquet'
     || compositionLooksLikeBouquet(rawComposition)
@@ -1486,7 +1487,6 @@ async function runGenerateCard(body, env, budgetMs) {
   );
   const photozoneOnly = !holidayOnly && !boxOnly && !bouquetOnly && !figuresOnly
     && (scene || '') === 'photozone';
-  const surpriseOnly = (scene || '') === 'surprise';
 
   const boxRule = boxOnly
     ? `

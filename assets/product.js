@@ -3370,6 +3370,9 @@
       lb.hidden = true;
     }
     document.body.classList.remove('has-photo-lightbox');
+    if (typeof window.vigResetStuckPageZoom === 'function') {
+      setTimeout(window.vigResetStuckPageZoom, 80);
+    }
   }
 
   function step(d) {

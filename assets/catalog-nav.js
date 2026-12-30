@@ -773,6 +773,9 @@
     lb.hidden = true;
     lb.classList.remove('is-ready');
     document.body.classList.remove('has-catalog-photo-lightbox');
+    if (typeof window.vigResetStuckPageZoom === 'function') {
+      setTimeout(window.vigResetStuckPageZoom, 80);
+    }
   }
   function openCatalogPhotoZoom(src, alt, title) {
     if (!src) return;

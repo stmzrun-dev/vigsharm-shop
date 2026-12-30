@@ -21,6 +21,8 @@ html,body{
   background:var(--mm-bg)!important;
   position:relative!important;
   isolation:isolate!important;
+  /* Двойной тап больше не приближает страницу. Щипок остаётся. */
+  touch-action:manipulation;
 }
 /* Native smooth hash scroll takes about a second on long pages.
    site.js runs a short ease instead; keep CSS from animating too. */

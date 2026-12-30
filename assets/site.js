@@ -1211,6 +1211,107 @@
   window.addEventListener('wheel', vigCancelScroll, { passive: true });
   window.addEventListener('touchstart', vigCancelScroll, { passive: true });
 
+  /* Chrome на телефоне запоминает увеличение для сайта.
+     Карточка тогда открывается уже крупной. Возвращаем обычный масштаб,
+     щипок пальцами оставляем. */
+  (function bindStuckPageZoomReset() {
+    var meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) return;
+    var normal = meta.getAttribute('content') || 'width=device-width, initial-scale=1';
+    var resetting = false;
+    var lastReset = 0;
+    var bootUntil = Date.now() + 1600;
+    var fieldWasFocused = false;
+
+    function pageScale() {
+      try {
+        if (window.visualViewport && window.visualViewport.scale) {
+          return window.visualViewport.scale;
+        }
+      } catch (e) {}
+      return 1;
+    }
+    function lightboxOpen() {
+      var body = document.body;
+      return !!(body && (
+        body.classList.contains('has-photo-lightbox') ||
+        body.classList.contains('has-catalog-photo-lightbox')
+      ));
+    }
+    function isTextField(el) {
+      if (!el || !el.tagName) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName !== 'INPUT') return false;
+      var type = String(el.type || 'text').toLowerCase();
+      return !({ checkbox: 1, radio: 1, button: 1, submit: 1, file: 1, hidden: 1, range: 1, color: 1, image: 1 }[type]);
+    }
+    function resetStuckPageZoom() {
+      if (resetting || lightboxOpen()) return;
+      if (!(pageScale() > 1.02)) return;
+      var now = Date.now();
+      if (now - lastReset < 350) return;
+      lastReset = now;
+      resetting = true;
+      meta.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1');
+      setTimeout(function () {
+        meta.setAttribute('content', normal);
+        resetting = false;
+      }, 280);
+    }
+    window.vigResetStuckPageZoom = resetStuckPageZoom;
+
+    function scheduleBootReset() {
+      resetStuckPageZoom();
+      setTimeout(resetStuckPageZoom, 80);
+      setTimeout(resetStuckPageZoom, 320);
+      setTimeout(resetStuckPageZoom, 800);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleBootReset);
+    } else {
+      scheduleBootReset();
+    }
+    window.addEventListener('pageshow', function () {
+      bootUntil = Date.now() + 1600;
+      scheduleBootReset();
+    });
+
+    var vv = window.visualViewport;
+    var prevH = vv ? vv.height : window.innerHeight;
+    var kbTimer = 0;
+    function onMaybeKeyboardClosed() {
+      var h = vv ? vv.height : window.innerHeight;
+      var grew = h - prevH;
+      prevH = h;
+      if (grew < 100) return;
+      if (!fieldWasFocused && !isTextField(document.activeElement)) return;
+      fieldWasFocused = false;
+      setTimeout(resetStuckPageZoom, 90);
+    }
+    function scheduleKb() {
+      clearTimeout(kbTimer);
+      kbTimer = setTimeout(onMaybeKeyboardClosed, 70);
+    }
+    if (vv && vv.addEventListener) vv.addEventListener('resize', scheduleKb);
+    window.addEventListener('resize', scheduleKb);
+
+    document.addEventListener('focusin', function (e) {
+      if (isTextField(e.target)) fieldWasFocused = true;
+    }, true);
+    document.addEventListener('focusout', function (e) {
+      if (!isTextField(e.target)) return;
+      setTimeout(resetStuckPageZoom, 140);
+    }, true);
+
+    /* Пока страница только открылась, браузер может поздно вернуть старый зум. */
+    if (vv && vv.addEventListener) {
+      vv.addEventListener('resize', function () {
+        if (Date.now() > bootUntil) return;
+        resetStuckPageZoom();
+      });
+    }
+  })();
+
   /* ---------- Mobile menu ---------- */
   var header = document.querySelector('.site-header');
   var nav = document.querySelector('.header .nav');

@@ -80,6 +80,7 @@
               ...(keepBg ? {} : { reference_url: referenceUrl }),
               scene,
               bauble_pose: scene === 'bauble' ? (this.getBaublePose?.() || 'tree') : '',
+              surprise_table: scene === 'surprise' && !!this.surpriseTableOn?.(),
               resolution: isStory ? '4K' : '2K',
               prefer,
               aspect_ratio: aspect,

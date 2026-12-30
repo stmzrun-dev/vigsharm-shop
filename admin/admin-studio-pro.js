@@ -769,6 +769,7 @@ Object.assign(app, {
       surprise_pose: this.getSurprisePose?.() || '',
       bauble_pose: this.getBaublePose?.() || '',
       surprise_money: this.surpriseMoneyOn?.() ? 1 : 0,
+      surprise_gift: this.surpriseGiftOn?.() ? 1 : 0,
       unit_type: this.getUnitBalloonType?.() || '',
       unit_who: this.getUnitBalloonWho?.() || '',
       unit_holiday: this.getUnitHoliday?.() || '',
@@ -898,6 +899,7 @@ Object.assign(app, {
       this.setBouquetType?.(draft.bouquet_type || '');
       this.setSurprisePose?.(draft.surprise_pose || '');
       this.setBaublePose?.(draft.bauble_pose || 'tree');
+      this.setSurpriseGift?.(!!draft.surprise_gift);
       this.setSurpriseMoney?.(!!draft.surprise_money);
       this.setUnitBalloonType?.(draft.unit_type || '');
       this.setUnitBalloonWho?.(draft.unit_who || '');
@@ -1398,6 +1400,11 @@ Object.assign(app, {
     return uploadResult.url;
   },
 
+  /** «Стоит» с подарком или купюрами: студия ставит товар на белый столик. */
+  surpriseTableOn() {
+    return this.getSurprisePose?.() !== 'hang' && !!(this.surpriseGiftOn?.() || this.surpriseMoneyOn?.());
+  },
+
   async callRephotographMaster(imageUrl, scene, statusEl, format) {
     // Без restore: лишний шаг (часто content-policy на персонажах) и +1–3 мин.
     const keepBg = scene === 'arch';
@@ -1417,6 +1424,7 @@ Object.assign(app, {
               unit_type: scene === 'unit_balloon' ? (this.getUnitBalloonType?.() || '') : '',
               bouquet_type: scene === 'handheld_bouquet' ? (this.getBouquetType?.() || '') : '',
               surprise_pose: scene === 'surprise' ? (this.getSurprisePose?.() || 'stand') : '',
+              surprise_table: scene === 'surprise' && !!this.surpriseTableOn?.(),
               bauble_pose: scene === 'bauble' ? (this.getBaublePose?.() || 'tree') : '',
               photozone_type: scene === 'photozone' ? (this.getPhotozoneType?.() || 'frame') : undefined,
               resolution: format?.frame === 'story' ? '4K' : '2K',

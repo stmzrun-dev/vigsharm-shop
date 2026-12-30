@@ -1234,6 +1234,60 @@ Object.assign(app, {
   },
 
   /**
+   * «и» внутри оборота «с X и Y» не делит состав: «баблс с перьями и надписью».
+   * Делим, если после «и» начинается самостоятельный пункт («… и коробка», «… и 5 шаров»).
+   */
+  continuesWithPhrase(left, right) {
+    const l = String(left || '').toLowerCase().replace(/ё/g, 'е');
+    const r = String(right || '').toLowerCase().replace(/ё/g, 'е');
+    if (!/(?:^|\s)со?\s+\S/.test(l)) return false;
+    if (/(?:^|\s)с\s+\S+\s+сторон/.test(l)) return false;
+    // Строки с «цифра» и «фигура» дальше схлопываются в одно слово, поэтому их не склеиваем.
+    const collapses = (s) => /цифр/.test(s) || (/фигур/.test(s) && !/из\s+шар/.test(s));
+    if (collapses(l) || collapses(r)) return false;
+
+    const words = r.split(/\s+/).map((w) => w.replace(/^[^a-zа-я0-9]+|[^a-zа-я0-9]+$/g, '')).filter(Boolean);
+    if (!words.length) return false;
+    if (words[0] === 'с' || words[0] === 'со') return true;
+
+    const counted = /^\d/.test(words[0]);
+    const nominative = /^(?:хром|дом|гном|альбом|объем|шлем|крем|герой|слой|змей|хоккей|юбилей|музей|клей|дисплей|ручей|воробей|соловей)$/;
+    const indeclinable = /^(?:конфетти|фото|лого|видео|эмодзи|какао|манго|киви|рафф?аэлло|киндер|мини|макси|тассел)$/;
+    // «большой шар» — отдельный пункт, «большой звездой» — продолжение: решает следующее слово.
+    const adjOy = /^(?:(?:не)?больш|золот|голуб|друг|втор|шест|седьм|восьм|прост|дорог|молод|крут|цветн|резн|смешн|жив|родн|прям|морск|двойн|именн|надувн|подвесн|расписн|ручн|стальн|светов|озорн|пуст|боков|шаров)ой$/;
+    const instrumental = /(?:[ое]м|[ое]й|[ое]ю|ью|[аяыиь]ми)$/;
+
+    for (let i = counted ? 1 : 0; i < words.length && i < 4; i++) {
+      const w = words[i];
+      if (/^(?:с|со|из|в|во|на|для|без|под|над|от|по|к)$/.test(w)) return i > (counted ? 1 : 0);
+      if (nominative.test(w)) return false;
+      if (indeclinable.test(w) || /^[a-z]/.test(w)) return !counted;
+      if (adjOy.test(w) && i + 1 < words.length) continue;
+      return instrumental.test(w);
+    }
+    return false;
+  },
+
+  splitCompositionOnAnd(piece) {
+    const out = [];
+    for (const group of String(piece || '').split(/\s+\+\s+/)) {
+      const bits = group.split(/\s+и\s+/i).map((s) => s.trim()).filter(Boolean);
+      if (!bits.length) continue;
+      let current = bits[0];
+      for (const bit of bits.slice(1)) {
+        if (this.continuesWithPhrase(current, bit)) {
+          current += ' и ' + bit;
+        } else {
+          out.push(current);
+          current = bit;
+        }
+      }
+      out.push(current);
+    }
+    return out;
+  },
+
+  /**
    * Состав только из текста оператора. Ответ ИИ по composition не используем.
    * «5 шаров и напольная композиция» → ["5 латексных шаров", "напольная композиция"].
    */
@@ -1251,7 +1305,7 @@ Object.assign(app, {
     for (const chunk of chunks) {
       const byComma = chunk.split(/,\s*/).map(stripBullet).filter(Boolean);
       for (const piece of byComma) {
-        const byAnd = piece.split(/\s+(?:и|\+)\s+/i).map(stripBullet).filter(Boolean);
+        const byAnd = this.splitCompositionOnAnd(piece).map(stripBullet).filter(Boolean);
         if (byAnd.length >= 2) parts.push(...byAnd);
         else parts.push(piece);
       }

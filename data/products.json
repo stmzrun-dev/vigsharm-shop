@@ -2,6 +2,130 @@
   "ok": true,
   "products": [
     {
+      "id": "2c4fc4ae-8752-46fe-b80c-944206a81cab",
+      "title": "Пломбир с карамелью",
+      "article": "UNI-012",
+      "price": 5400,
+      "short_description": "Кремовая цифра, бабл с именем и связка бежевых, терракотовых и золотых шаров.",
+      "full_description": "На фото кремовая фольгированная цифра, стекловидный бабл с поздравительной надписью и связка глянцевых шаров в бежево-терракотовой гамме с золотом.",
+      "composition": [
+        "цифра",
+        "стеклянный баблс с надписью",
+        "3 стеклянных шара",
+        "3 шара хром",
+        "4 латексных шаров"
+      ],
+      "category": "Универсальные",
+      "age_group": "Для детей",
+      "seo_title": "Шар-бабл с надписью и цифра 5 — композиция, Армавир",
+      "seo_description": "Кремовая фольгированная цифра 5, бабл с надписью и связка шаров бежево-терракотовых и золотых оттенков — композиция на день рождения в Армавире.",
+      "slug": "plombir-s-karamelyu-2",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки",
+        "Для мальчика",
+        "Универсальные"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/78b43792-19b3-422f-8dfa-0ee9734f3e0e.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/78b43792-19b3-422f-8dfa-0ee9734f3e0e.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/dac8b4bb-ed11-4781-8bbf-4cb556a40208.webp"
+    },
+    {
+      "id": "800814fe-c2ad-4ff6-8e90-7e38b98ce25c",
+      "title": "Пломбир с карамелью",
+      "article": "UNI-011",
+      "price": 5400,
+      "short_description": "Кремовая цифра, бабл с именем и связка бежевых, терракотовых и золотых шаров.",
+      "full_description": "На фото кремовая фольгированная цифра, стекловидный бабл с поздравительной надписью и связка глянцевых шаров в бежево-терракотовой гамме с золотом.",
+      "composition": [
+        "цифра",
+        "стеклянный баблс с надписью",
+        "3 стеклянных шара",
+        "3 шара хром",
+        "4 латексных шаров"
+      ],
+      "category": "Универсальные",
+      "age_group": "Для детей",
+      "seo_title": "Шар-бабл с надписью и цифра 5 — композиция, Армавир",
+      "seo_description": "Кремовая фольгированная цифра 5, бабл с надписью и связка шаров бежево-терракотовых и золотых оттенков — композиция на день рождения в Армавире.",
+      "slug": "plombir-s-karamelyu",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки",
+        "Для мальчика",
+        "Универсальные"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/78b43792-19b3-422f-8dfa-0ee9734f3e0e.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/78b43792-19b3-422f-8dfa-0ee9734f3e0e.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/1cb29585-a626-4e55-b35a-0c3474af0a64.webp"
+    },
+    {
+      "id": "c1c5e8a3-80df-43ea-bdbe-00b133a7911e",
+      "title": "Двойная тайна",
+      "article": "GND-012",
+      "price": 7000,
+      "short_description": "Напольная композиция для гендер-пати с чёрным шаром-загадкой и фигурками малышей на облаках из шаров.",
+      "full_description": "Композиция в форме вопросительного знака из розовых и голубых шаров с чёрным шаром-сюрпризом с надписью и двумя фольгированными малышами на белых облаках.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Гендер-пати",
+      "character": "Малыш",
+      "age_group": "Для детей",
+      "seo_title": "Двойная тайна — композиция на гендер-пати Армавир",
+      "seo_description": "Напольная композиция для гендер-пати: чёрный шар-загадка и фигурки малышей. Доставка шаров по Армавиру.",
+      "slug": "dvoynaya-tayna-genderparty",
+      "scene": "floor",
+      "tags": [
+        "Гендер-пати"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/451e45b7-12ed-440a-8dc4-68c08ce1ea36.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/451e45b7-12ed-440a-8dc4-68c08ce1ea36.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/51c24208-0cbb-4608-8904-76ec0c42d7bc.webp"
+    },
+    {
       "id": "638b2b7e-c695-48b1-994c-6401a3745a9f",
       "title": "Полный газ",
       "article": "BOY-139",

@@ -2,6 +2,41 @@
   "ok": true,
   "products": [
     {
+      "id": "75592a32-b410-4c6e-97f4-2aa774482883",
+      "title": "Воздушный поцелуй",
+      "article": "BQT-022",
+      "price": 2200,
+      "short_description": "Букет с большим прозрачным шаром, золотой надписью, розовыми шарами и гипсофилой в розовой упаковке.",
+      "full_description": "Прозрачный шар с надписью «С Днём рождения, бусинка!» и розовыми бабочками, внутри розовые шары, у основания гипсофила белая, розовая и бирюзовая. Букет перевязан розовым бантом.",
+      "composition": [
+        "букет из шаров с гипсофилой"
+      ],
+      "category": "Букет из шаров",
+      "age_group": "Для любого возраста",
+      "seo_title": "Букет из шаров с прозрачным шаром и гипсофилой — Армавир",
+      "seo_description": "Букет из шаров: прозрачный шар с надписью, розовые шары, гипсофила и розовая упаковка. Доставка по Армавиру.",
+      "slug": "buket-iz-sharov-s-prozrachnym-sharom-i-gipsofiloy",
+      "scene": "handheld_bouquet",
+      "tags": [
+        "Букет из шаров"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "bouquet_type": "foil"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/bc3be1db-4590-401a-99fc-0dfdeed44006.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/bc3be1db-4590-401a-99fc-0dfdeed44006.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/04353358-daae-4985-939a-b415c6235fda.webp"
+    },
+    {
       "id": "2c4fc4ae-8752-46fe-b80c-944206a81cab",
       "title": "Пломбир с карамелью",
       "article": "UNI-012",

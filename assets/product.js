@@ -548,10 +548,24 @@
     var tags = p.tags || [];
     return p.scene === 'surprise' || p.category === 'Шар-сюрприз' || tags.indexOf('Шар-сюрприз') >= 0;
   }
+  function surpriseGiftOn() {
+    if (!isSurpriseProduct()) return false;
+    if (p.surprise_gift === true || p.surprise_gift === 1 || p.surprise_gift === '1') return true;
+    var opts = p.client_options || {};
+    return opts.surprise_gift === true || opts.surprise_gift === 1 || opts.surprise_gift === '1';
+  }
   function surpriseNeedsOptions() {
     if (!isSurpriseProduct()) return false;
+    if (surpriseGiftOn()) return true;
     var pose = p.surprise_pose || (p.client_options && p.client_options.surprise_pose);
     return pose !== 'hang';
+  }
+  function surpriseNeedsColor() {
+    return surpriseNeedsOptions() && !surpriseGiftOn();
+  }
+  function surpriseGiftNoteHtml() {
+    if (!surpriseGiftOn()) return '';
+    return '<p class="product-hang-note" role="note">Наполнение как на фото. Замену напишите в комментарии.</p>';
   }
   function surpriseHangNoteHtml() {
     if (!isSurpriseProduct()) return '';
@@ -583,7 +597,7 @@
     return '<p class="product-gift-hint">Если кладёте подарок внутрь — напишите здесь и привезите его заранее.</p>';
   }
   function surpriseMoney() {
-    if (!surpriseNeedsOptions()) return false;
+    if (!surpriseNeedsOptions() || surpriseGiftOn()) return false;
     if (p.surprise_money) return true;
     var opts = p.client_options || {};
     return !!(opts.surprise_money || opts.surprise_bills);
@@ -593,8 +607,13 @@
     return '<p class="product-money-price-note">' + Number(p.price).toLocaleString('ru-RU') + ' ₽ + купюры отдельно</p>';
   }
   function surpriseStepHint() {
-    if (!surpriseReady()) return surpriseMoney() ? 'цвет, надпись, купюры' : 'цвет и надпись';
-    var bits = [surpriseColor, String(inscription || '').trim()];
+    if (!surpriseReady()) {
+      if (surpriseGiftOn()) return 'надпись';
+      return surpriseMoney() ? 'цвет, надпись, купюры' : 'цвет и надпись';
+    }
+    var bits = [];
+    if (surpriseNeedsColor()) bits.push(surpriseColor);
+    bits.push(String(inscription || '').trim());
     if (surpriseMoney() && surpriseBillsReady()) bits.push(surpriseBillLegend());
     return bits.filter(Boolean).join(' · ');
   }
@@ -707,7 +726,7 @@
   }
   function surpriseReady() {
     if (!surpriseNeedsOptions()) return true;
-    if (!surpriseColor) return false;
+    if (surpriseNeedsColor() && !surpriseColor) return false;
     if (!String(inscription || '').trim()) return false;
     if (surpriseMoney() && !surpriseBillsReady()) return false;
     return true;
@@ -769,7 +788,8 @@
     if (!surpriseNeedsOptions()) return '';
     var bills = surpriseBillsHtml();
     return '<div class="surprise-options">' +
-      bubbleColorRow('Цвет шара', SURPRISE_COLORS, surpriseColor, 'surprise-color') +
+      surpriseGiftNoteHtml() +
+      (surpriseNeedsColor() ? bubbleColorRow('Цвет шара', SURPRISE_COLORS, surpriseColor, 'surprise-color') : '') +
       '<label class="client-ins' + (String(inscription || '').trim() ? ' is-filled' : '') + '">' +
       '<span class="client-digit-label">Надпись</span>' +
       '<input value="' + esc(inscription) + '" maxlength="60" data-act="inscription" placeholder="С Днём Рождения!" inputmode="text" autocomplete="off"/>' +
@@ -945,7 +965,7 @@
   function revealSurpriseAfterInscription() {
     if (!useMobileFlow() || !root || !surpriseNeedsOptions()) return;
     syncSurpriseInscriptionFromDom();
-    if (!surpriseColor || !String(inscription || '').trim()) return;
+    if ((surpriseNeedsColor() && !surpriseColor) || !String(inscription || '').trim()) return;
     if (surpriseMoney() && !surpriseBillsReady()) {
       softScrollTo('client-surprise');
       var bill = visibleRootEl('[data-act="surprise-bill"]');
@@ -1050,7 +1070,7 @@
     if (!digitsOk()) return kind === 'short' ? 'Выберите цифру' : ('Выберите ' + (effDigits() === 2 ? 'обе цифры' : 'цифру'));
     if (isUnit()) return 'В набор';
     if (isGenderProduct() && !genderFill) return kind === 'short' ? 'Выберите начинку' : 'Выберите начинку шара';
-    if (surpriseNeedsOptions() && !surpriseColor) return kind === 'short' ? 'Выберите цвет' : 'Выберите цвет шара';
+    if (surpriseNeedsColor() && !surpriseColor) return kind === 'short' ? 'Выберите цвет' : 'Выберите цвет шара';
     if (surpriseNeedsOptions() && !String(inscription || '').trim()) return kind === 'short' ? 'Нужна надпись' : 'Напишите надпись на шаре';
     if (surpriseMoney() && !surpriseBillsReady()) return kind === 'short' ? (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры') : (surpriseCustom ? ('Наберите ' + surpriseBillNeed + ' купюр') : 'Укажите купюры');
     if (isHenParty() && !henMainText()) return kind === 'short' ? 'Фамилия на шаре' : 'Напишите фамилию на большом шаре';
@@ -1757,7 +1777,7 @@
     if (isPerMeter()) lines.push('Длина: ' + qty + ' м');
     else if (isUnit()) lines.push('Количество: ' + qty + ' шт.');
     if (surpriseNeedsOptions()) {
-      lines.push('Цвет шара: ' + (surpriseColor || 'не выбран'));
+      if (surpriseNeedsColor()) lines.push('Цвет шара: ' + (surpriseColor || 'не выбран'));
       lines.push('Надпись: ' + (String(inscription || '').trim() || 'не указана'));
       if (surpriseMoney()) {
         lines.push(surpriseBillsReady()
@@ -2468,7 +2488,7 @@
       if (which === 'params') {
         focusEl = d.querySelector('.digit-options button:not(.selected)') || d.querySelector('[data-act="digit"]');
       } else if (which === 'surprise') {
-        if (!surpriseColor) focusEl = d.querySelector('[data-act="surprise-color"]');
+        if (surpriseNeedsColor() && !surpriseColor) focusEl = d.querySelector('[data-act="surprise-color"]');
         else if (!String(inscription || '').trim()) focusEl = d.querySelector('[data-act="inscription"]');
         else focusEl = d.querySelector(surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]');
       } else if (which === 'date') {
@@ -3445,7 +3465,7 @@
     if (surpriseNeedsOptions() && !surpriseReady()) {
       if (useMobileFlow()) softScrollTo('client-surprise');
       else openDetails('surprise');
-      var miss = !surpriseColor
+      var miss = (surpriseNeedsColor() && !surpriseColor)
         ? '[data-act="surprise-color"]'
         : (!String(inscription || '').trim() ? '[data-act="inscription"]' : (surpriseCustom ? '[data-act="surprise-mix"][data-d="1"]' : '[data-act="surprise-bill"]'));
       var missEl = root.querySelector(miss);

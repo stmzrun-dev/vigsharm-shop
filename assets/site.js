@@ -429,8 +429,9 @@
     if (isSurprise) {
       p.is_surprise = true;
       p.surprise_pose = opts.surprise_pose === 'hang' ? 'hang' : 'stand';
-      p.surprise_money = !!(opts.surprise_money || opts.surprise_bills);
-      p.surprise_options = p.surprise_pose !== 'hang';
+      p.surprise_gift = vigTruthy(opts.surprise_gift);
+      p.surprise_money = !p.surprise_gift && !!(opts.surprise_money || opts.surprise_bills);
+      p.surprise_options = p.surprise_gift || p.surprise_pose !== 'hang';
       if (!inscriptionExplicit) inscriptionOn = false;
     }
 

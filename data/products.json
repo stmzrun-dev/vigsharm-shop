@@ -2,6 +2,45 @@
   "ok": true,
   "products": [
     {
+      "id": "002ff140-cc73-4930-80b2-4e7da6f243be",
+      "title": "Сладость внутри",
+      "article": "SUR-004",
+      "price": 2000,
+      "short_description": "Прозрачный шар-сюрприз с красными перьями, сердечками и надписью, внизу коробка Raffaello на лентах.",
+      "full_description": "Прозрачный шар на красных лентах с красными перьями, чёрными сердечками и надписью на боку. Внизу — коробка Raffaello, сверху красный бант.",
+      "composition": [
+        "баблс с перьями",
+        "надписью",
+        "коробка Raffaello",
+        "ленты"
+      ],
+      "category": "Шар-сюрприз",
+      "age_group": "Для взрослых",
+      "seo_title": "Шар-сюрприз с перьями, сердечками и Raffaello — Армавир",
+      "seo_description": "Прозрачный шар-сюрприз с красными перьями, сердечками и надписью. Внутри — подарок, внизу коробка Raffaello на лентах. Доставка в Армавире.",
+      "slug": "shar-syurpriz-s-peryami-raffaello",
+      "scene": "surprise",
+      "tags": [
+        "Шар-сюрприз"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "surprise_pose": "stand",
+        "surprise_gift": true
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/55706265-9349-4e64-97ed-6653235e5e2a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/55706265-9349-4e64-97ed-6653235e5e2a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/38a5fcf5-e6bd-4a5a-9317-ef76a5b7f964.webp"
+    },
+    {
       "id": "75592a32-b410-4c6e-97f4-2aa774482883",
       "title": "Воздушный поцелуй",
       "article": "BQT-022",

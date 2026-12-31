@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="../favicon.svg"/>
 <link rel="stylesheet" href="../assets/fonts.css"/>
-<link rel="stylesheet" href="styles.css?v=20261227-both1"/>
+<link rel="stylesheet" href="styles.css?v=20261231-paint1"/>
 <link rel="stylesheet" href="publish-screen.css?v=1"/>
 <link rel="stylesheet" href="publish-fit.css?v=1"/>
 <link rel="stylesheet" href="publish-master.css?v=1"/>
@@ -547,24 +547,33 @@
               </div>
               <div class="source-crop-overlay hidden" id="source-crop-overlay">
                 <div class="source-crop-dialog">
-                  <h3>Уберите отражение перед генерацией</h3>
-                  <p id="source-crop-hint">Проведите по отражению — область закроется ровным фоном студии. Дорисовывать там модели нечего.</p>
+                  <h3>Уберите лишнее перед генерацией</h3>
+                  <p id="source-crop-hint">Проведите по отражению или лишнему предмету — область закроется соседним фоном. Стол под шарами замазывать не нужно: его уберёт генерация. «+» и колёсико увеличивают кадр.</p>
                   <div class="source-crop-tools">
                     <button type="button" class="source-crop-tool is-on" data-crop-tool="brush" onclick="app.setSourceCropTool('brush')">🖌 Замазать</button>
+                    <button type="button" class="source-crop-tool" data-crop-tool="pan" onclick="app.setSourceCropTool('pan')">✋ Сдвиг</button>
                     <button type="button" class="source-crop-tool" data-crop-tool="frame" onclick="app.setSourceCropTool('frame')">✂️ Обрезать края</button>
                     <label class="source-crop-size" id="source-crop-size-row">Кисть
                       <input type="range" id="source-crop-brush" min="2" max="18" value="7" oninput="app.renderSourcePaint()"/>
                     </label>
+                    <div class="source-crop-zoom">
+                      <button type="button" class="source-crop-tool" onclick="app.nudgeSourceCropZoom(-0.25)" aria-label="Уменьшить">−</button>
+                      <span id="source-crop-zoom-label">100%</span>
+                      <button type="button" class="source-crop-tool" onclick="app.nudgeSourceCropZoom(0.25)" aria-label="Увеличить">+</button>
+                      <button type="button" class="source-crop-tool" onclick="app.resetSourceCropZoom()">Весь кадр</button>
+                    </div>
                     <button type="button" class="btn outline btn-sm" onclick="app.clearSourcePaint()">Стереть мазки</button>
                   </div>
                   <div class="source-crop-stage" id="source-crop-stage">
-                    <img id="source-crop-img" alt="Фото до обрезки"/>
-                    <canvas id="source-crop-paint" class="source-crop-paint"></canvas>
-                    <div class="source-crop-box hidden" id="source-crop-box">
-                      <span data-crop-handle="nw"></span>
-                      <span data-crop-handle="ne"></span>
-                      <span data-crop-handle="sw"></span>
-                      <span data-crop-handle="se"></span>
+                    <div class="source-crop-view" id="source-crop-view">
+                      <img id="source-crop-img" alt="Фото до обрезки"/>
+                      <canvas id="source-crop-paint" class="source-crop-paint"></canvas>
+                      <div class="source-crop-box hidden" id="source-crop-box">
+                        <span data-crop-handle="nw"></span>
+                        <span data-crop-handle="ne"></span>
+                        <span data-crop-handle="sw"></span>
+                        <span data-crop-handle="se"></span>
+                      </div>
                     </div>
                   </div>
                   <div class="source-crop-actions">
@@ -1241,7 +1250,7 @@
 <script src="cloudinary-upload.js?v=cloud-fix-2"></script>
 <script src="imgbb-upload.js?v=1"></script>
 <script src="cloudinary-patch.js?v=yandex-1"></script>
-<script src="admin-studio-pro.js?v=20261230-floor"></script>
+<script src="admin-studio-pro.js?v=20261231-table1"></script>
 <script src="admin-social.js?v=20261221-crops"></script>
 <script src="admin-ai.js?v=20261227-both1"></script>
 <script src="admin-reference-background.js"></script>

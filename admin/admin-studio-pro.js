@@ -2293,8 +2293,10 @@ Object.assign(app, {
   // Отражение в зеркале или в глянцевом полу модель считает отдельными шарами.
   // Надёжнее не описывать это промптом, а не показывать модели вовсе.
 
-  /** Цвет стены студии — им закрывается всё замазанное. */
+  /** Запасной цвет, если замазан почти весь кадр и соседних пикселей нет. */
   SOURCE_PAINT_FILL: '#E9DFD4',
+  SOURCE_CROP_ZOOM_MIN: 1,
+  SOURCE_CROP_ZOOM_MAX: 4,
 
   /** Сохранённое фото с Яндекса браузер не отдаёт холсту. Берём его через прокси Worker. */
   async sourceCropReadableUrl(url) {
@@ -2337,8 +2339,10 @@ Object.assign(app, {
       if (token !== this._sourceCropLoad) return;
       this.resetSourceCropBox();
       this.clearSourcePaint();
+      this.resetSourceCropZoom();
       this.setSourceCropTool('brush');
       this.bindSourceCropDrag();
+      this.layoutSourceCropView();
       this.renderSourcePaint();
     };
     img.onload = ready;
@@ -2367,13 +2371,15 @@ Object.assign(app, {
   },
 
   setSourceCropTool(tool) {
-    this._sourceCropTool = tool === 'frame' ? 'frame' : 'brush';
+    this._sourceCropTool = tool === 'frame' || tool === 'pan' ? tool : 'brush';
     const frame = this._sourceCropTool === 'frame';
-    document.querySelectorAll('.source-crop-tool').forEach((btn) => {
+    const pan = this._sourceCropTool === 'pan';
+    document.querySelectorAll('.source-crop-tool[data-crop-tool]').forEach((btn) => {
       btn.classList.toggle('is-on', btn.dataset.cropTool === this._sourceCropTool);
     });
     document.getElementById('source-crop-box')?.classList.toggle('hidden', frame === false);
-    document.getElementById('source-crop-size-row')?.classList.toggle('hidden', frame);
+    document.getElementById('source-crop-size-row')?.classList.toggle('hidden', frame || pan);
+    document.getElementById('source-crop-stage')?.classList.toggle('is-pan', pan);
     // Рамка во весь кадр прячет углы за краем сцены — вводим её чуть внутрь.
     if (frame && this._sourceCrop?.w > 0.99) {
       this._sourceCrop = { x: 0.04, y: 0.04, w: 0.92, h: 0.92 };
@@ -2383,7 +2389,9 @@ Object.assign(app, {
     if (hint) {
       hint.textContent = frame
         ? 'Утяните края рамки: всё за ней отрежется. Годится, когда зеркало или пол стоят сбоку от букета.'
-        : 'Проведите по отражению — область закроется ровным фоном студии. Дорисовывать там модели нечего.';
+        : pan
+          ? 'Тяните кадр, чтобы рассмотреть край. «+» и колёсико увеличивают фото.'
+          : 'Проведите по отражению или лишнему предмету — область закроется соседним фоном. Стол под шарами замазывать не нужно: его уберёт генерация. «+» и колёсико увеличивают кадр.';
     }
   },
 
@@ -2401,20 +2409,90 @@ Object.assign(app, {
   /** Мазки храним долями кадра — не зависят от размера окна. */
   renderSourcePaint() {
     const canvas = document.getElementById('source-crop-paint');
-    const stage = document.getElementById('source-crop-stage');
-    if (!canvas || !stage) return;
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width) return;
-    canvas.width = Math.round(rect.width);
-    canvas.height = Math.round(rect.height);
+    const view = document.getElementById('source-crop-view');
+    if (!canvas || !view) return;
+    const width = view.clientWidth;
+    const height = view.clientHeight;
+    if (!width || !height) return;
+    canvas.width = Math.round(width);
+    canvas.height = Math.round(height);
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = this.SOURCE_PAINT_FILL;
+    ctx.fillStyle = 'rgba(233, 223, 212, 0.78)';
     (this._sourcePaint || []).forEach((dab) => {
       ctx.beginPath();
       ctx.arc(dab.x * canvas.width, dab.y * canvas.height, dab.r * canvas.width, 0, Math.PI * 2);
       ctx.fill();
     });
+  },
+
+  layoutSourceCropView() {
+    const stage = document.getElementById('source-crop-stage');
+    const view = document.getElementById('source-crop-view');
+    const img = document.getElementById('source-crop-img');
+    if (!stage || !view || !img?.naturalWidth) return;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    if (!sw || !sh) return;
+    const fit = Math.min(sw / img.naturalWidth, sh / img.naturalHeight);
+    const fitW = Math.max(1, Math.round(img.naturalWidth * fit));
+    const fitH = Math.max(1, Math.round(img.naturalHeight * fit));
+    this._sourceCropFit = { w: fitW, h: fitH, stageW: sw, stageH: sh };
+    view.style.width = `${fitW}px`;
+    view.style.height = `${fitH}px`;
+    this.applySourceCropTransform();
+    this.renderSourcePaint();
+  },
+
+  resetSourceCropZoom() {
+    this._sourceCropZoom = 1;
+    this._sourceCropPanX = 0;
+    this._sourceCropPanY = 0;
+    this.layoutSourceCropView();
+  },
+
+  nudgeSourceCropZoom(delta) {
+    const stage = document.getElementById('source-crop-stage');
+    if (!stage) return;
+    const rect = stage.getBoundingClientRect();
+    this.zoomSourceCropAt(rect.left + rect.width / 2, rect.top + rect.height / 2, (this._sourceCropZoom || 1) + delta);
+  },
+
+  zoomSourceCropAt(clientX, clientY, nextZoom) {
+    const stage = document.getElementById('source-crop-stage');
+    const fit = this._sourceCropFit;
+    if (!stage || !fit) return;
+    const zoom = Math.min(this.SOURCE_CROP_ZOOM_MAX, Math.max(this.SOURCE_CROP_ZOOM_MIN, nextZoom));
+    const prev = this._sourceCropZoom || 1;
+    const rect = stage.getBoundingClientRect();
+    const sx = clientX - rect.left;
+    const sy = clientY - rect.top;
+    const imgX = (sx - (this._sourceCropPanX || 0)) / prev;
+    const imgY = (sy - (this._sourceCropPanY || 0)) / prev;
+    this._sourceCropZoom = zoom;
+    this._sourceCropPanX = sx - imgX * zoom;
+    this._sourceCropPanY = sy - imgY * zoom;
+    this.applySourceCropTransform();
+  },
+
+  applySourceCropTransform() {
+    const view = document.getElementById('source-crop-view');
+    const fit = this._sourceCropFit;
+    if (!view || !fit) return;
+    const zoom = this._sourceCropZoom || 1;
+    const viewW = fit.w * zoom;
+    const viewH = fit.h * zoom;
+    let panX = this._sourceCropPanX || 0;
+    let panY = this._sourceCropPanY || 0;
+    if (viewW <= fit.stageW) panX = (fit.stageW - viewW) / 2;
+    else panX = Math.min(0, Math.max(fit.stageW - viewW, panX));
+    if (viewH <= fit.stageH) panY = (fit.stageH - viewH) / 2;
+    else panY = Math.min(0, Math.max(fit.stageH - viewH, panY));
+    this._sourceCropPanX = panX;
+    this._sourceCropPanY = panY;
+    view.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    const label = document.getElementById('source-crop-zoom-label');
+    if (label) label.textContent = `${Math.round(zoom * 100)}%`;
   },
 
   sourceBrushRadius() {
@@ -2435,27 +2513,52 @@ Object.assign(app, {
   bindSourceCropDrag() {
     const stage = document.getElementById('source-crop-stage');
     const box = document.getElementById('source-crop-box');
-    if (!stage || !box || this._sourceCropBound) return;
+    const view = document.getElementById('source-crop-view');
+    if (!stage || !box || !view || this._sourceCropBound) return;
     this._sourceCropBound = true;
 
     const MIN = 0.15;
     let drag = null;
+    const pointers = new Map();
 
     const point = (e) => {
-      const r = stage.getBoundingClientRect();
+      const r = view.getBoundingClientRect();
+      if (!r.width || !r.height) return { x: 0, y: 0 };
       return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
     };
 
     const paintAt = (e) => {
       const p = point(e);
+      if (p.x < 0 || p.y < 0 || p.x > 1 || p.y > 1) return;
       this._sourcePaint = this._sourcePaint || [];
       this._sourcePaint.push({ x: p.x, y: p.y, r: this.sourceBrushRadius() });
       this.renderSourcePaint();
     };
 
+    const pinchState = () => {
+      const pts = [...pointers.values()];
+      if (pts.length < 2) return null;
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        cx: (pts[0].x + pts[1].x) / 2,
+        cy: (pts[0].y + pts[1].y) / 2
+      };
+    };
+
     stage.addEventListener('pointerdown', (e) => {
       stage.setPointerCapture(e.pointerId);
       e.preventDefault();
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size >= 2) {
+        drag = { pinch: pinchState(), zoom: this._sourceCropZoom || 1, panX: this._sourceCropPanX || 0, panY: this._sourceCropPanY || 0 };
+        return;
+      }
+      if (this._sourceCropTool === 'pan' || (((this._sourceCropZoom || 1) > 1.01) && e.button === 1)) {
+        drag = { pan: true, x: e.clientX, y: e.clientY, panX: this._sourceCropPanX || 0, panY: this._sourceCropPanY || 0 };
+        return;
+      }
       if (this._sourceCropTool !== 'frame') {
         drag = { paint: true };
         paintAt(e);
@@ -2467,7 +2570,24 @@ Object.assign(app, {
     });
 
     stage.addEventListener('pointermove', (e) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (!drag) return;
+      if (drag.pinch) {
+        const now = pinchState();
+        if (!now) return;
+        this.zoomSourceCropAt(now.cx, now.cy, (this._sourceCropZoom || 1) * (now.dist / drag.pinch.dist));
+        this._sourceCropPanX += now.cx - drag.pinch.cx;
+        this._sourceCropPanY += now.cy - drag.pinch.cy;
+        this.applySourceCropTransform();
+        drag.pinch = now;
+        return;
+      }
+      if (drag.pan) {
+        this._sourceCropPanX = drag.panX + (e.clientX - drag.x);
+        this._sourceCropPanY = drag.panY + (e.clientY - drag.y);
+        this.applySourceCropTransform();
+        return;
+      }
       if (drag.paint) {
         paintAt(e);
         return;
@@ -2504,9 +2624,27 @@ Object.assign(app, {
       this.renderSourceCropBox();
     });
 
-    const end = () => { drag = null; };
+    const end = (e) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2 && drag?.pinch) drag = null;
+      else if (pointers.size === 0) drag = null;
+    };
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
+
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      this.zoomSourceCropAt(e.clientX, e.clientY, (this._sourceCropZoom || 1) * factor);
+    }, { passive: false });
+
+    if (!this._sourceCropResize) {
+      this._sourceCropResize = new ResizeObserver(() => {
+        if (document.getElementById('source-crop-overlay')?.classList.contains('hidden')) return;
+        this.layoutSourceCropView();
+      });
+      this._sourceCropResize.observe(stage);
+    }
   },
 
   async applySourceCrop() {
@@ -2555,27 +2693,132 @@ Object.assign(app, {
     }
   },
 
-  /** Замазанное закрываем фоном студии; край размываем, чтобы не было резкой заплатки. */
+  /** Замазанное закрываем соседними пикселями: стол — цветом пола рядом, отражение — цветом стены. */
   paintOverSource(ctx, img, { sx, sy, sw, sh }) {
     const dabs = this._sourcePaint || [];
     if (!dabs.length) return;
+    const mask = this.rasterizeSourcePaintMask(img, sx, sy, sw, sh);
+    const imageData = ctx.getImageData(0, 0, sw, sh);
+    this.inpaintMaskedRegion(imageData, mask, sw, sh);
+    ctx.putImageData(imageData, 0, 0);
+  },
 
-    const patch = document.createElement('canvas');
-    patch.width = sw;
-    patch.height = sh;
-    const pctx = patch.getContext('2d');
-    pctx.fillStyle = this.SOURCE_PAINT_FILL;
-    dabs.forEach((dab) => {
-      const x = dab.x * img.naturalWidth - sx;
-      const y = dab.y * img.naturalHeight - sy;
-      pctx.beginPath();
-      pctx.arc(x, y, dab.r * img.naturalWidth, 0, Math.PI * 2);
-      pctx.fill();
+  rasterizeSourcePaintMask(img, sx, sy, sw, sh) {
+    const mask = new Uint8Array(sw * sh);
+    (this._sourcePaint || []).forEach((dab) => {
+      const cx = dab.x * img.naturalWidth - sx;
+      const cy = dab.y * img.naturalHeight - sy;
+      const r = Math.max(1, dab.r * img.naturalWidth);
+      const r2 = r * r;
+      const x0 = Math.max(0, Math.floor(cx - r));
+      const x1 = Math.min(sw - 1, Math.ceil(cx + r));
+      const y0 = Math.max(0, Math.floor(cy - r));
+      const y1 = Math.min(sh - 1, Math.ceil(cy + r));
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const dx = x + 0.5 - cx;
+          const dy = y + 0.5 - cy;
+          if (dx * dx + dy * dy <= r2) mask[y * sw + x] = 1;
+        }
+      }
     });
+    return mask;
+  },
 
-    ctx.filter = `blur(${Math.max(2, Math.round(sw * 0.004))}px)`;
-    ctx.drawImage(patch, 0, 0);
-    ctx.filter = 'none';
+  inpaintMaskedRegion(imageData, mask, w, h) {
+    const data = imageData.data;
+    const n = w * h;
+    let unknown = 0;
+    for (let i = 0; i < n; i++) if (mask[i]) unknown++;
+    if (!unknown) return;
+
+    const fill = this.SOURCE_PAINT_FILL;
+    const fallback = [
+      parseInt(fill.slice(1, 3), 16),
+      parseInt(fill.slice(3, 5), 16),
+      parseInt(fill.slice(5, 7), 16)
+    ];
+    const satAt = (i) => {
+      const p = i * 4;
+      return Math.max(data[p], data[p + 1], data[p + 2]) - Math.min(data[p], data[p + 1], data[p + 2]);
+    };
+
+    const filled = new Uint8Array(n);
+    const qx = [];
+    const qy = [];
+    const seed = (maxSat) => {
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = y * w + x;
+          if (mask[i] || filled[i]) continue;
+          if (satAt(i) > maxSat) continue;
+          filled[i] = 1;
+          qx.push(x);
+          qy.push(y);
+        }
+      }
+    };
+    seed(46);
+    if (!qx.length) seed(255);
+
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    let head = 0;
+    while (head < qx.length) {
+      const x = qx[head];
+      const y = qy[head];
+      head++;
+      const src = (y * w + x) * 4;
+      for (const [dx, dy] of dirs) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const j = ny * w + nx;
+        if (!mask[j] || filled[j]) continue;
+        const dst = j * 4;
+        data[dst] = data[src];
+        data[dst + 1] = data[src + 1];
+        data[dst + 2] = data[src + 2];
+        filled[j] = 1;
+        qx.push(nx);
+        qy.push(ny);
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      if (!mask[i] || filled[i]) continue;
+      const p = i * 4;
+      data[p] = fallback[0];
+      data[p + 1] = fallback[1];
+      data[p + 2] = fallback[2];
+    }
+
+    for (let pass = 0; pass < 4; pass++) {
+      const copy = new Uint8ClampedArray(data);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (!mask[y * w + x]) continue;
+          let r = 0;
+          let g = 0;
+          let bch = 0;
+          let c = 0;
+          for (const [dx, dy] of dirs) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            const p = (ny * w + nx) * 4;
+            r += copy[p];
+            g += copy[p + 1];
+            bch += copy[p + 2];
+            c++;
+          }
+          if (!c) continue;
+          const p = (y * w + x) * 4;
+          data[p] = Math.round(r / c);
+          data[p + 1] = Math.round(g / c);
+          data[p + 2] = Math.round(bch / c);
+        }
+      }
+    }
   },
 
   loadImageForCrop(url) {

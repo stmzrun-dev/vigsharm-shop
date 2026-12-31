@@ -1339,8 +1339,16 @@ Object.assign(app, {
     return parts.map((line) => this.formatOneCompositionItem?.(line) || line).filter(Boolean);
   },
 
+  fixCompositionSpelling(value) {
+    return String(value || '').replace(/бабалс/gi, (word) => {
+      if (word === word.toUpperCase()) return 'БАБЛС';
+      if (word[0] === word[0].toUpperCase()) return 'Баблс';
+      return 'баблс';
+    });
+  },
+
   formatOneCompositionItem(line) {
-    let s = String(line || '').trim();
+    let s = this.fixCompositionSpelling(String(line || '').trim());
     if (!s) return '';
 
     s = s.replace(/фольгированн[а-яё]*/gi, '').replace(/\s{2,}/g, ' ').trim();
@@ -2723,7 +2731,7 @@ Object.assign(app, {
             this.applyHolidayOnlyMode?.(holidayOnly);
           }
           return String(meta.cleanText || '')
-            .split('\n').filter((l) => l.trim()).map((l) => l.trim());
+            .split('\n').filter((l) => l.trim()).map((l) => this.fixCompositionSpelling(l.trim()));
         })();
     if (!holidayOnly) holidayOnly = this.currentProduct?.holiday_only || null;
 

@@ -2,6 +2,125 @@
   "ok": true,
   "products": [
     {
+      "id": "b5001932-96ec-4bda-a01d-891eb7cc49ba",
+      "title": "Полночный дракон",
+      "article": "HIM-019",
+      "price": 4370,
+      "short_description": "Чёрный фольгированный дракон с зелёными глазами и шары хром в чёрно-зелёной гамме.",
+      "full_description": "На фото — фольгированная фигура чёрного дракона с зелёными глазами, чёрный бабл с конфетти и надпись, а также гелиевые шары чёрного, зелёного и белого цвета.",
+      "composition": [
+        "фигура",
+        "стеклянный баблс с конфетти",
+        "надписью",
+        "2 шара хром",
+        "4 шарв"
+      ],
+      "category": "Для него",
+      "character": "Беззубик",
+      "age_group": "Для взрослых",
+      "series_name": "Как приручить дракона",
+      "seo_title": "Чёрно-зелёный дракон и бабл с надписью — Армавир",
+      "seo_description": "Фольгированный дракон с зелёными глазами, чёрный бабл с конфетти, хром-шары и гелиевые шары в чёрно-зелёной гамме. Оформление на стену в Армавире.",
+      "slug": "polunochnyy-drakon",
+      "scene": "wall_only",
+      "tags": [
+        "Для него"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3faa8a7f-419b-4097-92ff-9f02dfa6c799.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/3faa8a7f-419b-4097-92ff-9f02dfa6c799.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6224561c-4b8d-439e-af43-53339cf579d8.webp"
+    },
+    {
+      "id": "8ec5832f-a503-498b-8180-24ddb3edd484",
+      "title": "Бокал до дна",
+      "article": "HER-070",
+      "price": 4620,
+      "short_description": "Красное сердце с надписью, бутылка игристого, губы и девять хромовых шаров на стене.",
+      "full_description": "На стене — большое красное сердце с надписью, бутылка игристого, губы и горсть хромовых шаров в розово-коричневой гамме.",
+      "composition": [
+        "большое сердце с надписью",
+        "2 фигуры",
+        "9 шаров хром"
+      ],
+      "category": "Для неё",
+      "age_group": "Для взрослых",
+      "seo_title": "Сердце, губы и игристое: шары на день рождения",
+      "seo_description": "Красное сердце с надписью, губы, игристое и девять хромовых шаров на стене. Армавир.",
+      "slug": "bokal-do-dna",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/9edbb737-662e-49ca-bd34-682d867e9e69.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/9edbb737-662e-49ca-bd34-682d867e9e69.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/883338ee-1d1f-4ed9-b56a-fd0d513e1816.webp"
+    },
+    {
+      "id": "f1fc5306-3bc2-4469-992d-024df0f2c05c",
+      "title": "Высота взята",
+      "article": "JUB-008",
+      "price": 5740,
+      "short_description": "Золотые цифры на стене в обрамлении звёзд, шаров с конфетти и бело-золотых шаров.",
+      "full_description": "На серой стене — крупные золотые цифры из фольги, по бокам две звезды с надписями и связки бело-золотых шаров с прозрачными конфетти.",
+      "composition": [
+        "2 цифры",
+        "2 звезды с надписью",
+        "6 латексных шаров с конфетти",
+        "12 латексных шаров"
+      ],
+      "category": "Юбилей",
+      "age_group": "Для взрослых",
+      "seo_title": "Юбилей 60 лет: золотые цифры и звёзды на стене, Армавир",
+      "seo_description": "Золотые фольгированные цифры 60, две звезды с надписями, шары с конфетти и бело-золотые латексные шары на стене. Доставка по Армавиру.",
+      "slug": "yubiley-60-zolotye-cifry-zvezdy",
+      "scene": "wall_only",
+      "tags": [
+        "Для неё",
+        "Юбилей"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "shelf_who": "Для неё",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/62386c79-a18f-44fb-b63c-a6af0ad05023.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/62386c79-a18f-44fb-b63c-a6af0ad05023.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/907d8469-0848-4c12-a473-1ae4532af315.webp"
+    },
+    {
       "id": "3c6b210f-3cf0-4e13-95b7-e69069e02fc7",
       "title": "Парящая тайна",
       "article": "SUR-005",
@@ -9,13 +128,10 @@
       "short_description": "Прозрачный шар с розовым сердцем и перьями на шляпной коробке с гипсофилой.",
       "full_description": "Прозрачная сфера с розовым сердцем, перьями и поздравительной надписью, ленты спускаются к шляпной коробке с гипсофилой и бантом.",
       "composition": [
-        "бабалс с перьями",
-        "надписью",
-        "сердце",
+        "баблс с сердцем, перьями и надписью",
         "шляпная коробка",
         "гипсофила",
-        "ленты",
-        "банты"
+        "ленты"
       ],
       "category": "Шар-сюрприз",
       "age_group": "Для взрослых",
@@ -41,7 +157,7 @@
       "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/bb7c6921-43dc-46d3-b1ed-beb29759cfa8.jpg",
       "status": "published",
       "show_on_site": true,
-      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/c6e42837-7452-48c5-8d45-8f7549417c4d.webp"
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/e04a6cb6-c33f-4a2b-a9b0-008fbc1f763c.webp"
     },
     {
       "id": "002ff140-cc73-4930-80b2-4e7da6f243be",
@@ -51,8 +167,7 @@
       "short_description": "Прозрачный шар-сюрприз с красными перьями, сердечками и надписью, внизу коробка Raffaello на лентах.",
       "full_description": "Прозрачный шар на красных лентах с красными перьями, чёрными сердечками и надписью на боку. Внизу — коробка Raffaello, сверху красный бант.",
       "composition": [
-        "баблс с перьями",
-        "надписью",
+        "баблс с перьями и надписью",
         "коробка Raffaello",
         "ленты"
       ],

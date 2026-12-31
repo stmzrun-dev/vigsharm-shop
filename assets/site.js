@@ -319,6 +319,50 @@
     if (head.toLowerCase().indexOf(extra.toLowerCase()) >= 0) return head;
     return joinRuList(splitRuList(head).concat([extra]));
   }
+  // Обрывки состава («баблс с перьями», «надписью») показываем одним пунктом.
+  // Копия worker/composition-join.js.
+  function vigCompNorm(s) {
+    return String(s || '').toLowerCase().replace(/ё/g, 'е');
+  }
+
+  function vigOpensWithPhrase(line) {
+    var t = vigCompNorm(line);
+    return /(?:^|\s)со?\s+\S/.test(t) && !/(?:^|\s)с\s+\S+\s+сторон/.test(t);
+  }
+
+  function vigIsWithFragment(line) {
+    var words = vigCompNorm(line).split(/\s+/)
+      .map(function (w) { return w.replace(/^[^a-zа-я0-9]+|[^a-zа-я0-9]+$/g, ''); })
+      .filter(Boolean);
+    var start = /^\d/.test(words[0] || '') ? 1 : 0;
+    for (var i = start; i < words.length && i < 4; i++) {
+      var w = words[i];
+      if (/^(?:с|со|из|в|во|на|для|без|под|над|от|по|к)$/.test(w)) return i > start;
+      if (/^(?:хром|дом|гном|альбом|объем|шлем|крем|герой|слой|змей|хоккей|юбилей|музей|клей|дисплей|ручей|воробей|соловей)$/.test(w)) return false;
+      if (/^(?:(?:не)?больш|золот|голуб|друг|втор|шест|седьм|восьм|прост|дорог|молод|крут|цветн|резн|смешн|жив|родн|прям|морск|двойн|именн|надувн|подвесн|расписн|ручн|стальн|светов|озорн|пуст|боков|шаров)ой$/.test(w) && i + 1 < words.length) continue;
+      return /(?:[ое]м|[ое]й|[ое]ю|ью|[аяыиь]ми)$/.test(w);
+    }
+    return false;
+  }
+
+  function vigJoinComposition(lines) {
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var head = lines[i];
+      var tail = [];
+      if (vigOpensWithPhrase(head)) {
+        while (i + 1 < lines.length && vigIsWithFragment(lines[i + 1])) tail.push(lines[++i]);
+      }
+      if (!tail.length) {
+        out.push(head);
+        continue;
+      }
+      var last = tail.pop();
+      var glue = /\sи\s/i.test(last) ? ', ' : ' и ';
+      out.push([head].concat(tail).join(', ') + glue + last);
+    }
+    return out;
+  }
   window.vigNormalizeProduct = function (p) {
     if (!p) return p;
     p.sku = p.sku || p.article || '';
@@ -337,7 +381,9 @@
       p.image_keys = photos;
     }
     if (!p.image_keys.length && p.main_photo) p.image_keys = [p.main_photo];
-    if (Array.isArray(p.composition)) p.composition = p.composition.join('\n');
+    if (Array.isArray(p.composition)) {
+      p.composition = vigJoinComposition(p.composition.map(function (s) { return String(s || '').trim(); }).filter(Boolean)).join('\n');
+    }
 
     var opts = p.client_options;
     if (typeof opts === 'string') {
@@ -429,8 +475,9 @@
     if (isSurprise) {
       p.is_surprise = true;
       p.surprise_pose = opts.surprise_pose === 'hang' ? 'hang' : 'stand';
-      p.surprise_money = !!(opts.surprise_money || opts.surprise_bills);
-      p.surprise_options = p.surprise_pose !== 'hang';
+      p.surprise_gift = vigTruthy(opts.surprise_gift);
+      p.surprise_money = !p.surprise_gift && !!(opts.surprise_money || opts.surprise_bills);
+      p.surprise_options = p.surprise_gift || p.surprise_pose !== 'hang';
       if (!inscriptionExplicit) inscriptionOn = false;
     }
 

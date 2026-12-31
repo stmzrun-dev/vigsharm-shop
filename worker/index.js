@@ -3,6 +3,7 @@
 
 import { AwsClient } from 'aws4fetch';
 import { handleVkYmlFeed } from './vk-yml.js';
+import { joinCompositionFragments } from './composition-join.js';
 
 export default {
   async fetch(request, env) {
@@ -1475,7 +1476,8 @@ async function runGenerateCard(body, env, budgetMs) {
       budgetMs
     });
   }
-  const boxOnly = (scene || '') !== 'bauble' && !holidayOnly && !roseOnly && compositionLooksLikeSurpriseBox(rawComposition);
+  const surpriseOnly = (scene || '') === 'surprise';
+  const boxOnly = (scene || '') !== 'bauble' && !surpriseOnly && !holidayOnly && !roseOnly && compositionLooksLikeSurpriseBox(rawComposition);
   const bouquetOnly = !holidayOnly && !boxOnly && !roseOnly && (
     (scene || '') === 'handheld_bouquet'
     || compositionLooksLikeBouquet(rawComposition)
@@ -1486,7 +1488,6 @@ async function runGenerateCard(body, env, budgetMs) {
   );
   const photozoneOnly = !holidayOnly && !boxOnly && !bouquetOnly && !figuresOnly
     && (scene || '') === 'photozone';
-  const surpriseOnly = (scene || '') === 'surprise';
 
   const boxRule = boxOnly
     ? `
@@ -1854,6 +1855,89 @@ function applyDischargeCategoryPriority(data, rawComposition = '') {
 }
 
 /**
+ * Оборот «с X и Y» / «с X, Y и Z» остаётся одним пунктом: «баблс с перьями, купюрами и надписью».
+ * Делим, если дальше начинается самостоятельный пункт («… и коробка», «…, 5 шаров»).
+ */
+function continuesWithPhrase(left, right, strict) {
+  const l = String(left || '').toLowerCase().replace(/ё/g, 'е');
+  const r = String(right || '').toLowerCase().replace(/ё/g, 'е');
+  if (!/(?:^|\s)со?\s+\S/.test(l)) return false;
+  if (/(?:^|\s)с\s+\S+\s+сторон/.test(l)) return false;
+  // Строки с «цифра» и «фигура» дальше схлопываются в одно слово, поэтому их не склеиваем.
+  const collapses = (s) => /цифр/.test(s) || (/фигур/.test(s) && !/из\s+шар/.test(s));
+  if (collapses(l) || collapses(r)) return false;
+
+  const words = r.split(/\s+/).map((w) => w.replace(/^[^a-zа-я0-9]+|[^a-zа-я0-9]+$/g, '')).filter(Boolean);
+  if (!words.length) return false;
+  if (words[0] === 'с' || words[0] === 'со') return !strict;
+
+  const counted = /^\d/.test(words[0]);
+  const start = counted ? 1 : 0;
+  const nominative = /^(?:хром|дом|гном|альбом|объем|шлем|крем|герой|слой|змей|хоккей|юбилей|музей|клей|дисплей|ручей|воробей|соловей)$/;
+  const indeclinable = /^(?:конфетти|фото|лого|видео|эмодзи|какао|манго|киви|рафф?аэлло|киндер|мини|макси|тассел)$/;
+  // «большой шар» — отдельный пункт, «большой звездой» — продолжение: решает следующее слово.
+  const adjOy = /^(?:(?:не)?больш|золот|голуб|друг|втор|шест|седьм|восьм|прост|дорог|молод|крут|цветн|резн|смешн|жив|родн|прям|морск|двойн|именн|надувн|подвесн|расписн|ручн|стальн|светов|озорн|пуст|боков|шаров)ой$/;
+  const instrumental = /(?:[ое]м|[ое]й|[ое]ю|ью|[аяыиь]ми)$/;
+
+  for (let i = start; i < words.length && i < 4; i++) {
+    const w = words[i];
+    if (/^(?:с|со|из|в|во|на|для|без|под|над|от|по|к)$/.test(w)) return i > start;
+    if (nominative.test(w)) return false;
+    if (indeclinable.test(w) || /^[a-z]/.test(w)) return !counted && !strict;
+    if (adjOy.test(w) && i + 1 < words.length) continue;
+    return instrumental.test(w);
+  }
+  return false;
+}
+
+function splitCompositionOnAnd(piece) {
+  const out = [];
+  for (const group of String(piece || '').split(/\s+\+\s+/)) {
+    const bits = group.split(/\s+и\s+/i).map((s) => s.trim()).filter(Boolean);
+    if (!bits.length) continue;
+    let current = bits[0];
+    for (const bit of bits.slice(1)) {
+      if (continuesWithPhrase(current, bit)) {
+        current += ' и ' + bit;
+      } else {
+        out.push(current);
+        current = bit;
+      }
+    }
+    out.push(current);
+  }
+  return out;
+}
+
+/** Части одной строки, разделённые запятыми → пункты состава. */
+function splitCompositionList(pieces) {
+  const out = [];
+  const head = (s) => String(s || '').split(/\s+(?:и|\+)\s+/i)[0];
+  // «конфетти» или «фото» после запятой держим, только если перечисление закрывается «и».
+  const closesWithAnd = (left, from) => {
+    for (let j = from; j < pieces.length; j++) {
+      const bits = pieces[j].split(/\s+и\s+/i);
+      if (!continuesWithPhrase(left, bits[0])) return false;
+      if (bits.length > 1) return continuesWithPhrase(left, bits[1]);
+    }
+    return false;
+  };
+  pieces.forEach((piece, i) => {
+    const prev = out[out.length - 1];
+    const first = head(piece);
+    const joined = !!prev && !/\sи\s/i.test(prev.split(/(?:^|\s)со?\s/i).pop())
+      && (continuesWithPhrase(prev, first, true) || closesWithAnd(prev, i));
+    if (joined) {
+      out.pop();
+      out.push(...splitCompositionOnAnd(prev + ', ' + piece));
+    } else {
+      out.push(...splitCompositionOnAnd(piece));
+    }
+  });
+  return out;
+}
+
+/**
  * Состав только из текста оператора. Ответ ИИ по composition не используем.
  * «5 шаров и напольная композиция» → ["5 латексных шаров", "напольная композиция"].
  */
@@ -1870,11 +1954,7 @@ function formatCompositionFromRaw(rawComposition) {
   const parts = [];
   for (const chunk of chunks) {
     const byComma = chunk.split(/,\s*/).map(stripBullet).filter(Boolean);
-    for (const piece of byComma) {
-      const byAnd = piece.split(/\s+(?:и|\+)\s+/i).map(stripBullet).filter(Boolean);
-      if (byAnd.length >= 2) parts.push(...byAnd);
-      else parts.push(piece);
-    }
+    parts.push(...splitCompositionList(byComma).map(stripBullet).filter(Boolean));
   }
 
   return parts.map(formatOneCompositionItem).filter(Boolean);
@@ -2768,10 +2848,12 @@ OUTPUT: one square 1:1 real catalog photo. The same ornaments lying on that deco
 - Do NOT add a stand, cup, weight cluster, or floor base.
 - The studio floor is visible below, but the balloon floats above it. Soft shadow on the laminate only — the balloon does not touch the floor.`
       : `POSE — STANDING (critical):
-- The balloon STANDS on its own base on the laminate, close to the white baseboard.
+- The balloon STANDS on the laminate, close to the white baseboard: on its own base, or on the gift box that belongs to this product.
 - KEEP every support that belongs to THIS gift: latex ring base, balloon pedestal, black cylinder, white platform, clear tube, and the column of banknotes. These are the PRODUCT, not furniture.
+- KEEP the gift with the balloon: the box, candy, chocolate, and soap roses. They are PRODUCT. Do not empty the box, do not delete the filling, and do not replace candy or soap roses with other flowers.
+- If a hand is holding the box, REMOVE the hand and PLACE the box with the balloon on the studio floor, close to the white baseboard.
 - Do NOT delete money, bills, or the stand that holds them.
-- Remove only an unrelated photo table. If the product already has its own base, that base sits directly on the laminate. Do NOT invent extra balloons under it.`;
+- REMOVE a foreign table, a mirror, plants, and any hand. If the product already has its own base or gift box, that base or box sits directly on the laminate. Do NOT invent extra balloons under it.`;
     return `Edit the provided SURPRISE BALLOON photo for a square VigSharm catalog card. Change ONLY the room background and lighting — NEVER rebuild the balloon.
 
 ${lock}
@@ -2792,7 +2874,7 @@ ${brightFloor}
 
 ${forbidden}
 
-OUTPUT: one square 1:1 catalog photo — same surprise balloon, ${hanging ? 'hanging from the top on its ribbon, not standing on the floor' : 'standing on its own product base (money column and pedestal kept)'}, studio room only, natural catalog light.`;
+OUTPUT: one square 1:1 catalog photo — same surprise balloon, ${hanging ? 'hanging from the top on its ribbon, not standing on the floor' : 'standing on the studio floor with its product base or gift box kept (money column, candy, chocolate, and soap roses kept)'}, studio room only, natural catalog light.`;
   }
 
   if (scene === 'table') {
@@ -2985,9 +3067,9 @@ Do not add flowers or people.`.trim();
 Replace the room with the SECOND reference: warm light beige-grey wall, white baseboard, LIGHT pale-oak laminate.
 ${hanging
     ? 'The balloon HANGS from its ribbon at the top. Do not stand it on the floor. Do not add a pedestal. Keep the bow and whatever is inside.'
-    : 'The balloon STANDS on its own base near the baseboard. Keep the pedestal, money tube, and banknotes — they are the product, not furniture.'}
+    : 'The balloon STANDS near the baseboard on its own base or on its gift box. Keep the pedestal, money tube, and banknotes — they are the product, not furniture. Keep the box, candy, chocolate, and soap roses. If a hand holds the box, remove the hand and place the box on the studio floor. Remove a foreign table, mirror, plants, and any hand.'}
 Square 1:1, bright natural catalog light, soft shadow only. Real photo, not CGI.
-KEEP exactly: balloon count, colors, prints, ribbons, inscription, and the fill inside the balloon.
+KEEP exactly: balloon count, colors, prints, ribbons, inscription, the fill inside the balloon${hanging ? '' : ', and the gift box with candy, chocolate, or soap roses'}.
 Do not add balloons.`.trim();
   }
   const walkerFloor = isWalkerOnFloor(scene, opts);
@@ -3055,7 +3137,7 @@ function buildRephotographAttempts(imageUrl, referenceUrl, prompt, resolution = 
   const surpriseHint = scene !== 'surprise' ? ''
     : (surpriseHang
       ? '\n\nSURPRISE BALLOON HANGING: same studio wall, baseboard and LIGHT laminate, but the balloon stays suspended from its ribbon at the top. Do NOT set it on the floor. Do NOT add a stand. Soft shadow on the floor only.'
-      : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. Do NOT delete them as furniture. Do NOT invent new balloons under the base.');
+      : '\n\nSURPRISE BALLOON STANDING: same studio wall, baseboard and LIGHT laminate. Keep the product base, pedestal, money tube and banknotes. KEEP the gift box, candy, chocolate, and soap roses — they are PRODUCT. If a hand holds the box, remove the hand and place the box on the studio floor. REMOVE a foreign table, mirror, plants, and any hand. Do NOT delete the gift as furniture. Do NOT invent new balloons under the base.');
   const baublePose = scene === 'bauble' ? baublePoseOf(opts) : '';
   const baubleHint = baublePose === 'tree'
     ? '\n\nBAUBLE ON TREE: the SECOND reference is a Christmas tree close-up. Hang the ornament on that tree. Same ornament, same count. No studio floor, no table, no box, no extra ornaments.'
@@ -4855,7 +4937,7 @@ function formatCompositionDesc(product) {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  if (parts.length) return parts.join(' · ').slice(0, 300);
+  if (parts.length) return joinCompositionFragments(parts).join(' · ').slice(0, 300);
   const short = String(product?.short_description || product?.seo_description || '').trim();
   return short.slice(0, 300);
 }

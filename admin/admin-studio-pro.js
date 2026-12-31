@@ -769,6 +769,7 @@ Object.assign(app, {
       surprise_pose: this.getSurprisePose?.() || '',
       bauble_pose: this.getBaublePose?.() || '',
       surprise_money: this.surpriseMoneyOn?.() ? 1 : 0,
+      surprise_gift: this.surpriseGiftOn?.() ? 1 : 0,
       unit_type: this.getUnitBalloonType?.() || '',
       unit_who: this.getUnitBalloonWho?.() || '',
       unit_holiday: this.getUnitHoliday?.() || '',
@@ -898,6 +899,7 @@ Object.assign(app, {
       this.setBouquetType?.(draft.bouquet_type || '');
       this.setSurprisePose?.(draft.surprise_pose || '');
       this.setBaublePose?.(draft.bauble_pose || 'tree');
+      this.setSurpriseGift?.(!!draft.surprise_gift);
       this.setSurpriseMoney?.(!!draft.surprise_money);
       this.setUnitBalloonType?.(draft.unit_type || '');
       this.setUnitBalloonWho?.(draft.unit_who || '');

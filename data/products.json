@@ -2,6 +2,91 @@
   "ok": true,
   "products": [
     {
+      "id": "fd70860e-50e8-4f4e-83df-8087fe411e2e",
+      "title": "Серебряный взмах",
+      "article": "GRL-224",
+      "price": 5720,
+      "short_description": "Серебряная фольгированная цифра в окружении бабочки, сердца, звёзд и хромовых шаров.",
+      "full_description": "На фото — композиция на стене: крупная серебряная цифра из фольги, бабочка, сердце и две звезды, дополненные белыми шарами и серым хромом.",
+      "composition": [
+        "фигура",
+        "цифра",
+        "сердце",
+        "2 звезды",
+        "9 шаров хром",
+        "10 латексных шаров"
+      ],
+      "category": "Для девочки",
+      "character": "Бабочка",
+      "age_group": "Для детей",
+      "seo_title": "Серебряная цифра 5 из шаров: бабочка, сердце, хром — Армавир",
+      "seo_description": "Композиция на стене: фольгированная цифра 5, бабочка, сердце, звёзды, белые и серые хром-шары. Доставка в Армавире.",
+      "slug": "serebryanyy-vzmah-hrom",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/fcf24b95-e502-4146-96d4-f6b451479b12.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/fcf24b95-e502-4146-96d4-f6b451479b12.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/749ca68d-9e9d-4a41-ac6f-4c54e8dc6375.webp"
+    },
+    {
+      "id": "e44523b6-bbee-4922-ad8a-88d06c6494f6",
+      "title": "Чёрный мурлыка",
+      "article": "GRL-223",
+      "price": 3600,
+      "short_description": "Фольгированный чёрный кот с цифрой и гирлянда хромированных шаров в бирюзово-розовых тонах.",
+      "full_description": "Композиция из фольгированной фигуры чёрного кота рядом с цифрой и связки хромированных шаров бирюзового, сиреневого, серебряного, золотого и розового оттенков на стене.",
+      "composition": [
+        "10 шаров хром",
+        "цифра",
+        "фигура"
+      ],
+      "category": "Для девочки",
+      "character": "Кошка",
+      "age_group": "Для малышей",
+      "seo_title": "Шары с чёрным котом и цифрой в Армавире",
+      "seo_description": "Фольгированный чёрный кот с цифрой и хромированные шары бирюзового, сиреневого и розового цветов. Доставка по Армавиру.",
+      "slug": "chernyy-kot-s-tsifroy-i-hrom-sharami",
+      "scene": "wall_only",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/3b65f713-2bf5-41a6-a88e-e76538c52e68.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/3b65f713-2bf5-41a6-a88e-e76538c52e68.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/f361bd69-7ab7-4d26-9dda-4944f81ff67f.webp"
+    },
+    {
       "id": "b5001932-96ec-4bda-a01d-891eb7cc49ba",
       "title": "Полночный дракон",
       "article": "HIM-019",

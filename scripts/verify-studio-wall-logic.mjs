@@ -138,6 +138,9 @@ assert(worker.includes('delete data.article'), 'AI card does not invent article'
 assert(worker.includes('sanitizeCompositionColors'), 'composition color strip');
 assert(worker.includes('sanitizeCompositionBoxes'), 'box composition normalize');
 assert(worker.includes('с индивидуальной надписью и декором'), 'box inscription phrase');
+assert(worker.includes('шляпн|raffaello|раффаэлл'), 'special gift boxes kept');
+assert(adminExt.includes('sanitizeCompositionBoxes'), 'admin box composition normalize');
+assert(worker.includes('коробка ${size} с индивидуальной надписью и декором'), 'box template keeps size');
 assert(worker.includes('фольгированных персонажей'), 'foil ≠ фигуры из шаров');
 assert(worker.includes("case 'wall_only': return ''"), 'wall scene no auto type tag');
 assert(!/case 'wall_only':[\s\S]{0,80}Фигуры из шаров/.test(worker), 'wall scene not фигуры tag');

@@ -2037,14 +2037,37 @@ function sanitizeCompositionWording(lines) {
   ).filter(Boolean);
 }
 
-/** «коробка …» → «коробка» или «коробка с надписью», без размера и без «декор». */
+/** Шляпная, Raffaello и прочие нестандартные коробки в состав не схлопываем. */
+function isGenericSurpriseBoxLine(s) {
+  const raw = String(s || '').trim();
+  if (!/коробк/i.test(raw)) return false;
+  const t = raw.toLowerCase().replace(/ё/g, 'е');
+  if (/шляпн|raffaello|раффаэлл|киндер|конфет/.test(t)) return false;
+  const rest = t
+    .replace(/коробк[а-я]*-?сюрприз[а-я]*/g, 'коробка')
+    .replace(/\d+\s*[xх×]\s*\d+\s*[xх×]\s*\d+/g, ' ')
+    .replace(/индивидуальн[а-я]*/g, ' ')
+    .replace(/надпис[а-я]*/g, ' ')
+    .replace(/декор[а-я]*/g, ' ')
+    .replace(/сюрприз[а-я]*/g, ' ')
+    .replace(/\d+/g, ' ')
+    .replace(/[^a-zа-я\s]/g, ' ')
+    .replace(/(?:^|\s)(?:с|со|и|из|в)(?=\s|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return !rest || /^коробк[а-я]*$/.test(rest);
+}
+
+/** «коробка» → «коробка 70x70x70 с индивидуальной надписью и декором» (размер сохраняем, если указан). */
 function sanitizeCompositionBoxes(lines) {
   return (lines || []).map((line) => {
     const s = String(line || '').trim();
-    if (!/коробк/i.test(s)) return s;
+    if (!isGenericSurpriseBoxLine(s)) return s;
+    const sizeM = s.match(/(\d+)\s*[xх×]\s*(\d+)\s*[xх×]\s*(\d+)/i);
+    const size = sizeM ? `${sizeM[1]}x${sizeM[2]}x${sizeM[3]}` : '70x70x70';
     const countM = s.match(/^(\d+)\s+/);
     const count = countM ? `${countM[1]} ` : '';
-    return /надпис/i.test(s) ? `${count}коробка с надписью` : `${count}коробка`;
+    return `${count}коробка ${size} с индивидуальной надписью и декором`;
   }).filter(Boolean);
 }
 

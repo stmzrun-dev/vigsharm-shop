@@ -1336,7 +1336,43 @@ Object.assign(app, {
       parts.push(...this.splitCompositionList(byComma).map(stripBullet).filter(Boolean));
     }
 
-    return parts.map((line) => this.formatOneCompositionItem?.(line) || line).filter(Boolean);
+    return this.sanitizeCompositionBoxes(
+      parts.map((line) => this.formatOneCompositionItem?.(line) || line).filter(Boolean)
+    );
+  },
+
+  /** Шляпная, Raffaello и прочие нестандартные коробки в состав не схлопываем. */
+  isGenericSurpriseBoxLine(s) {
+    const raw = String(s || '').trim();
+    if (!/коробк/i.test(raw)) return false;
+    const t = raw.toLowerCase().replace(/ё/g, 'е');
+    if (/шляпн|raffaello|раффаэлл|киндер|конфет/.test(t)) return false;
+    const rest = t
+      .replace(/коробк[а-я]*-?сюрприз[а-я]*/g, 'коробка')
+      .replace(/\d+\s*[xх×]\s*\d+\s*[xх×]\s*\d+/g, ' ')
+      .replace(/индивидуальн[а-я]*/g, ' ')
+      .replace(/надпис[а-я]*/g, ' ')
+      .replace(/декор[а-я]*/g, ' ')
+      .replace(/сюрприз[а-я]*/g, ' ')
+      .replace(/\d+/g, ' ')
+      .replace(/[^a-zа-я\s]/g, ' ')
+      .replace(/(?:^|\s)(?:с|со|и|из|в)(?=\s|$)/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return !rest || /^коробк[а-я]*$/.test(rest);
+  },
+
+  /** «коробка» → «коробка 70x70x70 с индивидуальной надписью и декором» (размер сохраняем, если указан). */
+  sanitizeCompositionBoxes(lines) {
+    return (lines || []).map((line) => {
+      const s = String(line || '').trim();
+      if (!this.isGenericSurpriseBoxLine(s)) return s;
+      const sizeM = s.match(/(\d+)\s*[xх×]\s*(\d+)\s*[xх×]\s*(\d+)/i);
+      const size = sizeM ? `${sizeM[1]}x${sizeM[2]}x${sizeM[3]}` : '70x70x70';
+      const countM = s.match(/^(\d+)\s+/);
+      const count = countM ? `${countM[1]} ` : '';
+      return `${count}коробка ${size} с индивидуальной надписью и декором`;
+    }).filter(Boolean);
   },
 
   fixCompositionSpelling(value) {
@@ -2730,8 +2766,10 @@ Object.assign(app, {
           if (holidayOnly && !document.getElementById('product-category')?.value) {
             this.applyHolidayOnlyMode?.(holidayOnly);
           }
-          return String(meta.cleanText || '')
-            .split('\n').filter((l) => l.trim()).map((l) => this.fixCompositionSpelling(l.trim()));
+          return this.sanitizeCompositionBoxes(
+            String(meta.cleanText || '')
+              .split('\n').filter((l) => l.trim()).map((l) => this.fixCompositionSpelling(l.trim()))
+          );
         })();
     if (!holidayOnly) holidayOnly = this.currentProduct?.holiday_only || null;
 

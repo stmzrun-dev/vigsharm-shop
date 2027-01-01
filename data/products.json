@@ -2,6 +2,290 @@
   "ok": true,
   "products": [
     {
+      "id": "7d69f958-a247-4ce9-92ea-7f53f3d6d1de",
+      "title": "Изумрудный секрет",
+      "article": "BOX-001",
+      "price": 4190,
+      "short_description": "Белая коробка с зелёными сердечками и связка шаров хром, конфетти и фольгированных сердец.",
+      "full_description": "Белая коробка с надписью и россыпью сердечек, над ней — композиция из изумрудного и золотого хрома, шаров с конфетти и двух фольгированных сердец, одно с именной надписью.",
+      "composition": [
+        "коробка",
+        "2 латексных шаров с конфетти",
+        "сердце",
+        "сердце с надписью",
+        "6 шаров хром"
+      ],
+      "category": "Коробка-сюрприз",
+      "age_group": "Для подростков",
+      "seo_title": "Коробка-сюрприз с шарами хром и сердцами — Армавир",
+      "seo_description": "Коробка-сюрприз с надписью и связкой шаров: изумрудный и золотой хром, конфетти, фольгированные сердца. Доставка по Армавиру.",
+      "slug": "izumrudnyy-sekret",
+      "scene": "floor",
+      "tags": [
+        "Коробка-сюрприз"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "shelf_who": "Для девочки"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/2e2eec39-9590-43d3-ab06-b204c86489ca.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/2e2eec39-9590-43d3-ab06-b204c86489ca.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/96131932-3a1b-4f63-850a-cfe50f7e0387.webp"
+    },
+    {
+      "id": "62c58ffe-33d1-44d2-aada-e5db09e9095a",
+      "title": "Рёв мотора",
+      "article": "BOY-141",
+      "price": 3110,
+      "short_description": "Красный монстр-трак с языками пламени, синие цифры из фольги и хромовые шары на стене.",
+      "full_description": "На стене — красный фольгированный монстр-трак с пламенем на борту и крупными глазами, рядом две синие цифры из фольги. Дополняют композицию хромовые шары синего, серебристого, красного и оранжевого цвета.",
+      "composition": [
+        "2 цифры",
+        "фигура",
+        "3 шара хром",
+        "3 шарв"
+      ],
+      "category": "Для мальчика",
+      "character": "Монстр-трак",
+      "age_group": "Для малышей",
+      "series_name": "Вспыш и чудо-машинки",
+      "seo_title": "Монстр-трак и цифры из шаров на стену — Армавир",
+      "seo_description": "Красный монстр-трак из фольги, синие цифры и хромовые шары на стене — оформление дня рождения в Армавире.",
+      "slug": "rev-motora",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a381511e-7254-4c13-bf8a-831c40857b4d.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a381511e-7254-4c13-bf8a-831c40857b4d.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/63a418fe-a28d-4bad-bfe3-d5d582cb4994.webp"
+    },
+    {
+      "id": "ddd0e012-1a55-4945-8847-33a01c4b0b95",
+      "title": "Бе-е, привет",
+      "article": "UNI-015",
+      "price": 4000,
+      "short_description": "Голубая двойка из фольги, барашек из шаров и облако из голубых шаров с цветами.",
+      "full_description": "Напольная композиция на полу: фольгированная цифра 2, барашек из шаров и облако из голубых шаров с цветами и зелёными связками.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Универсальные",
+      "character": "Барашек",
+      "age_group": "Для малышей",
+      "seo_title": "Напольная композиция с цифрой 2 и барашком — Армавир",
+      "seo_description": "Напольная композиция: голубая цифра 2 из фольги, барашек из шаров и облако из голубых шаров с цветами. Доставка по Армавиру.",
+      "slug": "na-oblachke-barashka-2",
+      "scene": "floor",
+      "tags": [
+        "Для девочки",
+        "Для мальчика",
+        "Универсальные"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/c74e8a59-de32-4c7f-a237-55307a92d4ac.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/c74e8a59-de32-4c7f-a237-55307a92d4ac.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/6bb0cde6-3531-445f-8e4f-f01cf9c540fa.webp"
+    },
+    {
+      "id": "954e9de3-4142-4bf3-8dcb-1306f881ec6e",
+      "title": "Красная молния",
+      "article": "BOY-140",
+      "price": 4920,
+      "short_description": "Настенная композиция с цифрой, машинкой-гонщиком, сердцами и шарами красно-чёрной гаммы.",
+      "full_description": "На стене закреплена фольгированная цифра с гоночной машинкой, два сердца и облако красных и чёрных шаров.",
+      "composition": [
+        "фигура",
+        "цифра",
+        "2 сердца",
+        "18 латексных шаров"
+      ],
+      "category": "Для мальчика",
+      "character": "Молния Маквин",
+      "age_group": "Для малышей",
+      "series_name": "Тачки",
+      "seo_title": "Красная молния — шары с цифрой и гонщиком | Армавир",
+      "seo_description": "Настенная композиция из красных и чёрных шаров с цифрой, сердцами и фигурой гонщика. Доставка по Армавиру.",
+      "slug": "krasnaya-molniya",
+      "scene": "wall_only",
+      "tags": [
+        "Для мальчика"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/f29f5e00-3137-4d07-9e0e-17542c9c0809.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/f29f5e00-3137-4d07-9e0e-17542c9c0809.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/bfa9c8b3-1192-4a78-a747-3a326f8b66ea.webp"
+    },
+    {
+      "id": "113aaa54-6665-47f8-8dbf-a3d714300346",
+      "title": "Графит и сталь",
+      "article": "HIM-052",
+      "price": 4100,
+      "short_description": "Чёрно-серебряная связка на стене: прозрачный бабл с надписью, фольгированная фигура и шары с конфетти.",
+      "full_description": "На фото — композиция на стене в чёрно-серебряной гамме: прозрачный бабл с поздравительной надписью, чёрная фольгированная фигура, два шара с конфетти, хром и матовые шары.",
+      "composition": [
+        "баблс с надписью",
+        "фигура",
+        "2 латексных шаров с конфетти",
+        "3 шара хром",
+        "5 латексных шаров"
+      ],
+      "category": "Для него",
+      "age_group": "Для взрослых",
+      "seo_title": "Чёрно-серебряные шары с баблом и фигурой — Армавир",
+      "seo_description": "Композиция на стене в чёрно-серебряной гамме: прозрачный бабл с надписью, фольгированная фигура, шары с конфетти и хром. Доставка по Армавиру.",
+      "slug": "grafit-i-stal",
+      "scene": "wall_only",
+      "tags": [
+        "Для него"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/a6370019-d084-4cd9-aac7-cb540af2e226.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/a6370019-d084-4cd9-aac7-cb540af2e226.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/47fe803d-ae8c-42fd-9ab5-76f8fb415995.webp"
+    },
+    {
+      "id": "32b51eeb-3ac9-4c50-bf0a-176c46501d48",
+      "title": "Розовый шёпот",
+      "article": "UNI-012",
+      "price": 3700,
+      "short_description": "Розовая связка: большое сердце с надписью, звезда, два шара с конфетти и глянцевые шары.",
+      "full_description": "Композиция на стене из розовых шаров и большого белого сердца с поздравительной надписью и бабочкой. Рядом фольгированная звезда, шары с конфетти и глянцевые шары.",
+      "composition": [
+        "большое сердце с надписью",
+        "сердце",
+        "звезда",
+        "2 латексных шаров с конфетти",
+        "6 латексных шаров"
+      ],
+      "category": "Универсальные",
+      "age_group": "Для взрослых",
+      "seo_title": "Розовые шары с сердцем и звездой — Армавир | VigSharm",
+      "seo_description": "Розовая композиция из шаров: большое сердце с надписью, звезда, шары с конфетти и глянцевые шары. Доставка по Армавиру.",
+      "slug": "rozovoe-serdce-so-zvezdoy",
+      "scene": "wall_only",
+      "tags": [
+        "Универсальные",
+        "Для неё",
+        "Для мамы"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/7ce9d73b-6ba3-4ae9-b2ee-ae9506051fad.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/7ce9d73b-6ba3-4ae9-b2ee-ae9506051fad.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7f05ae2a-8428-4135-8840-f4a1549f3845.webp"
+    },
+    {
+      "id": "9f2be7ea-60a4-426d-b8eb-dcd9448ae578",
+      "title": "Сладкая дерзость",
+      "article": "HER-071",
+      "price": 4800,
+      "short_description": "Напольная композиция из розовых шаров с золотыми цифрами, губами, сердцем и бутылкой шампанского.",
+      "full_description": "Напольная композиция: розовые шары с золотыми акцентами, фольгированные цифры, губы, сердце, ананас и бутылка шампанского. Надпись-шар с пожеланием дополняет букет.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для неё",
+      "age_group": "Для взрослых",
+      "seo_title": "Шары с цифрами 21 на день рождения — Армавир, VigSharm",
+      "seo_description": "Напольная композиция из розовых шаров с золотыми цифрами 21, губами, сердцем и шампанским. Доставка по Армавиру, VigSharm.",
+      "slug": "sladkaya-derzost",
+      "scene": "floor",
+      "tags": [
+        "Для неё"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 2
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/bbc290ad-a754-4210-b84b-e590f9f61e0a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/bbc290ad-a754-4210-b84b-e590f9f61e0a.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/5d121019-9114-4f44-9ec7-809c1cf62f4b.webp"
+    },
+    {
       "id": "fd70860e-50e8-4f4e-83df-8087fe411e2e",
       "title": "Серебряный взмах",
       "article": "GRL-224",

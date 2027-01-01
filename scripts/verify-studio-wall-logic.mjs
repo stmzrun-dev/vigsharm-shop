@@ -136,6 +136,8 @@ assert(worker.includes('compositionLooksLikeSurpriseBox'), 'box composition dete
 assert(worker.includes('Коробка-сюрприз'), 'box type-only category');
 assert(worker.includes('delete data.article'), 'AI card does not invent article');
 assert(worker.includes('sanitizeCompositionColors'), 'composition color strip');
+assert(worker.includes('латексных шара'), 'latex balloons inflect 2–4');
+assert(adminExt.includes('латексных шара'), 'admin latex balloons inflect 2–4');
 assert(worker.includes('sanitizeCompositionBoxes'), 'box composition normalize');
 assert(worker.includes('с индивидуальной надписью и декором'), 'box inscription phrase');
 assert(worker.includes('шляпн|raffaello|раффаэлл'), 'special gift boxes kept');

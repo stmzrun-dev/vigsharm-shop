@@ -1973,6 +1973,39 @@ function fixCompositionLines(lines) {
   return lines.map((line) => fixCompositionSpelling(line));
 }
 
+function ruCountForm(n) {
+  const abs = Math.abs(Number(n)) || 0;
+  const n100 = abs % 100;
+  const n10 = abs % 10;
+  if (n100 >= 11 && n100 <= 14) return 'many';
+  if (n10 === 1) return 'one';
+  if (n10 >= 2 && n10 <= 4) return 'few';
+  return 'many';
+}
+
+/** 1 латексный шар / 2 латексных шара / 5 латексных шаров */
+function latexBalloonsPhrase(num) {
+  const n = Number(num);
+  const form = ruCountForm(n);
+  if (form === 'one') return `${n} латексный шар`;
+  if (form === 'few') return `${n} латексных шара`;
+  return `${n} латексных шаров`;
+}
+
+function foilFigurePhrase(n, walking) {
+  const form = ruCountForm(n);
+  if (walking) {
+    if (!n) return 'ходячая фигура';
+    if (form === 'one') return `${n} ходячая фигура`;
+    if (form === 'few') return `${n} ходячие фигуры`;
+    return `${n} ходячих фигур`;
+  }
+  if (!n) return 'фигура';
+  if (form === 'one') return `${n} фигура`;
+  if (form === 'few') return `${n} фигуры`;
+  return `${n} фигур`;
+}
+
 function formatOneCompositionItem(line) {
   let s = fixCompositionSpelling(String(line || '').trim());
   if (!s) return '';
@@ -1983,21 +2016,19 @@ function formatOneCompositionItem(line) {
   if (/фигур/i.test(s) && !/из\s+шаров/i.test(s)) {
     const countM = s.match(/^(\d+)\s+/);
     const n = countM ? Number(countM[1]) : 0;
-    if (/ходяч/i.test(s)) {
-      if (n > 1) return `${n} ходячие фигуры`;
-      if (n === 1) return '1 ходячая фигура';
-      return 'ходячая фигура';
-    }
-    if (n > 1) return `${n} фигуры`;
-    if (n === 1) return '1 фигура';
-    return 'фигура';
+    return foilFigurePhrase(n, /ходяч/i.test(s));
   }
 
-  // «N шаров» без материала → «N латексных шаров»
+  s = s.replace(
+    /^(\d+)\s+латексн(?:ый|ых)\s+шар(?:а|ов|ы|в)?(?=\s|$)/i,
+    (_, num) => latexBalloonsPhrase(num)
+  );
+
+  // «N шаров» без материала → «N латексных шара/шаров»
   if (!/латекс|фольг|хром|агат|кристалл/i.test(s)) {
     s = s.replace(
-      /^(\d+)\s+шар(?:а|ов|ы)?(?=\s|$)/i,
-      (_, num) => `${num} латексных шаров`
+      /^(\d+)\s+шар(?:а|ов|ы|в)?(?=\s|$)/i,
+      (_, num) => latexBalloonsPhrase(num)
     );
   }
 
@@ -2013,10 +2044,10 @@ function sanitizeCompositionColors(lines, rawComposition) {
 
   return lines.map((line) => {
     let s = String(line || '');
-    // «5 жёлтых шаров» → «5 латексных шаров»
+    // «5 жёлтых шаров» → «5 латексных шаров»; «2 жёлтых шара» → «2 латексных шара»
     s = s.replace(
-      /(\d+)\s+(?:жёлт\w*|желт\w*|син\w*|голуб\w*|роз\w*|красн\w*|зелён\w*|зелен\w*|фиолет\w*|оранж\w*|бел\w*|чёрн\w*|черн\w*|золот\w*|серебр\w*)\s+шаров/gi,
-      '$1 латексных шаров'
+      /(\d+)\s+(?:жёлт\w*|желт\w*|син\w*|голуб\w*|роз\w*|красн\w*|зелён\w*|зелен\w*|фиолет\w*|оранж\w*|бел\w*|чёрн\w*|черн\w*|золот\w*|серебр\w*)\s+шар(?:а|ов|ы)?/gi,
+      (_, num) => latexBalloonsPhrase(num)
     );
     // «жёлтых шаров» без числа → «латексных шаров»
     s = s.replace(

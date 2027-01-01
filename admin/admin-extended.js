@@ -1383,6 +1383,38 @@ Object.assign(app, {
     });
   },
 
+  ruCountForm(n) {
+    const abs = Math.abs(Number(n)) || 0;
+    const n100 = abs % 100;
+    const n10 = abs % 10;
+    if (n100 >= 11 && n100 <= 14) return 'many';
+    if (n10 === 1) return 'one';
+    if (n10 >= 2 && n10 <= 4) return 'few';
+    return 'many';
+  },
+
+  latexBalloonsPhrase(num) {
+    const n = Number(num);
+    const form = this.ruCountForm(n);
+    if (form === 'one') return `${n} латексный шар`;
+    if (form === 'few') return `${n} латексных шара`;
+    return `${n} латексных шаров`;
+  },
+
+  foilFigurePhrase(n, walking) {
+    const form = this.ruCountForm(n);
+    if (walking) {
+      if (!n) return 'ходячая фигура';
+      if (form === 'one') return `${n} ходячая фигура`;
+      if (form === 'few') return `${n} ходячие фигуры`;
+      return `${n} ходячих фигур`;
+    }
+    if (!n) return 'фигура';
+    if (form === 'one') return `${n} фигура`;
+    if (form === 'few') return `${n} фигуры`;
+    return `${n} фигур`;
+  },
+
   formatOneCompositionItem(line) {
     let s = this.fixCompositionSpelling(String(line || '').trim());
     if (!s) return '';
@@ -1392,20 +1424,18 @@ Object.assign(app, {
     if (/фигур/i.test(s) && !/из\s+шаров/i.test(s)) {
       const countM = s.match(/^(\d+)\s+/);
       const n = countM ? Number(countM[1]) : 0;
-      if (/ходяч/i.test(s)) {
-        if (n > 1) return `${n} ходячие фигуры`;
-        if (n === 1) return '1 ходячая фигура';
-        return 'ходячая фигура';
-      }
-      if (n > 1) return `${n} фигуры`;
-      if (n === 1) return '1 фигура';
-      return 'фигура';
+      return this.foilFigurePhrase(n, /ходяч/i.test(s));
     }
+
+    s = s.replace(
+      /^(\d+)\s+латексн(?:ый|ых)\s+шар(?:а|ов|ы|в)?(?=\s|$)/i,
+      (_, num) => this.latexBalloonsPhrase(num)
+    );
 
     if (!/латекс|фольг|хром|агат|кристалл/i.test(s)) {
       s = s.replace(
-        /^(\d+)\s+шар(?:а|ов|ы)?(?=\s|$)/i,
-        (_, num) => `${num} латексных шаров`
+        /^(\d+)\s+шар(?:а|ов|ы|в)?(?=\s|$)/i,
+        (_, num) => this.latexBalloonsPhrase(num)
       );
     }
 

@@ -363,6 +363,39 @@
     }
     return out;
   }
+
+  /** Шляпная / Raffaello не трогаем. «коробка» на витрине — тот же шаблон, что в админке. */
+  function vigIsGenericSurpriseBoxLine(s) {
+    var raw = String(s || '').trim();
+    if (!/коробк/i.test(raw)) return false;
+    var t = raw.toLowerCase().replace(/ё/g, 'е');
+    if (/шляпн|raffaello|раффаэлл|киндер|конфет/.test(t)) return false;
+    var rest = t
+      .replace(/коробк[а-я]*-?сюрприз[а-я]*/g, 'коробка')
+      .replace(/\d+\s*[xх×]\s*\d+\s*[xх×]\s*\d+/g, ' ')
+      .replace(/индивидуальн[а-я]*/g, ' ')
+      .replace(/надпис[а-я]*/g, ' ')
+      .replace(/декор[а-я]*/g, ' ')
+      .replace(/сюрприз[а-я]*/g, ' ')
+      .replace(/\d+/g, ' ')
+      .replace(/[^a-zа-я\s]/g, ' ')
+      .replace(/(?:^|\s)(?:с|со|и|из|в)(?=\s|$)/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return !rest || /^коробк[а-я]*$/.test(rest);
+  }
+
+  function vigSanitizeCompositionBoxes(lines) {
+    return (lines || []).map(function (line) {
+      var s = String(line || '').trim();
+      if (!vigIsGenericSurpriseBoxLine(s)) return s;
+      var sizeM = s.match(/(\d+)\s*[xх×]\s*(\d+)\s*[xх×]\s*(\d+)/i);
+      var size = sizeM ? sizeM[1] + 'x' + sizeM[2] + 'x' + sizeM[3] : '70x70x70';
+      var countM = s.match(/^(\d+)\s+/);
+      var count = countM ? countM[1] + ' ' : '';
+      return count + 'коробка ' + size + ' с индивидуальной надписью и декором';
+    }).filter(Boolean);
+  }
   window.vigNormalizeProduct = function (p) {
     if (!p) return p;
     p.sku = p.sku || p.article || '';
@@ -382,7 +415,13 @@
     }
     if (!p.image_keys.length && p.main_photo) p.image_keys = [p.main_photo];
     if (Array.isArray(p.composition)) {
-      p.composition = vigJoinComposition(p.composition.map(function (s) { return String(s || '').trim(); }).filter(Boolean)).join('\n');
+      p.composition = vigJoinComposition(vigSanitizeCompositionBoxes(
+        p.composition.map(function (s) { return String(s || '').trim(); }).filter(Boolean)
+      )).join('\n');
+    } else if (typeof p.composition === 'string' && p.composition.trim()) {
+      p.composition = vigJoinComposition(vigSanitizeCompositionBoxes(
+        p.composition.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean)
+      )).join('\n');
     }
 
     var opts = p.client_options;

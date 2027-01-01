@@ -393,7 +393,10 @@
       var size = sizeM ? sizeM[1] + 'x' + sizeM[2] + 'x' + sizeM[3] : '70x70x70';
       var countM = s.match(/^(\d+)\s+/);
       var count = countM ? countM[1] + ' ' : '';
-      return count + 'коробка ' + size + ' с индивидуальной надписью и декором';
+      if (/надпис/i.test(s)) {
+        return count + 'коробка ' + size + ' с индивидуальной надписью и декором';
+      }
+      return count + 'коробка ' + size + ' с декором';
     }).filter(Boolean);
   }
   window.vigNormalizeProduct = function (p) {

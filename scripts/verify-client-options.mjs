@@ -135,7 +135,17 @@ const boxShort = vigNormalizeProduct({
   client_options: {}
 });
 assert(boxShort.has_inscription === true, 'просто «коробка» → has_inscription');
-assert(String(boxShort.composition).indexOf('коробка 70x70x70 с индивидуальной надписью и декором') >= 0, 'витрина раскрывает «коробка» в шаблон');
+assert(String(boxShort.composition).indexOf('коробка 70x70x70 с декором') >= 0, 'витрина: «коробка» без надписи → размер и декор');
+assert(String(boxShort.composition).indexOf('индивидуальн') < 0, 'витрина не дописывает надпись, если её не было');
+
+const boxNamed = vigNormalizeProduct({
+  title: 'Box named',
+  scene: 'floor',
+  status: 'published',
+  composition: ['коробка с надписью', 'шары'],
+  client_options: {}
+});
+assert(String(boxNamed.composition).indexOf('коробка 70x70x70 с индивидуальной надписью и декором') >= 0, 'витрина: «коробка с надписью» → полный шаблон');
 
 const floorOneDigit = vigNormalizeProduct({
   title: 'Floor 1',

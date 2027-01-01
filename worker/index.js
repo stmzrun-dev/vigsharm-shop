@@ -2089,16 +2089,23 @@ function isGenericSurpriseBoxLine(s) {
   return !rest || /^коробк[а-я]*$/.test(rest);
 }
 
-/** «коробка» → «коробка 70x70x70 с индивидуальной надписью и декором» (размер сохраняем, если указан). */
+/** «коробка» → размер и декор. «с надписью» → плюс индивидуальная надпись. */
+function surpriseBoxCompositionLine(s) {
+  const sizeM = String(s || '').match(/(\d+)\s*[xх×]\s*(\d+)\s*[xх×]\s*(\d+)/i);
+  const size = sizeM ? `${sizeM[1]}x${sizeM[2]}x${sizeM[3]}` : '70x70x70';
+  const countM = String(s || '').match(/^(\d+)\s+/);
+  const count = countM ? `${countM[1]} ` : '';
+  if (/надпис/i.test(s)) {
+    return `${count}коробка ${size} с индивидуальной надписью и декором`;
+  }
+  return `${count}коробка ${size} с декором`;
+}
+
 function sanitizeCompositionBoxes(lines) {
   return (lines || []).map((line) => {
     const s = String(line || '').trim();
     if (!isGenericSurpriseBoxLine(s)) return s;
-    const sizeM = s.match(/(\d+)\s*[xх×]\s*(\d+)\s*[xх×]\s*(\d+)/i);
-    const size = sizeM ? `${sizeM[1]}x${sizeM[2]}x${sizeM[3]}` : '70x70x70';
-    const countM = s.match(/^(\d+)\s+/);
-    const count = countM ? `${countM[1]} ` : '';
-    return `${count}коробка ${size} с индивидуальной надписью и декором`;
+    return surpriseBoxCompositionLine(s);
   }).filter(Boolean);
 }
 

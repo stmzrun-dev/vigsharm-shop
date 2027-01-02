@@ -2,6 +2,198 @@
   "ok": true,
   "products": [
     {
+      "id": "b8ce6d5e-62d3-49d1-bfd5-4ae3e31e053a",
+      "title": "Жемчужное поздравление",
+      "article": "GRL-227",
+      "price": 5000,
+      "short_description": "Розовая цифра с именем, русалочка Ариэль, оранжевый осьминог и рыбка на голубой базе.",
+      "full_description": "На фото напольная композиция: большая фольгированная цифра, русалочка Ариэль с зелёными водорослями, осьминог, розовая рыбка и цветы из шаров на голубой основе.",
+      "composition": [
+        "Напольная композиция"
+      ],
+      "category": "Для девочки",
+      "character": "Ариэль",
+      "age_group": "Для детей",
+      "series_name": "Русалочка",
+      "seo_title": "Цифра 4 с русалочкой Ариэль — напольная композиция, Армавир",
+      "seo_description": "Напольная композиция из шаров на 4 года: розовая цифра, русалочка Ариэль, осьминог, рыбка и цветы. Доставка по Армавиру.",
+      "slug": "hvost-na-udachu-2",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/1b5601b9-b52e-4f60-a385-bede178d630a.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/1b5601b9-b52e-4f60-a385-bede178d630a.jpg",
+      "status": "published",
+      "show_on_site": true
+    },
+    {
+      "id": "969bc9ab-e964-4c69-aa39-080d61dd2d93",
+      "title": "Цветочный галоп",
+      "article": "GRL-226",
+      "price": 4500,
+      "short_description": "Фольгированная пятёрка и единорог с цветочной гривой на двух розовых подставках.",
+      "full_description": "Розовая фольгированная цифра на подставке из шаров и рядом единорог с блестящей цветочной гривой. Сверху связка розовых и белых шаров с лентами.",
+      "composition": [
+        "5 латексных шаров",
+        "2 напольные композиции"
+      ],
+      "category": "Для девочки",
+      "character": "Единорог",
+      "age_group": "Для детей",
+      "seo_title": "Цифра 5 и единорог — шары на день рождения, Армавир",
+      "seo_description": "Розовая фольгированная цифра 5 и единорог с цветочной гривой на шарах-подставках. Готовый комплект на детский день рождения в Армавире.",
+      "slug": "cvetochnyy-gallop",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": true,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/984161d6-b31a-49c1-a596-bf6441bcf4d9.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/984161d6-b31a-49c1-a596-bf6441bcf4d9.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/7d145d63-2024-4d6b-a6ec-185bff33aa16.webp"
+    },
+    {
+      "id": "295097b2-66aa-4999-adae-21f805579dec",
+      "title": "Розовая держава",
+      "article": "GRL-225",
+      "price": 5000,
+      "short_description": "Розово-пудровая напольная композиция: фольгированная девятка, сердца с надписью, корона и шары-цветы.",
+      "full_description": "Напольная композиция из розовых и пудровых шаров с большой фольгированной цифрой. Дополнена сердечками с поздравительной надписью, золотой короной и цветами из шаров.",
+      "composition": [
+        "напольная композиция"
+      ],
+      "category": "Для девочки",
+      "age_group": "Для детей",
+      "seo_title": "Розовая напольная композиция из шаров с цифрой 9 — Армавир",
+      "seo_description": "Напольная композиция из воздушных шаров в розово-пудровой гамме: фольгированная цифра 9, сердечки, корона и цветы из шаров. Армавир.",
+      "slug": "rozovaya-derzhava",
+      "scene": "floor",
+      "tags": [
+        "Для девочки"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": true,
+        "personal_inscription": true,
+        "photozone_rental": false,
+        "floor_type": "air",
+        "digit_choice": {
+          "enabled": true,
+          "count_on_photo": 1
+        }
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d699ae43-e64e-4e0e-8713-c1a037fc4ce5.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d699ae43-e64e-4e0e-8713-c1a037fc4ce5.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/edb5cdd9-fcef-4f78-bb5e-0f82317bddca.webp"
+    },
+    {
+      "id": "e5c5aff6-a816-4797-ba7c-40ee32fc6513",
+      "title": "Мягкое признание",
+      "article": "V14-006",
+      "price": 5500,
+      "short_description": "Розовый мишка из шаров с красным бантом, сердце «You are loved» и связка шаров вверху.",
+      "full_description": "Напольная композиция: розовый мишка из круглых шаров с красным бантом, рядом фольгированное сердце с надписью и связка глянцевых шаров на ленте. Дополнена шарами в горошек, цветами-скрутками и красной фигурой-бантом.",
+      "composition": [
+        "5 латексных шаров",
+        "напольная композиция"
+      ],
+      "category": "14 февраля",
+      "character": "Мишка",
+      "age_group": "Для взрослых",
+      "seo_title": "Мягкое признание — напольная композиция из шаров, Армавир",
+      "seo_description": "Напольная композиция из шаров: розовый мишка с красным бантом, фольгированное сердце и связка шаров на ленте. Доставка по Армавиру.",
+      "slug": "myagkoe-priznanie",
+      "scene": "floor",
+      "tags": [
+        "14 февраля"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": true,
+        "number_choice": false,
+        "personal_inscription": false,
+        "photozone_rental": false,
+        "floor_type": "air"
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/d5ec4152-bfad-4943-b58b-9afbf2121eaf.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/d5ec4152-bfad-4943-b58b-9afbf2121eaf.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/907e876c-e861-4087-815e-7e8efc20716e.webp"
+    },
+    {
+      "id": "06d2e79f-4081-4300-a953-c7e1f4846454",
+      "title": "Заветное слово",
+      "article": "V14-005",
+      "price": 4950,
+      "short_description": "Красные сердца из фольги: признание в любви и большой шар с вопросом, на который ждут ответа.",
+      "full_description": "Связка из девяти красных сердец из фольги с надписью «Я тебя люблю» и отдельное большое сердце с вопросом «Давай навсегда да?» на ленте.",
+      "composition": [
+        "сердце с надписью",
+        "большое сердце с надписью",
+        "9 сердец"
+      ],
+      "category": "14 февраля",
+      "age_group": "Для взрослых",
+      "seo_title": "Красные сердца из фольги — признание в любви, Армавир",
+      "seo_description": "Связка красных фольгированных сердец с надписью «Я тебя люблю» и большое сердце с вопросом для признания в любви. Армавир.",
+      "slug": "zavetnoe-slovo",
+      "scene": "wall_only",
+      "tags": [
+        "14 февраля"
+      ],
+      "client_options": {
+        "available_on_request": false,
+        "advance_order_1_2_days": false,
+        "number_choice": false,
+        "personal_inscription": true,
+        "photozone_rental": false
+      },
+      "photos": [
+        "https://storage.yandexcloud.net/vigsharm-photos/products/bc8ef762-285c-4920-ac86-7d69f29c4211.jpg"
+      ],
+      "main_photo": "https://storage.yandexcloud.net/vigsharm-photos/products/bc8ef762-285c-4920-ac86-7d69f29c4211.jpg",
+      "status": "published",
+      "show_on_site": true,
+      "thumb_photo": "https://storage.yandexcloud.net/vigsharm-photos/products-thumb/dd12aca0-b96b-40c0-97bb-3490c832a7b9.webp"
+    },
+    {
       "id": "7d69f958-a247-4ce9-92ea-7f53f3d6d1de",
       "title": "Изумрудный секрет",
       "article": "BOX-001",
